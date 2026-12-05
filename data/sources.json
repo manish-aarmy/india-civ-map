@@ -1,0 +1,92 @@
+[
+ {
+  "id": "soi_admin",
+  "layer": "Official India outline, State/UT boundaries, district and sub-district polygons (map base, tiles)",
+  "dataset": "State Boundary; District Boundary; Sub District Boundary (src_agency: Survey of India)",
+  "publisher": "Survey of India (SoI) data, published by Geological Survey of India on the National Water Data Portal (NWIC, Ministry of Jal Shakti)",
+  "url": "https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary",
+  "year": "District/sub-district layers updated May 2025; State layer updated Oct 2026",
+  "licence": "Listed on the portal as 'Other (Open)'. Attribution: Survey of India / GSI / NWIC.",
+  "files": [
+   "nwdp/state_nwic_shp.zip",
+   "nwdp/district_nwic_shp.zip",
+   "nwdp/subdistrict_nwic_shp.zip",
+   "nwdp/state-boundary.package.json",
+   "nwdp/district-boundary.package.json",
+   "nwdp/sub-district-boundary.package.json"
+  ]
+ },
+ {
+  "id": "lgd",
+  "layer": "Live district and sub-district list (790 districts, 36 States/UTs), used as the coverage checklist and for names and codes",
+  "dataset": "Download Directory: All Districts of India; All Sub-Districts of India",
+  "publisher": "Local Government Directory (LGD), Ministry of Panchayati Raj, Government of India (NIC)",
+  "url": "https://lgdirectory.gov.in/",
+  "year": "Downloaded 30 Nov 2026",
+  "licence": "Public Government of India directory; no separate licence stated on the download. Attribution: LGD, MoPR.",
+  "files": [
+   "lgd/All_Districtof_India_2026-11-30.xlsx",
+   "lgd/All_Sub_Districtof_India_2026-11-30.xlsx"
+  ]
+ },
+ {
+  "id": "census_pca",
+  "layer": "Population, households, literates (Science), workers by type (Production)",
+  "dataset": "PC11_PCA-SD: Primary Census Abstract, India & States/UTs, State and district level, 2011 (DDW_PCA0000_2011_Indiastatedist.xlsx)",
+  "publisher": "Office of the Registrar General & Census Commissioner, India (ORGI), Ministry of Home Affairs",
+  "url": "https://censusindia.mha.gov.in/nada/index.php/catalog/6191",
+  "year": "2011",
+  "licence": "Government of India data; attribute 'Census of India 2011, ORGI'.",
+  "files": [
+   "census/DDW_PCA0000_2011_Indiastatedist.xlsx"
+  ]
+ },
+ {
+  "id": "census_landuse",
+  "layer": "Net sown area and irrigated area (Food); Census 2011 sub-district population used only as weights to spread district totals",
+  "dataset": "Census 2011 sub-district attributes (total population, households, land use) carried in the Sub District Boundary layer",
+  "publisher": "Census of India 2011 (ORGI) figures as published with the SoI/GSI sub-district layer on NWDP",
+  "url": "https://nwdp.nwic.gov.in/dataset/sub-district-boundary",
+  "year": "2011 figures",
+  "licence": "As for the SoI/NWDP layer ('Other (Open)'); attribute Census of India 2011.",
+  "files": [
+   "nwdp/subdistrict_nwic_shp.zip"
+  ]
+ },
+ {
+  "id": "mospi_nas",
+  "layer": "Gold: per-capita GSDP and GSDP by State/UT (state-level only; no official national district GDP file exists yet)",
+  "dataset": "National Accounts Statistics, State Domestic Product (indicators: GSDP, Per Capita GSDP, Per Capita NSDP), base year 2011-12, current prices",
+  "publisher": "Ministry of Statistics and Programme Implementation (MoSPI), via the official eSankhyiki MCP server; estimates prepared by State DES with NSO",
+  "url": "https://esankhyiki.mospi.gov.in/macroindicators?product=nas (data via https://mcp.mospi.gov.in/)",
+  "year": "2023-24 where available, else latest",
+  "licence": "Released under MoSPI GSDD in accordance with NDSAP 2012 (GODL-India). Attribute MoSPI.",
+  "files": [
+   "mospi/nas_state_gsdp_2026-11-30.json"
+  ]
+ },
+ {
+  "id": "asi_cpm",
+  "layer": "Culture: ASI centrally protected monuments/sites, counted by district",
+  "dataset": "List of Centrally Protected Monuments/Sites, State-wise (abstract dated January 2024)",
+  "publisher": "Archaeological Survey of India (ASI), Ministry of Culture",
+  "url": "https://asi.nic.in/admin/whatsnew/download/585",
+  "year": "2024",
+  "licence": "Government of India website content; reproduce with acknowledgement to ASI.",
+  "files": [
+   "asi/asi_cpm_list_585.pdf"
+  ]
+ },
+ {
+  "id": "asi_whs",
+  "layer": "Wonders: World Heritage properties in India",
+  "dataset": "World Heritage (Cultural, Natural, Mixed World Heritage in India)",
+  "publisher": "Archaeological Survey of India (ASI), Ministry of Culture",
+  "url": "https://asi.nic.in/pages/World-Heritage/HQ",
+  "year": "Fetched 30 Nov 2026",
+  "licence": "Government of India website content; reproduce with acknowledgement to ASI.",
+  "files": [
+   "asi/asi_world_heritage_HQ_2026-11-30.html"
+  ]
+ }
+]
