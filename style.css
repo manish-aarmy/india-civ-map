@@ -35,3 +35,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:6px 14px;font
 #modal table{table-layout:fixed;word-break:break-word}#modal a{color:var(--gold)}
 #modal th:nth-child(1){width:16%}#modal th:nth-child(4){width:18%}#modal th:nth-child(5){width:10%}
 #panel a{color:var(--gold)}
+.kvs td.s,.kvs th.s{color:#8d97a3;font-size:11px;text-align:right;padding-left:6px}
+.kvs th{font-weight:normal;font-size:11px;color:#8d97a3}
+b.warn{color:#ffb35a;margin-left:2px;cursor:help}
+.chlog h4{margin:10px 0 4px}.chlog p{margin:3px 0;font-size:13px}

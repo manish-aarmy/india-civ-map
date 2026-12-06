@@ -1,8 +1,8 @@
-# SOURCES: India Civ Map v1
+# SOURCES: India Civ Map v2
 
 AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible.
 
-Only Government of India sources are used.
+Only Government of India sources are used. Cached copies of every downloaded file are in `pipeline/cache/` (see `pipeline/cache/MANIFEST.json` for download date, size and sha256).
 
 ## Official India outline, State/UT boundaries, district and sub-district polygons (map base, tiles)
 - **Dataset:** State Boundary; District Boundary; Sub District Boundary (src_agency: Survey of India)
@@ -10,41 +10,126 @@ Only Government of India sources are used.
 - **URL:** https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary
 - **Year:** District/sub-district layers updated May 2025; State layer updated Oct 2026
 - **Licence / attribution:** Listed on the portal as 'Other (Open)'. Attribution: Survey of India / GSI / NWIC.
+- **Cached files:**
+  - `pipeline/cache/nwdp/state_nwic_shp.zip` from https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary (downloaded 2026-12-04 15:44 IST, sha256 `908a41f84a1561b0…`)
+  - `pipeline/cache/nwdp/district_nwic_shp.zip` from https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary (downloaded 2026-12-04 15:44 IST, sha256 `0c8253fed246a282…`)
+  - `pipeline/cache/nwdp/subdistrict_nwic_shp.zip` from https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary (downloaded 2026-12-04 15:46 IST, sha256 `c06b3446a119c941…`)
+  - `pipeline/cache/nwdp/state-boundary.package.json` from https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary (downloaded 2026-12-04 15:44 IST, sha256 `1c9fd4c63016df01…`)
+  - `pipeline/cache/nwdp/district-boundary.package.json` from https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary (downloaded 2026-12-04 15:44 IST, sha256 `83980aa1745bd5aa…`)
+  - `pipeline/cache/nwdp/sub-district-boundary.package.json` from https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary (downloaded 2026-12-04 15:44 IST, sha256 `c7c444707c241a3f…`)
+
 ## Live district and sub-district list (790 districts, 36 States/UTs), used as the coverage checklist and for names and codes
 - **Dataset:** Download Directory: All Districts of India; All Sub-Districts of India
 - **Publisher:** Local Government Directory (LGD), Ministry of Panchayati Raj, Government of India (NIC)
 - **URL:** https://lgdirectory.gov.in/
 - **Year:** Downloaded 30 Nov 2026
 - **Licence / attribution:** Public Government of India directory; no separate licence stated on the download. Attribution: LGD, MoPR.
+- **Cached files:**
+  - `pipeline/cache/lgd/All_Districtof_India_2026-11-30.xlsx` from https://lgdirectory.gov.in/ (downloaded 2026-12-04 15:44 IST, sha256 `f3a2e03069f53818…`)
+  - `pipeline/cache/lgd/All_Sub_Districtof_India_2026-11-30.xlsx` from https://lgdirectory.gov.in/ (downloaded 2026-12-04 15:44 IST, sha256 `b5edf134f0a9c80e…`)
+
 ## Population, households, literates (Science), workers by type (Production)
 - **Dataset:** PC11_PCA-SD: Primary Census Abstract, India & States/UTs, State and district level, 2011 (DDW_PCA0000_2011_Indiastatedist.xlsx)
 - **Publisher:** Office of the Registrar General & Census Commissioner, India (ORGI), Ministry of Home Affairs
 - **URL:** https://censusindia.mha.gov.in/nada/index.php/catalog/6191
 - **Year:** 2011
 - **Licence / attribution:** Government of India data; attribute 'Census of India 2011, ORGI'.
+- **Cached files:**
+  - `pipeline/cache/census/DDW_PCA0000_2011_Indiastatedist.xlsx` from https://censusindia.mha.gov.in/nada/index.php/catalog/6191 (downloaded 2026-12-04 15:44 IST, sha256 `7a8f70d46c43b5dd…`)
+
 ## Net sown area and irrigated area (Food); Census 2011 sub-district population used only as weights to spread district totals
 - **Dataset:** Census 2011 sub-district attributes (total population, households, land use) carried in the Sub District Boundary layer
 - **Publisher:** Census of India 2011 (ORGI) figures as published with the SoI/GSI sub-district layer on NWDP
 - **URL:** https://nwdp.nwic.gov.in/dataset/sub-district-boundary
 - **Year:** 2011 figures
 - **Licence / attribution:** As for the SoI/NWDP layer ('Other (Open)'); attribute Census of India 2011.
-## Gold: per-capita GSDP and GSDP by State/UT (state-level only; no official national district GDP file exists yet)
+- **Cached files:**
+  - `pipeline/cache/nwdp/subdistrict_nwic_shp.zip` from https://nwdp.nwic.gov.in/dataset/sub-district-boundary (downloaded 2026-12-04 15:46 IST, sha256 `c06b3446a119c941…`)
+
+## Gold where no State district-GDP file is used: per-capita GSDP and GSDP by State/UT (MoSPI publishes no national district GDP file)
 - **Dataset:** National Accounts Statistics, State Domestic Product (indicators: GSDP, Per Capita GSDP, Per Capita NSDP), base year 2011-12, current prices
 - **Publisher:** Ministry of Statistics and Programme Implementation (MoSPI), via the official eSankhyiki MCP server; estimates prepared by State DES with NSO
 - **URL:** https://esankhyiki.mospi.gov.in/macroindicators?product=nas (data via https://mcp.mospi.gov.in/)
 - **Year:** 2023-24 where available, else latest
 - **Licence / attribution:** Released under MoSPI GSDD in accordance with NDSAP 2012 (GODL-India). Attribute MoSPI.
+- **Cached files:**
+  - `pipeline/cache/mospi/nas_state_gsdp_2026-11-30.json` from https://esankhyiki.mospi.gov.in/macroindicators?product=nas (data via https://mcp.mospi.gov.in/) (downloaded 2026-12-04 15:44 IST, sha256 `52f951c257d1aac6…`)
+
 ## Culture: ASI centrally protected monuments/sites, counted by district
 - **Dataset:** List of Centrally Protected Monuments/Sites, State-wise (abstract dated January 2024)
 - **Publisher:** Archaeological Survey of India (ASI), Ministry of Culture
 - **URL:** https://asi.nic.in/admin/whatsnew/download/585
 - **Year:** 2024
 - **Licence / attribution:** Government of India website content; reproduce with acknowledgement to ASI.
+- **Cached files:**
+  - `pipeline/cache/asi/asi_cpm_list_585.pdf` from https://asi.nic.in/admin/whatsnew/download/585 (downloaded 2026-12-04 15:44 IST, sha256 `93c6d6bd34e8cbb2…`)
+
 ## Wonders: World Heritage properties in India
 - **Dataset:** World Heritage (Cultural, Natural, Mixed World Heritage in India)
 - **Publisher:** Archaeological Survey of India (ASI), Ministry of Culture
 - **URL:** https://asi.nic.in/pages/World-Heritage/HQ
 - **Year:** Fetched 30 Nov 2026
 - **Licence / attribution:** Government of India website content; reproduce with acknowledgement to ASI.
+- **Cached files:**
+  - `pipeline/cache/asi/asi_world_heritage_HQ_2026-11-30.html` from https://asi.nic.in/pages/World-Heritage/HQ (downloaded 2026-12-04 15:44 IST, sha256 `0164774b71bd48dc…`)
+
+## Tile values: where people and farmland are inside each sub-district (village weights, pipeline only); Ladakh's new districts built from their villages
+- **Dataset:** Village Boundary (vb_soi_XX_shp, all 36 States/UTs), with the Census 2011 village population, households and land use it carries (src_agency: Survey of India)
+- **Publisher:** Survey of India (SoI) data, published by Geological Survey of India on the National Water Data Portal (NWIC, Ministry of Jal Shakti); village figures Census of India 2011 (ORGI)
+- **URL:** https://nwdp.nwic.gov.in/dataset/9bad17f2-9d88-428d-98ad-831ef01ae2e4
+- **Year:** Layer updated 2 May 2025; village figures 2011. Fetched 6 Dec 2026
+- **Licence / attribution:** Listed on the portal as 'Other (Open)'. Attribution: Survey of India / GSI / NWIC; Census of India 2011.
+- **Cached files:**
+  - 37 files under `pipeline/cache/nwdp/village/` (downloaded 2026-12-06 12:08 IST; per-file URL and sha256 in MANIFEST.json)
+
+## Check only: Census 2011 village-level PCA used to verify the Ladakh village populations
+- **Dataset:** PCA TV: Primary Census Abstract at town, village and ward level, Jammu & Kashmir, District Leh (Ladakh) and District Kargil, 2011
+- **Publisher:** Office of the Registrar General & Census Commissioner, India (ORGI), Ministry of Home Affairs
+- **URL:** https://censusindia.gov.in/nada/index.php/catalog/6194 ; https://censusindia.gov.in/nada/index.php/catalog/6195
+- **Year:** 2011. Fetched 6 Dec 2026
+- **Licence / attribution:** Government of India data; attribute 'Census of India 2011, ORGI'.
+- **Cached files:**
+  - `pipeline/cache/census/DDW_PCA0103_2011_Leh_PCA_TV.xlsx` from https://censusindia.gov.in/nada/index.php/catalog/6194/download/9271 (downloaded 2026-12-06 12:26 IST, sha256 `a278f9ea22cfdc1c…`)
+  - `pipeline/cache/census/DDW_PCA0104_2011_Kargil_PCA_TV.xlsx` from https://censusindia.gov.in/nada/index.php/catalog/6195/download/9272 (downloaded 2026-12-06 12:26 IST, sha256 `ef56998fd63ca6e7…`)
+
+## Which villages make up Sham, Changthang and Drass (Ladakh)
+- **Dataset:** Ladakh Gazette Extraordinary, Revenue Department Notification S.O. 180 (creation of new districts and their revenue villages)
+- **Publisher:** Administration of Union Territory of Ladakh, Revenue Department
+- **URL:** https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2026/04/202604271425803221.pdf
+- **Year:** 27 Apr 2026. Fetched 6 Dec 2026
+- **Licence / attribution:** Official Gazette notification (public document). Attribution: UT Ladakh Administration.
+- **Cached files:**
+  - `pipeline/cache/ladakh/ladakh_gazette_SO180_2026-04-27.pdf` from https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2026/04/202604271425803221.pdf (downloaded 2026-12-06 12:18 IST, sha256 `e39c97ffdd759bb4…`)
+
+## Work: worker population ratio, unemployment rate, labour force participation and youth NEET by district (Work lens, district panel)
+- **Dataset:** Periodic Labour Force Survey (PLFS) 2025: Labour Market Snapshot of Selected Districts, Appendix A annexure (all districts / basic strata), Rural+Urban, persons, age 15+, usual status (ps+ss); NEET age 15-29
+- **Publisher:** National Statistics Office (NSO), Ministry of Statistics and Programme Implementation (MoSPI)
+- **URL:** https://www.mospi.gov.in/uploads/documents/documents/1789722874113-All_Districts_Annexure.xlsx ; https://www.mospi.gov.in/uploads/publications_reports/publications_reports1789723407069_3196eda8-6346-42ca-a271-bc24d443dcb6_Labour_Market_Snapshot_of_Selected_Districts-PLFS_2025.pdf
+- **Year:** Calendar year 2025 (released Sep 2026; sample frame Nov 2024). Fetched 6 Dec 2026
+- **Licence / attribution:** MoSPI publication; Government Open Data License - India (GODL) / NDSAP. Attribute NSO, MoSPI. Caution flags kept: '#' fewer than 250 households surveyed, '*' RSE 40% or more.
+- **Cached files:**
+  - `pipeline/cache/plfs/PLFS2025_All_Districts_Annexure.xlsx` from https://www.mospi.gov.in/uploads/documents/documents/1789722874113-All_Districts_Annexure.xlsx (downloaded 2026-12-06 12:19 IST, sha256 `2fd981c13f5bfaf9…`)
+  - `pipeline/cache/plfs/PLFS2025_Labour_Market_Snapshot_of_Selected_Districts.pdf` from https://www.mospi.gov.in/uploads/publications_reports/publications_reports1789723407069_3196eda8-6346-42ca-a271-bc24d443dcb6_Labour_Market_Snapshot_of_Selected_Districts-PLFS_2025.pdf (downloaded 2026-12-06 12:19 IST, sha256 `2d7e0e303d7f25df…`)
+
+## Gold (district level where published): per-capita Gross District Domestic Product, 2024-25, current prices, base 2011-12 (Maharashtra, Rajasthan, Karnataka, Kerala)
+- **Dataset:** District Domestic Product publications of the State Directorates of Economics & Statistics: Maharashtra DDP 2011-12 to 2024-25 (first revised for 2024-25); Rajasthan DDP 2011-12 to 2024-25 (Table 27.1, provisional); Karnataka DDP 2024-25; Kerala GDDP 2011-12 to 2024-25 (quick estimate)
+- **Publisher:** Directorate of Economics & Statistics: Govt of Maharashtra; Govt of Rajasthan; Govt of Karnataka; Govt of Kerala
+- **URL:** https://mahaces.maharashtra.gov.in/files/report/DDP_Pub_Final.pdf ; https://desddp.rajasthan.gov.in/PDF/Publication_8142026%2013139%20PM.pdf ; https://des.karnataka.gov.in/uploads/DDP%202024%2025%20ENG_1781942638.pdf ; https://www.ecostat.kerala.gov.in/storage/publications/1843.pdf
+- **Year:** 2024-25 (each State's own estimate stage; see panel). Fetched 6 Dec 2026
+- **Licence / attribution:** State Government publications (public). Attribute the State DES. Figures are State estimates and are not strictly comparable across States.
+- **Cached files:**
+  - `pipeline/cache/ddp/maharashtra_ddp_2011-12_to_2024-25.pdf` from https://mahaces.maharashtra.gov.in/files/report/DDP_Pub_Final.pdf (downloaded 2026-12-06 12:19 IST, sha256 `14fd3b31e03fa7bf…`)
+  - `pipeline/cache/ddp/maharashtra_des_district_reports_list.json` from https://mahaces.maharashtra.gov.in/surveyReportsData.do?repCatId=DISTRICT (downloaded 2026-12-06 12:19 IST, sha256 `41d9f370898ea8ba…`)
+  - `pipeline/cache/ddp/rajasthan_ddp_2011-12_to_2024-25.pdf` from https://desddp.rajasthan.gov.in/PDF/Publication_8142026%2013139%20PM.pdf (downloaded 2026-12-06 12:19 IST, sha256 `dd22b2e5d9f946a7…`)
+  - `pipeline/cache/ddp/karnataka_ddp_2024-25.pdf` from https://des.karnataka.gov.in/uploads/DDP%202024%2025%20ENG_1781942638.pdf (downloaded 2026-12-06 12:19 IST, sha256 `c063ac8dacb0e036…`)
+  - `pipeline/cache/ddp/kerala_gddp_2011-12_to_2024-25Q.pdf` from https://www.ecostat.kerala.gov.in/storage/publications/1843.pdf (downloaded 2026-12-06 12:19 IST, sha256 `917f956ff18318c7…`)
+
+## Looked at but not used in this version (and why)
+
+- **NFHS-6 (2023-24) district fact sheets: electricity, improved sanitation, clean cooking fuel, improved drinking water** (MoHFW / IIPS): The official portal only releases the district files after a form asking for name, mobile number and e-mail; this build does not submit personal details without the owner's approval. Copies on non-government sites were not used.
+- **UPAg / DES Agriculture district crop area, production and yield** (Ministry of Agriculture & Farmers Welfare): The data API needs a registered login, the public dashboard only works in a browser, and data.desagri.gov.in refused connections from the build machine. Food therefore still uses Census 2011 net sown area.
+- **District GDP: Tamil Nadu, Uttar Pradesh, Gujarat** (State DES): The DES websites refused connections from the build machine (TLS reset), so no file could be fetched. Gold stays at State level there.
+- **District GDP: other States/UTs** (State DES): Not checked in this pass. Gold stays at State level there.
+
 ## Not used
 No OpenStreetMap, GADM, Natural Earth, UN or other non-government boundary or data source is used anywhere in the map or its data.
