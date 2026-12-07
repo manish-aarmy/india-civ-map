@@ -418,12 +418,13 @@
     let html = `<div class="dhead"><div style="flex:1;min-width:0"><h2 id="dname">${esc(d.name)}</h2><div class="sub">District of ${sname(d.st)} · LGD code ${d.code}</div></div>
       <div class="acts"><button type="button" class="btn" id="copylink" aria-label="Copy a link to this district">🔗 <span class="lbl">Copy link</span></button><button type="button" class="btn" id="closesel" aria-label="Close district">✕</button></div></div>`;
     if (np) html += `<div class="dbox">No official boundary yet: built from the villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). The map shows, hatched, the polygon of <b>${esc((DIST[np.parent] || {}).name || "")}</b>, where most of its villages are.</div>`;
-    html += `<div class="summary">${summary(d)}</div><div class="cards">${CARD_ORDER.map(id => card(id, d)).join("")}</div>`;
+    html += `<div class="summary">${summary(d)}</div><div class="cards">${CARD_ORDER.map(id => card(id, d)).join("")}${rainCard(d, null, null).replace("Not in IMD's district rainfall table", "Loading…")}</div><div id="contactbox" aria-busy="true"><p class="hint">Loading who to contact…</p></div>`;
     html += `<details class="more"><summary>All figures and notes${S.mode === "civ" && S.tile ? " · this tile" : ""}</summary>${details(d)}</details>`;
     P.innerHTML = html; $("#grab").setAttribute("aria-label", `Show more or less about ${d.name}`);
     $("#copylink").onclick = async () => { const u = shareURL(d.code); try { await navigator.clipboard.writeText(u); toast("Link copied"); } catch (e) { window.prompt("Copy this link:", u); } };
     $("#closesel").onclick = clearSel;
     if (S.mode === "civ" && S.tile) { const m = P.querySelector("details.more"); m.open = true; }
+    fillContact(d);
   }
   $("#panelbody").addEventListener("click", e => { const b = e.target.closest("[data-dc]"); if (b) select(+b.dataset.dc, { fly: true }); });
   function details(d) {
@@ -453,6 +454,84 @@
     if ((d.tags || []).length || (d.wonders || []).length) h += `<h4>Tags</h4>` + (d.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("") + (d.wonders || []).map(w => `<span class="tag wtag">★ ${esc(w)}</span>`).join("");
     h += `<div class="src">District and State figures come from different publications and years. <a href="#" data-open="sources">All sources</a></div>`;
     return h;
+  }
+
+  // ---------------- v3.1: Who to contact + Services (lazy-loaded per State: data/contact/<state>.json) ----------------
+  const CT = {}, CTP = {};
+  const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} <span aria-hidden="true">↗</span></a>`;
+  function loadContact(st) {
+    if (CT[st]) return Promise.resolve(CT[st]);
+    if (!CTP[st]) CTP[st] = fetch(`data/contact/${st}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => CT[st] = j).catch(e => { delete CTP[st]; throw e; });
+    return CTP[st];
+  }
+  const nm0 = s => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
+  const RCAT = { LE: "large excess", E: "excess", N: "normal", D: "deficient", LD: "large deficient", NR: "no rain", ND: "no data reported" };
+  const yearOf = s => { const m = /(\d{4})$/.exec(s || ""); return m ? +m[1] : null; };
+  function rainCard(d, c, meta) {
+    const T = `<h3><span class="en">Rain this season</span><span class="hi" lang="hi">इस मौसम की बारिश</span></h3>`;
+    const r = c && c.r, per = meta ? meta.rain_period.replace(/-/g, ".").replace(" to ", " to ") : "";
+    const src = `<div class="meta"><span class="badge">${esc(per)}</span> IMD district rainfall · ${ext("https://mausam.imd.gov.in/imd_latest/contents/rainfall_statistics_3.php", "latest from IMD")}</div>`;
+    if (!r) return `<article class="card na" id="raincard">${T}<div class="val">Not in IMD's district rainfall table</div>${meta ? src : ""}</article>`;
+    if (r.a == null) return `<article class="card na" id="raincard">${T}<div class="val">No rainfall reported for this period</div><div class="rank">Normal for the period: ${IN(r.n)} mm</div>${src}</article>`;
+    const dep = r.d > 0 ? `+${r.d}%` : `${r.d}%`;
+    const cauts = [];
+    if (d.st == 7) cauts.push("IMD still uses Delhi's older district list; matched by name, so the area may differ from today's district.");
+    if (nm0(r.nm) !== nm0(d.name)) cauts.push(`IMD lists this district as "${r.nm}".`);
+    return `<article class="card" id="raincard">${T}<div class="val">${IN(r.a)} <small>mm since 1 Oct</small></div><div class="rank">Normal ${IN(r.n)} mm · ${dep} (${RCAT[r.c] || r.c})</div>${src}${cauts.map(x => `<div class="caut">⚠ ${esc(x)}</div>`).join("")}</article>`;
+  }
+  function contactHTML(d, c, meta) {
+    const chk = `<span class="badge">checked ${esc(meta.checked)}</span>`;
+    let h = `<section class="ccard" aria-labelledby="ct-h"><h3 id="ct-h">Who to contact <span class="hi" lang="hi">किससे संपर्क करें</span></h3>`;
+    // district administration
+    h += `<h4>District administration</h4>`;
+    if (c.w) {
+      const y = yearOf(c.wd), old = y && y < 2024;
+      h += `<p>${ext(c.w, "Officers and office contacts (Who's Who)")} <small>on the official district website</small></p>
+        <div class="meta">${c.wd ? `Page says last updated <b>${esc(c.wd)}</b> · ` : "Page shows no update date · "}${chk}</div>${old ? `<div class="caut">⚠ This page was last updated in ${y}. Officers are transferred often; confirm on the page or call the office.</div>` : ""}`;
+    } else if (c.h) {
+      h += `<p>${ext(c.h, "Official district website")}</p><div class="meta">No Who's Who page found on it${d.st == 8 ? " (Rajasthan's district sites load as an app, so we couldn't check for one)" : ""} · ${chk}</div>`;
+      if (c.hu) h += `<div class="caut">⚠ Listed in the State's official district-site directory, but it could not be opened when checked.</div>`;
+      if (meta.portal) h += `<div class="meta">State portal: ${ext(meta.portal, esc(meta.portal.replace(/^https?:\/\/(www\.)?/, "")))}</div>`;
+    } else {
+      h += `<p>No district website found yet (new district or site not reachable).</p>${meta.portal ? `<div class="meta">State portal: ${ext(meta.portal, esc(meta.portal.replace(/^https?:\/\/(www\.)?/, "")))}</div>` : ""}<div class="meta">${chk}</div>`;
+    }
+    h += `<div class="meta">We link to the official page instead of copying names, so it stays current.</div>`;
+    // MPs
+    const mp = c.mp || [];
+    h += `<h4>Your Lok Sabha MP${mp.length > 1 ? "s" : ""}</h4>`;
+    if (c.mh === "delhi_all") h += `<div class="caut">⚠ The official seat-to-district list does not yet cover Delhi's re-drawn districts, so all 7 Delhi MPs are shown. ${ext("https://electoralsearch.eci.gov.in/", "Find your exact seat (ECI)")}</div>`;
+    else if (mp.length > 1) h += `<div class="meta">This district is split across ${mp.length} Lok Sabha seats. ${ext("https://electoralsearch.eci.gov.in/", "Find your exact seat (ECI)")}</div>`;
+    h += `<ul class="mps">` + mp.map(m => m.v ? `<li><b>${esc(m.pc)}</b> seat: <span class="null">vacant</span> <small>(no sitting member on sansad.in)</small></li>`
+      : `<li><b>${esc(m.n)}</b> <small>${esc(m.p || "")}</small><br><small>${esc(m.pc)} seat${m.s ? " (also covers other districts)" : ""}</small>${(m.e && m.e.length) ? `<br>${[...new Set(m.e)].map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(", ")}` : ""}</li>`).join("") + `</ul>`;
+    h += `<div class="meta"><span class="badge">sansad.in · ${esc(meta.sansad_fetched.split("-").reverse().join("."))}</span> Official @sansad.in email only. Seats matched to districts with LGD's constituency mapping.</div>`;
+    // complaints + helplines
+    h += `<h4>Complaints and RTI</h4><ul class="links"><li>${ext("https://pgportal.gov.in/", "CPGRAMS")} <small>complaints to any central ministry</small></li>`;
+    if (meta.griev) h += `<li>${ext(meta.griev[1], esc(meta.griev[0]))} <small>${esc(meta.state.replace(/ And /g, " and "))} grievance portal</small></li>`;
+    h += `<li>${ext("https://rtionline.gov.in/", "RTI Online")} <small>central public authorities only; State RTI goes to the State's own portal or office</small></li></ul>`;
+    h += `<h4>Helplines</h4><ul class="help">${[["112", "Emergency (police, fire, ambulance)"], ["1098", "Child helpline"], ["181", "Women helpline"], ["1930", "Cyber fraud"], ["15100", "Free legal aid (NALSA)"]].map(([n, t]) => `<li><a href="tel:${n}" class="tel">${n}</a> ${t}</li>`).join("")}</ul>
+      <div class="meta">Cyber complaints can also be filed at ${ext("https://cybercrime.gov.in/", "cybercrime.gov.in")}.</div></section>`;
+    // services
+    let s = `<section class="ccard" aria-labelledby="sv-h"><h3 id="sv-h">Services <span class="hi" lang="hi">सेवाएँ</span></h3><h4>Courts and free legal help</h4><ul class="links">`;
+    (c.ct || []).forEach(x => s += `<li>${ext(x.u, esc(x.n.replace(/\s*-\s*[^-]+$/, "") || "District court"))} <small>cause lists, case status</small></li>`);
+    if (!(c.ct || []).length) s += `<li>${ext("https://services.ecourts.gov.in/ecourtindia_v6/", "eCourts services")} <small>case status for every district court</small></li>`;
+    s += `<li>${ext("https://njdg.ecourts.gov.in/njdgnew/index.php", "National Judicial Data Grid")} <small>pending cases, pick State and district</small></li>
+      <li>${ext("https://nalsa.gov.in/", "NALSA")} <small>free legal aid via your District Legal Services Authority; call <a href="tel:15100">15100</a></small></li>
+      <li>${ext("https://www.tele-law.in/", "Tele-Law")} <small>free legal advice by video at Common Service Centres</small></li></ul>`;
+    s += `<h4>Find nearby</h4><ul class="links"><li>${ext("https://www.indiapost.gov.in/locate-postoffice", "Post offices")} <small>India Post locator</small></li>
+      <li>${ext("https://kys.udiseplus.gov.in/", "Schools")} <small>UDISE+ Know Your School</small></li>
+      <li>${ext("https://dbie.rbihub.in/", "Bank branch statistics")} <small>RBI DBIE</small></li>
+      <li>${ext("https://ndap.niti.gov.in/", "District datasets")} <small>NITI Aayog NDAP</small></li></ul>
+      <div class="meta">Counts of post offices, bank branches, schools and health centres are not shown yet: see Sources for why. Links ${chk}</div></section>`;
+    return h + s;
+  }
+  function fillContact(d) {
+    const box = $("#contactbox"); if (!box) return;
+    loadContact(d.st).then(j => {
+      if (S.sel !== d.code) return;
+      const c = j.d[d.code] || {};
+      const rc = $("#raincard"); if (rc) rc.outerHTML = rainCard(d, c, j.meta);
+      box.innerHTML = contactHTML(d, c, j.meta); box.removeAttribute("aria-busy");
+    }).catch(() => { if (S.sel !== d.code) return; box.innerHTML = `<div class="dbox">Contact details could not load. Check your connection and reopen the district.</div>`; const rc = $("#raincard"); if (rc) rc.querySelector(".val").textContent = "Could not load"; });
   }
 
   // ---------------- bottom sheet (phones) ----------------

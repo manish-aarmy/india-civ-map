@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.1 (8 Dec 2026): Who to contact
+- **Who to contact card** on every district: a link to the official district website's Who's Who page (officers and office contacts) for 671 districts, with the page's own "last updated" date and our "checked" date; older pages (before 2024) carry a caution. Where no Who's Who page was found, the official district website (764 districts have one) or the State portal is linked. No officer names or phone numbers are copied, so the link stays current.
+- **Your Lok Sabha MP(s):** name, party, seat and official @sansad.in email from sansad.in (sitting members, 8 Dec 2026), for every district whose seats are mapped. A district can have several seats, and a seat can cover several districts; both are said on the card. Vacant seats (Basirhat, Shillong, Srinagar, Tamluk) say so. Delhi's re-drawn districts are not in the official seat mapping yet, so Delhi cards list all 7 Delhi MPs with a link to ECI's search. No personal phone, address, date of birth or family details are stored.
+- **Complaints and helplines:** CPGRAMS, the State grievance portal where one was verified (13 States), RTI Online, and 112, 1098, 181, 1930 (cyber fraud) and 15100 (free legal aid) as tap-to-call links.
+- **Rain this season card:** IMD district rainfall since 1 October (actual vs normal, % departure, IMD category) for 739 districts, as on 7 Dec 2026, with a link to IMD's latest report.
+- **Services card:** the district court website for 579 districts (from igod.gov.in; eCourts services otherwise), the National Judicial Data Grid, NALSA, Tele-Law, and links to India Post's post-office locator, UDISE+ Know Your School, RBI DBIE and NITI Aayog's NDAP.
+- **Not added (see Sources):** counts of post offices, bank branches, schools and health centres. Their official downloads need an API key, a browser session or a login, or are scanned images; links are given instead.
+- **Light:** contact data loads per State only when you open a district (about 10 KB on average).
+
 ## v3.0 (7 Dec 2026): My District
 - **Works on phones.** At 800 px and below the map sits on top, the lenses become a swipeable strip under it, and district details open in a bottom sheet you can drag up or down. Pinch, drag and tap work on the map. Full-height layout (no page scroll), touch targets of at least 44 px, and the AI-built notice shortened to two lines but always visible. The 5 px page overflow on desktop is gone.
 - **Real district outlines (District map, now the default).** Survey of India boundaries grouped into all 790 LGD districts: 787 have their own outline; the 3 newest Ladakh districts (no official boundary yet) are shown hatched on the polygon that holds most of their people. Picking a district draws a thick white outline, dims the rest and zooms to it. All 89 districts that own no tile (Srinagar, Gurugram, Faridabad…) can now be tapped.

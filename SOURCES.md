@@ -1,4 +1,4 @@
-# SOURCES: India Civ Map v3.0
+# SOURCES: India Civ Map v3.1
 
 AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible.
 
@@ -170,8 +170,63 @@ Only Government of India sources are used for data and boundaries. Cached copies
 - **Cached files:**
   - `pipeline/cache/cpcb/caaqms_stations_2026-12-07.json` from https://airquality.cpcb.gov.in/caaqms/iit_rss_feed_with_coordinates ; live readings: https://airquality.cpcb.gov.in/AQI_India/ (downloaded 2026-12-07 22:57 IST, sha256 `50d0c97b639a2c8e…`)
 
+## Who to contact (v3.1): link to each district's official website and its Who's Who page, with the page's own 'last updated' date
+- **Dataset:** State-wise district website directories on S3WaaS (the NIC platform for district sites), plus a reachability check of each district site and its Who's Who page. Rajasthan, Assam, Odisha and Manipur have no S3WaaS directory page reachable from the build machine; their sites were found on official State domains (rajasthan.gov.in, assam.gov.in, odisha.gov.in, nic.in). Only URLs and the page's own update date are stored: no officer names, phone numbers or emails are copied.
+- **Publisher:** District administrations / State governments, hosted by National Informatics Centre (NIC), MeitY
+- **URL:** https://s3waas.gov.in/ ; https://igod.gov.in/
+- **Year:** Checked 07-08 Dec 2026 (IST). Each Who's Who page's own 'last updated' date is shown on the card.
+- **Licence / attribution:** Government of India websites; linked, not copied.
+- **Cached files:**
+  - 32 files under `pipeline/cache/v31/s3waas/` (downloaded 2026-12-08 01:15 IST; per-file URL and sha256 in MANIFEST.json)
+
+## Who to contact (v3.1): sitting Lok Sabha MP for each seat (name, party, constituency, official @sansad.in email)
+- **Dataset:** Lok Sabha members list (open JSON used by sansad.in), filtered to 'Sitting' members. Only name, party, State, constituency and @sansad.in addresses were kept; personal phone, home and Delhi addresses, date of birth, family and other fields were dropped at download and are not stored anywhere in this project.
+- **Publisher:** Lok Sabha Secretariat, Parliament of India (Digital Sansad)
+- **URL:** https://sansad.in/api_ls/member ; https://sansad.in/ls
+- **Year:** Fetched 08 Dec 2026 (539 sitting members; Basirhat, Shillong, Srinagar and Tamluk show no sitting member)
+- **Licence / attribution:** Public Parliament of India data; attribute 'Lok Sabha Secretariat, sansad.in'.
+- **Cached files:**
+  - `pipeline/cache/v31/sansad_ls_sitting_stripped.json` from https://sansad.in/api_ls/member ; https://sansad.in/ls (downloaded 2026-12-08 01:15 IST, sha256 `02fe2fcea3aaf84b…`)
+
+## Who to contact (v3.1): which Lok Sabha seats cover each district
+- **Dataset:** LGD reports: Parliament Constituencies; Assembly Constituencies (with their Parliament Constituency); village and urban-ward mapping to constituencies. A seat is linked to a district when at least half of one of its assembly segments' villages/wards lie in that district. Copies of the LGD report downloads were taken from the public ramSeraph/opendata LGD archive (collected 07 Dec 2026) because the LGD download form needs a captcha; the data itself is LGD's. Overrides from the Delimitation of Parliamentary and Assembly Constituencies Order, 2008 (ECI): Mumbai City and Mumbai Suburban (LGD places all Greater Mumbai wards in Mumbai Suburban), and all of Ladakh = Ladakh seat. Delhi's re-drawn districts are not mapped in LGD, so Delhi cards list all 7 Delhi MPs.
+- **Publisher:** Local Government Directory (LGD), Ministry of Panchayati Raj (NIC); constituencies as delimited by the Election Commission of India
+- **URL:** https://lgdirectory.gov.in/ ; archive copy: https://ramseraph.github.io/opendata/lgd/
+- **Year:** LGD reports as collected 07 Dec 2026
+- **Licence / attribution:** Government of India directory data (LGD). Archive copy used only as a transport for the official report files.
+- **Cached files:**
+  - `pipeline/cache/v31/lgd_constituency/assembly_constituencies.parquet` from https://lgdirectory.gov.in/ ; archive copy: https://ramseraph.github.io/opendata/lgd/ (downloaded 2026-12-08 01:15 IST, sha256 `c7894e45ce01ff42…`)
+  - `pipeline/cache/v31/lgd_constituency/parliament_constituencies.parquet` from https://lgdirectory.gov.in/ ; archive copy: https://ramseraph.github.io/opendata/lgd/ (downloaded 2026-12-08 01:15 IST, sha256 `5d3e7b281b46c608…`)
+  - `pipeline/cache/v31/lgd_constituency/constituencies_mapping_pri.parquet` from https://lgdirectory.gov.in/ ; archive copy: https://ramseraph.github.io/opendata/lgd/ (downloaded 2026-12-08 01:15 IST, sha256 `bc46e2fbcac37647…`)
+  - `pipeline/cache/v31/lgd_constituency/constituencies_mapping_urban.parquet` from https://lgdirectory.gov.in/ ; archive copy: https://ramseraph.github.io/opendata/lgd/ (downloaded 2026-12-08 01:15 IST, sha256 `5f606be273e19d4c…`)
+
+## Rain this season (v3.1 district card): actual vs normal rainfall since 1 October, percent departure and IMD category
+- **Dataset:** District Rainfall Distribution (cumulative columns), Hydromet Division. Matched to LGD districts by name (739 of 790). Districts not in IMD's list show 'not in IMD's table'. Delhi uses IMD's older district names.
+- **Publisher:** India Meteorological Department (IMD), Ministry of Earth Sciences
+- **URL:** https://mausam.imd.gov.in/Rainfall/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf ; https://mausam.imd.gov.in/imd_latest/contents/rainfall_statistics_3.php
+- **Year:** Day 07-12-2026; period 01-10-2026 to 07-12-2026 (post-monsoon season to date). A snapshot: the card links to IMD's live report.
+- **Licence / attribution:** Government of India public report; attribute IMD.
+- **Cached files:**
+  - `pipeline/cache/v31/imd/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf` from https://mausam.imd.gov.in/Rainfall/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf ; https://mausam.imd.gov.in/imd_latest/contents/rainfall_statistics_3.php (downloaded 2026-12-08 01:15 IST, sha256 `6e904a8bd7caab6f…`)
+
+## Services (v3.1): link to each district's court website
+- **Dataset:** Integrated Government Online Directory: State > District > District Courts list (court website URLs, mostly *.dcourts.gov.in). Link-out only; no judge names or case figures are copied.
+- **Publisher:** Integrated Government Online Directory (igod.gov.in), NIC / MeitY; district court sites by the eCommittee, Supreme Court of India
+- **URL:** https://igod.gov.in/ ; https://njdg.ecourts.gov.in/ ; https://services.ecourts.gov.in/ecourtindia_v6/
+- **Year:** Fetched 08 Dec 2026
+- **Licence / attribution:** Government of India directory; linked, not copied.
+- **Cached files:**
+  - `pipeline/cache/v31/igod_courts.json` from https://igod.gov.in/ ; https://njdg.ecourts.gov.in/ ; https://services.ecourts.gov.in/ecourtindia_v6/ (downloaded 2026-12-08 01:15 IST, sha256 `a7e13723ad50a3db…`)
+
 ## Looked at but not used in this version (and why)
 
+- **Post offices per district (India Post / data.gov.in All India Pincode Directory)** (Department of Posts): The directory is only on data.gov.in, whose API needs a personal key (the public sample key was rate-limited) and which was intermittently down; India Post's own locator has no bulk download. LGD's PIN-code mapping was checked as a stand-in but is far from complete (e.g. one PIN per Arunachal district, none for Kolkata), so no count is shown. The card links to India Post's locator.
+- **Bank branches per district (RBI DBIE / Statement 4A, Master Office File)** (Reserve Bank of India): rbi.org.in refuses non-browser requests (HTTP 418) and DBIE (dbie.rbihub.in) is an app with no static download reachable from the build machine. Needs a browser session to download; the card links to DBIE.
+- **Schools per district (UDISE+)** (Ministry of Education): UDISE+ reports are app-only (no static file); the card links to Know Your School instead.
+- **Health facilities per district (Health Dynamics of India 2023-24, HFR/HMIS)** (MoHFW): HDI 2023-24's district tables are scanned images (no text layer), and HFR needs a login. Not added rather than read by OCR without checks.
+- **District Legal Services Authority (DLSA) office per district** (NALSA / State Legal Services Authorities): No national list of DLSA office pages with stable URLs was found; the card links to NALSA, Tele-Law and the 15100 helpline.
+- **IMD district rainfall API** (IMD): api.imd.gov.in needs a key (401). IMD's public district rainfall PDF is used instead.
+- **openbudgetsindia.org** ((non-government)): Behaved erratically when checked (redirects to unrelated pages). Not linked.
 - **NFHS-6: households using an improved sanitation facility; households using clean fuel for cooking** (MoHFW / IIPS): These two indicators are not in the NFHS-6 State and District Fact Sheet Compendium (checked in all 35 files). They may be in the full NFHS-6 reports or data files, which were not used.
 - **UPAg / DES: maize, sugarcane and cotton (national), and rice/wheat still missing for some States** (Ministry of Agriculture & Farmers Welfare): Maize is only Punjab; sugarcane only Maharashtra and Uttar Pradesh; cotton only Gujarat and Maharashtra. These are shown in the panel where present but not used in the Food lens. No 2024-25 rice file for Telangana (not on the dashboard with the others); Manipur and Meghalaya rice exports stop at 2023-24, so those States use Census 2011 net sown area. No rice or wheat file for Delhi, Chandigarh, Ladakh, Lakshadweep or DNH&DD.
 - **District GDP: Gujarat** (Gujarat DES (gujecostat)): Gujarat DES publishes State SDP only, not district product. No district Gold figure is available.
@@ -184,4 +239,4 @@ Only Government of India sources are used for data and boundaries. Cached copies
 The District map can show an optional street basemap: OpenFreeMap vector tiles (© OpenMapTiles, data © OpenStreetMap contributors), credited on the map. It is a background picture only. Its boundary lines and country/State labels are switched off, place labels in Jammu & Kashmir and Ladakh are hidden, everything outside the Survey of India outline is dimmed, and the Survey of India outline is drawn on top. No number on the map or in any card comes from it. Map rendering uses MapLibre GL JS (BSD-3-Clause).
 
 ## Not used
-No OpenStreetMap, GADM, Natural Earth, UN or other non-government boundary or data source is used for any boundary, number or card.
+No OpenStreetMap, GADM, Natural Earth, UN or other non-government boundary or data source is used for any boundary, number or card. (One transport exception in v3.1: LGD constituency report files were taken from a public archive copy of LGD downloads because LGD's own download form needs a captcha; see the LGD constituency entry above.)
