@@ -22,7 +22,7 @@
     work: ["#1f2a2a", "#1f4a48", "#22706a", "#2f978a", "#5cc0a8", "#a6ecd2"], amen: ["#2a2630", "#4a3a68", "#6a56a0", "#8b79c8", "#b5a6e8", "#e0d8ff"], unemp: ["#2a2222", "#5a2a2a", "#8a3433", "#b8463d", "#e06a4f", "#ffa27a"] };
   const LENSES = [
     { id: "civ", name: "🏛 Civ view (strongest yield)" }, { id: "pol", name: "🗺 States & UTs" },
-    { id: "pop", name: "👥 Population (2011)", key: "pop" }, { id: "food", name: "🌾 Food: net sown area (2011)", key: "food" },
+    { id: "pop", name: "👥 Population (2011)", key: "pop" }, { id: "food", name: "🌾 Food: rice + wheat 2024-25 (or 2011 sown area)", key: "food" },
     { id: "prod", name: "⚙ Production: non-farm workers", key: "prod" }, { id: "sci", name: "🔬 Science: literates", key: "sci" },
     { id: "cult", name: "🎭 Culture: ASI monuments", key: "cult" }, { id: "gold", name: "💰 Gold: GDP per person (district where published)", key: "gold" },
     { id: "work", name: "👷 Work: worker population ratio (PLFS 2025)", key: "work" }, { id: "unemp", name: "📉 Unemployment rate (PLFS 2025)", key: "unemp" },
@@ -38,7 +38,7 @@
     }
     const L = LENSES.find(l => l.id === lens), v = h.y[L.key];
     if (lens === "gold" && h.gs === "s" && !ST[h.st].gsdp["Per Capita GSDP (Rs.)"]) return "#3a3f47";
-    if ((lens === "work" || lens === "unemp" || lens === "amen") && !v) return "#3a3f47";
+    if ((lens === "work" || lens === "unemp" || lens === "amen" || lens === "food") && !v) return "#3a3f47";
     if (h.pop == null && !["gold", "work", "unemp", "amen"].includes(lens)) return "#3a3f47";
     return SEQ[L.key][v];
   }
@@ -49,6 +49,7 @@
     else { html += [1, 2, 3, 4, 5].map(i => `<span class="sw" style="background:${SEQ[L.key][i]}"></span>${i}`).join(" ") + ` <span class="sw" style="background:#3a3f47"></span>no data`;
       const pb = META.plfs_bins || {}, gb = META.gold_bins_rs || [];
       if (lens === "gold") html += `<br>1–5 = which fifth of State GSDP per capita the value falls in (cut points ₹${gb.map(x => x.toLocaleString("en-IN")).join(", ₹")}). Tiles in Maharashtra, Rajasthan, Karnataka and Kerala use their district's per-capita GDDP 2024-25 (State DES). Tiles in Uttar Pradesh use 2021-22 GDDP (tentative, UP DES) turned into a per-person figure with Census 2011 population — UP DES did not publish a per-capita column, so this is labelled as computed and is <b>not comparable</b> to the 2024-25 States. Everywhere else uses State GSDP per capita (MoSPI). Not strictly comparable across States or years.`;
+      else if (lens === "food") html += `<br>Most tiles: 1–5 = fifth of <b>2024-25 rice + wheat production</b> on the tile (lakh tonnes, seasons summed; DES / UPAg, MoA&FW, agricultural year 2024-25). District totals are spread to tiles by where that district's farmland is (same village weights as before). Tiles are equal-area, so this is the amount on the tile. <b>Older data (Census 2011):</b> States with no 2024-25 rice or wheat file (Telangana, Delhi, Ladakh, Chandigarh, Lakshadweep, DNH&amp;DD; Manipur and Meghalaya files stop at 2023-24), and a few unmatched districts, use 2011 net sown area instead. Their 1–5 are fifths of sown area among those tiles only, a different measure, and are <b>not comparable</b> to the production scale. Maize, sugarcane and cotton are not used in this lens (coverage is incomplete).`;
       else if (lens === "work") html += `<br>1–5 = fifth among PLFS 2025 district estimates of workers per 100 people aged 15+ (cut points ${(pb.wpr || []).join(", ")}). Grey = no district estimate (UT-level only, district created later, or frame changed).`;
       else if (lens === "amen") html += `<br>Average of two NFHS-6 (2023-24, <b>provisional</b>) district figures: share of people living in households with electricity and with an improved drinking-water source. Fixed bands: 1 under ${(META.amenities_cuts || [])[0]}%, 2 up to ${(META.amenities_cuts || [])[1]}%, 3 up to ${(META.amenities_cuts || [])[2]}%, 4 up to ${(META.amenities_cuts || [])[3]}%, 5 above. Grey = not covered (Manipur not released; Delhi re-drawn; a few districts built from several older ones). Some districts show their parent district's value: see the panel.`;
       else if (lens === "unemp") html += `<br>1–5 = fifth among PLFS 2025 district unemployment rates, age 15+ (cut points ${(pb.ur || []).join(", ")}%); brighter = higher. Many district rates carry high sampling error: check the * mark in the panel.`;
@@ -133,6 +134,24 @@
         ${R("Tiles (owns / touches)", d.own_hexes.length + " / " + d.hexes.length, "this map")}</table>`;
       // ---- work (PLFS 2025) ----
       const pl = d.plfs || {}, st_ = (v, f) => v == null ? '<span class="null">–</span>' : v.toFixed(1) + (f ? '<b class="warn" title="Relative standard error 40% or more: use with caution">*</b>' : "");
+      const cr = d.crops || {};
+      html += `<h3>Food crops, 2024-25 <small>DES / UPAg, MoA&amp;FW</small></h3>`;
+      if (cr.src === "upag_2024_25") {
+        const SRC = "DES / UPAg, MoA&FW, agricultural year 2024-25";
+        const t = x => x == null ? '<span class="null">no data</span>' : Number(x).toLocaleString("en-IN", {maximumFractionDigits: 2}) + " lakh t";
+        html += `<table class="kv kvs">
+          <tr><td>Rice production</td><td>${t(cr.rice)}</td><td class="s">${cr.rice_note || SRC}</td></tr>
+          <tr><td>Wheat production</td><td>${t(cr.wheat)}</td><td class="s">${cr.wheat_note || SRC}</td></tr>
+          <tr><td>Rice + wheat (used for the Food lens)</td><td>${t(cr.food)}</td><td class="s">${SRC}</td></tr>`;
+        if (cr.maize != null) html += `<tr><td>Maize production</td><td>${t(cr.maize)}</td><td class="s">${SRC}; shown where published, not used in the Food lens</td></tr>`;
+        if (cr.sugarcane != null) html += `<tr><td>Sugarcane production</td><td>${t(cr.sugarcane)}</td><td class="s">${SRC}; shown where published, not used in the Food lens</td></tr>`;
+        if (cr.cotton != null) html += `<tr><td>Cotton production</td><td>${t(cr.cotton)}</td><td class="s">${SRC}; shown where published, not used in the Food lens</td></tr>`;
+        html += `</table>`;
+        if (cr.wheat_note) html += `<div class="src">${cr.wheat_note}.</div>`;
+        if (cr.rice_note) html += `<div class="src">${cr.rice_note}.</div>`;
+      } else {
+        html += `<div class="src"><b>Older data (Census 2011):</b> no 2024-25 rice or wheat figure from DES / UPAg was matched to this district. The Food lens uses net sown area from Census 2011 land use (in the table above). This is not comparable to 2024-25 production in other districts.</div>`;
+      }
       html += `<h3>Work, 2025 <small>PLFS (MoSPI)</small></h3>`;
       if (pl.status === "estimate") {
         html += `<table class="kv kvs">${R("Worker population ratio (per 100, age 15+)", st_(pl.wpr, pl.wpr_rse40), "PLFS 2025, usual status")}
@@ -161,7 +180,7 @@
       if (!d.c2011 && d.geom === "official") html += `<div class="src">Created after 2011: its Census 2011 population is rebuilt from the 2011 figures of the sub-districts it now contains; literacy and worker rates come from the 2011 district those sub-districts belonged to.</div>`;
     } else html += `<h2>${sname(h.st)}</h2><div class="sub">This tile is inside the official outline but outside any LGD district polygon; no district data.</div>`;
     html += `<h3>This tile</h3><div class="yields">${["food", "prod", "sci", "cult", "gold", "pop", "work", "amen"].map(k => `<div class="y">${YL(k)}<b>${h.y[k] || "–"}</b></div>`).join("")}</div>
-      <div class="src">Gold here uses ${h.gs === "d" ? "the owning district's GDDP (State DES" + ((d && d.gddp && d.gddp.year) ? ", " + d.gddp.year : "") + ((d && d.gddp && d.gddp.pc_how) ? "; per-person figure computed from published GDDP and Census 2011 population" : "") + ")" : "the State's GSDP per capita (MoSPI); no official district GDP for this district"}.</div>
+      <div class="src">Food here uses ${h.fs === "c" ? "2024-25 rice + wheat production (DES / UPAg, MoA&FW), spread to the tile by farmland" : "older data (Census 2011) net sown area"}. Gold here uses ${h.gs === "d" ? "the owning district's GDDP (State DES" + ((d && d.gddp && d.gddp.year) ? ", " + d.gddp.year : "") + ((d && d.gddp && d.gddp.pc_how) ? "; per-person figure computed from published GDDP and Census 2011 population" : "") + ")" : "the State's GSDP per capita (MoSPI); no official district GDP for this district"}.</div>
       <table class="kv"><tr><td>Population (2011)</td><td>${fmt(h.pop)}</td></tr><tr><td>Literates</td><td>${fmt(h.lit)}</td></tr>
       <tr><td>Non-farm main workers</td><td>${fmt(h.nonfarm)}</td></tr><tr><td>Net sown area</td><td>${h.sown == null ? fmt(null) : fmt(h.sown) + " ha"}</td></tr>
       <tr><td>ASI monuments (area share)</td><td>${h.asi == null ? fmt(null) : h.asi.toFixed(1)}</td></tr></table>`;
@@ -211,7 +230,7 @@
       <li><b>Population:</b> the Census 2011 population of each official sub-district polygon, added up into today's LGD districts (a few city polygons with no figure in the layer are filled from the Census district total). Literates and worker counts apply each sub-district's 2011 district rates.</li><li><b>Tile values:</b> each sub-district's figures are spread over tiles by where its Census 2011 villages are (Survey of India village boundaries; ${(META.village_weights || {}).pop_share_placed_by_villages_pct || "–"}% of people placed this way), and by area where village data is missing. Village-level data is used only in the build and is not published here.</li>
       <li><b>Ladakh:</b> Sham, Changthang and Drass are built from the villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). With no official area boundary yet, Ladakh tiles go to the district with the most people in them (largest area where nobody lives).</li></ul>
       <h3>Yields</h3><ul>
-      <li>🌾 <b>Food</b>: net sown area (Census 2011 land use).</li><li>⚙ <b>Production</b>: main workers outside farming (household industry and other workers, Census 2011).</li>
+      <li>🌾 <b>Food</b>: 2024-25 rice + wheat production (DES / UPAg, MoA&FW, agricultural year 2024-25), spread to tiles by farmland. Where that file is missing (Telangana and a few other States/UTs, plus unmatched districts), the lens uses <b>older data (Census 2011)</b> net sown area, clearly labelled, on a separate scale.</li><li>⚙ <b>Production</b>: main workers outside farming (household industry and other workers, Census 2011).</li>
       <li>🔬 <b>Science</b>: literate people (Census 2011).</li><li>🎭 <b>Culture</b>: ASI centrally protected monuments (2024 list).</li>
       <li>💰 <b>Gold</b>: per-capita GDDP 2024-25 of the district where the State DES publishes it (Maharashtra, Rajasthan, Karnataka, Kerala); Uttar Pradesh uses official GDDP 2021-22 (tentative) with a per-person figure computed from Census 2011 population (not comparable to 2024-25); otherwise GSDP per capita of the State/UT (MoSPI). Each tile says which one it uses.</li>
       <li>🏠 <b>Amenities</b> (lens): NFHS-6 (2023-24, provisional, MoHFW / IIPS): share of people in households with electricity and with an improved drinking-water source, averaged; districts created after the survey show their parent district's value, clearly labelled.</li>
@@ -220,7 +239,7 @@
       <h3>Named districts</h3><ul>${Object.entries(META.tag_rules).map(([k, v]) => `<li><b>${k}</b>: ${v}</li>`).join("")}</ul>
       <h3>Wonders</h3><p>World Heritage properties as listed by the Archaeological Survey of India. Serial properties are pinned at one main site.</p>
       <h3>Known limits</h3><ul><li>Most figures are from Census 2011, the latest completed census.</li><li>Ladakh's three newest districts have no official area boundary yet (see above).</li>
-      <li>Tile values are estimates made by spreading figures by village location or area.</li><li>Food still uses 2011 net sown area. District crop data (UPAg / DES, 2024-25) has been parsed for the States now in the cache, but the Food lens is not switched until coverage is broader.</li>
+      <li>Tile values are estimates made by spreading figures by village location or area.</li><li>Maize, sugarcane and cotton are shown in the district panel only where a file exists; they are not used in the Food lens because coverage is incomplete.</li>
       <li>NFHS-6 amenities are provisional and cover two indicators only (electricity and improved drinking water). Improved sanitation and clean cooking fuel are not in the NFHS-6 district compendium, so they are not shown.</li></ul>
       <h3>What changed</h3><div class="chlog">${(D.changelog || "").split("\n").filter(l => !l.startsWith("# ")).map(l => l.startsWith("## ") ? `<h4>${l.slice(3)}</h4>` : l.startsWith("- ") ? `<p>• ${l.slice(2).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>` : "").join("")}</div>
       <p><small>Built ${META.built} IST.</small></p>`;

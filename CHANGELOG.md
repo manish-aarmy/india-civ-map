@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.3 (7 Dec 2026)
+- **Food lens now uses 2024-25 rice + wheat production** (lakh tonnes, seasons summed) from DES / UPAg (MoA&FW), for every district that could be matched to a 2024-25 file. District totals are spread to equal-area tiles by where that district's farmland is (the same village-weighted sown-area weights as before). The panel shows rice, wheat and their sum, each attributed to "DES / UPAg, MoA&FW, agricultural year 2024-25".
+- **Fallback, labelled "older data (Census 2011)":** States with no 2024-25 rice or wheat file (Telangana; Delhi, Chandigarh, Ladakh, Lakshadweep, DNH&DD; Manipur and Meghalaya, whose rice exports stop at 2023-24), and a few unmatched districts in otherwise covered States, keep 2011 net sown area for the Food lens. Their 1–5 bands are fifths of sown area among those tiles only, and are not comparable to the production scale. The legend and the district panel say so.
+- States with a rice file but no 2024-25 wheat file (including Kerala, Tamil Nadu, Andhra Pradesh and the North-Eastern States that have rice) are treated as having **negligible wheat**, and this is stated in SOURCES and on the panel. Uttarakhand has wheat but no rice file; rice is not included there.
+- **Not used in the Food lens:** maize, sugarcane and cotton (coverage is only a few States). They appear in the district panel only where a file exists, clearly labelled as not used in the lens.
+- **Tamil Nadu district GDP:** could not retrieve (State Income page timed out). Gold stays at State level there.
+
 ## v2.2 (7 Dec 2026)
 - **Uttar Pradesh district GDP (Gold):** UP DES Gross District Domestic Product 2021-22 (current prices, tentative, base 2011-12), all 75 LGD districts. The official figure is GDDP in ₹ crore (shown in the panel). UP DES did not publish a per-capita column, so the per-person figure used on the Gold lens is computed from that official GDDP and Census 2011 population, and is labelled as computed. These 2021-22 figures are **not comparable** to the 2024-25 per-capita GDDP of Maharashtra, Rajasthan, Karnataka and Kerala, nor to MoSPI State GSDP per capita (2023-24).
 - **Gujarat:** no district product is published (only State SDP), so Gold stays at State level. **Tamil Nadu:** the DES site timed out; no file in this build.

@@ -1,4 +1,4 @@
-# India Civ Map v2.2
+# India Civ Map v2.3
 
 A Civilization-style map of India built from official Government of India data.
 
@@ -17,6 +17,7 @@ Full citations are in [SOURCES.md](SOURCES.md). What changed: [CHANGELOG.md](CHA
 - **Boundaries:** Survey of India, published by the Geological Survey of India on the National Water Data Portal (NWIC)
 - **District list:** Local Government Directory (LGD), Ministry of Panchayati Raj
 - **Population, literacy and workers:** Census of India 2011 (ORGI)
+- **Food:** 2024-25 rice + wheat production (DES / UPAg, MoA&FW); Census 2011 net sown area as a labelled fallback where that file is missing
 - **Gold (GDP per person):** district per-capita GDDP 2024-25 from the State DES of Maharashtra, Rajasthan, Karnataka and Kerala; Uttar Pradesh official GDDP 2021-22 (per-person figure computed from Census 2011 population, labelled as such; not comparable to 2024-25); elsewhere State GSDP per capita from MoSPI National Accounts
 - **Work:** PLFS 2025 district estimates (MoSPI), with MoSPI's caution marks
 - **Where people live inside each sub-district:** Survey of India village boundaries with Census 2011 village figures (used in the build only)
