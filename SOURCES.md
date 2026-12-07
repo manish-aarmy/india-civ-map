@@ -1,4 +1,4 @@
-# SOURCES: India Civ Map v2
+# SOURCES: India Civ Map v2.1
 
 AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible.
 
@@ -124,9 +124,18 @@ Only Government of India sources are used. Cached copies of every downloaded fil
   - `pipeline/cache/ddp/karnataka_ddp_2024-25.pdf` from https://des.karnataka.gov.in/uploads/DDP%202024%2025%20ENG_1781942638.pdf (downloaded 2026-12-06 12:19 IST, sha256 `c063ac8dacb0e036…`)
   - `pipeline/cache/ddp/kerala_gddp_2011-12_to_2024-25Q.pdf` from https://www.ecostat.kerala.gov.in/storage/publications/1843.pdf (downloaded 2026-12-06 12:19 IST, sha256 `917f956ff18318c7…`)
 
+## Amenities: population living in households with electricity, and with an improved drinking-water source, by district (Amenities lens, district panel)
+- **Dataset:** National Family Health Survey (NFHS-6), 2023-24: State and District Fact Sheet Compendium (Provisional), 35 State/UT compendia (Manipur not released). Total column only; only the two household-amenity indicators above are read.
+- **Publisher:** Ministry of Health and Family Welfare (MoHFW) / International Institute for Population Sciences (IIPS), Government of India
+- **URL:** https://www.nfhsiips.in/nfhsuser/publication.php
+- **Year:** NFHS-6 2023-24; compendia dated August 2026; results provisional. Added 7 Dec 2026
+- **Licence / attribution:** Government of India survey publication; attribute 'MoHFW / IIPS, NFHS-6 (2023-24), provisional'. No licence text stated on the page.
+- **Cached files:**
+  - 35 files under `pipeline/cache/nfhs/` (downloaded 2026-12-07 19:43 IST; per-file URL and sha256 in MANIFEST.json)
+
 ## Looked at but not used in this version (and why)
 
-- **NFHS-6 (2023-24) district fact sheets: electricity, improved sanitation, clean cooking fuel, improved drinking water** (MoHFW / IIPS): The official portal only releases the district files after a form asking for name, mobile number and e-mail; this build does not submit personal details without the owner's approval. Copies on non-government sites were not used.
+- **NFHS-6: households using an improved sanitation facility; households using clean fuel for cooking** (MoHFW / IIPS): These two indicators are not in the NFHS-6 State and District Fact Sheet Compendium (checked in all 35 files). They may be in the full NFHS-6 reports or data files, which were not used.
 - **UPAg / DES Agriculture district crop area, production and yield** (Ministry of Agriculture & Farmers Welfare): The data API needs a registered login, the public dashboard only works in a browser, and data.desagri.gov.in refused connections from the build machine. Food therefore still uses Census 2011 net sown area.
 - **District GDP: Tamil Nadu, Uttar Pradesh, Gujarat** (State DES): The DES websites refused connections from the build machine (TLS reset), so no file could be fetched. Gold stays at State level there.
 - **District GDP: other States/UTs** (State DES): Not checked in this pass. Gold stays at State level there.

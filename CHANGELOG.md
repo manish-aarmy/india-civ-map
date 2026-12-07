@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.1 (7 Dec 2026)
+- **Amenities lens (new):** NFHS-6 (2023-24) district fact sheets, MoHFW / IIPS, *provisional*: share of people living in households with electricity, and with an improved drinking-water source. The lens colours tiles by the average of the two (fixed bands). The district panel shows both figures with source and year.
+- Districts created after the survey show their **parent district's value**, labelled as such (50 districts, chosen only where at least 85% of the district's people come from one older district). Districts built from several older ones show "not covered". Manipur (not released by NFHS-6) and Delhi (districts re-drawn after the survey) show "not covered by NFHS-6".
+- **Not available:** improved sanitation and clean cooking fuel are not in the NFHS-6 district compendium, so they are not shown. Only total (not urban/rural) figures are used, and no other NFHS field is read.
+
 ## v2 (6 Dec 2026)
 - **Tiles placed by villages:** each sub-district's people and farmland are now spread over tiles by where its Census 2011 villages are (Survey of India village boundaries, 6.5 lakh villages), instead of evenly by area. 98.6% of the population is placed this way; the rest falls back to area. Nothing village-level is published in the app.
 - **Ladakh's new districts:** Sham, Changthang and Drass are built from the revenue villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). Their Census 2011 population matches the official village-level Census file exactly. No official area boundary exists for them yet, so they get the tiles where their villages are.
