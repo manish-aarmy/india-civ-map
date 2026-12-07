@@ -1,4 +1,4 @@
-# India Civ Map v2
+# India Civ Map v2.2
 
 A Civilization-style map of India built from official Government of India data.
 
@@ -8,7 +8,7 @@ Live map (once GitHub Pages is on): open `index.html` in this repository, or the
 
 ## What’s on the map
 
-Ten views (Civ, Food, Production, Science, Culture, Gold, Work, Unemployment, Population, States), 36 States and Union Territories, 790 LGD districts, and 41 UNESCO World Heritage sites (from ASI’s list) shown as Wonders. Click a tile for the district, yields and the source of each number.
+Eleven views (Civ, Food, Production, Science, Culture, Gold, Work, Unemployment, Amenities, Population, States), 36 States and Union Territories, 790 LGD districts, and 41 UNESCO World Heritage sites (from ASI’s list) shown as Wonders. Click a tile for the district, yields and the source of each number.
 
 ## Sources (summary)
 
@@ -17,7 +17,7 @@ Full citations are in [SOURCES.md](SOURCES.md). What changed: [CHANGELOG.md](CHA
 - **Boundaries:** Survey of India, published by the Geological Survey of India on the National Water Data Portal (NWIC)
 - **District list:** Local Government Directory (LGD), Ministry of Panchayati Raj
 - **Population, literacy and workers:** Census of India 2011 (ORGI)
-- **Gold (GDP per person):** district per-capita GDDP 2024-25 from the State DES of Maharashtra, Rajasthan, Karnataka and Kerala; elsewhere State GSDP per capita from MoSPI National Accounts
+- **Gold (GDP per person):** district per-capita GDDP 2024-25 from the State DES of Maharashtra, Rajasthan, Karnataka and Kerala; Uttar Pradesh official GDDP 2021-22 (per-person figure computed from Census 2011 population, labelled as such; not comparable to 2024-25); elsewhere State GSDP per capita from MoSPI National Accounts
 - **Work:** PLFS 2025 district estimates (MoSPI), with MoSPI's caution marks
 - **Where people live inside each sub-district:** Survey of India village boundaries with Census 2011 village figures (used in the build only)
 - **Culture and Wonders:** Archaeological Survey of India (centrally protected monuments, World Heritage list)

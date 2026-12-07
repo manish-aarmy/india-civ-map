@@ -1,4 +1,4 @@
-# SOURCES: India Civ Map v2.1
+# SOURCES: India Civ Map v2.2
 
 AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible.
 
@@ -124,6 +124,24 @@ Only Government of India sources are used. Cached copies of every downloaded fil
   - `pipeline/cache/ddp/karnataka_ddp_2024-25.pdf` from https://des.karnataka.gov.in/uploads/DDP%202024%2025%20ENG_1781942638.pdf (downloaded 2026-12-06 12:19 IST, sha256 `c063ac8dacb0e036…`)
   - `pipeline/cache/ddp/kerala_gddp_2011-12_to_2024-25Q.pdf` from https://www.ecostat.kerala.gov.in/storage/publications/1843.pdf (downloaded 2026-12-06 12:19 IST, sha256 `917f956ff18318c7…`)
 
+## Gold (Uttar Pradesh districts): Gross District Domestic Product 2021-22, current prices, tentative, base 2011-12. Per-person figures used on the Gold lens are computed from this official GDDP and Census 2011 population (UP DES did not publish a per-capita column). Not comparable to the 2024-25 State DES figures.
+- **Dataset:** Gross District Domestic Product by Economic Activity 2021-22 (Tentative), at current prices, base year 2011-12, Rs crore. Row E: GDDP at market prices. Latest year published on the UP DES annual DDP page.
+- **Publisher:** Directorate of Economics & Statistics, Government of Uttar Pradesh
+- **URL:** https://updes.up.nic.in/updes/ddp_annual.html
+- **Year:** 2021-22 (Tentative). Fetched 7 Dec 2026
+- **Licence / attribution:** State Government publication (public). Attribute Directorate of Economics & Statistics, Government of Uttar Pradesh. No separate licence stated on the page.
+- **Cached files:**
+  - `pipeline/cache/gddp/up/GDDP_Current_2021_22.xlsx` from https://updes.up.nic.in/updes/data/annual_stats/ddp/2021_22/GDDP_Current_2021_22.xlsx (downloaded 2026-12-07 19:51 IST, sha256 `45508c8148fae69a…`)
+
+## Parsed, not yet used on the map: district crop area and production, 2024-25 (the Food lens still uses Census 2011 net sown area until coverage is broader)
+- **Dataset:** District-wise Area, Production & Yield (APY) exports from the UPAg DES dashboard, agricultural years 2020-21 to 2024-25. Production is in lakh tonnes, area in lakh hectares, as printed; 2024-25 figures are summed across seasons. Crops present in the cache vary by State.
+- **Publisher:** Directorate of Economics & Statistics, Ministry of Agriculture & Farmers Welfare (via UPAg)
+- **URL:** https://upag.gov.in/dash-reports/desdistrictwisereport
+- **Year:** 2024-25 (and earlier years in the same files, not used). Added 7 Dec 2026; more States were still being downloaded.
+- **Licence / attribution:** Government of India / MoA&FW publication; attribute DES, MoA&FW / UPAg.
+- **Cached files:**
+  - 19 files under `pipeline/cache/crops/` (downloaded 2026-12-07 20:04 IST; per-file URL and sha256 in MANIFEST.json)
+
 ## Amenities: population living in households with electricity, and with an improved drinking-water source, by district (Amenities lens, district panel)
 - **Dataset:** National Family Health Survey (NFHS-6), 2023-24: State and District Fact Sheet Compendium (Provisional), 35 State/UT compendia (Manipur not released). Total column only; only the two household-amenity indicators above are read.
 - **Publisher:** Ministry of Health and Family Welfare (MoHFW) / International Institute for Population Sciences (IIPS), Government of India
@@ -136,8 +154,9 @@ Only Government of India sources are used. Cached copies of every downloaded fil
 ## Looked at but not used in this version (and why)
 
 - **NFHS-6: households using an improved sanitation facility; households using clean fuel for cooking** (MoHFW / IIPS): These two indicators are not in the NFHS-6 State and District Fact Sheet Compendium (checked in all 35 files). They may be in the full NFHS-6 reports or data files, which were not used.
-- **UPAg / DES Agriculture district crop area, production and yield** (Ministry of Agriculture & Farmers Welfare): The data API needs a registered login, the public dashboard only works in a browser, and data.desagri.gov.in refused connections from the build machine. Food therefore still uses Census 2011 net sown area.
-- **District GDP: Tamil Nadu, Uttar Pradesh, Gujarat** (State DES): The DES websites refused connections from the build machine (TLS reset), so no file could be fetched. Gold stays at State level there.
+- **UPAg / DES crop APY: remaining States, and the Food lens itself** (Ministry of Agriculture & Farmers Welfare): Files now in the cache are parsed (see the UPAg entry above) but the Food lens is not switched yet because coverage is not national. Remaining State×crop files were still being downloaded at build time. Food therefore still uses Census 2011 net sown area.
+- **District GDP: Gujarat** (Gujarat DES (gujecostat)): Gujarat DES publishes State SDP only, not district product. No district Gold figure is available.
+- **District GDP: Tamil Nadu** (Tamil Nadu DES): The DES site (des.tn.gov.in) timed out during fetch; a retry was in progress and no file is in the cache yet. Gold stays at State level.
 - **District GDP: other States/UTs** (State DES): Not checked in this pass. Gold stays at State level there.
 
 ## Not used

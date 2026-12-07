@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2 (7 Dec 2026)
+- **Uttar Pradesh district GDP (Gold):** UP DES Gross District Domestic Product 2021-22 (current prices, tentative, base 2011-12), all 75 LGD districts. The official figure is GDDP in ₹ crore (shown in the panel). UP DES did not publish a per-capita column, so the per-person figure used on the Gold lens is computed from that official GDDP and Census 2011 population, and is labelled as computed. These 2021-22 figures are **not comparable** to the 2024-25 per-capita GDDP of Maharashtra, Rajasthan, Karnataka and Kerala, nor to MoSPI State GSDP per capita (2023-24).
+- **Gujarat:** no district product is published (only State SDP), so Gold stays at State level. **Tamil Nadu:** the DES site timed out; no file in this build.
+- **Crop parser (not on the map yet):** UPAg / DES MoA&FW district APY exports in the cache are parsed (2024-25 production summed across seasons, matched to LGD). The Food lens is unchanged (still Census 2011 net sown area) until coverage is broader. Planned later: Food from 2024-25 production of rice + wheat + maize, plus sugarcane/cotton where present.
+
 ## v2.1 (7 Dec 2026)
 - **Amenities lens (new):** NFHS-6 (2023-24) district fact sheets, MoHFW / IIPS, *provisional*: share of people living in households with electricity, and with an improved drinking-water source. The lens colours tiles by the average of the two (fixed bands). The district panel shows both figures with source and year.
 - Districts created after the survey show their **parent district's value**, labelled as such (50 districts, chosen only where at least 85% of the district's people come from one older district). Districts built from several older ones show "not covered". Manipur (not released by NFHS-6) and Delhi (districts re-drawn after the survey) show "not covered by NFHS-6".
