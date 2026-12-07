@@ -1,35 +1,34 @@
-# India Civ Map v2.3
+# My District: India map from government data (v3)
 
-A Civilization-style map of India built from official Government of India data.
+Find your district and see water, electricity, jobs, farming and income in plain words, with the year and Government of India source of every number. Live at https://map.voiceless.in/
 
-**AI-built and AI-developed.** Data has been checked against government sources, but mistakes are possible.
+**AI-built and AI-developed: mistakes are possible.** Data has been checked against government sources. **Not an official Government of India product.**
 
-Live map (once GitHub Pages is on): open `index.html` in this repository, or the Pages URL for this repo.
+## What's on the map
 
-## What’s on the map
-
-Eleven views (Civ, Food, Production, Science, Culture, Gold, Work, Unemployment, Amenities, Population, States), 36 States and Union Territories, 790 LGD districts, and 41 UNESCO World Heritage sites (from ASI’s list) shown as Wonders. Click a tile for the district, yields and the source of each number.
+- **District map (default):** real district outlines from Survey of India boundaries for all 790 LGD districts in 36 States/UTs. Pick a district (tap, click or search) to see a plain summary and cards with value, year, source and rank in the State and in India. Older or State-level figures are hatched on the map and flagged on the cards.
+- **Civ view:** the original Civilization-style map of equal-area tiles (1,770 km² each).
+- **Streets (optional):** a background street map (OpenFreeMap / © OpenStreetMap contributors) under the districts, picture only. Its own boundary lines and country/State labels are off, place labels in J&K and Ladakh are hidden, and the Survey of India outline is drawn on top.
+- Share a district with `https://map.voiceless.in/#district=<LGD code>` or the short `/d/<LGD code>/` link from "Copy link".
 
 ## Sources (summary)
 
-Full citations are in [SOURCES.md](SOURCES.md). What changed: [CHANGELOG.md](CHANGELOG.md). In short:
+Full citations in [SOURCES.md](SOURCES.md); what changed in [CHANGELOG.md](CHANGELOG.md).
 
-- **Boundaries:** Survey of India, published by the Geological Survey of India on the National Water Data Portal (NWIC)
-- **District list:** Local Government Directory (LGD), Ministry of Panchayati Raj
-- **Population, literacy and workers:** Census of India 2011 (ORGI)
-- **Food:** 2024-25 rice + wheat production (DES / UPAg, MoA&FW); Census 2011 net sown area as a labelled fallback where that file is missing
-- **Gold (GDP per person):** district per-capita GDDP 2024-25 from the State DES of Maharashtra, Rajasthan, Karnataka and Kerala; Uttar Pradesh official GDDP 2021-22 (per-person figure computed from Census 2011 population, labelled as such; not comparable to 2024-25); elsewhere State GSDP per capita from MoSPI National Accounts
-- **Work:** PLFS 2025 district estimates (MoSPI), with MoSPI's caution marks
-- **Where people live inside each sub-district:** Survey of India village boundaries with Census 2011 village figures (used in the build only)
-- **Culture and Wonders:** Archaeological Survey of India (centrally protected monuments, World Heritage list)
-
-No OpenStreetMap, GADM, Natural Earth or UN boundary data is used.
+- **Boundaries:** Survey of India (via GSI / NWIC, National Water Data Portal). **District list:** LGD, Ministry of Panchayati Raj
+- **Population, literacy, workers, farmland:** Census of India 2011 (ORGI)
+- **Tap water at home:** Jal Jeevan Mission, Ministry of Jal Shakti (as reported, rural households)
+- **Electricity and drinking water:** NFHS-6 2023-24 (MoHFW / IIPS, provisional)
+- **Work and unemployment:** PLFS 2025 (MoSPI)
+- **Rice + wheat:** DES / UPAg, MoA&FW, 2024-25
+- **GDP per person:** State DES district GDP where published; otherwise MoSPI State GSDP per capita
+- **Air-quality stations:** CPCB station list (readings link to CPCB's live page)
+- **Monuments and World Heritage:** Archaeological Survey of India
 
 ## Run locally
 
 ```bash
-python3 -m http.server 8765
-# open http://127.0.0.1:8765/
+python3 -m http.server 8765   # then open http://127.0.0.1:8765/
 ```
 
-Static files only: `index.html`, `app.js`, `style.css`, and `data/`. No build step and no external scripts.
+Static files only. Map drawing uses MapLibre GL JS (BSD-3-Clause, `vendor/`).

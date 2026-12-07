@@ -1,255 +1,543 @@
-/* India Civ Map v2.1. Static app; data in data/bundle.js (window.CIV). AI-built: see About. */
+/* My District: India map v3. Static app. AI-built and AI-developed: mistakes are possible. Not an official Government of India product.
+   Data: data/core.js (window.CIV), data/geo.json (Survey of India district outlines), data/hexes.js (Civ view tiles, loaded on demand). */
 (function () {
-  const D = window.CIV, H = D.hexes.hexes, META = D.hexes.meta, DIST = D.districts, ST = D.states, SRC = D.sources.used || D.sources, SKIP = D.sources.skipped || [];
-  const $ = s => document.querySelector(s);
-  const cv = $("#map"), ctx = cv.getContext("2d");
+  "use strict";
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  function fail(msg) {
+    const e = $("#err"); e.hidden = false;
+    e.innerHTML = `<b>Sorry, the map data could not load.</b> ${msg} <button type="button" id="reload">Reload</button>`;
+    $("#reload").onclick = () => location.reload(); const l = $("#loading"); if (l) l.textContent = "";
+  }
+  if (!window.CIV || !window.CIV.districts) { fail("Check your internet connection and reload the page."); return; }
+  const D = window.CIV, DIST = D.districts, ST = D.states, META = D.meta || {}, SRC = (D.sources && D.sources.used) || [], SKIP = (D.sources && D.sources.skipped) || [], NOP = D.no_polygon || {};
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pretty = n => String(n || "").replace(/ And /g, " and ");
+  const sname = c => pretty((ST[c] || {}).name || "?");
+  const IN = n => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 1 });
+  const people = n => n == null ? "–" : n >= 1e7 ? (n / 1e7).toFixed(2).replace(/\.?0+$/, "") + " crore" : n >= 1e5 ? (n / 1e5).toFixed(1).replace(/\.0$/, "") + " lakh" : Math.round(n).toLocaleString("en-IN");
   const fmt = n => n == null ? '<span class="null">no data</span>' : Math.round(n).toLocaleString("en-IN");
   const pct = n => n == null ? '<span class="null">no data</span>' : n.toFixed(1) + "%";
-  const sname = c => (ST[c] || {}).name || "?";
-  // ---------- geometry ----------
-  let minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9;
-  H.forEach(h => { h.poly.forEach(([x, y]) => { minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y); });
-    h.cx = h.poly.reduce((a, p) => a + p[0], 0) / 6; h.cy = h.poly.reduce((a, p) => a + p[1], 0) / 6; });
-  const byId = Object.fromEntries(H.map(h => [h.id, h]));
-  let view = { s: 1, tx: 0, ty: 0 };
-  function fit() { const W = cv.clientWidth, Hh = cv.clientHeight; const s = Math.min(W / (maxx - minx), Hh / (maxy - miny)) * 0.94;
-    view = { s, tx: W / 2 - s * (minx + maxx) / 2, ty: Hh / 2 + s * (miny + maxy) / 2 }; }
-  const X = x => view.tx + view.s * x, Y = y => view.ty - view.s * y;
-  // ---------- lenses ----------
+  const isMobile = () => window.matchMedia("(max-width:800px)").matches;
+  const toast = t => { const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", 2200); };
   const SEQ = { food: ["#2b3a22", "#3f6b2e", "#5f9a3a", "#8cc24a", "#c3e06a", "#f0f59a"], prod: ["#2e2620", "#5a3d22", "#8a5a2b", "#b97a32", "#e09f42", "#ffd27a"],
     sci: ["#1d2533", "#21406e", "#2b62a8", "#3d8bd8", "#6fb6f0", "#b9e2ff"], cult: ["#251f2e", "#4a2f63", "#71408f", "#9a55b8", "#c77fd8", "#f0b8f5"],
     gold: ["#2a2a2a", "#5b4a17", "#8a6d1c", "#b98f22", "#e0b24a", "#ffe08a"], pop: ["#22252b", "#4b3b5e", "#7a4b78", "#b0587a", "#e07a68", "#ffc37a"],
     work: ["#1f2a2a", "#1f4a48", "#22706a", "#2f978a", "#5cc0a8", "#a6ecd2"], amen: ["#2a2630", "#4a3a68", "#6a56a0", "#8b79c8", "#b5a6e8", "#e0d8ff"], unemp: ["#2a2222", "#5a2a2a", "#8a3433", "#b8463d", "#e06a4f", "#ffa27a"] };
-  const LENSES = [
-    { id: "civ", name: "🏛 Civ view (strongest yield)" }, { id: "pol", name: "🗺 States & UTs" },
-    { id: "pop", name: "👥 Population (2011)", key: "pop" }, { id: "food", name: "🌾 Food: rice + wheat 2024-25 (or 2011 sown area)", key: "food" },
-    { id: "prod", name: "⚙ Production: non-farm workers", key: "prod" }, { id: "sci", name: "🔬 Science: literates", key: "sci" },
-    { id: "cult", name: "🎭 Culture: ASI monuments", key: "cult" }, { id: "gold", name: "💰 Gold: GDP per person (district where published)", key: "gold" },
-    { id: "work", name: "👷 Work: worker population ratio (PLFS 2025)", key: "work" }, { id: "unemp", name: "📉 Unemployment rate (PLFS 2025)", key: "unemp" },
-    { id: "amen", name: "🏠 Amenities: electricity + drinking water (NFHS-6, provisional)", key: "amen" } ];
-  let lens = "civ", sel = null, hi = new Set();
-  const stColors = {}; Object.keys(ST).forEach((c, i) => stColors[c] = `hsl(${(i * 137.5) % 360} 35% 38%)`);
-  function color(h) {
-    if (lens === "pol") return stColors[h.st];
-    if (lens === "civ") {
-      const y = h.y, k = ["food", "prod", "sci", "cult"].reduce((a, b) => y[b] > y[a] ? b : a, "food");
-      if (!h.pop && !h.sown) return "#3a3f47";
-      return SEQ[k][Math.max(1, y[k])];
+  const NODATA = "#59606b";
+  const stColors = {}; Object.keys(ST).forEach((c, i) => stColors[c] = `hsl(${(i * 137.5) % 360} 38% 46%)`);
+
+  // ---------------- indicators (one card each) ----------------
+  const nf = (d, k) => d.nfhs && d.nfhs.status === "estimate" ? d.nfhs[k] : null;
+  const pl = (d, k) => d.plfs && d.plfs.status === "estimate" ? d.plfs[k] : null;
+  const upag = d => d.crops && d.crops.src === "upag_2024_25";
+  const goldv = d => d.gddp && d.gddp.pc != null ? { v: d.gddp.pc, lvl: "district", comp: !d.gddp.pc_how } : (() => { const p = ((ST[d.st] || {}).gsdp || {})["Per Capita GSDP (Rs.)"]; return p ? { v: p.value, lvl: "state", year: p.year } : null; })();
+  const C11 = "Census 2011 (ORGI)";
+  const IND = {
+    pop: { en: "Population", hi: "जनसंख्या", get: d => d.pop, show: d => people(d.pop), unit: "people", year: "2011", older: true,
+      src: d => d.geom === "village_list" ? "Census 2011, villages listed in Ladakh S.O. 180" : "Census 2011 (ORGI), re-aggregated to today's district boundary",
+      note: d => d.pop_orgi ? `Census 2011 counted ${people(d.pop_orgi)} in the district of this name, whose boundary was different then.` : "" },
+    density: { en: "People per km²", hi: "जनसंख्या घनत्व", get: d => d.density, show: d => IN(Math.round(d.density)), unit: "per km²", year: "2011", older: true, src: () => "Census 2011 ÷ Survey of India area" },
+    lit: { en: "Literacy, age 7+", hi: "साक्षरता", get: d => d.lit_rate, show: d => d.lit_rate.toFixed(1) + "%", year: "2011", older: true, src: () => C11 + ", district rate" },
+    elec: { en: "Homes with electricity", hi: "घरों में बिजली", get: d => nf(d, "electricity"), show: d => nf(d, "electricity").toFixed(1) + "%", unit: "of people", year: "2023-24", src: () => "NFHS-6 (MoHFW / IIPS), provisional",
+      note: d => d.nfhs && d.nfhs.how === "parent" ? `Value of ${esc(d.nfhs.parent_name)}, the older district it was carved from.` : "", noRank: d => d.nfhs && d.nfhs.how === "parent" },
+    water: { en: "Improved drinking water", hi: "पीने का साफ़ पानी", get: d => nf(d, "water"), show: d => nf(d, "water").toFixed(1) + "%", unit: "of people", year: "2023-24", src: () => "NFHS-6 (MoHFW / IIPS), provisional",
+      note: d => d.nfhs && d.nfhs.how === "parent" ? `Value of ${esc(d.nfhs.parent_name)}, the older district it was carved from.` : "", noRank: d => d.nfhs && d.nfhs.how === "parent" },
+    tap: { en: "Tap water at home (rural)", hi: "घर में नल का पानी", get: d => d.jjm ? d.jjm.pct : null, show: d => d.jjm.pct.toFixed(1) + "%", unit: "of rural homes", year: "2026",
+      src: d => `Jal Jeevan Mission (Ministry of Jal Shakti), as reported, as on ${d.jjm ? d.jjm.as_on.replace(/\//g, ".") : ""}`, note: d => d.jjm ? `${IN(d.jjm.tap)} of ${IN(d.jjm.households)} rural households.` : "" },
+    work: { en: "Adults in work", hi: "रोज़गार", get: d => pl(d, "wpr"), show: d => pl(d, "wpr").toFixed(1), unit: "per 100 aged 15+", year: "2025", src: () => "PLFS 2025 (MoSPI)",
+      caution: d => d.plfs && d.plfs.wpr_rse40 ? "High sampling error (MoSPI's * mark): use with caution." : d.plfs && d.plfs.combined ? "MoSPI estimates this district together with others." : "" },
+    unemp: { en: "Unemployment rate", hi: "बेरोज़गारी दर", get: d => pl(d, "ur"), show: d => pl(d, "ur").toFixed(1) + "%", unit: "aged 15+", year: "2025", src: () => "PLFS 2025 (MoSPI)", low: true,
+      caution: d => d.plfs && d.plfs.ur_rse40 ? "High sampling error (MoSPI's * mark): use with caution." : "" },
+    food: { en: "Rice + wheat grown", hi: "खेती: चावल + गेहूँ", get: d => upag(d) ? d.crops.food : null, show: d => IN(d.crops.food) + " lakh t", year: "2024-25", src: () => "DES / UPAg, MoA&FW",
+      note: d => upag(d) ? [d.crops.rice_note, d.crops.wheat_note].filter(Boolean).map(esc).join(". ") : "",
+      fallback: d => d.sown_ha != null ? { show: IN(Math.round(d.sown_ha)) + " ha sown", year: "2011", src: "Census 2011 land use (net sown area)", caution: "Older data: no 2024-25 rice or wheat figure for this district, so this shows 2011 farmland instead. Not comparable with production." } : null },
+    irrig: { en: "Farmland irrigated", hi: "सिंचित खेती", get: d => d.irrig_share, show: d => d.irrig_share.toFixed(1) + "%", unit: "of sown area", year: "2011", older: true, src: () => "Census 2011 land use" },
+    nonfarm: { en: "Workers outside farming", hi: "गैर-कृषि काम", get: d => d.nonfarm_share, show: d => d.nonfarm_share.toFixed(1) + "%", unit: "of main workers", year: "2011", older: true, src: () => C11 },
+    gold: { en: "Income: GDP per person", hi: "आय: प्रति व्यक्ति", get: d => { const g = goldv(d); return g && g.lvl === "district" && g.comp ? g.v : null; },
+      show: d => "₹" + Math.round(goldv(d).v).toLocaleString("en-IN"), year: d => d.gddp ? d.gddp.year : (goldv(d) || {}).year, src: d => d.gddp ? `${sname(d.st)} DES, ${d.gddp.est ? d.gddp.est.toLowerCase() : ""}, current prices` : "MoSPI, State GSDP per capita",
+      caution: d => { const g = goldv(d); if (!g) return ""; if (g.lvl === "state") return `State figure: ${sname(d.st)} does not publish district GDP, so this is the whole State's figure.`; if (!g.comp) return "Computed from official district GDP and Census 2011 population; not comparable with other States."; return ""; },
+      rankNote: "ranked only among districts with published 2024-25 district GDP" },
+    air: { en: "Air-quality station", hi: "वायु गुणवत्ता केंद्र", special: true },
+    asi: { en: "Protected monuments", hi: "संरक्षित स्मारक", get: d => d.asi, show: d => String(d.asi), unit: "ASI sites", year: "2024", src: () => "Archaeological Survey of India list" },
+  };
+  const CARD_ORDER = ["pop", "tap", "elec", "water", "work", "unemp", "food", "gold", "air", "lit", "irrig", "nonfarm", "density", "asi"];
+  // ranks (1 = highest value)
+  const rankCache = {};
+  function ranks(id) {
+    if (rankCache[id]) return rankCache[id];
+    const I = IND[id], all = [];
+    Object.values(DIST).forEach(d => { const v = I.get(d); if (v != null && !(I.noRank && I.noRank(d))) all.push([d.code, v, d.st]); });
+    all.sort((a, b) => b[1] - a[1]);
+    const india = {}, state = {}, stN = {};
+    all.forEach((r, i) => { india[r[0]] = i + 1; });
+    const bySt = {}; all.forEach(r => (bySt[r[2]] = bySt[r[2]] || []).push(r));
+    Object.entries(bySt).forEach(([s, rs]) => { stN[s] = rs.length; rs.forEach((r, i) => state[r[0]] = i + 1); });
+    return rankCache[id] = { india, state, n: all.length, stN };
+  }
+  function rankText(id, d) {
+    const I = IND[id]; if (I.noRank && I.noRank(d)) return "Not ranked: borrowed value";
+    const R = ranks(id); if (!R.india[d.code]) return "";
+    const st = R.stN[d.st] > 1 ? `#${R.state[d.code]} of ${R.stN[d.st]} in ${sname(d.st)} · ` : "";
+    return `${st}#${R.india[d.code]} of ${R.n} in India`;
+  }
+  function card(id, d) {
+    const I = IND[id];
+    const T = `<h3><span class="en">${I.en}</span><span class="hi" lang="hi">${I.hi}</span></h3>`;
+    if (id === "air") {
+      const a = d.air; if (!a) return `<article class="card na">${T}<div class="val">no outline to measure from</div></article>`;
+      return `<article class="card">${T}<div class="val">${a.n_in ? a.n_in + " <small>station" + (a.n_in > 1 ? "s" : "") + " in district</small>" : "<small>No station in district</small>"}</div>
+        <div class="rank">Nearest: ${esc(a.nearest)}, about ${a.km} km from the district centre</div>
+        <div class="meta"><span class="badge">station list 07.12.2026</span> CPCB · <a href="https://airquality.cpcb.gov.in/AQI_India/" target="_blank" rel="noopener">live readings on CPCB</a></div></article>`;
     }
-    const L = LENSES.find(l => l.id === lens), v = h.y[L.key];
-    if (lens === "gold" && h.gs === "s" && !ST[h.st].gsdp["Per Capita GSDP (Rs.)"]) return "#3a3f47";
-    if ((lens === "work" || lens === "unemp" || lens === "amen" || lens === "food") && !v) return "#3a3f47";
-    if (h.pop == null && !["gold", "work", "unemp", "amen"].includes(lens)) return "#3a3f47";
+    const v = I.get(d), yr = typeof I.year === "function" ? I.year(d) : I.year;
+    if (v == null && id === "gold") {
+      const g = goldv(d);
+      if (g) return `<article class="card">${T}<div class="val">${"₹" + Math.round(g.v).toLocaleString("en-IN")} <small>per person</small></div><div class="rank">${g.lvl === "district" ? rankText("gold", d) || "Not ranked nationally (different year or computed)" : "Not ranked: State figure"}</div>
+        <div class="meta"><span class="badge${g.lvl === "state" ? " old" : ""}">${esc(yr || "")}${g.lvl === "state" ? " · State" : ""}</span> ${esc(I.src(d))}</div><div class="caut">⚠ ${esc(I.caution(d))}</div></article>`;
+    }
+    if (v == null && I.fallback) { const f = I.fallback(d); if (f) return `<article class="card">${T}<div class="val">${f.show}</div><div class="meta"><span class="badge old">${f.year} · older data</span> ${f.src}</div><div class="caut">⚠ ${f.caution}</div></article>`; }
+    if (v == null) return `<article class="card na">${T}<div class="val">${naText(id, d)}</div></article>`;
+    const caut = [I.older ? `Older data: ${yr} (Census 2011 is the latest completed census).` : "", I.caution ? I.caution(d) : ""].filter(Boolean);
+    const note = I.note ? I.note(d) : "";
+    return `<article class="card${I.older ? " older" : ""}">${T}<div class="val">${I.show(d)}${I.unit ? ` <small>${I.unit}</small>` : ""}</div>
+      <div class="rank">${rankText(id, d)}</div>${note ? `<div class="meta">${note}</div>` : ""}
+      <div class="meta"><span class="badge${I.older ? " old" : ""}">${esc(yr)}</span> ${esc(I.src(d))}</div>${caut.map(c => `<div class="caut">⚠ ${esc(c)}</div>`).join("")}</article>`;
+  }
+  function naText(id, d) {
+    if (id === "tap") return "Not in the ministry's district list (fully urban, or missing from its report)";
+    if (id === "elec" || id === "water") return { not_released: "Not released for Manipur in NFHS-6", boundaries_redrawn: "Not available: district boundaries were redrawn after the survey" }[(d.nfhs || {}).status] || "Not available: no NFHS-6 sheet for this district";
+    if (id === "work" || id === "unemp") return { ut_region_only: "No district estimate: PLFS covers this UT as a whole", not_separately_estimated: "Not separately estimated in PLFS 2025", frame_changed: "Boundaries changed after the survey frame" }[(d.plfs || {}).status] || "No PLFS estimate";
+    return "No data";
+  }
+  const p0 = v => v >= 99.5 && v < 100 ? v.toFixed(1) : v.toFixed(0);
+  function summary(d) {
+    const L = [], tap = IND.tap.get(d), el = nf(d, "electricity"), wa = nf(d, "water"), w = pl(d, "wpr");
+    L.push(`<b>${esc(d.name)}</b> is a district of ${sname(d.st)} with about <b>${people(d.pop)}</b> people (Census 2011, counted within today's boundary).`);
+    const s2 = [];
+    if (tap != null) s2.push(`<b>${p0(tap)}%</b> of rural homes have a tap connection (Jal Jeevan Mission, as reported)`);
+    if (el != null) s2.push(`<b>${p0(el)}%</b> of people live in homes with electricity${wa != null ? ` and <b>${p0(wa)}%</b> have an improved drinking-water source` : ""} (NFHS-6, 2023-24)`);
+    if (s2.length) L.push(s2.join("; ") + ".");
+    const s3 = [];
+    if (w != null) s3.push(`<b>${w.toFixed(0)}</b> of every 100 adults have work (PLFS 2025)`);
+    const fr = ranks("food").india[d.code]; if (fr) s3.push(`it ranks <b>#${fr}</b> of ${ranks("food").n} districts for rice and wheat grown (2024-25)`);
+    else if (d.lit_rate != null) s3.push(`${d.lit_rate.toFixed(0)}% of people aged 7+ could read and write in 2011`);
+    if (s3.length) L.push(s3.join("; ").replace(/^./, c => c.toUpperCase()) + ".");
+    return L.slice(0, 3).map(x => `<p>${x}</p>`).join("");
+  }
+
+  // ---------------- district-map lenses ----------------
+  const quint = vals => { const s = vals.filter(v => v != null).sort((a, b) => a - b); return [0.2, 0.4, 0.6, 0.8].map(q => s[Math.min(s.length - 1, Math.floor(q * s.length))]); };
+  const binOf = (v, cuts) => v == null ? 0 : 1 + cuts.filter(c => v > c).length;
+  const amenV = d => { const e = nf(d, "electricity"), w = nf(d, "water"); return e != null && w != null ? (e + w) / 2 : null; };
+  const AC = META.amenities_cuts || [90, 94.5, 97.5, 99];
+  const DL = [
+    { id: "pol", icon: "🗺", en: "States & UTs", badge: "Survey of India" },
+    { id: "tap", icon: "🚰", en: "Tap water at home", pal: "sci", val: d => IND.tap.get(d), cuts: [49.999, 74.999, 89.999, 99.999], badge: "2026 · district", how: "Share of rural households with a tap connection, as reported by Jal Jeevan Mission (Ministry of Jal Shakti) on 07 Dec 2026. Bands are the ministry's own: under 50%, 50–75%, 75–90%, 90–99.9%, 100%. Grey: district not in the ministry's list (fully urban districts, and some missing from its report). Reported coverage, not independently verified.", keys: ["<50%", "50–75", "75–90", "90–99", "100%"] },
+    { id: "amen", icon: "💡", en: "Electricity + drinking water", pal: "amen", val: amenV, cuts: AC, badge: "2023-24 · district", how: `Average of two NFHS-6 (2023-24, provisional) district figures: people in homes with electricity, and with an improved drinking-water source. Bands: under ${AC[0]}%, up to ${AC[1]}%, up to ${AC[2]}%, up to ${AC[3]}%, above. Hatched: the value is borrowed from the older parent district. Grey: not covered (Manipur not released, Delhi re-drawn, some districts built from several older ones).`, hatch: d => d.nfhs && d.nfhs.how === "parent" },
+    { id: "work", icon: "👷", en: "Adults in work", pal: "work", val: d => pl(d, "wpr"), badge: "2025 · district", how: "Workers per 100 people aged 15+ (PLFS 2025, MoSPI). Five equal-count groups of districts; brighter = higher. Grey: no district estimate (UT-level only, or district created later)." },
+    { id: "unemp", icon: "📉", en: "Unemployment", pal: "unemp", val: d => pl(d, "ur"), badge: "2025 · district", how: "Unemployment rate, age 15+ (PLFS 2025, MoSPI). Five equal-count groups; brighter = higher. Many district rates have high sampling error: see the card." },
+    { id: "food", icon: "🌾", en: "Rice + wheat grown", pal: "food", val: d => IND.food.get(d), badge: "2024-25 · district", how: "District total of rice + wheat produced in 2024-25 (DES / UPAg, MoA&FW), in five equal-count groups. Bigger districts tend to grow more. Hatched grey = older data: no 2024-25 figure (all of Telangana, Delhi, Manipur, Meghalaya, Ladakh and a few others); their cards show 2011 farmland instead, which is not comparable.", hatch: d => !upag(d), oldKey: true },
+    { id: "gold", icon: "💰", en: "GDP per person", pal: "gold", val: d => { const g = goldv(d); return g ? g.v : null; }, badge: "district or State", how: "Per-person GDP. District figures where the State publishes them (Maharashtra, Rajasthan, Karnataka, Kerala 2024-25; Uttar Pradesh 2021-22, computed). Hatched = State-level figure, the same for every district in that State. Different years and methods: not strictly comparable.", hatch: d => { const g = goldv(d); return g && g.lvl === "state"; }, oldKey: "State-level figure" },
+    { id: "lit", icon: "📖", en: "Literacy", pal: "sci", val: d => d.lit_rate, badge: "2011 · older data", old: true, how: "Literacy rate, age 7+, Census 2011 (the latest completed census). Five equal-count groups." },
+    { id: "density", icon: "👥", en: "People per km²", pal: "pop", val: d => d.density, badge: "2011 · older data", old: true, how: "Census 2011 population ÷ Survey of India area of today's district. Five equal-count groups." },
+    { id: "air", icon: "🌫", en: "Air-quality stations", badge: "CPCB list · 2026", how: "Dots: CPCB continuous air-quality monitoring stations (station list fetched 07 Dec 2026). Teal districts have at least one station inside. No readings are stored here; open CPCB's live page from a district card." },
+  ];
+  const HL = [
+    { id: "civ", icon: "🏛", en: "Civ view (strongest yield)" }, { id: "pol", icon: "🗺", en: "States & UTs" }, { id: "pop", icon: "👥", en: "Population (2011)", key: "pop" },
+    { id: "food", icon: "🌾", en: "Food: rice + wheat 2024-25", key: "food" }, { id: "prod", icon: "⚙", en: "Production: non-farm workers", key: "prod" },
+    { id: "sci", icon: "🔬", en: "Science: literates", key: "sci" }, { id: "cult", icon: "🎭", en: "Culture: ASI monuments", key: "cult" },
+    { id: "gold", icon: "💰", en: "Gold: GDP per person", key: "gold" }, { id: "work", icon: "👷", en: "Work (PLFS 2025)", key: "work" },
+    { id: "unemp", icon: "📉", en: "Unemployment (PLFS 2025)", key: "unemp" }, { id: "amen", icon: "🏠", en: "Amenities (NFHS-6)", key: "amen" }];
+  const S = { mode: "district", dlens: "tap", hlens: "civ", sel: null, tile: null, basemap: true };
+
+  // ---------------- hash (deep links) ----------------
+  function readHash() {
+    const p = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const c = p.get("district") || p.get("d"); if (c && DIST[c]) S.sel = +c;
+    const m = p.get("mode"); if (m === "civ" || m === "district") S.mode = m;
+    const l = p.get("lens"); if (l) { if (S.mode === "civ" && HL.some(x => x.id === l)) S.hlens = l; else if (DL.some(x => x.id === l)) S.dlens = l; }
+    if (p.get("streets") === "0") S.basemap = false;
+  }
+  function writeHash() {
+    const p = new URLSearchParams(); if (S.sel) p.set("district", S.sel);
+    const l = S.mode === "civ" ? S.hlens : S.dlens; if (l !== (S.mode === "civ" ? "civ" : "tap")) p.set("lens", l);
+    if (S.mode === "civ") p.set("mode", "civ"); if (!S.basemap) p.set("streets", "0");
+    const h = p.toString(); history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+  }
+  readHash();
+
+  // ---------------- lens bar + legend ----------------
+  function lensList() { return S.mode === "civ" ? HL : DL; }
+  function curLens() { return lensList().find(l => l.id === (S.mode === "civ" ? S.hlens : S.dlens)); }
+  function renderLenses() {
+    const cur = curLens().id;
+    $("#lenses").innerHTML = lensList().map(l => `<button type="button" class="lens" data-l="${l.id}" aria-pressed="${l.id === cur}"><span aria-hidden="true">${l.icon}</span> ${l.en}</button>`).join("");
+  }
+  $("#lenses").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b) return;
+    if (S.mode === "civ") S.hlens = b.dataset.l; else S.dlens = b.dataset.l;
+    renderLenses(); legend(); if (S.mode === "civ") hexDraw(); else paintDistricts(); writeHash(); });
+  function legend() {
+    const L = curLens(); let sw = "", body = "";
+    if (S.mode === "district") {
+      if (L.id === "pol") { sw = "Survey of India State/UT outlines"; body = "States and UTs as drawn by the Survey of India. Pick any district to see its cards. Thick white line = the district you picked."; }
+      else if (L.id === "air") { sw = `<span class="sw" style="background:#3fb7a6"></span> has a station <span class="sw" style="background:${NODATA}"></span> none <span class="sw" style="background:#ffe08a;border-radius:50%;width:10px;height:10px"></span> station`; body = L.how; }
+      else { sw = `<span class="sws">${[1, 2, 3, 4, 5].map(i => `<span class="sw" style="background:${SEQ[L.pal][i]}"></span>`).join("")}</span>` + (L.keys ? ` <small>${L.keys[0]} → ${L.keys[4]}</small>` : " <small>low → high</small>") + (L.hatch ? ` <span class="sw hatch"></span><small>${L.oldKey === true ? "older data" : L.oldKey || "borrowed"}</small>` : "") + ` <span class="sw" style="background:${NODATA}"></span><small>no data</small>`; body = L.how; }
+      sw = `<b>${L.icon} ${L.en}</b> <span class="badge${L.old ? " old" : ""}">${L.badge}</span> ` + sw;
+    } else {
+      if (L.id === "civ") { sw = ["food:Food", "prod:Production", "sci:Science", "cult:Culture"].map(s => { const [k, n] = s.split(":"); return `<span class="sw" style="background:${SEQ[k][4]}"></span><small>${n}</small>`; }).join(" ") + ` <span class="sw" style="background:#3a3f47"></span><small>no people / no data</small>`; body = "Each tile covers the same area (" + (META.hex_km2_target || 1770).toLocaleString("en-IN") + " km²). Tile colour = its strongest yield; brighter = higher. Mostly Census 2011 (older data)."; }
+      else if (L.id === "pol") { sw = "State/UT colours"; body = "Survey of India State/UT outline drawn on top."; }
+      else { sw = `<span class="sws">${[1, 2, 3, 4, 5].map(i => `<span class="sw" style="background:${SEQ[L.key === "pop" ? "pop" : L.key][i]}"></span>`).join("")}</span>` + " <small>1 → 5</small>" + ((L.id === "food" || L.id === "gold") ? ` <span class="sw hatch"></span><small>${L.id === "food" ? "older data (2011)" : "State-level"}</small>` : "") + ` <span class="sw" style="background:#3a3f47"></span><small>no data</small>`;
+        body = { food: "Fifth of 2024-25 rice + wheat production on the tile (DES / UPAg). Hatched tiles use older data (Census 2011 sown area) on a separate scale and are not comparable.", gold: "Fifth of GDP per person. Hatched tiles use the State's figure (MoSPI), not a district figure. Years and methods differ.", work: "Fifth among PLFS 2025 district estimates of workers per 100 aged 15+.", unemp: "Fifth among PLFS 2025 district unemployment rates.", amen: "NFHS-6 (2023-24, provisional): electricity + improved drinking water." }[L.id] || "Yield 1–5 = which fifth of all tiles the value falls in (mostly Census 2011)."; }
+      sw = `<b>${L.icon} ${L.en}</b> <span class="badge${["pop", "prod", "sci", "civ"].includes(L.id) ? " old" : ""}">${{ food: "2024-25", work: "2025", unemp: "2025", amen: "2023-24", gold: "mixed years", cult: "2024", pol: "SoI" }[L.id] || "2011 · older data"}</span> ` + sw;
+    }
+    $("#legsum").innerHTML = sw; $("#legbody").innerHTML = `<p>${body}</p><p><small>AI-built: mistakes are possible. Sources: see Sources.</small></p>`;
+  }
+
+  // ---------------- district map (MapLibre) ----------------
+  let map = null, GEO = null, mapReady = false, FEAT = {};
+  const OFM = "https://tiles.openfreemap.org/styles/positron", GLYPHS = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
+  let JK = null; // J&K + Ladakh outline: OSM place labels hidden inside it
+  function blankStyle() { return { version: 8, glyphs: GLYPHS, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#0b1a26" } }] }; }
+  let baseCache = null;
+  async function baseStyle() {
+    if (baseCache) return JSON.parse(JSON.stringify(baseCache));
+    const r = await fetch(OFM); if (!r.ok) throw new Error("basemap " + r.status); const s = await r.json();
+    s.layers = s.layers.filter(l => l["source-layer"] !== "boundary" && !/^label_(country|state|other)/.test(l.id) && l.id !== "ne2_shaded");
+    s.layers.forEach(l => { if (l.type === "symbol" && JK) l.filter = l.filter ? ["all", l.filter, ["!", ["within", JK]]] : ["!", ["within", JK]]; });
+    delete s.sources.ne2_shaded; baseCache = s; return JSON.parse(JSON.stringify(s));
+  }
+  function hatchImage() { const c = document.createElement("canvas"); c.width = c.height = 8; const g = c.getContext("2d");
+    g.fillStyle = "rgba(40,46,56,0.55)"; g.fillRect(0, 0, 8, 8); g.strokeStyle = "rgba(235,228,210,0.9)"; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(0, 8); g.lineTo(8, 0); g.moveTo(-2, 2); g.lineTo(2, -2); g.moveTo(6, 10); g.lineTo(10, 6); g.stroke(); return g.getImageData(0, 0, 8, 8); }
+  function addLayers() {
+    if (!map.hasImage("hatch")) map.addImage("hatch", hatchImage(), { pixelRatio: 1 });
+    map.addSource("mask", { type: "geojson", data: GEO.mask });
+    map.addSource("dist", { type: "geojson", data: GEO.districts, promoteId: "code" });
+    map.addSource("states", { type: "geojson", data: GEO.states });
+    map.addSource("labels", { type: "geojson", data: { type: "FeatureCollection", features: GEO.districts.features.map(f => ({ type: "Feature", properties: { name: f.properties.name, code: f.properties.code }, geometry: { type: "Point", coordinates: [f.properties.lx, f.properties.ly] } })) } });
+    map.addSource("air", { type: "geojson", data: { type: "FeatureCollection", features: (D.air_stations || []).map(s => ({ type: "Feature", properties: { n: s[2] }, geometry: { type: "Point", coordinates: [s[0], s[1]] } })) } });
+    const op = S.basemap ? 0.62 : 0.92;
+    map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#0b1a26", "fill-opacity": S.basemap ? 0.72 : 1 } });
+    map.addLayer({ id: "dfill", type: "fill", source: "dist", paint: { "fill-color": ["coalesce", ["get", "c"], NODATA], "fill-opacity": op } });
+    map.addLayer({ id: "dhatch", type: "fill", source: "dist", filter: ["==", ["get", "h"], 1], paint: { "fill-pattern": "hatch", "fill-opacity": 0.85 } });
+    map.addLayer({ id: "dline", type: "line", source: "dist", paint: { "line-color": S.basemap ? "rgba(30,36,46,0.55)" : "rgba(220,214,196,0.35)", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.3, 8, 1] } });
+    map.addLayer({ id: "dim", type: "fill", source: "dist", filter: ["==", ["get", "code"], -1], paint: { "fill-color": "#05080c", "fill-opacity": 0.5 } });
+    map.addLayer({ id: "selhatch", type: "fill", source: "dist", filter: ["==", ["get", "code"], -1], paint: { "fill-pattern": "hatch", "fill-opacity": 0.9 } });
+    map.addLayer({ id: "sline", type: "line", source: "states", paint: { "line-color": S.basemap ? "#1d2430" : "#f0e6c8", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.8, 8, 2.2] } });
+    map.addLayer({ id: "selcase", type: "line", source: "dist", filter: ["==", ["get", "code"], -1], paint: { "line-color": "#000", "line-width": 7, "line-opacity": 0.75 } });
+    map.addLayer({ id: "selline", type: "line", source: "dist", filter: ["==", ["get", "code"], -1], paint: { "line-color": "#ffffff", "line-width": 3.5 } });
+    map.addLayer({ id: "airpts", type: "circle", source: "air", layout: { visibility: "none" }, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.5, 9, 6], "circle-color": "#ffe08a", "circle-stroke-color": "#000", "circle-stroke-width": 1 } });
+    map.addLayer({ id: "dlabel", type: "symbol", source: "labels", minzoom: 6, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-max-width": 8, "text-padding": 4 },
+      paint: { "text-color": "#fff", "text-halo-color": "#000", "text-halo-width": 1.4 } });
+    map.addLayer({ id: "sellabel", type: "symbol", source: "labels", filter: ["==", ["get", "code"], -1], layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 15, "text-allow-overlap": true },
+      paint: { "text-color": "#fff", "text-halo-color": "#000", "text-halo-width": 2 } });
+    paintDistricts(); applySel(false);
+  }
+  function paintDistricts() {
+    if (!mapReady) return; legend();
+    const L = DL.find(l => l.id === S.dlens); let cuts = null;
+    if (L.val && !L.cuts) cuts = quint(Object.values(DIST).filter(d => !(L.hatch && L.hatch(d) && L.id === "food")).map(L.val)); else cuts = L.cuts;
+    GEO.districts.features.forEach(f => { const d = DIST[f.properties.code]; let c = NODATA, h = 0;
+      if (L.id === "pol") c = stColors[d.st];
+      else if (L.id === "air") c = d.air && d.air.n_in ? "#3fb7a6" : NODATA;
+      else { const v = L.val(d); if (v != null) c = SEQ[L.pal][binOf(v, cuts)]; if (L.hatch && L.hatch(d)) h = 1; }
+      f.properties.c = c; f.properties.h = h; });
+    map.getSource("dist").setData(GEO.districts);
+    map.setLayoutProperty("airpts", "visibility", L.id === "air" ? "visible" : "none");
+  }
+  function selFeatureCode() { if (!S.sel) return null; if (FEAT[S.sel]) return S.sel; const n = NOP[S.sel]; return n && n.parent ? n.parent : null; }
+  function applySel(fly = true) {
+    if (!mapReady) return; const fc = selFeatureCode(), own = fc === S.sel;
+    const f = fc ? ["==", ["get", "code"], fc] : ["==", ["get", "code"], -1];
+    map.setFilter("selline", own ? f : ["==", ["get", "code"], -1]); map.setFilter("selcase", f);
+    map.setFilter("selhatch", fc && !own ? f : ["==", ["get", "code"], -1]);
+    map.setFilter("sellabel", own ? f : ["==", ["get", "code"], -1]);
+    map.setPaintProperty("selcase", "line-color", own ? "#000" : "#ffe08a"); map.setPaintProperty("selcase", "line-dasharray", own ? [1, 0] : [2, 1.5]);
+    map.setFilter("dim", fc ? ["!=", ["get", "code"], fc] : ["==", ["get", "code"], -1]);
+    if (fly && fc) { const b = FEAT[fc].properties.bbox; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: mapPadding(), maxZoom: 10, duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900 }); }
+  }
+  function mapPadding() { const base = 40; if (!isMobile()) return { top: 70, bottom: 50, left: base, right: base };
+    const wrap = $("#mapwrap").getBoundingClientRect(), sheetTop = $("#panel").getBoundingClientRect().top;
+    const covered = Math.max(0, wrap.bottom - sheetTop); return { top: 64, left: 24, right: 24, bottom: Math.min(wrap.height * 0.6, covered + 24) }; }
+  function initDistrictMap() {
+    if (typeof maplibregl === "undefined") { fail("The map library did not load."); return; }
+    let ok = true; try { const c = document.createElement("canvas"); ok = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { ok = false; }
+    if (!ok) { toast("This browser can't draw the District map; showing Civ view."); setMode("civ"); return; }
+    fetch("data/geo.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async g => {
+      GEO = g; g.districts.features.forEach(f => FEAT[f.properties.code] = f);
+      const jk = g.states.features.filter(f => f.properties.st === 1 || f.properties.st === 37).map(f => f.geometry);
+      JK = { type: "MultiPolygon", coordinates: [].concat(...jk.map(x => x.type === "Polygon" ? [x.coordinates] : x.coordinates)) };
+      let style; try { style = S.basemap ? await baseStyle() : blankStyle(); } catch (e) { S.basemap = false; style = blankStyle(); toast("Street map unavailable right now; showing districts only."); syncBasemapBtn(); }
+      map = new maplibregl.Map({ container: "dmap", style, bounds: [[68.1, 6.5], [97.4, 37.1]], fitBoundsOptions: { padding: 20 }, minZoom: 3, maxZoom: 13, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        maxBounds: [[45, -8], [120, 50]], attributionControl: false });
+      map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation && map.keyboard.disableRotation();
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+      map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "Boundaries: <a href=\"https://onlinemaps.surveyofindia.gov.in/\" target=\"_blank\" rel=\"noopener\">Survey of India</a> · Data: Govt of India sources" }), "bottom-right");
+      map.on("load", () => { const at = document.querySelector(".maplibregl-ctrl-attrib"); if (at) at.classList.remove("maplibregl-compact-show"); mapReady = true; $("#loading").textContent = ""; addLayers(); if (S.sel) applySel(true); });
+      map.on("click", "dfill", e => { const f = e.features && e.features[0]; if (f) select(f.properties.code, { fly: true }); });
+      map.on("mousemove", "dfill", e => { const f = e.features && e.features[0]; if (!f || isMobile()) return; map.getCanvas().style.cursor = "pointer";
+        const t = $("#hover"); t.style.display = "block"; t.style.left = (e.point.x + 14) + "px"; t.style.top = (e.point.y + 10) + "px"; t.innerHTML = `<b>${esc(f.properties.name)}</b>, ${sname(f.properties.st)}`; });
+      map.on("mouseleave", "dfill", () => { map.getCanvas().style.cursor = ""; $("#hover").style.display = "none"; });
+      map.on("error", e => { if (e && e.error && /openfreemap|tiles/.test(String(e.error.message || ""))) return; });
+    }).catch(() => fail("The district outlines (data/geo.json) could not be downloaded."));
+  }
+  async function setBasemap(on) {
+    S.basemap = on; syncBasemapBtn(); writeHash(); if (!map || !mapReady) return;
+    let style; try { style = on ? await baseStyle() : blankStyle(); } catch (e) { S.basemap = false; syncBasemapBtn(); toast("Street map unavailable right now."); style = blankStyle(); }
+    mapReady = false; map.setStyle(style, { diff: false }); map.once("style.load", () => { mapReady = true; addLayers(); });
+  }
+  function syncBasemapBtn() { const b = $("#basemapbtn"); b.setAttribute("aria-pressed", S.basemap); b.hidden = S.mode !== "district"; }
+  $("#basemapbtn").onclick = () => setBasemap(!S.basemap);
+
+  // ---------------- Civ view (hex canvas) ----------------
+  let H = null, byId = null, view = { s: 1, tx: 0, ty: 0 }, hexReady = false, minx, miny, maxx, maxy, hi = new Set();
+  const cv = $("#hexmap"), ctx = cv.getContext("2d");
+  // Albers equal-area (WGS84), same parameters as the pipeline: lat0 24, lon0 80, sp 12 / 32; output in km
+  const ALB = (() => { const a = 6378137, f = 1 / 298.257223563, e2 = 2 * f - f * f, e = Math.sqrt(e2), r = Math.PI / 180;
+    const q = p => { const s = Math.sin(p); return (1 - e2) * (s / (1 - e2 * s * s) - (1 / (2 * e)) * Math.log((1 - e * s) / (1 + e * s))); };
+    const m = p => Math.cos(p) / Math.sqrt(1 - e2 * Math.sin(p) ** 2);
+    const p1 = 12 * r, p2 = 32 * r, p0 = 24 * r, m1 = m(p1), m2 = m(p2), q1 = q(p1), q2 = q(p2), q0 = q(p0), n = (m1 * m1 - m2 * m2) / (q2 - q1), C = m1 * m1 + n * q1, r0 = a * Math.sqrt(C - n * q0) / n;
+    return (lon, lat) => { const rho = a * Math.sqrt(C - n * q(lat * r)) / n, t = n * (lon - 80) * r; return [rho * Math.sin(t) / 1000, (r0 - rho * Math.cos(t)) / 1000]; }; })();
+  function loadHexes() { return new Promise((res, rej) => { if (window.CIVHEX) return res(); const s = document.createElement("script"); s.src = "data/hexes.js"; s.onload = res; s.onerror = rej; document.body.appendChild(s); }); }
+  function hexInit() {
+    H = window.CIVHEX.hexes; byId = {}; minx = miny = 1e9; maxx = maxy = -1e9;
+    H.forEach(h => { h.poly.forEach(([x, y]) => { minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y); });
+      h.cx = h.poly.reduce((a, p) => a + p[0], 0) / 6; h.cy = h.poly.reduce((a, p) => a + p[1], 0) / 6; byId[h.id] = h; });
+    hexReady = true; hexFit();
+  }
+  let hatchPat = null;
+  function hexFit() { const W = cv.clientWidth, Hh = cv.clientHeight; if (!W || !Hh) return; const s = Math.min(W / (maxx - minx), Hh / (maxy - miny)) * 0.94; view = { s, tx: W / 2 - s * (minx + maxx) / 2, ty: Hh / 2 + s * (miny + maxy) / 2 }; }
+  const X = x => view.tx + view.s * x, Y = y => view.ty - view.s * y;
+  function hcolor(h) {
+    const l = S.hlens; if (l === "pol") return stColors[h.st];
+    if (l === "civ") { const y = h.y, k = ["food", "prod", "sci", "cult"].reduce((a, b) => y[b] > y[a] ? b : a, "food"); if (!h.pop && !h.sown) return "#3a3f47"; return SEQ[k][Math.max(1, y[k])]; }
+    const L = HL.find(x => x.id === l), v = h.y[L.key];
+    if (l === "gold" && h.gs === "s" && !((ST[h.st] || {}).gsdp || {})["Per Capita GSDP (Rs.)"]) return "#3a3f47";
+    if (["work", "unemp", "amen", "food"].includes(l) && !v) return "#3a3f47";
+    if (h.pop == null && !["gold", "work", "unemp", "amen"].includes(l)) return "#3a3f47";
     return SEQ[L.key][v];
   }
-  function legend() {
-    const L = LENSES.find(l => l.id === lens); let html = `<b>${L.name}</b><br>`;
-    if (lens === "civ") html += ["food:🌾 Food", "prod:⚙ Production", "sci:🔬 Science", "cult:🎭 Culture"].map(s => { const [k, n] = s.split(":"); return `<span class="sw" style="background:${SEQ[k][4]}"></span>${n}`; }).join(" ") + `<br>Tile colour = its strongest yield; brighter = higher.`;
-    else if (lens === "pol") html += "Official Survey of India State/UT outline drawn on top.";
-    else { html += [1, 2, 3, 4, 5].map(i => `<span class="sw" style="background:${SEQ[L.key][i]}"></span>${i}`).join(" ") + ` <span class="sw" style="background:#3a3f47"></span>no data`;
-      const pb = META.plfs_bins || {}, gb = META.gold_bins_rs || [];
-      if (lens === "gold") html += `<br>1–5 = which fifth of State GSDP per capita the value falls in (cut points ₹${gb.map(x => x.toLocaleString("en-IN")).join(", ₹")}). Tiles in Maharashtra, Rajasthan, Karnataka and Kerala use their district's per-capita GDDP 2024-25 (State DES). Tiles in Uttar Pradesh use 2021-22 GDDP (tentative, UP DES) turned into a per-person figure with Census 2011 population — UP DES did not publish a per-capita column, so this is labelled as computed and is <b>not comparable</b> to the 2024-25 States. Everywhere else uses State GSDP per capita (MoSPI). Not strictly comparable across States or years.`;
-      else if (lens === "food") html += `<br>Most tiles: 1–5 = fifth of <b>2024-25 rice + wheat production</b> on the tile (lakh tonnes, seasons summed; DES / UPAg, MoA&FW, agricultural year 2024-25). District totals are spread to tiles by where that district's farmland is (same village weights as before). Tiles are equal-area, so this is the amount on the tile. <b>Older data (Census 2011):</b> States with no 2024-25 rice or wheat file (Telangana, Delhi, Ladakh, Chandigarh, Lakshadweep, DNH&amp;DD; Manipur and Meghalaya files stop at 2023-24), and a few unmatched districts, use 2011 net sown area instead. Their 1–5 are fifths of sown area among those tiles only, a different measure, and are <b>not comparable</b> to the production scale. Maize, sugarcane and cotton are not used in this lens (coverage is incomplete).`;
-      else if (lens === "work") html += `<br>1–5 = fifth among PLFS 2025 district estimates of workers per 100 people aged 15+ (cut points ${(pb.wpr || []).join(", ")}). Grey = no district estimate (UT-level only, district created later, or frame changed).`;
-      else if (lens === "amen") html += `<br>Average of two NFHS-6 (2023-24, <b>provisional</b>) district figures: share of people living in households with electricity and with an improved drinking-water source. Fixed bands: 1 under ${(META.amenities_cuts || [])[0]}%, 2 up to ${(META.amenities_cuts || [])[1]}%, 3 up to ${(META.amenities_cuts || [])[2]}%, 4 up to ${(META.amenities_cuts || [])[3]}%, 5 above. Grey = not covered (Manipur not released; Delhi re-drawn; a few districts built from several older ones). Some districts show their parent district's value: see the panel.`;
-      else if (lens === "unemp") html += `<br>1–5 = fifth among PLFS 2025 district unemployment rates, age 15+ (cut points ${(pb.ur || []).join(", ")}%); brighter = higher. Many district rates carry high sampling error: check the * mark in the panel.`;
-      else html += `<br>Yield 1–5 = quintile among tiles.`; }
-    html += `<br><small>Every tile covers ${META.hex_km2_target.toLocaleString("en-IN")} km² (equal-area grid).</small>`;
-    $("#legend").innerHTML = html;
-  }
-  // ---------- draw ----------
-  function path(poly) { ctx.beginPath(); poly.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.closePath(); }
-  function draw() {
-    const dpr = window.devicePixelRatio || 1; cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#0b1a26"; ctx.fillRect(0, 0, cv.clientWidth, cv.clientHeight);
-    H.forEach(h => { path(h.poly); ctx.fillStyle = color(h); ctx.fill(); ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 0.6; ctx.stroke(); });
-    // official outline (Survey of India State/UT boundaries)
+  function hpath(poly) { ctx.beginPath(); poly.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.closePath(); }
+  function ringsOf(code) { const f = GEO && FEAT[code]; if (!f) return []; const g = f.geometry; const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates; return [].concat(...polys).map(r => r.map(p => ALB(p[0], p[1]))); }
+  function hexDraw() {
+    if (!hexReady || cv.hidden) return; legend();
+    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, Hh = cv.clientHeight; if (!W || !Hh) return;
+    cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#0b1a26"; ctx.fillRect(0, 0, W, Hh);
+    if (!hatchPat) { const c = document.createElement("canvas"); c.width = c.height = 8; const g = c.getContext("2d"); g.strokeStyle = "rgba(240,232,210,.75)"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, 8); g.lineTo(8, 0); g.stroke(); hatchPat = ctx.createPattern(c, "repeat"); }
+    H.forEach(h => { hpath(h.poly); ctx.fillStyle = hcolor(h); ctx.fill();
+      if ((S.hlens === "food" && h.fs !== "c" && h.y.food) || (S.hlens === "gold" && h.gs === "s")) { ctx.fillStyle = hatchPat; ctx.fill(); }
+      ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 0.6; ctx.stroke(); });
     ctx.strokeStyle = "rgba(240,230,200,.75)"; ctx.lineWidth = 1;
-    Object.values(ST).forEach(s => s.rings.forEach(r => { ctx.beginPath(); r.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); }));
-    // highlight
-    H.forEach(h => { if (hi.has(h.id) || (sel && sel.id === h.id)) { path(h.poly); ctx.strokeStyle = sel && sel.id === h.id ? "#fff" : "#ffd24a"; ctx.lineWidth = 2.2; ctx.stroke(); } });
+    Object.values(window.CIVHEX.rings).forEach(rs => rs.forEach(r => { ctx.beginPath(); r.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); }));
     const hexpx = view.s * 26;
-    // yield pips when zoomed
-    if (hexpx > 34) H.forEach(h => { const ys = ["food", "prod", "sci", "cult"]; const cols = { food: "#9fd65a", prod: "#e7a04a", sci: "#6fb6f0", cult: "#d08ce0" };
-      ys.forEach((k, j) => { for (let i = 0; i < h.y[k]; i++) { ctx.fillStyle = cols[k]; ctx.fillRect(X(h.cx) - 12 + i * 5, Y(h.cy) + 6 + j * 4, 3.5, 3); } }); });
-    // wonders
+    if (hexpx > 34) H.forEach(h => { const cols = { food: "#9fd65a", prod: "#e7a04a", sci: "#6fb6f0", cult: "#d08ce0" };
+      ["food", "prod", "sci", "cult"].forEach((k, j) => { for (let i = 0; i < h.y[k]; i++) { ctx.fillStyle = cols[k]; ctx.fillRect(X(h.cx) - 12 + i * 5, Y(h.cy) + 6 + j * 4, 3.5, 3); } }); });
     H.forEach(h => { if (h.w.length) { ctx.font = `${Math.max(10, Math.min(22, hexpx * 0.5))}px serif`; ctx.textAlign = "center"; ctx.fillStyle = "#ffe08a"; ctx.fillText("★", X(h.cx), Y(h.cy) - (hexpx > 34 ? 4 : -4)); } });
-    // labels
-    if (hexpx > 18) { ctx.font = `${Math.min(13, 6 + hexpx * 0.12)}px Georgia`; ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.shadowColor = "#000"; ctx.shadowBlur = 3;
-      const done = new Set();
-      H.forEach(h => { if (h.own == null || done.has(h.own)) return; const d = DIST[h.own]; if (!d) return;
-        const own = (d.own_hexes || []).map(i => byId[i]).filter(Boolean); if (!own.length) return;
-        const cx = own.reduce((a, t) => a + t.cx, 0) / own.length, cy = own.reduce((a, t) => a + t.cy, 0) / own.length;
-        let best = own[0], bd = 1e18; own.forEach(t => { const dd = (t.cx - cx) ** 2 + (t.cy - cy) ** 2; if (dd < bd) { bd = dd; best = t; } });
-        if (best.id !== h.id && own.includes(h)) { /* label at central tile */ }
-        done.add(h.own); ctx.fillText(d.name, X(best.cx), Y(best.cy) - (hexpx > 34 ? 10 : 0)); });
-      ctx.shadowBlur = 0; }
-    else { ctx.font = "12px Georgia"; ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.shadowColor = "#000"; ctx.shadowBlur = 3;
-      const acc = {}; H.forEach(h => { (acc[h.st] = acc[h.st] || []).push(h); });
-      Object.entries(acc).forEach(([c, hs]) => { if (hs.length < 25) return; const x = hs.reduce((a, t) => a + t.cx, 0) / hs.length, y = hs.reduce((a, t) => a + t.cy, 0) / hs.length; ctx.fillText(sname(c), X(x), Y(y)); });
-      ctx.shadowBlur = 0; }
+    // selected district: dim the rest, real SoI outline on top
+    const fc = selFeatureCode();
+    if (fc) { const rings = ringsOf(fc);
+      ctx.beginPath(); ctx.rect(0, 0, W, Hh); rings.forEach(r => r.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
+      ctx.fillStyle = "rgba(5,8,12,.55)"; ctx.fill("evenodd");
+      ctx.beginPath(); rings.forEach(r => { r.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.closePath(); });
+      ctx.setLineDash(fc === S.sel ? [] : [6, 4]); ctx.strokeStyle = "#000"; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = fc === S.sel ? "#fff" : "#ffe08a"; ctx.lineWidth = 3; ctx.stroke(); ctx.setLineDash([]); }
+    if (S.tile && byId[S.tile]) { hpath(byId[S.tile].poly); ctx.strokeStyle = "#ffd24a"; ctx.lineWidth = 2.5; ctx.stroke(); }
+    ctx.shadowColor = "#000"; ctx.shadowBlur = 3; ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+    if (hexpx > 18) { ctx.font = `${Math.min(13, 6 + hexpx * 0.12)}px system-ui,sans-serif`; const done = new Set();
+      H.forEach(h => { if (h.own == null || done.has(h.own)) return; const d = DIST[h.own]; if (!d) return; const own = (d.own_hexes || []).map(i => byId[i]).filter(Boolean); if (!own.length) return;
+        const cx = own.reduce((a, t) => a + t.cx, 0) / own.length, cy = own.reduce((a, t) => a + t.cy, 0) / own.length; let best = own[0], bd = 1e18;
+        own.forEach(t => { const dd = (t.cx - cx) ** 2 + (t.cy - cy) ** 2; if (dd < bd) { bd = dd; best = t; } }); done.add(h.own); ctx.fillText(d.name, X(best.cx), Y(best.cy) - (hexpx > 34 ? 10 : 0)); }); }
+    else { ctx.font = "12px system-ui,sans-serif"; const acc = {}; H.forEach(h => (acc[h.st] = acc[h.st] || []).push(h));
+      Object.entries(acc).forEach(([c, hs]) => { if (hs.length < 25) return; ctx.fillText(sname(c), X(hs.reduce((a, t) => a + t.cx, 0) / hs.length), Y(hs.reduce((a, t) => a + t.cy, 0) / hs.length)); }); }
+    ctx.shadowBlur = 0;
   }
-  // ---------- interaction ----------
-  function pick(mx, my) { const x = (mx - view.tx) / view.s, y = (view.ty - my) / view.s; let best = null, bd = 1e18;
-    H.forEach(h => { const d = (h.cx - x) ** 2 + (h.cy - y) ** 2; if (d < bd) { bd = d; best = h; } }); return bd < 30 * 30 ? best : null; }
-  let drag = null;
-  cv.addEventListener("mousedown", e => drag = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false });
-  window.addEventListener("mouseup", e => { if (drag && !drag.moved) { const r = cv.getBoundingClientRect(); const h = pick(e.clientX - r.left, e.clientY - r.top); if (h) select(h); } drag = null; });
-  cv.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect();
-    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; view.tx = drag.tx + dx; view.ty = drag.ty + dy; draw(); return; }
-    const h = pick(e.clientX - r.left, e.clientY - r.top), tip = $("#hover");
-    if (h) { const d = DIST[h.own]; tip.style.display = "block"; tip.style.left = (e.clientX - r.left + 14) + "px"; tip.style.top = (e.clientY - r.top + 10) + "px";
-      tip.innerHTML = `<b>${d ? d.name : "No LGD district data"}</b>, ${sname(h.st)}${h.w.length ? "<br>★ " + h.w.join("<br>★ ") : ""}`; } else tip.style.display = "none"; });
+  function pick(mx, my) { const x = (mx - view.tx) / view.s, y = (view.ty - my) / view.s; let best = null, bd = 1e18; H.forEach(h => { const d = (h.cx - x) ** 2 + (h.cy - y) ** 2; if (d < bd) { bd = d; best = h; } }); return bd < 30 * 30 ? best : null; }
+  function zoomAt(mx, my, f) { view.tx = mx - (mx - view.tx) * f; view.ty = my - (my - view.ty) * f; view.s *= f; hexDraw(); }
+  // pointer events: drag, pinch, tap
+  const ptrs = new Map(); let gest = null;
+  cv.addEventListener("pointerdown", e => { try { cv.setPointerCapture(e.pointerId); } catch (_) { } ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) gest = { kind: "drag", x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false };
+    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { kind: "pinch", d: Math.hypot(a.x - b.x, a.y - b.y), s: view.s, tx: view.tx, ty: view.ty, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, moved: true }; } });
+  cv.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect();
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (gest && gest.kind === "drag" && ptrs.size === 1) { const dx = e.clientX - gest.x, dy = e.clientY - gest.y; if (Math.abs(dx) + Math.abs(dy) > 6) gest.moved = true; if (gest.moved) { view.tx = gest.tx + dx; view.ty = gest.ty + dy; hexDraw(); } return; }
+    if (gest && gest.kind === "pinch" && ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), f = d / gest.d, mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top, gx = gest.mx - r.left, gy = gest.my - r.top;
+      view.s = gest.s * f; view.tx = mx - (gx - gest.tx) * f; view.ty = my - (gy - gest.ty) * f; hexDraw(); return; }
+    if (e.pointerType === "mouse" && !gest) { const h = pick(e.clientX - r.left, e.clientY - r.top), tip = $("#hover");
+      if (h) { const d = DIST[h.own]; tip.style.display = "block"; tip.style.left = (e.clientX - r.left + 14) + "px"; tip.style.top = (e.clientY - r.top + 10) + "px"; tip.innerHTML = `<b>${d ? esc(d.name) : "No district data"}</b>, ${sname(h.st)}${h.w.length ? "<br>★ " + h.w.map(esc).join("<br>★ ") : ""}`; } else tip.style.display = "none"; } });
+  const endPtr = e => { const r = cv.getBoundingClientRect();
+    if (gest && gest.kind === "drag" && !gest.moved && e.type === "pointerup") { const h = pick(e.clientX - r.left, e.clientY - r.top); if (h) { S.tile = h.id; if (h.own != null && DIST[h.own]) select(h.own, { fly: false, keepTile: true }); else { S.sel = null; renderPanel(); hexDraw(); } } }
+    ptrs.delete(e.pointerId); if (ptrs.size === 0) gest = null; else if (ptrs.size === 1) { const [a] = [...ptrs.values()]; gest = { kind: "drag", x: a.x, y: a.y, tx: view.tx, ty: view.ty, moved: true }; } };
+  cv.addEventListener("pointerup", endPtr); cv.addEventListener("pointercancel", endPtr);
+  cv.addEventListener("pointerleave", () => { $("#hover").style.display = "none"; });
   cv.addEventListener("wheel", e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
-  function zoomAt(mx, my, f) { view.tx = mx - (mx - view.tx) * f; view.ty = my - (my - view.ty) * f; view.s *= f; draw(); }
   $("#zin").onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1.4); $("#zout").onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1 / 1.4);
-  $("#zreset").onclick = () => { fit(); draw(); };
-  function flyTo(h, zoom = 5) { fit(); const f = zoom; view.s *= f; view.tx = cv.clientWidth / 2 - view.s * h.cx; view.ty = cv.clientHeight / 2 + view.s * h.cy; draw(); }
-  function bestTile(d) { const ids = (d.own_hexes && d.own_hexes.length ? d.own_hexes : d.hexes) || [];
-    const ts = ids.map(i => byId[i]).filter(Boolean); if (!ts.length) return null;
-    const pool = d.geom === "shares_parent" ? ts.filter(t => t.own === d.parent) : ts;
-    return (pool.length ? pool : ts).reduce((a, t) => ((t.pop || 0) > (a.pop || 0) ? t : a)); }
-  // ---------- panel ----------
-  const YL = k => ({ food: "🌾 Food", prod: "⚙ Production", sci: "🔬 Science", cult: "🎭 Culture", gold: "💰 Gold", pop: "👥 Pop", work: "👷 Work", amen: "🏠 Amenities" }[k]);
-  function select(h, dcode) {
-    sel = h; const code = dcode || h.own; const d = DIST[code]; hi = new Set(d ? d.hexes : []); draw();
-    const s = ST[h.st], pc = s.gsdp["Per Capita GSDP (Rs.)"], gs = s.gsdp["Gross State Domestic Product"];
-    let html = "";
-    if (d) {
-      html += `<h2>${d.name}</h2><div class="sub">District, ${sname(d.st)} · LGD code ${d.code}${d.c2011 ? " · Census 2011 code " + d.c2011 : " · created after Census 2011"}</div>`;
-      if (d.geom === "shares_parent") html += `<div class="dbox">This district is in the LGD list but has no separate official boundary in the Survey of India layer yet, so it is shown on the tiles of <b>${DIST[d.parent].name}</b>. Figures below are not available separately.</div>`;
-      if (d.geom === "village_list") html += `<div class="dbox">Built from the revenue villages listed in Ladakh's notification S.O. 180 (27 Apr 2026), matched to their Census 2011 village records. There is no official area boundary for this district yet, so it is shown on the tiles where its villages are, and its area is not given.</div>`;
-      (d.tags || []).forEach(t => html += `<span class="tag">${t}</span>`); (d.wonders || []).forEach(w => html += `<span class="tag wtag">★ ${w}</span>`);
-      const R = (k, v, src) => `<tr><td>${k}</td><td>${v}</td><td class="s">${src}</td></tr>`;
-      const C11 = "Census 2011", SOI = "Survey of India", V = d.geom === "village_list" ? "Census 2011 (listed villages)" : C11;
-      if (d.geom !== "shares_parent") html += `<table class="kv kvs"><tr><th></th><th></th><th class="s">Source, year</th></tr>
-        ${R("Area", d.area_km2 == null ? '<span class="null">no official boundary yet</span>' : fmt(d.area_km2) + " km²", SOI + " polygons")}
-        ${R("Population", fmt(d.pop), V)}
-        ${R("Density", fmt(d.density), C11 + " ÷ SoI area")}
-        ${R("Literacy rate, age 7+", pct(d.lit_rate), C11 + " (district rate)")}
-        ${R("Main workers outside farming", pct(d.nonfarm_share), C11)}
-        ${R("Net sown area", d.sown_ha == null ? fmt(null) : fmt(d.sown_ha) + " ha", C11 + " land use")}
-        ${R("Irrigated share of sown area", pct(d.irrig_share), C11 + " land use")}
-        ${R("ASI protected monuments", fmt(d.asi), "ASI list, 2024")}
-        ${R("Tiles (owns / touches)", d.own_hexes.length + " / " + d.hexes.length, "this map")}</table>`;
-      // ---- work (PLFS 2025) ----
-      const pl = d.plfs || {}, st_ = (v, f) => v == null ? '<span class="null">–</span>' : v.toFixed(1) + (f ? '<b class="warn" title="Relative standard error 40% or more: use with caution">*</b>' : "");
-      const cr = d.crops || {};
-      html += `<h3>Food crops, 2024-25 <small>DES / UPAg, MoA&amp;FW</small></h3>`;
-      if (cr.src === "upag_2024_25") {
-        const SRC = "DES / UPAg, MoA&FW, agricultural year 2024-25";
-        const t = x => x == null ? '<span class="null">no data</span>' : Number(x).toLocaleString("en-IN", {maximumFractionDigits: 2}) + " lakh t";
-        html += `<table class="kv kvs">
-          <tr><td>Rice production</td><td>${t(cr.rice)}</td><td class="s">${cr.rice_note || SRC}</td></tr>
-          <tr><td>Wheat production</td><td>${t(cr.wheat)}</td><td class="s">${cr.wheat_note || SRC}</td></tr>
-          <tr><td>Rice + wheat (used for the Food lens)</td><td>${t(cr.food)}</td><td class="s">${SRC}</td></tr>`;
-        if (cr.maize != null) html += `<tr><td>Maize production</td><td>${t(cr.maize)}</td><td class="s">${SRC}; shown where published, not used in the Food lens</td></tr>`;
-        if (cr.sugarcane != null) html += `<tr><td>Sugarcane production</td><td>${t(cr.sugarcane)}</td><td class="s">${SRC}; shown where published, not used in the Food lens</td></tr>`;
-        if (cr.cotton != null) html += `<tr><td>Cotton production</td><td>${t(cr.cotton)}</td><td class="s">${SRC}; shown where published, not used in the Food lens</td></tr>`;
-        html += `</table>`;
-        if (cr.wheat_note) html += `<div class="src">${cr.wheat_note}.</div>`;
-        if (cr.rice_note) html += `<div class="src">${cr.rice_note}.</div>`;
-      } else {
-        html += `<div class="src"><b>Older data (Census 2011):</b> no 2024-25 rice or wheat figure from DES / UPAg was matched to this district. The Food lens uses net sown area from Census 2011 land use (in the table above). This is not comparable to 2024-25 production in other districts.</div>`;
-      }
-      html += `<h3>Work, 2025 <small>PLFS (MoSPI)</small></h3>`;
-      if (pl.status === "estimate") {
-        html += `<table class="kv kvs">${R("Worker population ratio (per 100, age 15+)", st_(pl.wpr, pl.wpr_rse40), "PLFS 2025, usual status")}
-          ${R("Labour force participation (per 100, 15+)", st_(pl.lfpr, pl.lfpr_rse40), "PLFS 2025, usual status")}
-          ${R("Unemployment rate (%, 15+)", st_(pl.ur, pl.ur_rse40), "PLFS 2025, usual status")}
-          ${R("Youth not in education, employment or training (%, 15-29)", st_(pl.neet1529, pl.neet1529_rse40), "PLFS 2025")}</table>`;
-        const notes = [];
-        if (pl.combined) notes.push(`MoSPI estimates this district together with others as one stratum: <i>${pl.stratum}</i>. The same figures apply to each.`);
-        if (pl.low_sample) notes.push(`<b>#</b> Fewer than 250 households surveyed (${pl.hh}): lower reliability.`);
-        if ([pl.wpr_rse40, pl.ur_rse40, pl.lfpr_rse40, pl.neet1529_rse40].some(Boolean)) notes.push(`<b>*</b> Relative standard error 40% or more: interpret with caution (MoSPI's mark).`);
-        notes.push(`Rural + urban, all persons. Sample frame of Nov 2024, so later boundary changes are not reflected.`);
-        html += `<div class="src">${notes.join("<br>")}</div>`;
-      } else html += `<div class="src">${{ ut_region_only: "MoSPI gives no district estimates for this UT (its PLFS stratum is the whole UT).", not_separately_estimated: "Not separately estimated in PLFS 2025 (district created after the Nov 2024 sample frame, or not listed).", frame_changed: pl.note || "District boundaries changed after the PLFS sample frame." }[pl.status] || "No PLFS estimate."}</div>`;
-      if (d.nfhs) {
-      const n = d.nfhs, NS = "MoHFW / IIPS, NFHS-6 (2023-24), provisional";
-      html += `<h3>Household amenities, 2023-24 <small>NFHS-6, provisional</small></h3>`;
-      if (n.status === "estimate") {
-        const lo = k => n[k + "_low_n"] ? ' <small title="Based on 25-49 unweighted cases">(small sample)</small>' : "";
-        html += `<table class="kv kvs"><tr><td>People in households with electricity</td><td>${pct(n.electricity)}${lo("electricity")}</td><td class="s">${NS}</td></tr>
-          <tr><td>People in households with an improved drinking-water source</td><td>${pct(n.water)}${lo("water")}</td><td class="s">${NS}</td></tr></table>`;
-        if (n.how === "parent") html += `<div class="src"><b>Parent district value:</b> this district has no NFHS-6 sheet of its own (created after the survey's district list); the figures are those of <b>${n.parent_name}</b>, the older district it was carved from.</div>`;
-        if (n.how === "ut_single_district") html += `<div class="src">This UT is one district: the UT fact sheet is used.</div>`;
-        html += `<div class="src">Results are provisional. District estimates carry sampling error.</div>`;
-      } else html += `<div class="src">${{ not_released: "Not covered by NFHS-6: results were not released for Manipur.", boundaries_redrawn: "Not covered by NFHS-6: " + (n.note || "district boundaries changed after the survey."), not_covered: "Not covered by NFHS-6: this district was built from several older districts, or has no sheet of its own." }[n.status] || "Not covered by NFHS-6."}</div>`;
-    }
-      if (!d.c2011 && d.geom === "official") html += `<div class="src">Created after 2011: its Census 2011 population is rebuilt from the 2011 figures of the sub-districts it now contains; literacy and worker rates come from the 2011 district those sub-districts belonged to.</div>`;
-    } else html += `<h2>${sname(h.st)}</h2><div class="sub">This tile is inside the official outline but outside any LGD district polygon; no district data.</div>`;
-    html += `<h3>This tile</h3><div class="yields">${["food", "prod", "sci", "cult", "gold", "pop", "work", "amen"].map(k => `<div class="y">${YL(k)}<b>${h.y[k] || "–"}</b></div>`).join("")}</div>
-      <div class="src">Food here uses ${h.fs === "c" ? "2024-25 rice + wheat production (DES / UPAg, MoA&FW), spread to the tile by farmland" : "older data (Census 2011) net sown area"}. Gold here uses ${h.gs === "d" ? "the owning district's GDDP (State DES" + ((d && d.gddp && d.gddp.year) ? ", " + d.gddp.year : "") + ((d && d.gddp && d.gddp.pc_how) ? "; per-person figure computed from published GDDP and Census 2011 population" : "") + ")" : "the State's GSDP per capita (MoSPI); no official district GDP for this district"}.</div>
-      <table class="kv"><tr><td>Population (2011)</td><td>${fmt(h.pop)}</td></tr><tr><td>Literates</td><td>${fmt(h.lit)}</td></tr>
-      <tr><td>Non-farm main workers</td><td>${fmt(h.nonfarm)}</td></tr><tr><td>Net sown area</td><td>${h.sown == null ? fmt(null) : fmt(h.sown) + " ha"}</td></tr>
-      <tr><td>ASI monuments (area share)</td><td>${h.asi == null ? fmt(null) : h.asi.toFixed(1)}</td></tr></table>`;
-    if (h.ds.length > 1) html += `<div class="src">Districts in this tile (km²): ${h.ds.map(([c, a]) => `<a href="#" data-d="${c}">${DIST[c] ? DIST[c].name : c}</a> ${Math.round(a)}`).join(", ")}</div>`;
-    if (h.w.length) html += `<h3>Wonders</h3>` + h.w.map(w => `<span class="tag wtag">★ ${w}</span>`).join("");
-    const g = d && d.gddp;
-    html += `<h3>Economy</h3><table class="kv kvs">
-      ${g ? `${g.gddp_cr != null ? `<tr><td>${d.name}: Gross District Domestic Product</td><td>₹${g.gddp_cr.toLocaleString("en-IN", {maximumFractionDigits: 2})} crore</td><td class="s">${sname(d.st)} DES, ${g.year}, ${g.est.toLowerCase()}, current prices</td></tr>` : ""}<tr><td>${d.name}: GDP per person${g.pc_how ? " (computed)" : " (per-capita GDDP)"}</td><td>₹${fmt(g.pc)}</td><td class="s">${g.pc_how ? "computed from official GDDP and Census 2011 population; not published as per-capita" : sname(d.st) + " DES, " + g.year + ", " + g.est.toLowerCase() + ", current prices"}</td></tr>` : `<tr><td>${d ? d.name : "District"}: district GDP</td><td><span class="null">not published</span></td><td class="s">no official district GDP file used for this State</td></tr>`}
-      <tr><td>${sname(h.st)}: GSDP per capita</td><td>${pc ? "₹" + fmt(pc.value) : fmt(null)}</td><td class="s">MoSPI${pc ? ", " + pc.year : ""}, current prices</td></tr>
-      <tr><td>${sname(h.st)}: GSDP</td><td>${gs ? "₹" + fmt(gs.value) + " cr" : fmt(null)}</td><td class="s">MoSPI${gs ? ", " + gs.year : ""}</td></tr></table>
-      ${g && g.combined_with && g.combined_with.length ? `<div class="src">The State DES reports this district together with ${g.combined_with.join(", ")}; the combined figure is shown.</div>` : ""}
-      ${g && g.frame ? `<div class="src">${g.frame}; the DES figure for "${g.src_name}" is shown.</div>` : ""}
-      ${g && g.pc_how ? `<div class="src">${g.year} is the latest year UP DES has published. These figures are not comparable to 2024-25 district GDP in other States, or to MoSPI State GSDP per capita.</div>` : ""}
-      <div class="src">District and State figures come from different publications and years; district GDP is not strictly comparable across States. Tile values spread district figures over tiles by where Census 2011 villages are (by area where village data is missing). <a href="#" data-open="sources">All sources</a></div>`;
-    $("#panel").innerHTML = html;
-    $("#panel").querySelectorAll("[data-d]").forEach(a => a.onclick = e => { e.preventDefault(); const c = a.dataset.d; select(h, +c); });
+  $("#zreset").onclick = () => { hexFit(); hexDraw(); };
+  function hexFlyTo(code) {
+    if (!hexReady) return; const fc = selFeatureCode(); const rings = fc ? ringsOf(fc) : [];
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; rings.forEach(r => r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+    if (x0 > x1) return; const W = cv.clientWidth, P = mapPadding(), Hh = cv.clientHeight - P.bottom;
+    const s = Math.min(Math.min((W - 80) / Math.max(x1 - x0, 220), (Hh - 100) / Math.max(y1 - y0, 220)), view.s * 1e3);
+    view.s = Math.max(s, 0.3); view.tx = W / 2 - view.s * (x0 + x1) / 2; view.ty = (Hh + 40) / 2 + view.s * (y0 + y1) / 2; hexDraw();
   }
-  // ---------- left: lenses, search, wonders ----------
-  $("#lenses").innerHTML = LENSES.map(l => `<button class="lens${l.id === lens ? " on" : ""}" data-l="${l.id}">${l.name}</button>`).join("");
-  $("#lenses").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; lens = b.dataset.l; document.querySelectorAll(".lens").forEach(x => x.classList.toggle("on", x === b)); legend(); draw(); };
-  const dlist = Object.values(DIST);
-  $("#search").oninput = e => { const q = e.target.value.trim().toLowerCase(); if (q.length < 2) { $("#results").innerHTML = ""; return; }
-    const m = dlist.filter(d => d.name.toLowerCase().includes(q) || sname(d.st).toLowerCase().includes(q)).slice(0, 25);
-    $("#results").innerHTML = m.map(d => `<div data-c="${d.code}">${d.name} <small>${sname(d.st)}</small></div>`).join("") || "<small>No match</small>"; };
-  $("#results").onclick = e => { const t = e.target.closest("[data-c]"); if (!t) return; const d = DIST[t.dataset.c]; const h = bestTile(d); if (h) { flyTo(h, 4); select(h, d.code); } };
-  const W = META.wonders;
-  $("#wonders").innerHTML = W.map((w, i) => `<div data-w="${i}">★ ${w.name} <small>${w.year}</small>${w.h3 ? "" : " <small>(serial, not pinned)</small>"}</div>`).join("");
-  $("#wonders").onclick = e => { const t = e.target.closest("[data-w]"); if (!t) return; const w = W[t.dataset.w]; if (w.h3) { const h = byId[w.h3]; flyTo(h, 4); select(h, w.dt); } };
-  // ---------- modals ----------
+
+  function keepTileVisible() { const t = S.tile && byId && byId[S.tile]; if (!t || !isMobile()) return;
+    setTimeout(() => { const r = cv.getBoundingClientRect(), top = panel.getBoundingClientRect().top, y = r.top + Y(t.cy), lim = top - 60;
+      if (y > lim) { view.ty -= (y - lim) + 40; hexDraw(); } }, 260); }
+  // ---------------- mode switch ----------------
+  async function setMode(m) {
+    S.mode = m; $$("#modebar [data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+    $("#dmap").hidden = m !== "district"; cv.hidden = m !== "civ"; $("#zoomctl").hidden = m !== "civ"; syncBasemapBtn();
+    renderLenses(); legend(); writeHash();
+    if (m === "civ") {
+      if (!hexReady) { $("#loading").textContent = "Loading Civ view…"; try { await loadHexes(); hexInit(); } catch (e) { fail("The Civ view tiles (data/hexes.js) could not be downloaded."); return; } $("#loading").textContent = ""; }
+      if (!GEO) { try { const g = await (await fetch("data/geo.json")).json(); GEO = g; g.districts.features.forEach(f => FEAT[f.properties.code] = f); } catch (e) { } }
+      hexFit(); hexDraw(); if (S.sel) hexFlyTo(S.sel);
+    } else { if (!map) initDistrictMap(); else { map.resize(); paintDistricts(); applySel(true); } }
+    renderPanel();
+  }
+  $("#modebar").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b && b.dataset.mode !== S.mode) setMode(b.dataset.mode); });
+
+  // ---------------- selection + panel ----------------
+  function select(code, o = {}) {
+    if (!DIST[code]) return; S.sel = +code; if (!o.keepTile) S.tile = null; writeHash(); renderPanel();
+    if (isMobile()) sheet(o.sheet || "peek");
+    if (S.mode === "district") applySel(o.fly !== false); else { if (o.fly !== false) hexFlyTo(code); else { keepTileVisible(); hexDraw(); } }
+  }
+  function clearSel() { S.sel = null; S.tile = null; writeHash(); renderPanel(); if (S.mode === "district") applySel(false); else hexDraw(); if (isMobile()) sheet("min"); }
+  function shareURL(code) { return location.hostname === "map.voiceless.in" ? `https://map.voiceless.in/d/${code}/` : location.href; }
+  function renderPanel() {
+    const P = $("#panelbody");
+    if (!S.sel) { const W = META.wonders || [];
+      P.innerHTML = `<div class="intro"><h2>Find your district</h2><p class="hint">Search above or tap the map. Each district gets plain cards for water, electricity, jobs, farming and income, with the year and the government source of every number, and its rank in the State and in India.</p>
+        <div class="dbox"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Check the source before relying on a number.</div>
+        <h4>Or start with a World Heritage site <small>(ASI)</small></h4><div class="wlist">${W.filter(w => w.dt).slice(0, 44).map(w => `<button type="button" data-dc="${w.dt}">★ ${esc(w.name)} <small>· ${esc((DIST[w.dt] || {}).name || "")}</small></button>`).join("")}</div></div>`;
+      $("#grab").setAttribute("aria-label", "Show or hide the district panel"); return; }
+    const d = DIST[S.sel], np = NOP[S.sel];
+    let html = `<div class="dhead"><div style="flex:1;min-width:0"><h2 id="dname">${esc(d.name)}</h2><div class="sub">District of ${sname(d.st)} · LGD code ${d.code}</div></div>
+      <div class="acts"><button type="button" class="btn" id="copylink" aria-label="Copy a link to this district">🔗 <span class="lbl">Copy link</span></button><button type="button" class="btn" id="closesel" aria-label="Close district">✕</button></div></div>`;
+    if (np) html += `<div class="dbox">No official boundary yet: built from the villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). The map shows, hatched, the polygon of <b>${esc((DIST[np.parent] || {}).name || "")}</b>, where most of its villages are.</div>`;
+    html += `<div class="summary">${summary(d)}</div><div class="cards">${CARD_ORDER.map(id => card(id, d)).join("")}</div>`;
+    html += `<details class="more"><summary>All figures and notes${S.mode === "civ" && S.tile ? " · this tile" : ""}</summary>${details(d)}</details>`;
+    P.innerHTML = html; $("#grab").setAttribute("aria-label", `Show more or less about ${d.name}`);
+    $("#copylink").onclick = async () => { const u = shareURL(d.code); try { await navigator.clipboard.writeText(u); toast("Link copied"); } catch (e) { window.prompt("Copy this link:", u); } };
+    $("#closesel").onclick = clearSel;
+    if (S.mode === "civ" && S.tile) { const m = P.querySelector("details.more"); m.open = true; }
+  }
+  $("#panelbody").addEventListener("click", e => { const b = e.target.closest("[data-dc]"); if (b) select(+b.dataset.dc, { fly: true }); });
+  function details(d) {
+    const R = (k, v, s) => `<tr><td>${k}</td><td>${v}</td><td class="s">${s}</td></tr>`; let h = "";
+    if (S.mode === "civ" && S.tile && byId && byId[S.tile]) { const t = byId[S.tile];
+      h += `<h4>This tile <small>(${(META.hex_km2_target || 1770).toLocaleString("en-IN")} km²)</small></h4><div class="yields">${["food", "prod", "sci", "cult", "gold", "pop", "work", "amen"].map(k => `<div class="y">${{ food: "🌾 Food", prod: "⚙ Prod.", sci: "🔬 Sci.", cult: "🎭 Cult.", gold: "💰 Gold", pop: "👥 Pop.", work: "👷 Work", amen: "🏠 Amen." }[k]}<b>${t.y[k] || "–"}</b></div>`).join("")}</div>
+        <div class="src">Food here uses ${t.fs === "c" ? "2024-25 rice + wheat production (DES / UPAg)" : "<b>older data</b> (Census 2011 net sown area)"}; Gold uses ${t.gs === "d" ? "the district's GDP" : "the State's GSDP per capita (State-level)"}. Tile values spread district figures by where Census 2011 villages are.</div>
+        ${t.ds.length > 1 ? `<div class="src">Districts in this tile (km²): ${t.ds.map(([c, a]) => `<a href="#" data-dc="${c}">${esc(DIST[c] ? DIST[c].name : c)}</a> ${Math.round(a)}`).join(", ")}</div>` : ""}`;
+      if (!(d.own_hexes || []).length) h += `<div class="src">${esc(d.name)} is smaller than most tiles, so no tile carries its name; the white outline shows its real boundary.</div>`; }
+    h += `<h4>Land and people</h4><table class="kv kvs">${R("Area", d.area_km2 == null ? '<span class="null">no official boundary yet</span>' : fmt(d.area_km2) + " km²", "Survey of India")}
+      ${R("Population", fmt(d.pop), "Census 2011, re-aggregated to today's boundary")}${d.pop_orgi ? R("Census 2011 figure for the old district of this name", fmt(d.pop_orgi), "ORGI (different boundary)") : ""}
+      ${R("Net sown area", d.sown_ha == null ? fmt(null) : fmt(d.sown_ha) + " ha", "Census 2011 land use")}${R("Census 2011 code", d.c2011 || "created after 2011", "LGD")}</table>`;
+    if (!d.c2011 && d.geom === "official") h += `<div class="src">Created after 2011: its 2011 population is rebuilt from the sub-districts it now contains.</div>`;
+    const cr = d.crops || {};
+    if (upag(d)) { const t = x => x == null ? '<span class="null">no data</span>' : IN(x) + " lakh t"; const S2 = "DES / UPAg 2024-25";
+      h += `<h4>Crops, 2024-25</h4><table class="kv kvs">${R("Rice", t(cr.rice), S2)}${R("Wheat", t(cr.wheat), S2)}${cr.maize != null ? R("Maize", t(cr.maize), S2) : ""}${cr.sugarcane != null ? R("Sugarcane", t(cr.sugarcane), S2) : ""}${cr.cotton != null ? R("Cotton", t(cr.cotton), S2) : ""}</table>`;
+      [cr.rice_note, cr.wheat_note].filter(Boolean).forEach(n => h += `<div class="src">${esc(n)}.</div>`); }
+    const p = d.plfs || {};
+    if (p.status === "estimate") { const st_ = (v, f) => v == null ? '<span class="null">–</span>' : v.toFixed(1) + (f ? '<b class="warn" title="Relative standard error 40% or more">*</b>' : "");
+      h += `<h4>Work, PLFS 2025</h4><table class="kv kvs">${R("Labour force participation (per 100, 15+)", st_(p.lfpr, p.lfpr_rse40), "PLFS 2025")}${R("Youth not in education, work or training (%, 15-29)", st_(p.neet1529, p.neet1529_rse40), "PLFS 2025")}</table>`;
+      const n = []; if (p.combined) n.push(`MoSPI estimates this district with others as one stratum: <i>${esc(p.stratum)}</i>.`); if (p.low_sample) n.push(`Fewer than 250 households surveyed (${p.hh}).`);
+      n.push("* = relative standard error 40% or more (MoSPI's caution mark). Sample frame Nov 2024."); h += `<div class="src">${n.join(" ")}</div>`; }
+    const g = d.gddp; const s = ST[d.st] || {}, pc = (s.gsdp || {})["Per Capita GSDP (Rs.)"], gs = (s.gsdp || {})["Gross State Domestic Product"];
+    h += `<h4>Economy</h4><table class="kv kvs">${g && g.gddp_cr != null ? R("District GDP", "₹" + IN(g.gddp_cr) + " cr", `${sname(d.st)} DES, ${esc(g.year)}`) : ""}
+      ${R(sname(d.st) + ": GSDP per person", pc ? "₹" + fmt(pc.value) : fmt(null), "MoSPI" + (pc ? ", " + pc.year : ""))}${R(sname(d.st) + ": GSDP", gs ? "₹" + fmt(gs.value) + " cr" : fmt(null), "MoSPI" + (gs ? ", " + gs.year : ""))}</table>`;
+    if (g && g.combined_with && g.combined_with.length) h += `<div class="src">The State DES reports this district together with ${g.combined_with.map(esc).join(", ")}.</div>`;
+    if ((d.tags || []).length || (d.wonders || []).length) h += `<h4>Tags</h4>` + (d.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("") + (d.wonders || []).map(w => `<span class="tag wtag">★ ${esc(w)}</span>`).join("");
+    h += `<div class="src">District and State figures come from different publications and years. <a href="#" data-open="sources">All sources</a></div>`;
+    return h;
+  }
+
+  // ---------------- bottom sheet (phones) ----------------
+  const panel = $("#panel"); let sheetState = "min";
+  const sheetPx = st => { const vh = window.innerHeight, top = $("main").getBoundingClientRect().top; return st === "full" ? vh - top - 8 : st === "peek" ? Math.round(vh * 0.46) : 64; };
+  function placeLegend() { const lg = $("#legend"); if (!isMobile()) { lg.style.bottom = ""; lg.hidden = false; return; }
+    setTimeout(() => { const w = $("#mapwrap").getBoundingClientRect(), t = panel.getBoundingClientRect().top; const cov = Math.max(0, w.bottom - t); lg.hidden = cov > w.height - 120; lg.style.bottom = (cov + 22) + "px"; }, 240); }
+  function sheet(st) { if (!isMobile()) { panel.style.height = ""; placeLegend(); return; } sheetState = st; panel.classList.toggle("min", st === "min"); panel.style.height = sheetPx(st) + "px"; panel.dataset.state = st;
+    if (st !== "full") $("#panelbody").scrollTop = 0; placeLegend(); setTimeout(() => { if (S.mode === "district" && S.sel && map && st !== "full") applySel(true); }, 260); }
+  (() => { const g = $("#grab"); let st = null;
+    g.addEventListener("pointerdown", e => { if (!isMobile()) return; try { g.setPointerCapture(e.pointerId); } catch (_) { } st = { y: e.clientY, h: panel.getBoundingClientRect().height, moved: false }; panel.classList.add("dragging"); });
+    g.addEventListener("pointermove", e => { if (!st) return; const dy = st.y - e.clientY; if (Math.abs(dy) > 5) st.moved = true; panel.style.height = Math.max(64, Math.min(sheetPx("full"), st.h + dy)) + "px"; });
+    const up = e => { if (!st) return; panel.classList.remove("dragging"); const h = panel.getBoundingClientRect().height;
+      if (!st.moved) sheet(sheetState === "min" ? "peek" : sheetState === "peek" ? "full" : "min");
+      else { const opts = ["min", "peek", "full"].map(s => [s, Math.abs(sheetPx(s) - h)]).sort((a, b) => a[1] - b[1]); sheet(opts[0][0]); } st = null; };
+    g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sheet(sheetState === "min" ? "peek" : sheetState === "peek" ? "full" : "min"); } }); })();
+
+  // ---------------- search (prefix first, aliases) ----------------
+  const norm = s => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+  const IDX = [];
+  Object.values(DIST).forEach(d => IDX.push({ code: d.code, k: norm(d.name), label: esc(d.name), st: d.st }));
+  const byName = {}; Object.values(DIST).forEach(d => byName[d.name + "|" + d.st] = d.code);
+  (D.aliases || []).forEach(([a, n, s]) => { const c = byName[n + "|" + s]; if (c) IDX.push({ code: c, k: norm(a), label: `${esc(a)} <small>→ ${esc(n)}</small>`, st: s }); });
+  function search(q) {
+    q = norm(q); if (q.length < 2) return [];
+    const best = {};
+    IDX.forEach(e => { let sc = null; if (e.k === q) sc = 0; else if (e.k.startsWith(q)) sc = 1; else if (e.k.split(" ").some(w => w.startsWith(q))) sc = 2; else if (norm(sname(e.st)).startsWith(q)) sc = 4; else if (q.length >= 3 && e.k.includes(q)) sc = 3;
+      if (sc != null && (!best[e.code] || sc < best[e.code].sc)) best[e.code] = { ...e, sc }; });
+    return Object.values(best).sort((a, b) => a.sc - b.sc || a.k.localeCompare(b.k)).slice(0, 12);
+  }
+  let resIdx = -1;
+  function showResults(list) { const R = $("#results"); resIdx = -1;
+    if (!list) { R.classList.remove("open"); R.innerHTML = ""; $("#search").setAttribute("aria-expanded", "false"); return; }
+    R.innerHTML = list.length ? list.map((e, i) => `<button type="button" role="option" id="r${i}" data-c="${e.code}">${e.label} <small>· ${sname(e.st)}</small></button>`).join("") : `<div class="none">No district found. Try another spelling, or the State name.</div>`;
+    R.classList.add("open"); $("#search").setAttribute("aria-expanded", "true"); }
+  $("#search").addEventListener("input", e => { const q = e.target.value; showResults(norm(q).length < 2 ? null : search(q)); });
+  $("#search").addEventListener("keydown", e => { const bs = $$("#results button");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!bs.length) return; resIdx = (resIdx + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.classList.toggle("active", i === resIdx)); $("#search").setAttribute("aria-activedescendant", "r" + resIdx); }
+    else if (e.key === "Enter") { e.preventDefault(); const b = bs[Math.max(0, resIdx)]; if (b) b.click(); }
+    else if (e.key === "Escape") { showResults(null); } });
+  $("#results").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; showResults(null); $("#search").value = ""; $("#search").blur(); select(+b.dataset.c, { fly: true }); });
+  document.addEventListener("pointerdown", e => { if (!e.target.closest("#searchbox")) showResults(null); });
+
+  // ---------------- modals ----------------
+  let lastFocus = null;
   function modal(kind) {
     let html = "";
     if (kind === "sources") {
-      html = `<h2>Sources</h2><div class="dbox">AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible. Sources listed.</div>
-      <p>Only Government of India sources are used. A cached copy of every downloaded file (with download date and checksum) is kept with the build.</p>
+      html = `<h2 id="modal-title">Sources</h2><div class="dbox"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Data has been checked against government sources.</div>
+      <p>Every number and boundary comes from a Government of India source. A cached copy of each downloaded file (with download date and checksum) is kept with the build.</p>
       <table><tr><th>Layer</th><th>Dataset</th><th>Publisher</th><th>URL</th><th>Year</th><th>Licence / attribution</th></tr>` +
-      SRC.map(s => `<tr><td>${s.layer}</td><td>${s.dataset}</td><td>${s.publisher}</td><td>${s.url.split(" ; ").map(u => u.startsWith("http") ? `<a href="${u.split(" ")[0]}" target="_blank" rel="noopener">${u.length > 70 ? u.slice(0, 67) + "…" : u}</a>` : u).join("<br>")}</td><td>${s.year}</td><td>${s.licence}</td></tr>`).join("") + `</table>` +
-      `<h3>Looked at but not used yet</h3><ul>${SKIP.map(x => `<li><b>${x.source}</b> (${x.publisher}): ${x.why}</li>`).join("")}</ul>
-      <p><small>Version ${D.version || ""}. <a href="#" data-open="about">What changed</a></small></p>`;
+      SRC.map(s => `<tr><td>${esc(s.layer)}</td><td>${esc(s.dataset)}</td><td>${esc(s.publisher)}</td><td>${String(s.url).split(" ; ").map(u => u.startsWith("http") ? `<a href="${esc(u.split(" ")[0])}" target="_blank" rel="noopener">${esc(u.length > 60 ? u.slice(0, 57) + "…" : u)}</a>` : esc(u)).join("<br>")}</td><td>${esc(s.year)}</td><td>${esc(s.licence)}</td></tr>`).join("") + `</table>
+      <h3>Background street map (optional)</h3><p>The "Streets" switch adds OpenFreeMap vector tiles (© OpenMapTiles, data © OpenStreetMap contributors) as a background picture only. Its boundary lines and country/State labels are switched off, place labels in Jammu & Kashmir and Ladakh are hidden, and the Survey of India outline is drawn on top. No number comes from it. Map drawing: MapLibre GL JS.</p>
+      <h3>Looked at but not used</h3><ul>${SKIP.map(x => `<li><b>${esc(x.source)}</b> (${esc(x.publisher)}): ${esc(x.why)}</li>`).join("")}</ul><p><small>Version ${esc(D.version || "")}. <a href="#" data-open="about">What changed</a></small></p>`;
     } else {
-      const c = window.CIV.coverage || {};
-      html = `<h2>About this map</h2><div class="dbox">AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible. Sources listed.</div>
-      <p>A Civilization-style view of India built only from Government of India data. Each hexagon ("tile") covers exactly ${META.hex_km2_target.toLocaleString("en-IN")} km² of ground, so tiles can be compared fairly: a tile with more people really is more crowded.</p>
-      <h3>How the map is made</h3><ul>
-      <li><b>Outline and boundaries:</b> Survey of India State/UT, district and sub-district boundaries (published via GSI on the National Water Data Portal). The official outline is drawn on top of the tiles.</li>
-      <li><b>Districts:</b> the live Local Government Directory (LGD) list: ${c.lgd_districts || 790} districts in 36 States/UTs. Newer districts are rebuilt from the official sub-district polygons they contain.</li>
-      <li><b>Tiles:</b> regular hexagons on an India Albers equal-area projection. Each tile is labelled with the district holding most of its land; smaller districts that share a tile are listed in the tile panel and can be found with the search box. Small UTs get the tile holding most of their area.</li>
-      <li><b>Population:</b> the Census 2011 population of each official sub-district polygon, added up into today's LGD districts (a few city polygons with no figure in the layer are filled from the Census district total). Literates and worker counts apply each sub-district's 2011 district rates.</li><li><b>Tile values:</b> each sub-district's figures are spread over tiles by where its Census 2011 villages are (Survey of India village boundaries; ${(META.village_weights || {}).pop_share_placed_by_villages_pct || "–"}% of people placed this way), and by area where village data is missing. Village-level data is used only in the build and is not published here.</li>
-      <li><b>Ladakh:</b> Sham, Changthang and Drass are built from the villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). With no official area boundary yet, Ladakh tiles go to the district with the most people in them (largest area where nobody lives).</li></ul>
-      <h3>Yields</h3><ul>
-      <li>🌾 <b>Food</b>: 2024-25 rice + wheat production (DES / UPAg, MoA&FW, agricultural year 2024-25), spread to tiles by farmland. Where that file is missing (Telangana and a few other States/UTs, plus unmatched districts), the lens uses <b>older data (Census 2011)</b> net sown area, clearly labelled, on a separate scale.</li><li>⚙ <b>Production</b>: main workers outside farming (household industry and other workers, Census 2011).</li>
-      <li>🔬 <b>Science</b>: literate people (Census 2011).</li><li>🎭 <b>Culture</b>: ASI centrally protected monuments (2024 list).</li>
-      <li>💰 <b>Gold</b>: per-capita GDDP 2024-25 of the district where the State DES publishes it (Maharashtra, Rajasthan, Karnataka, Kerala); Uttar Pradesh uses official GDDP 2021-22 (tentative) with a per-person figure computed from Census 2011 population (not comparable to 2024-25); otherwise GSDP per capita of the State/UT (MoSPI). Each tile says which one it uses.</li>
-      <li>🏠 <b>Amenities</b> (lens): NFHS-6 (2023-24, provisional, MoHFW / IIPS): share of people in households with electricity and with an improved drinking-water source, averaged; districts created after the survey show their parent district's value, clearly labelled.</li>
-      <li>👷 <b>Work</b> (lens): PLFS 2025 worker population ratio of the owning district (MoSPI); unemployment has its own lens. MoSPI's caution marks are shown in the panel.</li>
-      <li>Yield 1 to 5 = which fifth of all tiles the value falls in. "No data" is never shown as zero.</li></ul>
-      <h3>Named districts</h3><ul>${Object.entries(META.tag_rules).map(([k, v]) => `<li><b>${k}</b>: ${v}</li>`).join("")}</ul>
-      <h3>Wonders</h3><p>World Heritage properties as listed by the Archaeological Survey of India. Serial properties are pinned at one main site.</p>
-      <h3>Known limits</h3><ul><li>Most figures are from Census 2011, the latest completed census.</li><li>Ladakh's three newest districts have no official area boundary yet (see above).</li>
-      <li>Tile values are estimates made by spreading figures by village location or area.</li><li>Maize, sugarcane and cotton are shown in the district panel only where a file exists; they are not used in the Food lens because coverage is incomplete.</li>
-      <li>NFHS-6 amenities are provisional and cover two indicators only (electricity and improved drinking water). Improved sanitation and clean cooking fuel are not in the NFHS-6 district compendium, so they are not shown.</li></ul>
-      <h3>What changed</h3><div class="chlog">${(D.changelog || "").split("\n").filter(l => !l.startsWith("# ")).map(l => l.startsWith("## ") ? `<h4>${l.slice(3)}</h4>` : l.startsWith("- ") ? `<p>• ${l.slice(2).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>` : "").join("")}</div>
-      <p><small>Built ${META.built} IST.</small></p>`;
+      const c = D.coverage || {};
+      html = `<h2 id="modal-title">About this map</h2><div class="dbox"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Data has been checked against government sources.</div>
+      <p>Find your district and see how it is doing on water, electricity, jobs, farming and income, in plain words, with the year and the government source of every number. Ranks show where a district stands in its State and in India (1 = highest value); they are not verdicts.</p>
+      <h3>Two map types</h3><ul><li><b>District map:</b> the real district outlines (Survey of India boundaries, grouped into the ${c.lgd_districts || 790} districts of the live LGD list). ${Object.keys(NOP).length} new Ladakh districts have no official boundary yet; they are shown hatched on the area where their villages are.</li>
+      <li><b>Civ view:</b> a Civilization-style map of equal-area tiles (${(META.hex_km2_target || 1770).toLocaleString("en-IN")} km² each), mostly from Census 2011.</li></ul>
+      <h3>Reading the cards</h3><ul><li>Each card shows the value, its year, its source and its rank. <span class="badge old">older data</span> marks figures from 2011 or a fallback.</li><li>NFHS-6 results are provisional. PLFS district rates can have high sampling error (marked). Tap-water figures are as reported by the ministry for rural homes. District GDP is published by only a few States; elsewhere the card shows the State figure.</li>
+      <li>Population is Census 2011 added up within today's district boundary, so it can differ from the 2011 figure for an older district of the same name.</li><li>Hindi card titles are machine-assisted; corrections are welcome.</li></ul>
+      <h3>Not included on purpose</h3><p>No caste, religion, crime or election-candidate data, and no "best district" score.</p>
+      <h3>What changed</h3><div class="chlog">${(D.changelog || "").split("\n").filter(l => !l.startsWith("# ")).slice(0, 60).map(l => l.startsWith("## ") ? `<h4>${esc(l.slice(3))}</h4>` : l.startsWith("- ") ? `<p>• ${esc(l.slice(2)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>` : "").join("")}</div>
+      <p><small>Version ${esc(D.version || "")}. Built ${esc(META.built || "")} IST.</small></p>`;
     }
-    $("#modal-body").innerHTML = html; $("#modal").classList.remove("hidden");
+    lastFocus = document.activeElement; $("#modal-body").innerHTML = html; $("#modal").classList.remove("hidden"); $("#modal .close").focus();
   }
+  function closeModal() { if ($("#modal").classList.contains("hidden")) return; $("#modal").classList.add("hidden"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   document.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) { e.preventDefault(); modal(t.dataset.open); } });
-  $("#modal .close").onclick = () => $("#modal").classList.add("hidden");
-  $("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.add("hidden"); };
-  window.addEventListener("resize", () => { fit(); draw(); });
-  fit(); legend(); draw();
-  window.CIVAPP = { select, flyTo, byId, setLens: id => { document.querySelector(`[data-l="${id}"]`).click(); }, modal };
+  $("#modal .close").onclick = closeModal; $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#modal").classList.contains("hidden")) closeModal(); else if (S.sel && document.activeElement !== $("#search")) clearSel(); }
+    if (e.key === "Tab" && !$("#modal").classList.contains("hidden")) { const f = $$("#modal button, #modal a[href]"); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
+  window.addEventListener("hashchange", () => { const prev = S.sel; readHash(); if (S.sel && S.sel !== prev) select(S.sel, { fly: true }); });
+
+  // ---------------- resize ----------------
+  new ResizeObserver(() => { if (S.mode === "civ" && hexReady) { hexDraw(); } if (map) map.resize(); }).observe($("#mapwrap"));
+  let lastMobile = isMobile();
+  window.addEventListener("resize", () => { const m = isMobile(); if (m !== lastMobile) { lastMobile = m; sheet(S.sel ? "peek" : "min"); } else if (m) panel.style.height = sheetPx(sheetState) + "px"; });
+
+  // ---------------- start ----------------
+  renderLenses(); legend(); renderPanel(); sheet(S.sel ? "peek" : "min"); syncBasemapBtn();
+  if (S.mode === "civ") setMode("civ"); else initDistrictMap();
+  window.CIVAPP = { pt: code => { const f = FEAT[code]; if (!f || !map) return null; const p = map.project([f.properties.lx, f.properties.ly]), r = $("#dmap").getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
+    hexpt: id => { const h = byId && byId[id]; if (!h) return null; const r = cv.getBoundingClientRect(); return [r.left + X(h.cx), r.top + Y(h.cy)]; }, select, clearSel, setMode, setBasemap, sheet, search, state: () => ({ ...S, mapReady, hexReady, sheet: sheetState }), setLens: id => { const b = document.querySelector(`[data-l="${id}"]`); if (b) b.click(); }, modal };
 })();

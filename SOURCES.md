@@ -1,8 +1,8 @@
-# SOURCES: India Civ Map v2.3
+# SOURCES: India Civ Map v3.0
 
 AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible.
 
-Only Government of India sources are used. Cached copies of every downloaded file are in `pipeline/cache/` (see `pipeline/cache/MANIFEST.json` for download date, size and sha256).
+Only Government of India sources are used for data and boundaries. Cached copies of every downloaded file are in `pipeline/cache/` (see `pipeline/cache/MANIFEST.json` for download date, size and sha256).
 
 ## Official India outline, State/UT boundaries, district and sub-district polygons (map base, tiles)
 - **Dataset:** State Boundary; District Boundary; Sub District Boundary (src_agency: Survey of India)
@@ -151,13 +151,37 @@ Only Government of India sources are used. Cached copies of every downloaded fil
 - **Cached files:**
   - 35 files under `pipeline/cache/nfhs/` (downloaded 2026-12-07 19:43 IST; per-file URL and sha256 in MANIFEST.json)
 
+## Tap water at home (My District card, Tap water lens): share of rural households with a functional household tap connection (FHTC), by district
+- **Dataset:** Jal Jeevan Mission, Format J17: Analysis of tap water connections in Districts (district list per State and band: households, house connections), as on the date shown
+- **Publisher:** Department of Drinking Water and Sanitation, Ministry of Jal Shakti, Government of India (JJM reports, NIC)
+- **URL:** https://ejalshakti.gov.in/JJM/JJMReports/Physical/JJMRep_DistrictWiseFHTCCoverage.aspx
+- **Year:** As on 07 Dec 2026 (fetched 7 Dec 2026). Rural households only; figures as reported by the ministry, not independently verified.
+- **Licence / attribution:** Government of India public report; attribute 'Jal Jeevan Mission, DDWS, Ministry of Jal Shakti'. No separate licence stated on the page.
+- **Cached files:**
+  - `pipeline/cache/jjm/jjm_j17_districts.json` from https://ejalshakti.gov.in/JJM/JJMReports/Physical/JJMRep_DistrictWiseFHTCCoverage.aspx (all State/band district lists, parsed) (downloaded 2026-12-07 23:00 IST, sha256 `d9acbd9fffa4dee1…`)
+  - `pipeline/cache/jjm/J17_states.html` from https://ejalshakti.gov.in/JJM/JJMReports/Physical/JJMRep_DistrictWiseFHTCCoverage.aspx (downloaded 2026-12-07 22:56 IST, sha256 `ce8b5612adea2c09…`)
+
+## Air quality (My District card, Air stations lens): nearest continuous ambient air-quality monitoring station to each district, and stations inside each district
+- **Dataset:** CAAQMS station feed with coordinates (station name, city, State, latitude, longitude). Only station locations are used; no air-quality reading is stored, the card links to CPCB's live page instead.
+- **Publisher:** Central Pollution Control Board (CPCB), Ministry of Environment, Forest and Climate Change
+- **URL:** https://airquality.cpcb.gov.in/caaqms/iit_rss_feed_with_coordinates ; live readings: https://airquality.cpcb.gov.in/AQI_India/
+- **Year:** Station list as fetched 7 Dec 2026 (581 stations with coordinates)
+- **Licence / attribution:** Government of India public feed; attribute CPCB. No separate licence stated.
+- **Cached files:**
+  - `pipeline/cache/cpcb/caaqms_stations_2026-12-07.json` from https://airquality.cpcb.gov.in/caaqms/iit_rss_feed_with_coordinates ; live readings: https://airquality.cpcb.gov.in/AQI_India/ (downloaded 2026-12-07 22:57 IST, sha256 `50d0c97b639a2c8e…`)
+
 ## Looked at but not used in this version (and why)
 
 - **NFHS-6: households using an improved sanitation facility; households using clean fuel for cooking** (MoHFW / IIPS): These two indicators are not in the NFHS-6 State and District Fact Sheet Compendium (checked in all 35 files). They may be in the full NFHS-6 reports or data files, which were not used.
 - **UPAg / DES: maize, sugarcane and cotton (national), and rice/wheat still missing for some States** (Ministry of Agriculture & Farmers Welfare): Maize is only Punjab; sugarcane only Maharashtra and Uttar Pradesh; cotton only Gujarat and Maharashtra. These are shown in the panel where present but not used in the Food lens. No 2024-25 rice file for Telangana (not on the dashboard with the others); Manipur and Meghalaya rice exports stop at 2023-24, so those States use Census 2011 net sown area. No rice or wheat file for Delhi, Chandigarh, Ladakh, Lakshadweep or DNH&DD.
 - **District GDP: Gujarat** (Gujarat DES (gujecostat)): Gujarat DES publishes State SDP only, not district product. No district Gold figure is available.
 - **District GDP: Tamil Nadu** (Tamil Nadu DES): Could not retrieve: the State Income page timed out and no district income file was found. Gold stays at State level.
+- **Jal Jeevan Mission: districts missing from the J17 lists** (DDWS, Ministry of Jal Shakti): The ministry's State summary counts 761 districts but some band lists return 'Records not found' (e.g. Lakshadweep, parts of UP, Karnataka, Uttarakhand, Tripura, Ladakh), and nine Rajasthan rows have a blank district name. Those districts show 'not in the ministry's list'; nothing is estimated. Fully urban districts (Delhi, Mumbai, Kolkata, Chennai, Hyderabad) are not in this rural scheme.
+- **CPCB air-quality readings (AQI values)** (CPCB): Readings change hourly; a value frozen at build time would mislead. The card shows only the nearest station and its distance, with a link to CPCB's live page.
 - **District GDP: other States/UTs** (State DES): Not checked in this pass. Gold stays at State level there.
 
+## Background street map (optional, not data)
+The District map can show an optional street basemap: OpenFreeMap vector tiles (© OpenMapTiles, data © OpenStreetMap contributors), credited on the map. It is a background picture only. Its boundary lines and country/State labels are switched off, place labels in Jammu & Kashmir and Ladakh are hidden, everything outside the Survey of India outline is dimmed, and the Survey of India outline is drawn on top. No number on the map or in any card comes from it. Map rendering uses MapLibre GL JS (BSD-3-Clause).
+
 ## Not used
-No OpenStreetMap, GADM, Natural Earth, UN or other non-government boundary or data source is used anywhere in the map or its data.
+No OpenStreetMap, GADM, Natural Earth, UN or other non-government boundary or data source is used for any boundary, number or card.
