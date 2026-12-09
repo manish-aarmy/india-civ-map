@@ -1,0 +1,11854 @@
+{
+"source": "RBI DBIE Banking Outlet & ATM Locator (https://data.rbi.org.in/#/banking-outlet), Branch/Extension Counter channel",
+"as_of": "09-Dec-2026",
+"districts": {
+"603": {
+"n": 4,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4
+},
+"pop": 35287,
+"per_lakh": 11.3,
+"older_list": false,
+"rank": 2,
+"of": 3
+},
+"632": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 2
+},
+"pop": 105597,
+"per_lakh": 9.5,
+"older_list": false,
+"rank": 3,
+"of": 3
+},
+"602": {
+"n": 60,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 46,
+"PRIVATE SECTOR BANKS": 14
+},
+"pop": 238142,
+"per_lakh": 25.2,
+"older_list": false,
+"rank": 1,
+"of": 3
+},
+"745": {
+"n": 34,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 22,
+"REGIONAL RURAL BANKS": 10,
+"PRIVATE SECTOR BANKS": 2
+},
+"pop": 604047,
+"per_lakh": 5.6,
+"older_list": false,
+"rank": 28,
+"of": 28
+},
+"744": {
+"n": 226,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 126,
+"REGIONAL RURAL BANKS": 46,
+"PRIVATE SECTOR BANKS": 50,
+"SMALL FINANCE BANKS": 3,
+"LOCAL AREA BANKS": 1
+},
+"pop": 1726998,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 19,
+"of": 28
+},
+"502": {
+"n": 291,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 158,
+"REGIONAL RURAL BANKS": 67,
+"PRIVATE SECTOR BANKS": 57,
+"SMALL FINANCE BANKS": 8,
+"FOREIGN BANKS": 1
+},
+"pop": 2241105,
+"per_lakh": 13.0,
+"older_list": false,
+"rank": 20,
+"of": 28
+},
+"753": {
+"n": 235,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 127,
+"REGIONAL RURAL BANKS": 62,
+"PRIVATE SECTOR BANKS": 38,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 1422605,
+"per_lakh": 16.5,
+"older_list": false,
+"rank": 11,
+"of": 28
+},
+"750": {
+"n": 244,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 148,
+"LOCAL AREA BANKS": 3,
+"REGIONAL RURAL BANKS": 44,
+"PRIVATE SECTOR BANKS": 46,
+"SMALL FINANCE BANKS": 2,
+"FOREIGN BANKS": 1
+},
+"pop": 1290893,
+"per_lakh": 18.9,
+"older_list": false,
+"rank": 7,
+"of": 28
+},
+"503": {
+"n": 267,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 135,
+"REGIONAL RURAL BANKS": 69,
+"PRIVATE SECTOR BANKS": 51,
+"SMALL FINANCE BANKS": 11,
+"FOREIGN BANKS": 1
+},
+"pop": 1643224,
+"per_lakh": 16.2,
+"older_list": false,
+"rank": 12,
+"of": 28
+},
+"747": {
+"n": 280,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 173,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 71,
+"SMALL FINANCE BANKS": 6,
+"LOCAL AREA BANKS": 4,
+"FOREIGN BANKS": 2
+},
+"pop": 1453149,
+"per_lakh": 19.3,
+"older_list": false,
+"rank": 6,
+"of": 28
+},
+"505": {
+"n": 376,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 230,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 108,
+"SMALL FINANCE BANKS": 8,
+"LOCAL AREA BANKS": 3,
+"FOREIGN BANKS": 3
+},
+"pop": 2098276,
+"per_lakh": 17.9,
+"older_list": false,
+"rank": 9,
+"of": 28
+},
+"748": {
+"n": 315,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 186,
+"REGIONAL RURAL BANKS": 44,
+"PRIVATE SECTOR BANKS": 72,
+"SMALL FINANCE BANKS": 7,
+"LOCAL AREA BANKS": 5,
+"FOREIGN BANKS": 1
+},
+"pop": 2006684,
+"per_lakh": 15.7,
+"older_list": false,
+"rank": 14,
+"of": 28
+},
+"506": {
+"n": 542,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 314,
+"REGIONAL RURAL BANKS": 58,
+"PRIVATE SECTOR BANKS": 141,
+"SMALL FINANCE BANKS": 12,
+"LOCAL AREA BANKS": 10,
+"FOREIGN BANKS": 7
+},
+"pop": 2091075,
+"per_lakh": 25.9,
+"older_list": false,
+"rank": 2,
+"of": 28
+},
+"746": {
+"n": 376,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 236,
+"REGIONAL RURAL BANKS": 31,
+"PRIVATE SECTOR BANKS": 96,
+"SMALL FINANCE BANKS": 10,
+"LOCAL AREA BANKS": 2,
+"FOREIGN BANKS": 1
+},
+"pop": 2092374,
+"per_lakh": 18.0,
+"older_list": false,
+"rank": 8,
+"of": 28
+},
+"510": {
+"n": 447,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 272,
+"REGIONAL RURAL BANKS": 47,
+"PRIVATE SECTOR BANKS": 105,
+"SMALL FINANCE BANKS": 8,
+"LOCAL AREA BANKS": 12,
+"FOREIGN BANKS": 3
+},
+"pop": 1735079,
+"per_lakh": 25.8,
+"older_list": false,
+"rank": 3,
+"of": 28
+},
+"511": {
+"n": 282,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 152,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 63,
+"PRIVATE SECTOR BANKS": 60,
+"FOREIGN BANKS": 2
+},
+"pop": 2271686,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 23,
+"of": 28
+},
+"790": {
+"n": 139,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 80,
+"REGIONAL RURAL BANKS": 32,
+"PRIVATE SECTOR BANKS": 24,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1142313,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 24,
+"of": 28
+},
+"755": {
+"n": 242,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 133,
+"REGIONAL RURAL BANKS": 61,
+"PRIVATE SECTOR BANKS": 42,
+"SMALL FINANCE BANKS": 5,
+"FOREIGN BANKS": 1
+},
+"pop": 1781777,
+"per_lakh": 13.6,
+"older_list": false,
+"rank": 18,
+"of": 28
+},
+"749": {
+"n": 453,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 246,
+"REGIONAL RURAL BANKS": 45,
+"PRIVATE SECTOR BANKS": 141,
+"SMALL FINANCE BANKS": 12,
+"PAYMENTS BANKS": 1,
+"LOCAL AREA BANKS": 3,
+"FOREIGN BANKS": 5
+},
+"pop": 2218591,
+"per_lakh": 20.4,
+"older_list": false,
+"rank": 5,
+"of": 28
+},
+"751": {
+"n": 305,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 153,
+"REGIONAL RURAL BANKS": 77,
+"PRIVATE SECTOR BANKS": 59,
+"SMALL FINANCE BANKS": 6,
+"LOCAL AREA BANKS": 6,
+"FOREIGN BANKS": 4
+},
+"pop": 2041723,
+"per_lakh": 14.9,
+"older_list": false,
+"rank": 16,
+"of": 28
+},
+"743": {
+"n": 99,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 54,
+"REGIONAL RURAL BANKS": 27,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 925340,
+"per_lakh": 10.7,
+"older_list": false,
+"rank": 26,
+"of": 28
+},
+"791": {
+"n": 26,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 19,
+"REGIONAL RURAL BANKS": 5,
+"PRIVATE SECTOR BANKS": 2
+},
+"pop": 400000,
+"per_lakh": 6.5,
+"older_list": false,
+"rank": 27,
+"of": 28
+},
+"517": {
+"n": 213,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 122,
+"LOCAL AREA BANKS": 1,
+"REGIONAL RURAL BANKS": 40,
+"PRIVATE SECTOR BANKS": 43,
+"SMALL FINANCE BANKS": 4,
+"FOREIGN BANKS": 3
+},
+"pop": 1719257,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 22,
+"of": 28
+},
+"519": {
+"n": 314,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 156,
+"REGIONAL RURAL BANKS": 82,
+"PRIVATE SECTOR BANKS": 72,
+"SMALL FINANCE BANKS": 3,
+"FOREIGN BANKS": 1
+},
+"pop": 2191437,
+"per_lakh": 14.3,
+"older_list": false,
+"rank": 17,
+"of": 28
+},
+"515": {
+"n": 387,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 224,
+"REGIONAL RURAL BANKS": 77,
+"PRIVATE SECTOR BANKS": 74,
+"SMALL FINANCE BANKS": 10,
+"FOREIGN BANKS": 2
+},
+"pop": 2416887,
+"per_lakh": 16.0,
+"older_list": false,
+"rank": 13,
+"of": 28
+},
+"754": {
+"n": 225,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 116,
+"REGIONAL RURAL BANKS": 59,
+"PRIVATE SECTOR BANKS": 47,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1840043,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 25,
+"of": 28
+},
+"752": {
+"n": 390,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 231,
+"REGIONAL RURAL BANKS": 66,
+"PRIVATE SECTOR BANKS": 83,
+"SMALL FINANCE BANKS": 9,
+"FOREIGN BANKS": 1
+},
+"pop": 2240277,
+"per_lakh": 17.4,
+"older_list": false,
+"rank": 10,
+"of": 28
+},
+"520": {
+"n": 635,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 364,
+"REGIONAL RURAL BANKS": 38,
+"PRIVATE SECTOR BANKS": 213,
+"SMALL FINANCE BANKS": 11,
+"LOCAL AREA BANKS": 5,
+"FOREIGN BANKS": 4
+},
+"pop": 1959544,
+"per_lakh": 32.4,
+"older_list": false,
+"rank": 1,
+"of": 28
+},
+"521": {
+"n": 302,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 166,
+"REGIONAL RURAL BANKS": 69,
+"PRIVATE SECTOR BANKS": 61,
+"SMALL FINANCE BANKS": 5,
+"FOREIGN BANKS": 1
+},
+"pop": 1930811,
+"per_lakh": 15.6,
+"older_list": false,
+"rank": 15,
+"of": 28
+},
+"523": {
+"n": 385,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 242,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 105,
+"SMALL FINANCE BANKS": 9,
+"LOCAL AREA BANKS": 5,
+"FOREIGN BANKS": 3
+},
+"pop": 1844898,
+"per_lakh": 20.9,
+"older_list": false,
+"rank": 4,
+"of": 28
+},
+"504": {
+"n": 296,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 149,
+"REGIONAL RURAL BANKS": 83,
+"PRIVATE SECTOR BANKS": 54,
+"SMALL FINANCE BANKS": 7,
+"FOREIGN BANKS": 3
+},
+"pop": 2297097,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 21,
+"of": 28
+},
+"628": {
+"n": 2,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2
+},
+"pop": 21167,
+"per_lakh": 9.4,
+"older_list": false,
+"rank": 21,
+"of": 27
+},
+"787": {
+"n": 1,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1
+},
+"pop": 10592,
+"per_lakh": 9.4,
+"older_list": false,
+"rank": 20,
+"of": 27
+},
+"229": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 7,
+"PRIVATE SECTOR BANKS": 3
+},
+"pop": 150095,
+"per_lakh": 6.7,
+"older_list": false,
+"rank": 24,
+"of": 27
+},
+"230": {
+"n": 1,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1
+},
+"pop": 8004,
+"per_lakh": 12.5,
+"older_list": false,
+"rank": 16,
+"of": 27
+},
+"231": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 6,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 63178,
+"per_lakh": 15.8,
+"older_list": false,
+"rank": 10,
+"of": 27
+},
+"232": {
+"n": 21,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 11,
+"PRIVATE SECTOR BANKS": 4,
+"REGIONAL RURAL BANKS": 5,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 70956,
+"per_lakh": 29.6,
+"older_list": false,
+"rank": 3,
+"of": 27
+},
+"718": {
+"n": 1,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1
+},
+"pop": 19697,
+"per_lakh": 5.1,
+"older_list": false,
+"rank": 25,
+"of": 27
+},
+"786": {
+"n": 3,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 25399,
+"per_lakh": 11.8,
+"older_list": false,
+"rank": 17,
+"of": 27
+},
+"677": {
+"n": 2,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 46704,
+"per_lakh": 4.3,
+"older_list": false,
+"rank": 26,
+"of": 27
+},
+"233": {
+"n": 1,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1
+},
+"pop": 45372,
+"per_lakh": 2.2,
+"older_list": false,
+"rank": 27,
+"of": 27
+},
+"724": {
+"n": 6,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"PRIVATE SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 20152,
+"per_lakh": 29.8,
+"older_list": false,
+"rank": 2,
+"of": 27
+},
+"234": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 6,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 49776,
+"per_lakh": 20.1,
+"older_list": false,
+"rank": 7,
+"of": 27
+},
+"666": {
+"n": 5,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 56953,
+"per_lakh": 8.8,
+"older_list": false,
+"rank": 22,
+"of": 27
+},
+"235": {
+"n": 8,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 54080,
+"per_lakh": 14.8,
+"older_list": false,
+"rank": 13,
+"of": 27
+},
+"719": {
+"n": 3,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 22630,
+"per_lakh": 13.3,
+"older_list": false,
+"rank": 15,
+"of": 27
+},
+"236": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 6,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 42352,
+"per_lakh": 23.6,
+"older_list": false,
+"rank": 5,
+"of": 27
+},
+"678": {
+"n": 14,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 10,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 95950,
+"per_lakh": 14.6,
+"older_list": false,
+"rank": 14,
+"of": 27
+},
+"723": {
+"n": 3,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 12323,
+"per_lakh": 24.3,
+"older_list": false,
+"rank": 4,
+"of": 27
+},
+"237": {
+"n": 73,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 40,
+"PRIVATE SECTOR BANKS": 26,
+"REGIONAL RURAL BANKS": 5,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 176573,
+"per_lakh": 41.3,
+"older_list": false,
+"rank": 1,
+"of": 27
+},
+"725": {
+"n": 2,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2
+},
+"pop": 13310,
+"per_lakh": 15.0,
+"older_list": false,
+"rank": 12,
+"of": 27
+},
+"679": {
+"n": 5,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 3
+},
+"pop": 31920,
+"per_lakh": 15.7,
+"older_list": false,
+"rank": 11,
+"of": 27
+},
+"238": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 2
+},
+"pop": 49977,
+"per_lakh": 20.0,
+"older_list": false,
+"rank": 8,
+"of": 27
+},
+"239": {
+"n": 4,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 1,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 53153,
+"per_lakh": 7.5,
+"older_list": false,
+"rank": 23,
+"of": 27
+},
+"240": {
+"n": 4,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 35320,
+"per_lakh": 11.3,
+"older_list": false,
+"rank": 18,
+"of": 27
+},
+"241": {
+"n": 8,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 4,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 79030,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 19,
+"of": 27
+},
+"242": {
+"n": 17,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 11,
+"PRIVATE SECTOR BANKS": 4,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 76544,
+"per_lakh": 22.2,
+"older_list": false,
+"rank": 6,
+"of": 27
+},
+"243": {
+"n": 9,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 52520,
+"per_lakh": 17.1,
+"older_list": false,
+"rank": 9,
+"of": 27
+},
+"739": {
+"n": 25,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 12,
+"PRIVATE SECTOR BANKS": 6,
+"REGIONAL RURAL BANKS": 5,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 253816,
+"per_lakh": 9.8,
+"older_list": false,
+"rank": 13,
+"of": 35
+},
+"616": {
+"n": 32,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 17,
+"PRIVATE SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 9,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 544334,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 33,
+"of": 35
+},
+"280": {
+"n": 100,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 49,
+"PRIVATE SECTOR BANKS": 34,
+"REGIONAL RURAL BANKS": 14,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1439806,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 27,
+"of": 35
+},
+"705": {
+"n": 58,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 27,
+"PRIVATE SECTOR BANKS": 14,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 736033,
+"per_lakh": 7.9,
+"older_list": false,
+"rank": 19,
+"of": 35
+},
+"281": {
+"n": 66,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 30,
+"PRIVATE SECTOR BANKS": 24,
+"REGIONAL RURAL BANKS": 9,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 738804,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 15,
+"of": 35
+},
+"282": {
+"n": 176,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 85,
+"PRIVATE SECTOR BANKS": 66,
+"REGIONAL RURAL BANKS": 20,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 1736617,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 12,
+"of": 35
+},
+"708": {
+"n": 36,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 17,
+"PRIVATE SECTOR BANKS": 9,
+"REGIONAL RURAL BANKS": 10
+},
+"pop": 458615,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 20,
+"of": 35
+},
+"612": {
+"n": 39,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 20,
+"PRIVATE SECTOR BANKS": 11,
+"REGIONAL RURAL BANKS": 7,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 482162,
+"per_lakh": 8.1,
+"older_list": false,
+"rank": 18,
+"of": 35
+},
+"283": {
+"n": 72,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 31,
+"PRIVATE SECTOR BANKS": 23,
+"REGIONAL RURAL BANKS": 15,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 928500,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 21,
+"of": 35
+},
+"284": {
+"n": 52,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 25,
+"PRIVATE SECTOR BANKS": 15,
+"REGIONAL RURAL BANKS": 9,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 686133,
+"per_lakh": 7.6,
+"older_list": false,
+"rank": 23,
+"of": 35
+},
+"285": {
+"n": 85,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 34,
+"PRIVATE SECTOR BANKS": 38,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1394144,
+"per_lakh": 6.1,
+"older_list": false,
+"rank": 31,
+"of": 35
+},
+"286": {
+"n": 185,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 111,
+"PRIVATE SECTOR BANKS": 54,
+"REGIONAL RURAL BANKS": 16,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1326335,
+"per_lakh": 13.9,
+"older_list": false,
+"rank": 5,
+"of": 35
+},
+"299": {
+"n": 33,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 15,
+"PRIVATE SECTOR BANKS": 8,
+"REGIONAL RURAL BANKS": 9,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 214102,
+"per_lakh": 15.4,
+"older_list": false,
+"rank": 2,
+"of": 35
+},
+"287": {
+"n": 69,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 32,
+"PRIVATE SECTOR BANKS": 23,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1008183,
+"per_lakh": 6.8,
+"older_list": false,
+"rank": 28,
+"of": 35
+},
+"288": {
+"n": 126,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 53,
+"PRIVATE SECTOR BANKS": 42,
+"REGIONAL RURAL BANKS": 25,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1066888,
+"per_lakh": 11.8,
+"older_list": false,
+"rank": 8,
+"of": 35
+},
+"289": {
+"n": 44,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 23,
+"PRIVATE SECTOR BANKS": 12,
+"REGIONAL RURAL BANKS": 8,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 659296,
+"per_lakh": 6.7,
+"older_list": false,
+"rank": 29,
+"of": 35
+},
+"709": {
+"n": 31,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 16,
+"PRIVATE SECTOR BANKS": 12,
+"REGIONAL RURAL BANKS": 2,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 931218,
+"per_lakh": 3.3,
+"older_list": false,
+"rank": 35,
+"of": 35
+},
+"290": {
+"n": 139,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"PRIVATE SECTOR BANKS": 48,
+"REGIONAL RURAL BANKS": 15,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 924952,
+"per_lakh": 15.0,
+"older_list": false,
+"rank": 4,
+"of": 35
+},
+"291": {
+"n": 189,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 90,
+"PRIVATE SECTOR BANKS": 61,
+"REGIONAL RURAL BANKS": 19,
+"SMALL FINANCE BANKS": 19
+},
+"pop": 1545942,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 7,
+"of": 35
+},
+"618": {
+"n": 501,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 269,
+"PRIVATE SECTOR BANKS": 191,
+"REGIONAL RURAL BANKS": 15,
+"SMALL FINANCE BANKS": 24,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 1
+},
+"pop": 1225538,
+"per_lakh": 40.9,
+"older_list": false,
+"rank": 1,
+"of": 35
+},
+"292": {
+"n": 57,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 18,
+"PRIVATE SECTOR BANKS": 9,
+"REGIONAL RURAL BANKS": 29,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 660955,
+"per_lakh": 8.6,
+"older_list": false,
+"rank": 17,
+"of": 35
+},
+"294": {
+"n": 61,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 28,
+"PRIVATE SECTOR BANKS": 20,
+"REGIONAL RURAL BANKS": 10,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 887142,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 26,
+"of": 35
+},
+"295": {
+"n": 92,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 41,
+"PRIVATE SECTOR BANKS": 25,
+"REGIONAL RURAL BANKS": 19,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1042137,
+"per_lakh": 8.8,
+"older_list": false,
+"rank": 16,
+"of": 35
+},
+"706": {
+"n": 22,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 9,
+"PRIVATE SECTOR BANKS": 8,
+"REGIONAL RURAL BANKS": 2,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 167304,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 6,
+"of": 35
+},
+"296": {
+"n": 69,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 29,
+"PRIVATE SECTOR BANKS": 24,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 957423,
+"per_lakh": 7.2,
+"older_list": false,
+"rank": 25,
+"of": 35
+},
+"297": {
+"n": 186,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 80,
+"PRIVATE SECTOR BANKS": 63,
+"REGIONAL RURAL BANKS": 36,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1892550,
+"per_lakh": 9.8,
+"older_list": false,
+"rank": 14,
+"of": 35
+},
+"298": {
+"n": 84,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 39,
+"PRIVATE SECTOR BANKS": 23,
+"REGIONAL RURAL BANKS": 16,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 771639,
+"per_lakh": 10.9,
+"older_list": false,
+"rank": 11,
+"of": 35
+},
+"300": {
+"n": 106,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 50,
+"PRIVATE SECTOR BANKS": 39,
+"REGIONAL RURAL BANKS": 13,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 692435,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 3,
+"of": 35
+},
+"301": {
+"n": 132,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 64,
+"PRIVATE SECTOR BANKS": 44,
+"REGIONAL RURAL BANKS": 21,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1188077,
+"per_lakh": 11.1,
+"older_list": false,
+"rank": 10,
+"of": 35
+},
+"707": {
+"n": 21,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 14,
+"PRIVATE SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 555114,
+"per_lakh": 3.8,
+"older_list": false,
+"rank": 34,
+"of": 35
+},
+"293": {
+"n": 94,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 41,
+"PRIVATE SECTOR BANKS": 36,
+"REGIONAL RURAL BANKS": 16,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1228686,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 22,
+"of": 35
+},
+"756": {
+"n": 26,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 14,
+"PRIVATE SECTOR BANKS": 6,
+"REGIONAL RURAL BANKS": 4,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 405741,
+"per_lakh": 6.4,
+"older_list": false,
+"rank": 30,
+"of": 35
+},
+"302": {
+"n": 151,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 93,
+"PRIVATE SECTOR BANKS": 42,
+"REGIONAL RURAL BANKS": 14,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1327929,
+"per_lakh": 11.4,
+"older_list": false,
+"rank": 9,
+"of": 35
+},
+"617": {
+"n": 49,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 22,
+"PRIVATE SECTOR BANKS": 11,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 831668,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 32,
+"of": 35
+},
+"710": {
+"n": 22,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5,
+"PRIVATE SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 15
+},
+"pop": 295358,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 24,
+"of": 35
+},
+"188": {
+"n": 172,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 82,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 30,
+"PRIVATE SECTOR BANKS": 48
+},
+"pop": 2811569,
+"per_lakh": 6.1,
+"older_list": false,
+"rank": 35,
+"of": 38
+},
+"611": {
+"n": 66,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 31,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 700843,
+"per_lakh": 9.4,
+"older_list": false,
+"rank": 5,
+"of": 38
+},
+"189": {
+"n": 215,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 100,
+"REGIONAL RURAL BANKS": 68,
+"PRIVATE SECTOR BANKS": 31,
+"SMALL FINANCE BANKS": 16
+},
+"pop": 2540073,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 12,
+"of": 38
+},
+"190": {
+"n": 134,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 76,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 20,
+"PRIVATE SECTOR BANKS": 26
+},
+"pop": 2034763,
+"per_lakh": 6.6,
+"older_list": false,
+"rank": 29,
+"of": 38
+},
+"191": {
+"n": 238,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 134,
+"SMALL FINANCE BANKS": 17,
+"PRIVATE SECTOR BANKS": 41,
+"REGIONAL RURAL BANKS": 45,
+"PAYMENTS BANKS": 1
+},
+"pop": 2970541,
+"per_lakh": 8.0,
+"older_list": false,
+"rank": 15,
+"of": 38
+},
+"192": {
+"n": 297,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 182,
+"PRIVATE SECTOR BANKS": 61,
+"REGIONAL RURAL BANKS": 39,
+"SMALL FINANCE BANKS": 14,
+"PAYMENTS BANKS": 1
+},
+"pop": 3037766,
+"per_lakh": 9.8,
+"older_list": false,
+"rank": 4,
+"of": 38
+},
+"193": {
+"n": 243,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 101,
+"PRIVATE SECTOR BANKS": 35,
+"REGIONAL RURAL BANKS": 95,
+"SMALL FINANCE BANKS": 11,
+"PAYMENTS BANKS": 1
+},
+"pop": 2728407,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 9,
+"of": 38
+},
+"194": {
+"n": 153,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 74,
+"REGIONAL RURAL BANKS": 53,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 7,
+"PAYMENTS BANKS": 1
+},
+"pop": 1706352,
+"per_lakh": 9.0,
+"older_list": false,
+"rank": 7,
+"of": 38
+},
+"195": {
+"n": 271,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 137,
+"SMALL FINANCE BANKS": 16,
+"PRIVATE SECTOR BANKS": 28,
+"REGIONAL RURAL BANKS": 89,
+"PAYMENTS BANKS": 1
+},
+"pop": 3937385,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 27,
+"of": 38
+},
+"196": {
+"n": 342,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 178,
+"PRIVATE SECTOR BANKS": 52,
+"REGIONAL RURAL BANKS": 91,
+"SMALL FINANCE BANKS": 21
+},
+"pop": 4391418,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 17,
+"of": 38
+},
+"197": {
+"n": 188,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 76,
+"PRIVATE SECTOR BANKS": 31,
+"REGIONAL RURAL BANKS": 64,
+"SMALL FINANCE BANKS": 16,
+"PAYMENTS BANKS": 1
+},
+"pop": 2562012,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 23,
+"of": 38
+},
+"198": {
+"n": 129,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 47,
+"REGIONAL RURAL BANKS": 50,
+"PRIVATE SECTOR BANKS": 22,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 1760405,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 22,
+"of": 38
+},
+"199": {
+"n": 96,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 53,
+"REGIONAL RURAL BANKS": 31,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1125313,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 11,
+"of": 38
+},
+"200": {
+"n": 127,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"REGIONAL RURAL BANKS": 38,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 1626384,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 16,
+"of": 38
+},
+"201": {
+"n": 193,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 109,
+"PRIVATE SECTOR BANKS": 39,
+"REGIONAL RURAL BANKS": 33,
+"SMALL FINANCE BANKS": 11,
+"PAYMENTS BANKS": 1
+},
+"pop": 3071029,
+"per_lakh": 6.3,
+"older_list": false,
+"rank": 32,
+"of": 38
+},
+"202": {
+"n": 119,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 57,
+"REGIONAL RURAL BANKS": 35,
+"PRIVATE SECTOR BANKS": 16,
+"SMALL FINANCE BANKS": 10,
+"PAYMENTS BANKS": 1
+},
+"pop": 1666886,
+"per_lakh": 7.1,
+"older_list": false,
+"rank": 24,
+"of": 38
+},
+"203": {
+"n": 109,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 52,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 33,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1690400,
+"per_lakh": 6.4,
+"older_list": false,
+"rank": 31,
+"of": 38
+},
+"204": {
+"n": 93,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 9,
+"REGIONAL RURAL BANKS": 32,
+"PRIVATE SECTOR BANKS": 15
+},
+"pop": 1000912,
+"per_lakh": 9.3,
+"older_list": false,
+"rank": 6,
+"of": 38
+},
+"205": {
+"n": 133,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 68,
+"SMALL FINANCE BANKS": 9,
+"REGIONAL RURAL BANKS": 34,
+"PRIVATE SECTOR BANKS": 22
+},
+"pop": 2001762,
+"per_lakh": 6.6,
+"older_list": false,
+"rank": 28,
+"of": 38
+},
+"206": {
+"n": 290,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 129,
+"PRIVATE SECTOR BANKS": 35,
+"REGIONAL RURAL BANKS": 113,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 4486198,
+"per_lakh": 6.5,
+"older_list": false,
+"rank": 30,
+"of": 38
+},
+"207": {
+"n": 148,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 72,
+"REGIONAL RURAL BANKS": 41,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1367765,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 2,
+"of": 38
+},
+"208": {
+"n": 421,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 226,
+"PRIVATE SECTOR BANKS": 75,
+"REGIONAL RURAL BANKS": 90,
+"SMALL FINANCE BANKS": 28,
+"PAYMENTS BANKS": 2
+},
+"pop": 4801062,
+"per_lakh": 8.8,
+"older_list": false,
+"rank": 10,
+"of": 38
+},
+"209": {
+"n": 256,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 109,
+"REGIONAL RURAL BANKS": 104,
+"PRIVATE SECTOR BANKS": 33,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 2877653,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 8,
+"of": 38
+},
+"210": {
+"n": 155,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 59,
+"REGIONAL RURAL BANKS": 58,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 2219146,
+"per_lakh": 7.0,
+"older_list": false,
+"rank": 25,
+"of": 38
+},
+"211": {
+"n": 239,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 106,
+"REGIONAL RURAL BANKS": 71,
+"PRIVATE SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 25
+},
+"pop": 3935042,
+"per_lakh": 6.1,
+"older_list": false,
+"rank": 34,
+"of": 38
+},
+"212": {
+"n": 1028,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 660,
+"SMALL FINANCE BANKS": 40,
+"PRIVATE SECTOR BANKS": 270,
+"REGIONAL RURAL BANKS": 56,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 1
+},
+"pop": 5838465,
+"per_lakh": 17.6,
+"older_list": false,
+"rank": 1,
+"of": 38
+},
+"213": {
+"n": 315,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 149,
+"SMALL FINANCE BANKS": 32,
+"REGIONAL RURAL BANKS": 85,
+"PRIVATE SECTOR BANKS": 49
+},
+"pop": 5099371,
+"per_lakh": 6.2,
+"older_list": false,
+"rank": 33,
+"of": 38
+},
+"214": {
+"n": 247,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 139,
+"REGIONAL RURAL BANKS": 44,
+"PRIVATE SECTOR BANKS": 50,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 3264619,
+"per_lakh": 7.6,
+"older_list": false,
+"rank": 19,
+"of": 38
+},
+"215": {
+"n": 247,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 107,
+"REGIONAL RURAL BANKS": 84,
+"PRIVATE SECTOR BANKS": 40,
+"SMALL FINANCE BANKS": 16
+},
+"pop": 2959918,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 13,
+"of": 38
+},
+"216": {
+"n": 109,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 63,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1900661,
+"per_lakh": 5.7,
+"older_list": false,
+"rank": 37,
+"of": 38
+},
+"217": {
+"n": 315,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 161,
+"SMALL FINANCE BANKS": 25,
+"PRIVATE SECTOR BANKS": 36,
+"REGIONAL RURAL BANKS": 92,
+"PAYMENTS BANKS": 1
+},
+"pop": 4261566,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 21,
+"of": 38
+},
+"218": {
+"n": 291,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 128,
+"PRIVATE SECTOR BANKS": 57,
+"REGIONAL RURAL BANKS": 80,
+"SMALL FINANCE BANKS": 25,
+"PAYMENTS BANKS": 1
+},
+"pop": 3951862,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 20,
+"of": 38
+},
+"219": {
+"n": 66,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 30,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 10
+},
+"pop": 636342,
+"per_lakh": 10.4,
+"older_list": false,
+"rank": 3,
+"of": 38
+},
+"220": {
+"n": 45,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 25,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 6,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 656246,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 26,
+"of": 38
+},
+"221": {
+"n": 173,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 99,
+"REGIONAL RURAL BANKS": 48,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 3423574,
+"per_lakh": 5.1,
+"older_list": false,
+"rank": 38,
+"of": 38
+},
+"222": {
+"n": 266,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 113,
+"SMALL FINANCE BANKS": 21,
+"PRIVATE SECTOR BANKS": 48,
+"REGIONAL RURAL BANKS": 82,
+"PAYMENTS BANKS": 2
+},
+"pop": 3330464,
+"per_lakh": 8.0,
+"older_list": false,
+"rank": 14,
+"of": 38
+},
+"223": {
+"n": 132,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 76,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 31,
+"PRIVATE SECTOR BANKS": 20
+},
+"pop": 2229076,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 36,
+"of": 38
+},
+"224": {
+"n": 267,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 129,
+"PRIVATE SECTOR BANKS": 56,
+"REGIONAL RURAL BANKS": 67,
+"SMALL FINANCE BANKS": 14,
+"PAYMENTS BANKS": 1
+},
+"pop": 3495021,
+"per_lakh": 7.6,
+"older_list": false,
+"rank": 18,
+"of": 38
+},
+"44": {
+"n": 419,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 229,
+"SMALL FINANCE BANKS": 22,
+"PRIVATE SECTOR BANKS": 163,
+"FOREIGN BANKS": 5
+},
+"pop": 1055450,
+"per_lakh": 39.7,
+"older_list": false,
+"rank": 1,
+"of": 1
+},
+"646": {
+"n": 90,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 36,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 28
+},
+"pop": 826165,
+"per_lakh": 10.9,
+"older_list": false,
+"rank": 20,
+"of": 33
+},
+"644": {
+"n": 105,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 51,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 17
+},
+"pop": 1078911,
+"per_lakh": 9.7,
+"older_list": false,
+"rank": 24,
+"of": 33
+},
+"649": {
+"n": 69,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 24,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 4,
+"REGIONAL RURAL BANKS": 26
+},
+"pop": 730491,
+"per_lakh": 9.4,
+"older_list": false,
+"rank": 25,
+"of": 33
+},
+"374": {
+"n": 110,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 59,
+"PRIVATE SECTOR BANKS": 26,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 20
+},
+"pop": 834375,
+"per_lakh": 13.2,
+"older_list": false,
+"rank": 8,
+"of": 33
+},
+"650": {
+"n": 65,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 27,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 19
+},
+"pop": 795759,
+"per_lakh": 8.2,
+"older_list": false,
+"rank": 31,
+"of": 33
+},
+"636": {
+"n": 42,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 24,
+"PRIVATE SECTOR BANKS": 12,
+"REGIONAL RURAL BANKS": 6
+},
+"pop": 255230,
+"per_lakh": 16.5,
+"older_list": false,
+"rank": 2,
+"of": 33
+},
+"375": {
+"n": 257,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 132,
+"PRIVATE SECTOR BANKS": 76,
+"SMALL FINANCE BANKS": 13,
+"REGIONAL RURAL BANKS": 36
+},
+"pop": 1625502,
+"per_lakh": 15.8,
+"older_list": false,
+"rank": 6,
+"of": 33
+},
+"376": {
+"n": 46,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 24,
+"PRIVATE SECTOR BANKS": 10,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 11
+},
+"pop": 283479,
+"per_lakh": 16.2,
+"older_list": false,
+"rank": 5,
+"of": 33
+},
+"377": {
+"n": 102,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 49,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 9,
+"REGIONAL RURAL BANKS": 21
+},
+"pop": 799781,
+"per_lakh": 12.8,
+"older_list": false,
+"rank": 13,
+"of": 33
+},
+"378": {
+"n": 283,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 158,
+"PRIVATE SECTOR BANKS": 82,
+"SMALL FINANCE BANKS": 13,
+"REGIONAL RURAL BANKS": 29,
+"FOREIGN BANKS": 1
+},
+"pop": 1721948,
+"per_lakh": 16.4,
+"older_list": false,
+"rank": 4,
+"of": 33
+},
+"645": {
+"n": 61,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 25,
+"PRIVATE SECTOR BANKS": 20,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 13
+},
+"pop": 597653,
+"per_lakh": 10.2,
+"older_list": false,
+"rank": 23,
+"of": 33
+},
+"734": {
+"n": 29,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 11,
+"PRIVATE SECTOR BANKS": 10,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 7
+},
+"pop": 336420,
+"per_lakh": 8.6,
+"older_list": false,
+"rank": 28,
+"of": 33
+},
+"379": {
+"n": 117,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 7,
+"REGIONAL RURAL BANKS": 22
+},
+"pop": 966671,
+"per_lakh": 12.1,
+"older_list": false,
+"rank": 15,
+"of": 33
+},
+"380": {
+"n": 95,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 42,
+"PRIVATE SECTOR BANKS": 19,
+"SMALL FINANCE BANKS": 4,
+"REGIONAL RURAL BANKS": 30
+},
+"pop": 851669,
+"per_lakh": 11.2,
+"older_list": false,
+"rank": 19,
+"of": 33
+},
+"382": {
+"n": 68,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 32,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 16
+},
+"pop": 822526,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 30,
+"of": 33
+},
+"759": {
+"n": 33,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 14,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 9
+},
+"pop": 368444,
+"per_lakh": 9.0,
+"older_list": false,
+"rank": 27,
+"of": 33
+},
+"643": {
+"n": 53,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 19,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 4,
+"REGIONAL RURAL BANKS": 17
+},
+"pop": 578824,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 26,
+"of": 33
+},
+"383": {
+"n": 125,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 63,
+"PRIVATE SECTOR BANKS": 34,
+"SMALL FINANCE BANKS": 11,
+"REGIONAL RURAL BANKS": 17
+},
+"pop": 1206640,
+"per_lakh": 10.4,
+"older_list": false,
+"rank": 22,
+"of": 33
+},
+"384": {
+"n": 32,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 15,
+"PRIVATE SECTOR BANKS": 6,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 10
+},
+"pop": 247427,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 10,
+"of": 33
+},
+"385": {
+"n": 119,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 52,
+"PRIVATE SECTOR BANKS": 35,
+"SMALL FINANCE BANKS": 14,
+"REGIONAL RURAL BANKS": 18
+},
+"pop": 1032754,
+"per_lakh": 11.5,
+"older_list": false,
+"rank": 17,
+"of": 33
+},
+"760": {
+"n": 54,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 30,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 15
+},
+"pop": 411490,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 9,
+"of": 33
+},
+"761": {
+"n": 32,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 11,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 11
+},
+"pop": 283947,
+"per_lakh": 11.3,
+"older_list": false,
+"rank": 18,
+"of": 33
+},
+"647": {
+"n": 46,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 21,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 10
+},
+"pop": 701707,
+"per_lakh": 6.6,
+"older_list": false,
+"rank": 33,
+"of": 33
+},
+"637": {
+"n": 23,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 5
+},
+"pop": 139820,
+"per_lakh": 16.4,
+"older_list": false,
+"rank": 3,
+"of": 33
+},
+"386": {
+"n": 142,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 63,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 9,
+"REGIONAL RURAL BANKS": 38
+},
+"pop": 1112982,
+"per_lakh": 12.8,
+"older_list": false,
+"rank": 12,
+"of": 33
+},
+"387": {
+"n": 563,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 297,
+"SMALL FINANCE BANKS": 28,
+"PRIVATE SECTOR BANKS": 206,
+"REGIONAL RURAL BANKS": 31,
+"FOREIGN BANKS": 1
+},
+"pop": 2160876,
+"per_lakh": 26.1,
+"older_list": false,
+"rank": 1,
+"of": 33
+},
+"388": {
+"n": 118,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 47,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 11,
+"REGIONAL RURAL BANKS": 28
+},
+"pop": 884742,
+"per_lakh": 13.3,
+"older_list": false,
+"rank": 7,
+"of": 33
+},
+"762": {
+"n": 48,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 20,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 13
+},
+"pop": 653036,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 32,
+"of": 33
+},
+"763": {
+"n": 51,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 21,
+"PRIVATE SECTOR BANKS": 12,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 16
+},
+"pop": 607434,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 29,
+"of": 33
+},
+"642": {
+"n": 32,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 12,
+"PRIVATE SECTOR BANKS": 11,
+"REGIONAL RURAL BANKS": 9
+},
+"pop": 250159,
+"per_lakh": 12.8,
+"older_list": false,
+"rank": 11,
+"of": 33
+},
+"648": {
+"n": 85,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 29,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 37
+},
+"pop": 789043,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 21,
+"of": 33
+},
+"389": {
+"n": 99,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 43,
+"PRIVATE SECTOR BANKS": 24,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 27
+},
+"pop": 840352,
+"per_lakh": 11.8,
+"older_list": false,
+"rank": 16,
+"of": 33
+},
+"381": {
+"n": 91,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 38,
+"PRIVATE SECTOR BANKS": 25,
+"SMALL FINANCE BANKS": 10,
+"REGIONAL RURAL BANKS": 18
+},
+"pop": 748941,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 14,
+"of": 33
+},
+"77": {
+"n": 310,
+"ext": 2,
+"groups": {
+"PUBLIC SECTOR BANKS": 132,
+"SMALL FINANCE BANKS": 13,
+"PRIVATE SECTOR BANKS": 161,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 3
+},
+"pop": 2602268,
+"per_lakh": null,
+"older_list": true
+},
+"796": {
+"n": 191,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 111,
+"PRIVATE SECTOR BANKS": 74,
+"SMALL FINANCE BANKS": 4,
+"FOREIGN BANKS": 2
+},
+"pop": 595810,
+"per_lakh": null,
+"older_list": true
+},
+"78": {
+"n": 331,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 143,
+"SMALL FINANCE BANKS": 28,
+"PRIVATE SECTOR BANKS": 154,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 5
+},
+"pop": 1461440,
+"per_lakh": null,
+"older_list": true
+},
+"79": {
+"n": 40,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 14,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 607325,
+"per_lakh": null,
+"older_list": true
+},
+"80": {
+"n": 249,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 158,
+"PRIVATE SECTOR BANKS": 80,
+"SMALL FINANCE BANKS": 8,
+"FOREIGN BANKS": 3
+},
+"pop": 521424,
+"per_lakh": null,
+"older_list": true
+},
+"81": {
+"n": 226,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 131,
+"SMALL FINANCE BANKS": 9,
+"PRIVATE SECTOR BANKS": 86
+},
+"pop": 2241624,
+"per_lakh": null,
+"older_list": true
+},
+"82": {
+"n": 646,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 384,
+"SMALL FINANCE BANKS": 24,
+"PRIVATE SECTOR BANKS": 230,
+"FOREIGN BANKS": 8
+},
+"pop": 2250816,
+"per_lakh": null,
+"older_list": true
+},
+"794": {
+"n": 63,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 53,
+"PRIVATE SECTOR BANKS": 10
+},
+"pop": 288489,
+"per_lakh": null,
+"older_list": true
+},
+"83": {
+"n": 457,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 194,
+"SMALL FINANCE BANKS": 17,
+"PRIVATE SECTOR BANKS": 237,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 8
+},
+"pop": 1231293,
+"per_lakh": null,
+"older_list": true
+},
+"670": {
+"n": 538,
+"ext": 6,
+"groups": {
+"PUBLIC SECTOR BANKS": 282,
+"SMALL FINANCE BANKS": 25,
+"PRIVATE SECTOR BANKS": 222,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 8
+},
+"pop": 1500636,
+"per_lakh": null,
+"older_list": true
+},
+"84": {
+"n": 420,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 217,
+"SMALL FINANCE BANKS": 16,
+"PRIVATE SECTOR BANKS": 182,
+"FOREIGN BANKS": 5
+},
+"pop": 1827637,
+"per_lakh": null,
+"older_list": true
+},
+"85": {
+"n": 485,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 238,
+"SMALL FINANCE BANKS": 34,
+"PRIVATE SECTOR BANKS": 207,
+"FOREIGN BANKS": 6
+},
+"pop": 1281085,
+"per_lakh": null,
+"older_list": true
+},
+"793": {
+"n": 56,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 44,
+"PRIVATE SECTOR BANKS": 12
+},
+"pop": 191512,
+"per_lakh": 29.2,
+"older_list": false,
+"rank": 3,
+"of": 3
+},
+"551": {
+"n": 354,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 223,
+"SMALL FINANCE BANKS": 7,
+"PRIVATE SECTOR BANKS": 124
+},
+"pop": 652178,
+"per_lakh": 54.3,
+"older_list": false,
+"rank": 1,
+"of": 3
+},
+"552": {
+"n": 288,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 182,
+"SMALL FINANCE BANKS": 5,
+"PRIVATE SECTOR BANKS": 101
+},
+"pop": 614855,
+"per_lakh": 46.8,
+"older_list": false,
+"rank": 2,
+"of": 3
+},
+"438": {
+"n": 1659,
+"ext": 3,
+"groups": {
+"PUBLIC SECTOR BANKS": 815,
+"SMALL FINANCE BANKS": 83,
+"REGIONAL RURAL BANKS": 8,
+"PRIVATE SECTOR BANKS": 743,
+"FOREIGN BANKS": 10
+},
+"pop": 7045313,
+"per_lakh": 23.5,
+"older_list": false,
+"rank": 3,
+"of": 34
+},
+"439": {
+"n": 180,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 116,
+"REGIONAL RURAL BANKS": 20,
+"PRIVATE SECTOR BANKS": 41,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1514190,
+"per_lakh": 11.9,
+"older_list": false,
+"rank": 21,
+"of": 34
+},
+"440": {
+"n": 397,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 242,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 119,
+"SMALL FINANCE BANKS": 19,
+"FOREIGN BANKS": 1
+},
+"pop": 2092745,
+"per_lakh": 19.0,
+"older_list": false,
+"rank": 7,
+"of": 34
+},
+"672": {
+"n": 132,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 68,
+"REGIONAL RURAL BANKS": 18,
+"PRIVATE SECTOR BANKS": 24,
+"SMALL FINANCE BANKS": 22
+},
+"pop": 1039918,
+"per_lakh": 12.7,
+"older_list": false,
+"rank": 18,
+"of": 34
+},
+"441": {
+"n": 196,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 89,
+"REGIONAL RURAL BANKS": 34,
+"PRIVATE SECTOR BANKS": 61,
+"SMALL FINANCE BANKS": 12
+},
+"pop": 2145285,
+"per_lakh": 9.1,
+"older_list": false,
+"rank": 31,
+"of": 34
+},
+"442": {
+"n": 291,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 159,
+"REGIONAL RURAL BANKS": 29,
+"PRIVATE SECTOR BANKS": 91,
+"SMALL FINANCE BANKS": 12
+},
+"pop": 1551019,
+"per_lakh": 18.8,
+"older_list": false,
+"rank": 8,
+"of": 34
+},
+"443": {
+"n": 261,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 154,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 72,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 2393272,
+"per_lakh": 10.9,
+"older_list": false,
+"rank": 22,
+"of": 34
+},
+"676": {
+"n": 67,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 36,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 20,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 656005,
+"per_lakh": 10.2,
+"older_list": false,
+"rank": 26,
+"of": 34
+},
+"668": {
+"n": 98,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"REGIONAL RURAL BANKS": 3,
+"PRIVATE SECTOR BANKS": 28,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 1072131,
+"per_lakh": 9.1,
+"older_list": false,
+"rank": 30,
+"of": 34
+},
+"445": {
+"n": 141,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 30
+},
+"pop": 2127086,
+"per_lakh": 6.6,
+"older_list": false,
+"rank": 33,
+"of": 34
+},
+"444": {
+"n": 21,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 14,
+"REGIONAL RURAL BANKS": 4,
+"PRIVATE SECTOR BANKS": 3
+},
+"pop": 228291,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 29,
+"of": 34
+},
+"674": {
+"n": 95,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 48,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 22
+},
+"pop": 752484,
+"per_lakh": 12.6,
+"older_list": false,
+"rank": 19,
+"of": 34
+},
+"446": {
+"n": 369,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 206,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 120,
+"SMALL FINANCE BANKS": 19,
+"FOREIGN BANKS": 1
+},
+"pop": 1391753,
+"per_lakh": 26.5,
+"older_list": false,
+"rank": 2,
+"of": 34
+},
+"675": {
+"n": 121,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 78,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 30
+},
+"pop": 1217597,
+"per_lakh": 9.9,
+"older_list": false,
+"rank": 28,
+"of": 34
+},
+"447": {
+"n": 252,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 121,
+"REGIONAL RURAL BANKS": 42,
+"PRIVATE SECTOR BANKS": 80,
+"SMALL FINANCE BANKS": 8,
+"FOREIGN BANKS": 1
+},
+"pop": 1407635,
+"per_lakh": 17.9,
+"older_list": false,
+"rank": 9,
+"of": 34
+},
+"448": {
+"n": 229,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 143,
+"REGIONAL RURAL BANKS": 29,
+"PRIVATE SECTOR BANKS": 52,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 1525485,
+"per_lakh": 15.0,
+"older_list": false,
+"rank": 15,
+"of": 34
+},
+"449": {
+"n": 429,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 221,
+"REGIONAL RURAL BANKS": 47,
+"PRIVATE SECTOR BANKS": 149,
+"SMALL FINANCE BANKS": 10,
+"FOREIGN BANKS": 2
+},
+"pop": 2092366,
+"per_lakh": 20.5,
+"older_list": false,
+"rank": 4,
+"of": 34
+},
+"450": {
+"n": 265,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 181,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 50,
+"SMALL FINANCE BANKS": 21
+},
+"pop": 2053769,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 17,
+"of": 34
+},
+"451": {
+"n": 353,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 174,
+"REGIONAL RURAL BANKS": 48,
+"PRIVATE SECTOR BANKS": 113,
+"SMALL FINANCE BANKS": 18
+},
+"pop": 2035064,
+"per_lakh": 17.3,
+"older_list": false,
+"rank": 11,
+"of": 34
+},
+"669": {
+"n": 99,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 50,
+"REGIONAL RURAL BANKS": 17,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 18
+},
+"pop": 994624,
+"per_lakh": 10.0,
+"older_list": false,
+"rank": 27,
+"of": 34
+},
+"673": {
+"n": 169,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 90,
+"REGIONAL RURAL BANKS": 12,
+"PRIVATE SECTOR BANKS": 63,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 960329,
+"per_lakh": 17.6,
+"older_list": false,
+"rank": 10,
+"of": 34
+},
+"452": {
+"n": 63,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 35,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 589997,
+"per_lakh": 10.7,
+"older_list": false,
+"rank": 23,
+"of": 34
+},
+"453": {
+"n": 258,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 148,
+"REGIONAL RURAL BANKS": 34,
+"PRIVATE SECTOR BANKS": 65,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 1329672,
+"per_lakh": 19.4,
+"older_list": false,
+"rank": 6,
+"of": 34
+},
+"454": {
+"n": 169,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 87,
+"SMALL FINANCE BANKS": 20,
+"REGIONAL RURAL BANKS": 27,
+"PRIVATE SECTOR BANKS": 35
+},
+"pop": 1642268,
+"per_lakh": 10.3,
+"older_list": false,
+"rank": 25,
+"of": 34
+},
+"455": {
+"n": 139,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 64,
+"REGIONAL RURAL BANKS": 29,
+"PRIVATE SECTOR BANKS": 39,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1342898,
+"per_lakh": 10.4,
+"older_list": false,
+"rank": 24,
+"of": 34
+},
+"456": {
+"n": 88,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 54,
+"REGIONAL RURAL BANKS": 17,
+"PRIVATE SECTOR BANKS": 17
+},
+"pop": 585449,
+"per_lakh": 15.0,
+"older_list": false,
+"rank": 14,
+"of": 34
+},
+"457": {
+"n": 600,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 319,
+"SMALL FINANCE BANKS": 22,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 231,
+"FOREIGN BANKS": 3
+},
+"pop": 3015229,
+"per_lakh": 19.9,
+"older_list": false,
+"rank": 5,
+"of": 34
+},
+"458": {
+"n": 201,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 101,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 56,
+"SMALL FINANCE BANKS": 19
+},
+"pop": 1388671,
+"per_lakh": 14.5,
+"older_list": false,
+"rank": 16,
+"of": 34
+},
+"459": {
+"n": 1015,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 491,
+"SMALL FINANCE BANKS": 49,
+"REGIONAL RURAL BANKS": 32,
+"PRIVATE SECTOR BANKS": 436,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 6
+},
+"pop": 6081322,
+"per_lakh": 16.7,
+"older_list": false,
+"rank": 12,
+"of": 34
+},
+"460": {
+"n": 196,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 97,
+"REGIONAL RURAL BANKS": 44,
+"PRIVATE SECTOR BANKS": 49,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1585268,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 20,
+"of": 34
+},
+"641": {
+"n": 70,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 47,
+"REGIONAL RURAL BANKS": 3,
+"PRIVATE SECTOR BANKS": 16,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 807022,
+"per_lakh": 8.7,
+"older_list": false,
+"rank": 32,
+"of": 34
+},
+"461": {
+"n": 832,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 464,
+"SMALL FINANCE BANKS": 41,
+"REGIONAL RURAL BANKS": 22,
+"PRIVATE SECTOR BANKS": 300,
+"FOREIGN BANKS": 5
+},
+"pop": 3093795,
+"per_lakh": 26.9,
+"older_list": false,
+"rank": 1,
+"of": 34
+},
+"462": {
+"n": 283,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 141,
+"SMALL FINANCE BANKS": 14,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 112,
+"FOREIGN BANKS": 1
+},
+"pop": 1705678,
+"per_lakh": 16.6,
+"older_list": false,
+"rank": 13,
+"of": 34
+},
+"789": {
+"n": 45,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 20,
+"REGIONAL RURAL BANKS": 10,
+"PRIVATE SECTOR BANKS": 12,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 976057,
+"per_lakh": 4.6,
+"older_list": false,
+"rank": 34,
+"of": 34
+},
+"58": {
+"n": 306,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 152,
+"SMALL FINANCE BANKS": 19,
+"PRIVATE SECTOR BANKS": 111,
+"PAYMENTS BANKS": 1,
+"REGIONAL RURAL BANKS": 23
+},
+"pop": 1128350,
+"per_lakh": 27.1,
+"older_list": false,
+"rank": 3,
+"of": 23
+},
+"59": {
+"n": 174,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"PRIVATE SECTOR BANKS": 41,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 57
+},
+"pop": 1132169,
+"per_lakh": 15.4,
+"older_list": false,
+"rank": 18,
+"of": 23
+},
+"701": {
+"n": 65,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 29,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 20
+},
+"pop": 502276,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 21,
+"of": 23
+},
+"60": {
+"n": 421,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 200,
+"SMALL FINANCE BANKS": 21,
+"PRIVATE SECTOR BANKS": 173,
+"REGIONAL RURAL BANKS": 26,
+"FOREIGN BANKS": 1
+},
+"pop": 1809733,
+"per_lakh": 23.3,
+"older_list": false,
+"rank": 9,
+"of": 23
+},
+"61": {
+"n": 174,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 87,
+"SMALL FINANCE BANKS": 7,
+"PRIVATE SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 29
+},
+"pop": 942011,
+"per_lakh": 18.5,
+"older_list": false,
+"rank": 14,
+"of": 23
+},
+"62": {
+"n": 1091,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 361,
+"SMALL FINANCE BANKS": 46,
+"FOREIGN BANKS": 17,
+"PRIVATE SECTOR BANKS": 609,
+"PAYMENTS BANKS": 1,
+"REGIONAL RURAL BANKS": 57
+},
+"pop": 1514432,
+"per_lakh": 72.0,
+"older_list": false,
+"rank": 1,
+"of": 23
+},
+"792": {
+"n": 73,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 42,
+"SMALL FINANCE BANKS": 2,
+"PRIVATE SECTOR BANKS": 14,
+"REGIONAL RURAL BANKS": 15
+},
+"pop": 527670,
+"per_lakh": 13.8,
+"older_list": false,
+"rank": 20,
+"of": 23
+},
+"63": {
+"n": 241,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 129,
+"SMALL FINANCE BANKS": 9,
+"PRIVATE SECTOR BANKS": 64,
+"REGIONAL RURAL BANKS": 39
+},
+"pop": 1216261,
+"per_lakh": 19.8,
+"older_list": false,
+"rank": 13,
+"of": 23
+},
+"64": {
+"n": 194,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 87,
+"SMALL FINANCE BANKS": 9,
+"PRIVATE SECTOR BANKS": 64,
+"REGIONAL RURAL BANKS": 34
+},
+"pop": 958405,
+"per_lakh": 20.2,
+"older_list": false,
+"rank": 11,
+"of": 23
+},
+"65": {
+"n": 191,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 116,
+"PRIVATE SECTOR BANKS": 47,
+"SMALL FINANCE BANKS": 10,
+"REGIONAL RURAL BANKS": 18
+},
+"pop": 1334152,
+"per_lakh": 14.3,
+"older_list": false,
+"rank": 19,
+"of": 23
+},
+"66": {
+"n": 189,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 89,
+"SMALL FINANCE BANKS": 10,
+"PRIVATE SECTOR BANKS": 53,
+"REGIONAL RURAL BANKS": 37
+},
+"pop": 1074304,
+"per_lakh": 17.6,
+"older_list": false,
+"rank": 15,
+"of": 23
+},
+"67": {
+"n": 363,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 205,
+"SMALL FINANCE BANKS": 17,
+"PRIVATE SECTOR BANKS": 120,
+"REGIONAL RURAL BANKS": 20,
+"FOREIGN BANKS": 1
+},
+"pop": 1505324,
+"per_lakh": 24.1,
+"older_list": false,
+"rank": 5,
+"of": 23
+},
+"68": {
+"n": 253,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 126,
+"SMALL FINANCE BANKS": 15,
+"PRIVATE SECTOR BANKS": 89,
+"REGIONAL RURAL BANKS": 23
+},
+"pop": 964655,
+"per_lakh": 26.2,
+"older_list": false,
+"rank": 4,
+"of": 23
+},
+"69": {
+"n": 142,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"PRIVATE SECTOR BANKS": 27,
+"SMALL FINANCE BANKS": 4,
+"REGIONAL RURAL BANKS": 40
+},
+"pop": 922088,
+"per_lakh": 15.4,
+"older_list": false,
+"rank": 17,
+"of": 23
+},
+"604": {
+"n": 85,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 40,
+"PRIVATE SECTOR BANKS": 12,
+"REGIONAL RURAL BANKS": 33
+},
+"pop": 1089263,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 23,
+"of": 23
+},
+"619": {
+"n": 120,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"PRIVATE SECTOR BANKS": 27,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 32
+},
+"pop": 1042708,
+"per_lakh": 11.5,
+"older_list": false,
+"rank": 22,
+"of": 23
+},
+"70": {
+"n": 272,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 144,
+"SMALL FINANCE BANKS": 13,
+"PRIVATE SECTOR BANKS": 104,
+"REGIONAL RURAL BANKS": 11
+},
+"pop": 561293,
+"per_lakh": 48.5,
+"older_list": false,
+"rank": 2,
+"of": 23
+},
+"71": {
+"n": 284,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 149,
+"SMALL FINANCE BANKS": 15,
+"PRIVATE SECTOR BANKS": 99,
+"REGIONAL RURAL BANKS": 20,
+"FOREIGN BANKS": 1
+},
+"pop": 1205437,
+"per_lakh": 23.6,
+"older_list": false,
+"rank": 6,
+"of": 23
+},
+"72": {
+"n": 200,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 91,
+"SMALL FINANCE BANKS": 12,
+"PRIVATE SECTOR BANKS": 47,
+"REGIONAL RURAL BANKS": 50
+},
+"pop": 900332,
+"per_lakh": 22.2,
+"older_list": false,
+"rank": 10,
+"of": 23
+},
+"73": {
+"n": 247,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 133,
+"PRIVATE SECTOR BANKS": 76,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 26
+},
+"pop": 1061204,
+"per_lakh": 23.3,
+"older_list": false,
+"rank": 8,
+"of": 23
+},
+"74": {
+"n": 225,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 124,
+"SMALL FINANCE BANKS": 12,
+"PRIVATE SECTOR BANKS": 57,
+"REGIONAL RURAL BANKS": 32
+},
+"pop": 1295189,
+"per_lakh": 17.4,
+"older_list": false,
+"rank": 16,
+"of": 23
+},
+"75": {
+"n": 339,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 192,
+"SMALL FINANCE BANKS": 12,
+"PRIVATE SECTOR BANKS": 101,
+"REGIONAL RURAL BANKS": 34
+},
+"pop": 1450001,
+"per_lakh": 23.4,
+"older_list": false,
+"rank": 7,
+"of": 23
+},
+"76": {
+"n": 240,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 133,
+"SMALL FINANCE BANKS": 12,
+"PRIVATE SECTOR BANKS": 72,
+"PAYMENTS BANKS": 1,
+"REGIONAL RURAL BANKS": 22
+},
+"pop": 1214205,
+"per_lakh": 19.8,
+"older_list": false,
+"rank": 12,
+"of": 23
+},
+"15": {
+"n": 96,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 70,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 14
+},
+"pop": 381956,
+"per_lakh": 25.1,
+"older_list": false,
+"rank": 7,
+"of": 12
+},
+"16": {
+"n": 99,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 48,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 39
+},
+"pop": 519080,
+"per_lakh": 19.1,
+"older_list": false,
+"rank": 12,
+"of": 12
+},
+"17": {
+"n": 138,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 95,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 25
+},
+"pop": 454768,
+"per_lakh": 30.3,
+"older_list": false,
+"rank": 5,
+"of": 12
+},
+"18": {
+"n": 334,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 218,
+"PRIVATE SECTOR BANKS": 60,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 53
+},
+"pop": 1510075,
+"per_lakh": 22.1,
+"older_list": false,
+"rank": 10,
+"of": 12
+},
+"19": {
+"n": 36,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 31,
+"PRIVATE SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 3
+},
+"pop": 84121,
+"per_lakh": 42.8,
+"older_list": false,
+"rank": 2,
+"of": 12
+},
+"20": {
+"n": 110,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 68,
+"PRIVATE SECTOR BANKS": 22,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 19
+},
+"pop": 437903,
+"per_lakh": 25.1,
+"older_list": false,
+"rank": 6,
+"of": 12
+},
+"21": {
+"n": 19,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 15,
+"PRIVATE SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 31276,
+"per_lakh": 60.7,
+"older_list": false,
+"rank": 1,
+"of": 12
+},
+"22": {
+"n": 201,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 119,
+"PRIVATE SECTOR BANKS": 22,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 58
+},
+"pop": 1019237,
+"per_lakh": 19.7,
+"older_list": false,
+"rank": 11,
+"of": 12
+},
+"23": {
+"n": 298,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 206,
+"PRIVATE SECTOR BANKS": 60,
+"SMALL FINANCE BANKS": 6,
+"REGIONAL RURAL BANKS": 26
+},
+"pop": 794550,
+"per_lakh": 37.5,
+"older_list": false,
+"rank": 4,
+"of": 12
+},
+"24": {
+"n": 117,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 88,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 10
+},
+"pop": 529855,
+"per_lakh": 22.1,
+"older_list": false,
+"rank": 9,
+"of": 12
+},
+"25": {
+"n": 234,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 158,
+"SMALL FINANCE BANKS": 6,
+"PRIVATE SECTOR BANKS": 53,
+"PAYMENTS BANKS": 1,
+"REGIONAL RURAL BANKS": 16
+},
+"pop": 580320,
+"per_lakh": 40.3,
+"older_list": false,
+"rank": 3,
+"of": 12
+},
+"26": {
+"n": 128,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 92,
+"PRIVATE SECTOR BANKS": 19,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 14
+},
+"pop": 521173,
+"per_lakh": 24.6,
+"older_list": false,
+"rank": 8,
+"of": 12
+},
+"1": {
+"n": 115,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 19,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 75
+},
+"pop": 1078692,
+"per_lakh": 10.7,
+"older_list": false,
+"rank": 18,
+"of": 20
+},
+"623": {
+"n": 37,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 21
+},
+"pop": 392232,
+"per_lakh": 9.4,
+"older_list": false,
+"rank": 19,
+"of": 20
+},
+"3": {
+"n": 151,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 19,
+"REGIONAL RURAL BANKS": 53,
+"PRIVATE SECTOR BANKS": 79
+},
+"pop": 1008039,
+"per_lakh": 15.0,
+"older_list": false,
+"rank": 9,
+"of": 20
+},
+"2": {
+"n": 97,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 17,
+"REGIONAL RURAL BANKS": 12,
+"PRIVATE SECTOR BANKS": 68
+},
+"pop": 753745,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 14,
+"of": 20
+},
+"4": {
+"n": 55,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 13,
+"REGIONAL RURAL BANKS": 4,
+"PRIVATE SECTOR BANKS": 38
+},
+"pop": 409936,
+"per_lakh": 13.4,
+"older_list": false,
+"rank": 13,
+"of": 20
+},
+"626": {
+"n": 44,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 6,
+"REGIONAL RURAL BANKS": 9,
+"PRIVATE SECTOR BANKS": 29
+},
+"pop": 297446,
+"per_lakh": 14.8,
+"older_list": false,
+"rank": 10,
+"of": 20
+},
+"5": {
+"n": 448,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 174,
+"SMALL FINANCE BANKS": 7,
+"REGIONAL RURAL BANKS": 64,
+"PRIVATE SECTOR BANKS": 203
+},
+"pop": 1529958,
+"per_lakh": 29.3,
+"older_list": false,
+"rank": 1,
+"of": 20
+},
+"7": {
+"n": 113,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 53
+},
+"pop": 616435,
+"per_lakh": 18.3,
+"older_list": false,
+"rank": 4,
+"of": 20
+},
+"620": {
+"n": 33,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 2,
+"PRIVATE SECTOR BANKS": 26
+},
+"pop": 230696,
+"per_lakh": 14.3,
+"older_list": false,
+"rank": 11,
+"of": 20
+},
+"622": {
+"n": 52,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 12,
+"PRIVATE SECTOR BANKS": 35
+},
+"pop": 424483,
+"per_lakh": 12.3,
+"older_list": false,
+"rank": 15,
+"of": 20
+},
+"8": {
+"n": 77,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 11,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 43
+},
+"pop": 870354,
+"per_lakh": 8.8,
+"older_list": false,
+"rank": 20,
+"of": 20
+},
+"10": {
+"n": 51,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 6,
+"REGIONAL RURAL BANKS": 9,
+"PRIVATE SECTOR BANKS": 36
+},
+"pop": 476835,
+"per_lakh": 10.7,
+"older_list": false,
+"rank": 17,
+"of": 20
+},
+"11": {
+"n": 86,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 9,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 64
+},
+"pop": 560440,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 8,
+"of": 20
+},
+"12": {
+"n": 87,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 17,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 47
+},
+"pop": 642415,
+"per_lakh": 13.5,
+"older_list": false,
+"rank": 12,
+"of": 20
+},
+"621": {
+"n": 32,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"REGIONAL RURAL BANKS": 3,
+"PRIVATE SECTOR BANKS": 21
+},
+"pop": 283713,
+"per_lakh": 11.3,
+"older_list": false,
+"rank": 16,
+"of": 20
+},
+"627": {
+"n": 57,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 21,
+"REGIONAL RURAL BANKS": 3,
+"PRIVATE SECTOR BANKS": 33
+},
+"pop": 314667,
+"per_lakh": 18.1,
+"older_list": false,
+"rank": 5,
+"of": 20
+},
+"624": {
+"n": 93,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 36,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 41
+},
+"pop": 318898,
+"per_lakh": 29.2,
+"older_list": false,
+"rank": 2,
+"of": 20
+},
+"625": {
+"n": 41,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 4,
+"PRIVATE SECTOR BANKS": 32
+},
+"pop": 266215,
+"per_lakh": 15.4,
+"older_list": false,
+"rank": 6,
+"of": 20
+},
+"13": {
+"n": 238,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 58,
+"REGIONAL RURAL BANKS": 14,
+"PRIVATE SECTOR BANKS": 165,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1236829,
+"per_lakh": 19.2,
+"older_list": false,
+"rank": 3,
+"of": 20
+},
+"14": {
+"n": 85,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 30,
+"REGIONAL RURAL BANKS": 9,
+"PRIVATE SECTOR BANKS": 45,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 554985,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 7,
+"of": 20
+},
+"322": {
+"n": 239,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 167,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 46,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 2062330,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 7,
+"of": 24
+},
+"323": {
+"n": 76,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 50,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 10,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 1042886,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 24,
+"of": 24
+},
+"324": {
+"n": 149,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 101,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 1492073,
+"per_lakh": 10.0,
+"older_list": false,
+"rank": 10,
+"of": 24
+},
+"325": {
+"n": 334,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 226,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 84,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 2684487,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 4,
+"of": 24
+},
+"326": {
+"n": 130,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 79,
+"REGIONAL RURAL BANKS": 31,
+"PRIVATE SECTOR BANKS": 12,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 1321442,
+"per_lakh": 9.8,
+"older_list": false,
+"rank": 11,
+"of": 24
+},
+"327": {
+"n": 368,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 215,
+"REGIONAL RURAL BANKS": 33,
+"PRIVATE SECTOR BANKS": 104,
+"SMALL FINANCE BANKS": 15,
+"FOREIGN BANKS": 1
+},
+"pop": 2293919,
+"per_lakh": 16.0,
+"older_list": false,
+"rank": 2,
+"of": 24
+},
+"328": {
+"n": 110,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 49,
+"REGIONAL RURAL BANKS": 29,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 1322784,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 16,
+"of": 24
+},
+"329": {
+"n": 196,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 128,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 17
+},
+"pop": 2445474,
+"per_lakh": 8.0,
+"older_list": false,
+"rank": 18,
+"of": 24
+},
+"330": {
+"n": 108,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 72,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1313551,
+"per_lakh": 8.2,
+"older_list": false,
+"rank": 17,
+"of": 24
+},
+"331": {
+"n": 79,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 47,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1025213,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 22,
+"of": 24
+},
+"332": {
+"n": 202,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 134,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 36,
+"SMALL FINANCE BANKS": 12,
+"PAYMENTS BANKS": 1
+},
+"pop": 1734495,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 6,
+"of": 24
+},
+"333": {
+"n": 66,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 44,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 7
+},
+"pop": 791042,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 15,
+"of": 24
+},
+"606": {
+"n": 51,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 32,
+"REGIONAL RURAL BANKS": 9,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 531885,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 12,
+"of": 24
+},
+"334": {
+"n": 73,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 5,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 716259,
+"per_lakh": 10.2,
+"older_list": false,
+"rank": 9,
+"of": 24
+},
+"335": {
+"n": 64,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 33,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 4,
+"PRIVATE SECTOR BANKS": 15
+},
+"pop": 726978,
+"per_lakh": 8.8,
+"older_list": false,
+"rank": 14,
+"of": 24
+},
+"336": {
+"n": 47,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 31,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 461790,
+"per_lakh": 10.2,
+"older_list": false,
+"rank": 8,
+"of": 24
+},
+"337": {
+"n": 71,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 41,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 16,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 900422,
+"per_lakh": 7.9,
+"older_list": false,
+"rank": 19,
+"of": 24
+},
+"338": {
+"n": 152,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 70,
+"REGIONAL RURAL BANKS": 43,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 15,
+"PAYMENTS BANKS": 1
+},
+"pop": 1939869,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 21,
+"of": 24
+},
+"607": {
+"n": 119,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 85,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 949443,
+"per_lakh": 12.5,
+"older_list": false,
+"rank": 3,
+"of": 24
+},
+"339": {
+"n": 569,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 362,
+"REGIONAL RURAL BANKS": 39,
+"SMALL FINANCE BANKS": 18,
+"PRIVATE SECTOR BANKS": 149,
+"FOREIGN BANKS": 1
+},
+"pop": 2914253,
+"per_lakh": 19.5,
+"older_list": false,
+"rank": 1,
+"of": 24
+},
+"340": {
+"n": 84,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 46,
+"REGIONAL RURAL BANKS": 20,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1150567,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 23,
+"of": 24
+},
+"341": {
+"n": 131,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 80,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 26,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1065056,
+"per_lakh": 12.3,
+"older_list": false,
+"rank": 5,
+"of": 24
+},
+"342": {
+"n": 47,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 27,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 599578,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 20,
+"of": 24
+},
+"343": {
+"n": 134,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 84,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1502338,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 13,
+"of": 24
+},
+"524": {
+"n": 289,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 127,
+"REGIONAL RURAL BANKS": 76,
+"PRIVATE SECTOR BANKS": 70,
+"SMALL FINANCE BANKS": 15,
+"FOREIGN BANKS": 1
+},
+"pop": 1889752,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 16,
+"of": 31
+},
+"528": {
+"n": 211,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 96,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 53,
+"SMALL FINANCE BANKS": 10,
+"FOREIGN BANKS": 1
+},
+"pop": 1400970,
+"per_lakh": 15.1,
+"older_list": false,
+"rank": 17,
+"of": 31
+},
+"527": {
+"n": 661,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 310,
+"REGIONAL RURAL BANKS": 167,
+"PRIVATE SECTOR BANKS": 150,
+"SMALL FINANCE BANKS": 33,
+"FOREIGN BANKS": 1
+},
+"pop": 4779661,
+"per_lakh": 13.8,
+"older_list": false,
+"rank": 23,
+"of": 31
+},
+"526": {
+"n": 261,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 134,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 86,
+"SMALL FINANCE BANKS": 16,
+"FOREIGN BANKS": 6
+},
+"pop": 990923,
+"per_lakh": 26.3,
+"older_list": false,
+"rank": 5,
+"of": 31
+},
+"631": {
+"n": 190,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 105,
+"REGIONAL RURAL BANKS": 14,
+"PRIVATE SECTOR BANKS": 54,
+"SMALL FINANCE BANKS": 17
+},
+"pop": 1082636,
+"per_lakh": 17.5,
+"older_list": false,
+"rank": 12,
+"of": 31
+},
+"525": {
+"n": 3174,
+"ext": 4,
+"groups": {
+"PUBLIC SECTOR BANKS": 1372,
+"SMALL FINANCE BANKS": 147,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 1566,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 37
+},
+"pop": 9621551,
+"per_lakh": 33.0,
+"older_list": false,
+"rank": 2,
+"of": 31
+},
+"529": {
+"n": 178,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 88,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 25,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 1703300,
+"per_lakh": 10.5,
+"older_list": false,
+"rank": 30,
+"of": 31
+},
+"531": {
+"n": 141,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 74,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 22
+},
+"pop": 1020791,
+"per_lakh": 13.8,
+"older_list": false,
+"rank": 22,
+"of": 31
+},
+"630": {
+"n": 166,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 91,
+"REGIONAL RURAL BANKS": 38,
+"PRIVATE SECTOR BANKS": 31,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1255104,
+"per_lakh": 13.2,
+"older_list": false,
+"rank": 25,
+"of": 31
+},
+"532": {
+"n": 278,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 146,
+"REGIONAL RURAL BANKS": 52,
+"PRIVATE SECTOR BANKS": 72,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 1137961,
+"per_lakh": 24.4,
+"older_list": false,
+"rank": 6,
+"of": 31
+},
+"533": {
+"n": 240,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 89,
+"SMALL FINANCE BANKS": 14,
+"REGIONAL RURAL BANKS": 84,
+"PRIVATE SECTOR BANKS": 52,
+"FOREIGN BANKS": 1
+},
+"pop": 1659456,
+"per_lakh": 14.5,
+"older_list": false,
+"rank": 19,
+"of": 31
+},
+"534": {
+"n": 601,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 389,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 178,
+"SMALL FINANCE BANKS": 7,
+"FOREIGN BANKS": 3
+},
+"pop": 2089649,
+"per_lakh": 28.8,
+"older_list": false,
+"rank": 4,
+"of": 31
+},
+"535": {
+"n": 252,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 113,
+"REGIONAL RURAL BANKS": 52,
+"PRIVATE SECTOR BANKS": 69,
+"SMALL FINANCE BANKS": 17,
+"FOREIGN BANKS": 1
+},
+"pop": 1643494,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 15,
+"of": 31
+},
+"536": {
+"n": 378,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 192,
+"SMALL FINANCE BANKS": 18,
+"REGIONAL RURAL BANKS": 75,
+"PRIVATE SECTOR BANKS": 91,
+"FOREIGN BANKS": 2
+},
+"pop": 1847023,
+"per_lakh": 20.5,
+"older_list": false,
+"rank": 7,
+"of": 31
+},
+"537": {
+"n": 172,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 72,
+"REGIONAL RURAL BANKS": 61,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 9,
+"FOREIGN BANKS": 1
+},
+"pop": 1064570,
+"per_lakh": 16.2,
+"older_list": false,
+"rank": 13,
+"of": 31
+},
+"539": {
+"n": 357,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 193,
+"REGIONAL RURAL BANKS": 61,
+"PRIVATE SECTOR BANKS": 81,
+"SMALL FINANCE BANKS": 20,
+"FOREIGN BANKS": 2
+},
+"pop": 1776421,
+"per_lakh": 20.1,
+"older_list": false,
+"rank": 9,
+"of": 31
+},
+"540": {
+"n": 233,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 89,
+"REGIONAL RURAL BANKS": 77,
+"PRIVATE SECTOR BANKS": 51,
+"SMALL FINANCE BANKS": 14,
+"FOREIGN BANKS": 2
+},
+"pop": 1597668,
+"per_lakh": 14.6,
+"older_list": false,
+"rank": 18,
+"of": 31
+},
+"538": {
+"n": 302,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 138,
+"LOCAL AREA BANKS": 5,
+"REGIONAL RURAL BANKS": 87,
+"PRIVATE SECTOR BANKS": 53,
+"SMALL FINANCE BANKS": 19
+},
+"pop": 2566326,
+"per_lakh": 11.8,
+"older_list": false,
+"rank": 29,
+"of": 31
+},
+"541": {
+"n": 162,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 103,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 34
+},
+"pop": 554519,
+"per_lakh": 29.2,
+"older_list": false,
+"rank": 3,
+"of": 31
+},
+"542": {
+"n": 214,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 113,
+"REGIONAL RURAL BANKS": 44,
+"PRIVATE SECTOR BANKS": 46,
+"SMALL FINANCE BANKS": 10,
+"FOREIGN BANKS": 1
+},
+"pop": 1536401,
+"per_lakh": 13.9,
+"older_list": false,
+"rank": 21,
+"of": 31
+},
+"543": {
+"n": 175,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 78,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 39,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1389920,
+"per_lakh": 12.6,
+"older_list": false,
+"rank": 28,
+"of": 31
+},
+"544": {
+"n": 282,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 158,
+"REGIONAL RURAL BANKS": 58,
+"PRIVATE SECTOR BANKS": 42,
+"SMALL FINANCE BANKS": 23,
+"FOREIGN BANKS": 1
+},
+"pop": 1805769,
+"per_lakh": 15.6,
+"older_list": false,
+"rank": 14,
+"of": 31
+},
+"545": {
+"n": 609,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 306,
+"REGIONAL RURAL BANKS": 97,
+"PRIVATE SECTOR BANKS": 158,
+"SMALL FINANCE BANKS": 47,
+"FOREIGN BANKS": 1
+},
+"pop": 3001127,
+"per_lakh": 20.3,
+"older_list": false,
+"rank": 8,
+"of": 31
+},
+"546": {
+"n": 263,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 113,
+"LOCAL AREA BANKS": 6,
+"REGIONAL RURAL BANKS": 68,
+"PRIVATE SECTOR BANKS": 60,
+"SMALL FINANCE BANKS": 15,
+"FOREIGN BANKS": 1
+},
+"pop": 1928812,
+"per_lakh": 13.6,
+"older_list": false,
+"rank": 24,
+"of": 31
+},
+"547": {
+"n": 333,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 193,
+"SMALL FINANCE BANKS": 19,
+"REGIONAL RURAL BANKS": 42,
+"PRIVATE SECTOR BANKS": 78,
+"FOREIGN BANKS": 1
+},
+"pop": 1752753,
+"per_lakh": 19.0,
+"older_list": false,
+"rank": 11,
+"of": 31
+},
+"548": {
+"n": 379,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 199,
+"REGIONAL RURAL BANKS": 67,
+"PRIVATE SECTOR BANKS": 78,
+"SMALL FINANCE BANKS": 34,
+"FOREIGN BANKS": 1
+},
+"pop": 2678980,
+"per_lakh": 14.1,
+"older_list": false,
+"rank": 20,
+"of": 31
+},
+"549": {
+"n": 390,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 261,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 102,
+"SMALL FINANCE BANKS": 3,
+"FOREIGN BANKS": 1
+},
+"pop": 1177361,
+"per_lakh": 33.1,
+"older_list": false,
+"rank": 1,
+"of": 31
+},
+"550": {
+"n": 276,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 172,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 46,
+"PRIVATE SECTOR BANKS": 55,
+"FOREIGN BANKS": 1
+},
+"pop": 1437169,
+"per_lakh": 19.2,
+"older_list": false,
+"rank": 10,
+"of": 31
+},
+"738": {
+"n": 175,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 40,
+"SMALL FINANCE BANKS": 12,
+"FOREIGN BANKS": 1
+},
+"pop": 1353628,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 26,
+"of": 31
+},
+"530": {
+"n": 281,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 131,
+"REGIONAL RURAL BANKS": 79,
+"PRIVATE SECTOR BANKS": 56,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 2177331,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 27,
+"of": 31
+},
+"635": {
+"n": 122,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"LOCAL AREA BANKS": 2,
+"REGIONAL RURAL BANKS": 36,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 1174271,
+"per_lakh": 10.4,
+"older_list": false,
+"rank": 31,
+"of": 31
+},
+"554": {
+"n": 413,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 216,
+"PRIVATE SECTOR BANKS": 164,
+"SMALL FINANCE BANKS": 15,
+"REGIONAL RURAL BANKS": 17,
+"FOREIGN BANKS": 1
+},
+"pop": 2127789,
+"per_lakh": 19.4,
+"older_list": false,
+"rank": 9,
+"of": 14
+},
+"555": {
+"n": 1119,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 530,
+"SMALL FINANCE BANKS": 40,
+"PRIVATE SECTOR BANKS": 510,
+"REGIONAL RURAL BANKS": 33,
+"FOREIGN BANKS": 6
+},
+"pop": 3282388,
+"per_lakh": 34.1,
+"older_list": false,
+"rank": 2,
+"of": 14
+},
+"556": {
+"n": 219,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 112,
+"PRIVATE SECTOR BANKS": 77,
+"SMALL FINANCE BANKS": 16,
+"REGIONAL RURAL BANKS": 14
+},
+"pop": 1108974,
+"per_lakh": 19.7,
+"older_list": false,
+"rank": 8,
+"of": 14
+},
+"557": {
+"n": 458,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 198,
+"PRIVATE SECTOR BANKS": 142,
+"SMALL FINANCE BANKS": 22,
+"REGIONAL RURAL BANKS": 96
+},
+"pop": 2523003,
+"per_lakh": 18.2,
+"older_list": false,
+"rank": 11,
+"of": 14
+},
+"558": {
+"n": 242,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 114,
+"PRIVATE SECTOR BANKS": 59,
+"SMALL FINANCE BANKS": 11,
+"REGIONAL RURAL BANKS": 58
+},
+"pop": 1307375,
+"per_lakh": 18.5,
+"older_list": false,
+"rank": 10,
+"of": 14
+},
+"559": {
+"n": 468,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 256,
+"SMALL FINANCE BANKS": 17,
+"PRIVATE SECTOR BANKS": 169,
+"REGIONAL RURAL BANKS": 25,
+"FOREIGN BANKS": 1
+},
+"pop": 2635375,
+"per_lakh": 17.8,
+"older_list": false,
+"rank": 12,
+"of": 14
+},
+"560": {
+"n": 567,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 278,
+"PRIVATE SECTOR BANKS": 231,
+"SMALL FINANCE BANKS": 20,
+"REGIONAL RURAL BANKS": 37,
+"FOREIGN BANKS": 1
+},
+"pop": 1974551,
+"per_lakh": 28.7,
+"older_list": false,
+"rank": 3,
+"of": 14
+},
+"561": {
+"n": 545,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 266,
+"SMALL FINANCE BANKS": 19,
+"PRIVATE SECTOR BANKS": 178,
+"REGIONAL RURAL BANKS": 81,
+"FOREIGN BANKS": 1
+},
+"pop": 3086293,
+"per_lakh": 17.7,
+"older_list": false,
+"rank": 13,
+"of": 14
+},
+"562": {
+"n": 580,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 208,
+"PRIVATE SECTOR BANKS": 215,
+"SMALL FINANCE BANKS": 62,
+"REGIONAL RURAL BANKS": 95
+},
+"pop": 4112920,
+"per_lakh": 14.1,
+"older_list": false,
+"rank": 14,
+"of": 14
+},
+"563": {
+"n": 562,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 280,
+"PRIVATE SECTOR BANKS": 186,
+"SMALL FINANCE BANKS": 71,
+"REGIONAL RURAL BANKS": 24,
+"FOREIGN BANKS": 1
+},
+"pop": 2809934,
+"per_lakh": 20.0,
+"older_list": false,
+"rank": 7,
+"of": 14
+},
+"564": {
+"n": 414,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 195,
+"PRIVATE SECTOR BANKS": 176,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 31
+},
+"pop": 1197412,
+"per_lakh": 34.6,
+"older_list": false,
+"rank": 1,
+"of": 14
+},
+"565": {
+"n": 863,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 492,
+"SMALL FINANCE BANKS": 24,
+"PRIVATE SECTOR BANKS": 297,
+"PAYMENTS BANKS": 1,
+"REGIONAL RURAL BANKS": 46,
+"FOREIGN BANKS": 3
+},
+"pop": 3301427,
+"per_lakh": 26.1,
+"older_list": false,
+"rank": 4,
+"of": 14
+},
+"566": {
+"n": 806,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 320,
+"SMALL FINANCE BANKS": 43,
+"PRIVATE SECTOR BANKS": 394,
+"REGIONAL RURAL BANKS": 46,
+"FOREIGN BANKS": 3
+},
+"pop": 3121200,
+"per_lakh": 25.8,
+"older_list": false,
+"rank": 5,
+"of": 14
+},
+"567": {
+"n": 178,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 75,
+"PRIVATE SECTOR BANKS": 51,
+"SMALL FINANCE BANKS": 20,
+"REGIONAL RURAL BANKS": 32
+},
+"pop": 817420,
+"per_lakh": 21.8,
+"older_list": false,
+"rank": 6,
+"of": 14
+},
+"798": {
+"n": 6,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 3,
+"PRIVATE SECTOR BANKS": 3
+},
+"pop": 13346,
+"per_lakh": 45.0,
+"older_list": false,
+"rank": 3,
+"of": 7
+},
+"801": {
+"n": 2,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 21030,
+"per_lakh": 9.5,
+"older_list": false,
+"rank": 7,
+"of": 7
+},
+"6": {
+"n": 29,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 10,
+"REGIONAL RURAL BANKS": 1,
+"PRIVATE SECTOR BANKS": 18
+},
+"pop": 61502,
+"per_lakh": 47.2,
+"older_list": false,
+"rank": 2,
+"of": 7
+},
+"9": {
+"n": 49,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 23,
+"REGIONAL RURAL BANKS": 3,
+"PRIVATE SECTOR BANKS": 23
+},
+"pop": 80731,
+"per_lakh": 60.7,
+"older_list": false,
+"rank": 1,
+"of": 7
+},
+"799": {
+"n": 7,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"PRIVATE SECTOR BANKS": 5
+},
+"pop": 22433,
+"per_lakh": 31.2,
+"older_list": false,
+"rank": 4,
+"of": 7
+},
+"797": {
+"n": 6,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 2
+},
+"pop": 20906,
+"per_lakh": 28.7,
+"older_list": false,
+"rank": 5,
+"of": 7
+},
+"800": {
+"n": 2,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 13793,
+"per_lakh": 14.5,
+"older_list": false,
+"rank": 6,
+"of": 7
+},
+"553": {
+"n": 17,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 16,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 64473,
+"per_lakh": 26.4,
+"older_list": false,
+"rank": 1,
+"of": 1
+},
+"667": {
+"n": 55,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 27,
+"REGIONAL RURAL BANKS": 10,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 571278,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 25,
+"of": 55
+},
+"639": {
+"n": 43,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 18,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 728999,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 52,
+"of": 55
+},
+"390": {
+"n": 61,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 34,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 748490,
+"per_lakh": 8.1,
+"older_list": false,
+"rank": 38,
+"of": 55
+},
+"391": {
+"n": 78,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 41,
+"REGIONAL RURAL BANKS": 18,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 845071,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 31,
+"of": 55
+},
+"392": {
+"n": 135,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 78,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 18,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 1701698,
+"per_lakh": 7.9,
+"older_list": false,
+"rank": 41,
+"of": 55
+},
+"393": {
+"n": 117,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 58,
+"REGIONAL RURAL BANKS": 22,
+"PRIVATE SECTOR BANKS": 27,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 1385881,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 36,
+"of": 55
+},
+"394": {
+"n": 162,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 109,
+"PRIVATE SECTOR BANKS": 29,
+"REGIONAL RURAL BANKS": 6,
+"SMALL FINANCE BANKS": 18
+},
+"pop": 1575362,
+"per_lakh": 10.3,
+"older_list": false,
+"rank": 19,
+"of": 55
+},
+"395": {
+"n": 88,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 58,
+"REGIONAL RURAL BANKS": 20,
+"PRIVATE SECTOR BANKS": 10
+},
+"pop": 1703005,
+"per_lakh": 5.2,
+"older_list": false,
+"rank": 53,
+"of": 55
+},
+"396": {
+"n": 617,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 381,
+"SMALL FINANCE BANKS": 25,
+"PRIVATE SECTOR BANKS": 194,
+"REGIONAL RURAL BANKS": 14,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 2
+},
+"pop": 2371061,
+"per_lakh": 26.0,
+"older_list": false,
+"rank": 2,
+"of": 55
+},
+"397": {
+"n": 71,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 41,
+"PRIVATE SECTOR BANKS": 14,
+"REGIONAL RURAL BANKS": 13,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 757847,
+"per_lakh": 9.4,
+"older_list": false,
+"rank": 30,
+"of": 55
+},
+"398": {
+"n": 149,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 67,
+"PRIVATE SECTOR BANKS": 22,
+"REGIONAL RURAL BANKS": 54,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1762375,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 34,
+"of": 55
+},
+"399": {
+"n": 174,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 94,
+"PRIVATE SECTOR BANKS": 34,
+"REGIONAL RURAL BANKS": 31,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 1716612,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 21,
+"of": 55
+},
+"400": {
+"n": 93,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 46,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1264219,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 44,
+"of": 55
+},
+"401": {
+"n": 63,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 40,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 786754,
+"per_lakh": 8.0,
+"older_list": false,
+"rank": 39,
+"of": 55
+},
+"402": {
+"n": 187,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 77,
+"SMALL FINANCE BANKS": 17,
+"PRIVATE SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 42
+},
+"pop": 1563715,
+"per_lakh": 12.0,
+"older_list": false,
+"rank": 15,
+"of": 55
+},
+"403": {
+"n": 260,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 104,
+"SMALL FINANCE BANKS": 16,
+"PRIVATE SECTOR BANKS": 68,
+"REGIONAL RURAL BANKS": 72
+},
+"pop": 2185793,
+"per_lakh": 11.9,
+"older_list": false,
+"rank": 16,
+"of": 55
+},
+"404": {
+"n": 46,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 25,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 7,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 704524,
+"per_lakh": 6.5,
+"older_list": false,
+"rank": 49,
+"of": 55
+},
+"406": {
+"n": 111,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 51,
+"PRIVATE SECTOR BANKS": 31,
+"REGIONAL RURAL BANKS": 25,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1241519,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 32,
+"of": 55
+},
+"407": {
+"n": 303,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 188,
+"PRIVATE SECTOR BANKS": 87,
+"REGIONAL RURAL BANKS": 17,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 2032036,
+"per_lakh": 14.9,
+"older_list": false,
+"rank": 6,
+"of": 55
+},
+"408": {
+"n": 91,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 46,
+"PRIVATE SECTOR BANKS": 26,
+"REGIONAL RURAL BANKS": 14,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 570465,
+"per_lakh": 16.0,
+"older_list": false,
+"rank": 5,
+"of": 55
+},
+"410": {
+"n": 863,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 419,
+"SMALL FINANCE BANKS": 45,
+"PRIVATE SECTOR BANKS": 360,
+"REGIONAL RURAL BANKS": 34,
+"FOREIGN BANKS": 5
+},
+"pop": 3276697,
+"per_lakh": 26.3,
+"older_list": false,
+"rank": 1,
+"of": 55
+},
+"411": {
+"n": 397,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 258,
+"PRIVATE SECTOR BANKS": 99,
+"REGIONAL RURAL BANKS": 17,
+"SMALL FINANCE BANKS": 23
+},
+"pop": 2463289,
+"per_lakh": 16.1,
+"older_list": false,
+"rank": 4,
+"of": 55
+},
+"412": {
+"n": 81,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 27,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 19,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 1025048,
+"per_lakh": 7.9,
+"older_list": false,
+"rank": 40,
+"of": 55
+},
+"413": {
+"n": 123,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 77,
+"REGIONAL RURAL BANKS": 14,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 1292042,
+"per_lakh": 9.5,
+"older_list": false,
+"rank": 29,
+"of": 55
+},
+"405": {
+"n": 134,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 73,
+"PRIVATE SECTOR BANKS": 25,
+"REGIONAL RURAL BANKS": 27,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 1310061,
+"per_lakh": 10.2,
+"older_list": false,
+"rank": 20,
+"of": 55
+},
+"414": {
+"n": 188,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 87,
+"SMALL FINANCE BANKS": 14,
+"PRIVATE SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 36
+},
+"pop": 1873046,
+"per_lakh": 10.0,
+"older_list": false,
+"rank": 22,
+"of": 55
+},
+"784": {
+"n": 64,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 25,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 10,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 742901,
+"per_lakh": 8.6,
+"older_list": false,
+"rank": 33,
+"of": 55
+},
+"415": {
+"n": 89,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 48,
+"REGIONAL RURAL BANKS": 17,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 1054905,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 35,
+"of": 55
+},
+"416": {
+"n": 149,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 70,
+"PRIVATE SECTOR BANKS": 45,
+"REGIONAL RURAL BANKS": 20,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 1340411,
+"per_lakh": 11.1,
+"older_list": false,
+"rank": 17,
+"of": 55
+},
+"766": {
+"n": 38,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 15,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 6,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 617634,
+"per_lakh": 6.2,
+"older_list": false,
+"rank": 51,
+"of": 55
+},
+"417": {
+"n": 98,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 67,
+"PRIVATE SECTOR BANKS": 17,
+"REGIONAL RURAL BANKS": 14
+},
+"pop": 1965970,
+"per_lakh": 5.0,
+"older_list": false,
+"rank": 54,
+"of": 55
+},
+"409": {
+"n": 213,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 100,
+"PRIVATE SECTOR BANKS": 67,
+"REGIONAL RURAL BANKS": 33,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 1241350,
+"per_lakh": 17.2,
+"older_list": false,
+"rank": 3,
+"of": 55
+},
+"418": {
+"n": 136,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 74,
+"PRIVATE SECTOR BANKS": 32,
+"REGIONAL RURAL BANKS": 22,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 1091854,
+"per_lakh": 12.5,
+"older_list": false,
+"rank": 12,
+"of": 55
+},
+"419": {
+"n": 99,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 46,
+"PRIVATE SECTOR BANKS": 27,
+"REGIONAL RURAL BANKS": 17,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 826067,
+"per_lakh": 12.0,
+"older_list": false,
+"rank": 14,
+"of": 55
+},
+"722": {
+"n": 39,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 18,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 5
+},
+"pop": 404807,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 24,
+"of": 55
+},
+"785": {
+"n": 53,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 31,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 10,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 374310,
+"per_lakh": 14.2,
+"older_list": false,
+"rank": 7,
+"of": 55
+},
+"420": {
+"n": 74,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 7,
+"REGIONAL RURAL BANKS": 20,
+"PRIVATE SECTOR BANKS": 10
+},
+"pop": 1016520,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 46,
+"of": 55
+},
+"421": {
+"n": 171,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 79,
+"PRIVATE SECTOR BANKS": 46,
+"REGIONAL RURAL BANKS": 34,
+"SMALL FINANCE BANKS": 12
+},
+"pop": 1331597,
+"per_lakh": 12.8,
+"older_list": false,
+"rank": 10,
+"of": 55
+},
+"422": {
+"n": 149,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 66,
+"REGIONAL RURAL BANKS": 38,
+"PRIVATE SECTOR BANKS": 34,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 1545814,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 28,
+"of": 55
+},
+"423": {
+"n": 184,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 93,
+"PRIVATE SECTOR BANKS": 54,
+"REGIONAL RURAL BANKS": 15,
+"SMALL FINANCE BANKS": 22
+},
+"pop": 1455069,
+"per_lakh": 12.6,
+"older_list": false,
+"rank": 11,
+"of": 55
+},
+"424": {
+"n": 167,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 87,
+"PRIVATE SECTOR BANKS": 25,
+"REGIONAL RURAL BANKS": 48,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1747472,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 27,
+"of": 55
+},
+"425": {
+"n": 228,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 132,
+"PRIVATE SECTOR BANKS": 44,
+"REGIONAL RURAL BANKS": 42,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 2378458,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 26,
+"of": 55
+},
+"426": {
+"n": 155,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 72,
+"PRIVATE SECTOR BANKS": 27,
+"REGIONAL RURAL BANKS": 44,
+"SMALL FINANCE BANKS": 12
+},
+"pop": 1486034,
+"per_lakh": 10.4,
+"older_list": false,
+"rank": 18,
+"of": 55
+},
+"427": {
+"n": 172,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 99,
+"PRIVATE SECTOR BANKS": 38,
+"REGIONAL RURAL BANKS": 25,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 1311332,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 9,
+"of": 55
+},
+"428": {
+"n": 105,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 52,
+"SMALL FINANCE BANKS": 9,
+"PRIVATE SECTOR BANKS": 18,
+"REGIONAL RURAL BANKS": 26
+},
+"pop": 1379131,
+"per_lakh": 7.6,
+"older_list": false,
+"rank": 43,
+"of": 55
+},
+"429": {
+"n": 87,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 46,
+"PRIVATE SECTOR BANKS": 16,
+"REGIONAL RURAL BANKS": 18,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1066810,
+"per_lakh": 8.2,
+"older_list": false,
+"rank": 37,
+"of": 55
+},
+"430": {
+"n": 117,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 55,
+"PRIVATE SECTOR BANKS": 34,
+"REGIONAL RURAL BANKS": 20,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 941403,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 13,
+"of": 55
+},
+"431": {
+"n": 33,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 21,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 4,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 687861,
+"per_lakh": 4.8,
+"older_list": false,
+"rank": 55,
+"of": 55
+},
+"432": {
+"n": 110,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 49,
+"PRIVATE SECTOR BANKS": 23,
+"REGIONAL RURAL BANKS": 37,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1726050,
+"per_lakh": 6.4,
+"older_list": false,
+"rank": 50,
+"of": 55
+},
+"433": {
+"n": 76,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 38,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 3,
+"PAYMENTS BANKS": 1
+},
+"pop": 1127033,
+"per_lakh": 6.7,
+"older_list": false,
+"rank": 48,
+"of": 55
+},
+"638": {
+"n": 92,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"REGIONAL RURAL BANKS": 22,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1178273,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 42,
+"of": 55
+},
+"434": {
+"n": 76,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 26,
+"REGIONAL RURAL BANKS": 35,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1040359,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 45,
+"of": 55
+},
+"435": {
+"n": 272,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 138,
+"SMALL FINANCE BANKS": 24,
+"PRIVATE SECTOR BANKS": 79,
+"REGIONAL RURAL BANKS": 31
+},
+"pop": 1986864,
+"per_lakh": 13.7,
+"older_list": false,
+"rank": 8,
+"of": 55
+},
+"436": {
+"n": 46,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 25,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 7,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 644758,
+"per_lakh": 7.1,
+"older_list": false,
+"rank": 47,
+"of": 55
+},
+"437": {
+"n": 143,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 83,
+"REGIONAL RURAL BANKS": 20,
+"PRIVATE SECTOR BANKS": 33,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1458875,
+"per_lakh": 9.8,
+"older_list": false,
+"rank": 23,
+"of": 55
+},
+"466": {
+"n": 491,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 299,
+"REGIONAL RURAL BANKS": 14,
+"PRIVATE SECTOR BANKS": 146,
+"SMALL FINANCE BANKS": 32
+},
+"pop": 4543159,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 19,
+"of": 36
+},
+"467": {
+"n": 187,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 108,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 36,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 1813906,
+"per_lakh": 10.3,
+"older_list": false,
+"rank": 21,
+"of": 36
+},
+"468": {
+"n": 312,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 213,
+"REGIONAL RURAL BANKS": 10,
+"PRIVATE SECTOR BANKS": 65,
+"SMALL FINANCE BANKS": 24
+},
+"pop": 2888445,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 18,
+"of": 36
+},
+"470": {
+"n": 187,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 85,
+"REGIONAL RURAL BANKS": 52,
+"PRIVATE SECTOR BANKS": 40,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 2585049,
+"per_lakh": 7.2,
+"older_list": false,
+"rank": 32,
+"of": 36
+},
+"471": {
+"n": 137,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 81,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 24,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 1200334,
+"per_lakh": 11.4,
+"older_list": false,
+"rank": 15,
+"of": 36
+},
+"472": {
+"n": 236,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 133,
+"REGIONAL RURAL BANKS": 27,
+"PRIVATE SECTOR BANKS": 61,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 2586258,
+"per_lakh": 9.1,
+"older_list": false,
+"rank": 24,
+"of": 36
+},
+"473": {
+"n": 237,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 141,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 49,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 2204307,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 16,
+"of": 36
+},
+"469": {
+"n": 401,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 204,
+"SMALL FINANCE BANKS": 29,
+"REGIONAL RURAL BANKS": 40,
+"PRIVATE SECTOR BANKS": 127,
+"FOREIGN BANKS": 1
+},
+"pop": 3701282,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 17,
+"of": 36
+},
+"488": {
+"n": 139,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 10,
+"PAYMENTS BANKS": 1
+},
+"pop": 1657576,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 28,
+"of": 36
+},
+"474": {
+"n": 166,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 98,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 48,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 2050862,
+"per_lakh": 8.1,
+"older_list": false,
+"rank": 30,
+"of": 36
+},
+"475": {
+"n": 88,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 48,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 1072942,
+"per_lakh": 8.2,
+"older_list": false,
+"rank": 29,
+"of": 36
+},
+"476": {
+"n": 134,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 65,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 31,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 1322507,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 22,
+"of": 36
+},
+"477": {
+"n": 84,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 39,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 1177345,
+"per_lakh": 7.1,
+"older_list": false,
+"rank": 33,
+"of": 36
+},
+"478": {
+"n": 412,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 207,
+"REGIONAL RURAL BANKS": 22,
+"PRIVATE SECTOR BANKS": 146,
+"SMALL FINANCE BANKS": 37
+},
+"pop": 4229917,
+"per_lakh": 9.7,
+"older_list": false,
+"rank": 23,
+"of": 36
+},
+"479": {
+"n": 136,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 68,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 36,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1959046,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 35,
+"of": 36
+},
+"480": {
+"n": 493,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 235,
+"SMALL FINANCE BANKS": 30,
+"REGIONAL RURAL BANKS": 8,
+"PRIVATE SECTOR BANKS": 218,
+"FOREIGN BANKS": 2
+},
+"pop": 3876001,
+"per_lakh": 12.7,
+"older_list": false,
+"rank": 10,
+"of": 36
+},
+"481": {
+"n": 214,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 100,
+"REGIONAL RURAL BANKS": 45,
+"PRIVATE SECTOR BANKS": 48,
+"SMALL FINANCE BANKS": 21
+},
+"pop": 2454196,
+"per_lakh": 8.7,
+"older_list": false,
+"rank": 25,
+"of": 36
+},
+"482": {
+"n": 994,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 500,
+"SMALL FINANCE BANKS": 59,
+"FOREIGN BANKS": 35,
+"PRIVATE SECTOR BANKS": 399,
+"PAYMENTS BANKS": 1
+},
+"pop": 3085411,
+"per_lakh": 32.2,
+"older_list": false,
+"rank": 1,
+"of": 36
+},
+"483": {
+"n": 1610,
+"ext": 2,
+"groups": {
+"PUBLIC SECTOR BANKS": 737,
+"FOREIGN BANKS": 34,
+"SMALL FINANCE BANKS": 82,
+"PRIVATE SECTOR BANKS": 756,
+"PAYMENTS BANKS": 1
+},
+"pop": 9356962,
+"per_lakh": 17.2,
+"older_list": false,
+"rank": 6,
+"of": 36
+},
+"484": {
+"n": 867,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 493,
+"SMALL FINANCE BANKS": 66,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 292,
+"FOREIGN BANKS": 3
+},
+"pop": 4653570,
+"per_lakh": 18.6,
+"older_list": false,
+"rank": 5,
+"of": 36
+},
+"485": {
+"n": 249,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 119,
+"SMALL FINANCE BANKS": 16,
+"REGIONAL RURAL BANKS": 65,
+"PRIVATE SECTOR BANKS": 49
+},
+"pop": 3361292,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 31,
+"of": 36
+},
+"486": {
+"n": 100,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 20,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1648295,
+"per_lakh": 6.1,
+"older_list": false,
+"rank": 36,
+"of": 36
+},
+"487": {
+"n": 750,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 395,
+"SMALL FINANCE BANKS": 45,
+"REGIONAL RURAL BANKS": 14,
+"PRIVATE SECTOR BANKS": 294,
+"FOREIGN BANKS": 2
+},
+"pop": 6107187,
+"per_lakh": 12.3,
+"older_list": false,
+"rank": 11,
+"of": 36
+},
+"665": {
+"n": 366,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 194,
+"SMALL FINANCE BANKS": 17,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 139,
+"FOREIGN BANKS": 5
+},
+"pop": 2990116,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 12,
+"of": 36
+},
+"489": {
+"n": 128,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 57,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 28,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1836086,
+"per_lakh": 7.0,
+"older_list": false,
+"rank": 34,
+"of": 36
+},
+"490": {
+"n": 2057,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 938,
+"FOREIGN BANKS": 15,
+"SMALL FINANCE BANKS": 129,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 949,
+"PAYMENTS BANKS": 2
+},
+"pop": 9429408,
+"per_lakh": 21.8,
+"older_list": false,
+"rank": 2,
+"of": 36
+},
+"491": {
+"n": 568,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 331,
+"SMALL FINANCE BANKS": 28,
+"REGIONAL RURAL BANKS": 3,
+"PRIVATE SECTOR BANKS": 205,
+"FOREIGN BANKS": 1
+},
+"pop": 2634200,
+"per_lakh": 21.6,
+"older_list": false,
+"rank": 3,
+"of": 36
+},
+"492": {
+"n": 267,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 160,
+"SMALL FINANCE BANKS": 10,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 71
+},
+"pop": 1615069,
+"per_lakh": 16.5,
+"older_list": false,
+"rank": 7,
+"of": 36
+},
+"493": {
+"n": 336,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 165,
+"REGIONAL RURAL BANKS": 4,
+"PRIVATE SECTOR BANKS": 147,
+"SMALL FINANCE BANKS": 20
+},
+"pop": 2822143,
+"per_lakh": 11.9,
+"older_list": false,
+"rank": 13,
+"of": 36
+},
+"494": {
+"n": 350,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 187,
+"REGIONAL RURAL BANKS": 5,
+"PRIVATE SECTOR BANKS": 134,
+"SMALL FINANCE BANKS": 24
+},
+"pop": 3003741,
+"per_lakh": 11.7,
+"older_list": false,
+"rank": 14,
+"of": 36
+},
+"495": {
+"n": 160,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 113,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 849651,
+"per_lakh": 18.8,
+"older_list": false,
+"rank": 4,
+"of": 36
+},
+"496": {
+"n": 453,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 231,
+"REGIONAL RURAL BANKS": 35,
+"PRIVATE SECTOR BANKS": 142,
+"SMALL FINANCE BANKS": 45
+},
+"pop": 4317756,
+"per_lakh": 10.5,
+"older_list": false,
+"rank": 20,
+"of": 36
+},
+"497": {
+"n": 1277,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 572,
+"SMALL FINANCE BANKS": 88,
+"REGIONAL RURAL BANKS": 12,
+"PRIVATE SECTOR BANKS": 597,
+"PAYMENTS BANKS": 2,
+"FOREIGN BANKS": 6
+},
+"pop": 8070032,
+"per_lakh": 15.8,
+"older_list": false,
+"rank": 8,
+"of": 36
+},
+"498": {
+"n": 172,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 115,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 34,
+"SMALL FINANCE BANKS": 17
+},
+"pop": 1300774,
+"per_lakh": 13.2,
+"older_list": false,
+"rank": 9,
+"of": 36
+},
+"499": {
+"n": 102,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 52,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 22,
+"SMALL FINANCE BANKS": 12
+},
+"pop": 1197160,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 26,
+"of": 36
+},
+"500": {
+"n": 232,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 132,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 34,
+"SMALL FINANCE BANKS": 40
+},
+"pop": 2772348,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 27,
+"of": 36
+},
+"252": {
+"n": 23,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 14,
+"PRIVATE SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 4
+},
+"pop": 237399,
+"per_lakh": 9.7,
+"older_list": false,
+"rank": 6,
+"of": 16
+},
+"253": {
+"n": 5,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 84936,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 13,
+"of": 16
+},
+"254": {
+"n": 23,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 18,
+"PRIVATE SECTOR BANKS": 4,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 226884,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 5,
+"of": 16
+},
+"255": {
+"n": 38,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 25,
+"PRIVATE SECTOR BANKS": 7,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 5
+},
+"pop": 412275,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 7,
+"of": 16
+},
+"256": {
+"n": 76,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 47,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 6
+},
+"pop": 517992,
+"per_lakh": 14.7,
+"older_list": false,
+"rank": 2,
+"of": 16
+},
+"713": {
+"n": 4,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"PRIVATE SECTOR BANKS": 2
+},
+"pop": 43838,
+"per_lakh": 9.1,
+"older_list": false,
+"rank": 8,
+"of": 16
+},
+"711": {
+"n": 12,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 135481,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 9,
+"of": 16
+},
+"717": {
+"n": 3,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 45616,
+"per_lakh": 6.6,
+"older_list": false,
+"rank": 12,
+"of": 16
+},
+"712": {
+"n": 8,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 7,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 193744,
+"per_lakh": 4.1,
+"older_list": false,
+"rank": 16,
+"of": 16
+},
+"714": {
+"n": 7,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 2
+},
+"pop": 36671,
+"per_lakh": 19.1,
+"older_list": false,
+"rank": 1,
+"of": 16
+},
+"715": {
+"n": 2,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2
+},
+"pop": 47259,
+"per_lakh": 4.2,
+"older_list": false,
+"rank": 15,
+"of": 16
+},
+"257": {
+"n": 29,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 21,
+"PRIVATE SECTOR BANKS": 7,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 285404,
+"per_lakh": 10.2,
+"older_list": false,
+"rank": 4,
+"of": 16
+},
+"258": {
+"n": 5,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5
+},
+"pop": 103980,
+"per_lakh": 4.8,
+"older_list": false,
+"rank": 14,
+"of": 16
+},
+"716": {
+"n": 7,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 1,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 59110,
+"per_lakh": 11.8,
+"older_list": false,
+"rank": 3,
+"of": 16
+},
+"259": {
+"n": 22,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 12,
+"PRIVATE SECTOR BANKS": 5,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 4
+},
+"pop": 286687,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 10,
+"of": 16
+},
+"260": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 9,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 138382,
+"per_lakh": 7.2,
+"older_list": false,
+"rank": 11,
+"of": 16
+},
+"740": {
+"n": 11,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 3,
+"PRIVATE SECTOR BANKS": 1,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 6
+},
+"pop": 131451,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 7,
+"of": 12
+},
+"273": {
+"n": 11,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 7,
+"PRIVATE SECTOR BANKS": 2,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 161926,
+"per_lakh": 6.8,
+"older_list": false,
+"rank": 11,
+"of": 12
+},
+"657": {
+"n": 17,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 2,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 6
+},
+"pop": 122939,
+"per_lakh": 13.8,
+"older_list": false,
+"rank": 4,
+"of": 12
+},
+"274": {
+"n": 168,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 88,
+"PRIVATE SECTOR BANKS": 40,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 35
+},
+"pop": 825922,
+"per_lakh": 20.3,
+"older_list": false,
+"rank": 1,
+"of": 12
+},
+"656": {
+"n": 12,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 155991,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 9,
+"of": 12
+},
+"276": {
+"n": 43,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 22,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 8
+},
+"pop": 258840,
+"per_lakh": 16.6,
+"older_list": false,
+"rank": 2,
+"of": 12
+},
+"277": {
+"n": 7,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 1,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 141507,
+"per_lakh": 4.9,
+"older_list": false,
+"rank": 12,
+"of": 12
+},
+"663": {
+"n": 12,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 7,
+"PRIVATE SECTOR BANKS": 1,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 3
+},
+"pop": 146705,
+"per_lakh": 8.2,
+"older_list": false,
+"rank": 8,
+"of": 12
+},
+"658": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 2,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 3
+},
+"pop": 95680,
+"per_lakh": 10.5,
+"older_list": false,
+"rank": 6,
+"of": 12
+},
+"278": {
+"n": 37,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 23,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 5
+},
+"pop": 496586,
+"per_lakh": 7.5,
+"older_list": false,
+"rank": 10,
+"of": 12
+},
+"275": {
+"n": 43,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 17,
+"PRIVATE SECTOR BANKS": 10,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 13
+},
+"pop": 272185,
+"per_lakh": 15.8,
+"older_list": false,
+"rank": 3,
+"of": 12
+},
+"279": {
+"n": 18,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 6,
+"PRIVATE SECTOR BANKS": 3,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 8
+},
+"pop": 156330,
+"per_lakh": 11.5,
+"older_list": false,
+"rank": 5,
+"of": 12
+},
+"261": {
+"n": 115,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 48,
+"PRIVATE SECTOR BANKS": 26,
+"REGIONAL RURAL BANKS": 39,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 387006,
+"per_lakh": 29.7,
+"older_list": false,
+"rank": 2,
+"of": 11
+},
+"262": {
+"n": 16,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 4,
+"REGIONAL RURAL BANKS": 7,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 71360,
+"per_lakh": 22.4,
+"older_list": false,
+"rank": 5,
+"of": 11
+},
+"726": {
+"n": 4,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 3
+},
+"pop": 26113,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 8,
+"of": 11
+},
+"728": {
+"n": 8,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"REGIONAL RURAL BANKS": 4
+},
+"pop": 29748,
+"per_lakh": 26.9,
+"older_list": false,
+"rank": 4,
+"of": 11
+},
+"263": {
+"n": 24,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 9,
+"PRIVATE SECTOR BANKS": 7,
+"REGIONAL RURAL BANKS": 7,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 83955,
+"per_lakh": 28.6,
+"older_list": false,
+"rank": 3,
+"of": 11
+},
+"264": {
+"n": 11,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"PRIVATE SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 6
+},
+"pop": 117894,
+"per_lakh": 9.3,
+"older_list": false,
+"rank": 11,
+"of": 11
+},
+"265": {
+"n": 22,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 10,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 135315,
+"per_lakh": 16.3,
+"older_list": false,
+"rank": 7,
+"of": 11
+},
+"266": {
+"n": 13,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"REGIONAL RURAL BANKS": 9
+},
+"pop": 86364,
+"per_lakh": 15.1,
+"older_list": false,
+"rank": 9,
+"of": 11
+},
+"727": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 7
+},
+"pop": 32033,
+"per_lakh": 31.2,
+"older_list": false,
+"rank": 1,
+"of": 11
+},
+"268": {
+"n": 17,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 5,
+"PRIVATE SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 10,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 91648,
+"per_lakh": 18.5,
+"older_list": false,
+"rank": 6,
+"of": 11
+},
+"267": {
+"n": 7,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"PRIVATE SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 4
+},
+"pop": 56574,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 10,
+"of": 11
+},
+"758": {
+"n": 30,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 16,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 166911,
+"per_lakh": 18.0,
+"older_list": false,
+"rank": 3,
+"of": 17
+},
+"244": {
+"n": 55,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 28,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 3
+},
+"pop": 169613,
+"per_lakh": 32.4,
+"older_list": false,
+"rank": 1,
+"of": 17
+},
+"614": {
+"n": 5,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 74004,
+"per_lakh": 6.8,
+"older_list": false,
+"rank": 10,
+"of": 17
+},
+"245": {
+"n": 57,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 31,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 2,
+"REGIONAL RURAL BANKS": 3
+},
+"pop": 211149,
+"per_lakh": 27.0,
+"older_list": false,
+"rank": 2,
+"of": 17
+},
+"615": {
+"n": 3,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 50484,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 13,
+"of": 17
+},
+"788": {
+"n": 1,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1
+},
+"pop": 22618,
+"per_lakh": 4.4,
+"older_list": false,
+"rank": 15,
+"of": 17
+},
+"246": {
+"n": 24,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 17,
+"PRIVATE SECTOR BANKS": 5,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 194622,
+"per_lakh": 12.3,
+"older_list": false,
+"rank": 4,
+"of": 17
+},
+"247": {
+"n": 19,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 15,
+"PRIVATE SECTOR BANKS": 3,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 250260,
+"per_lakh": 7.6,
+"older_list": false,
+"rank": 8,
+"of": 17
+},
+"764": {
+"n": 3,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 1,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 42287,
+"per_lakh": 7.1,
+"older_list": false,
+"rank": 9,
+"of": 17
+},
+"736": {
+"n": 1,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1
+},
+"pop": 55434,
+"per_lakh": 1.8,
+"older_list": false,
+"rank": 17,
+"of": 17
+},
+"613": {
+"n": 6,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 4,
+"SMALL FINANCE BANKS": 1,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 95219,
+"per_lakh": 6.3,
+"older_list": false,
+"rank": 11,
+"of": 17
+},
+"248": {
+"n": 6,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 6
+},
+"pop": 140800,
+"per_lakh": 4.3,
+"older_list": false,
+"rank": 16,
+"of": 17
+},
+"765": {
+"n": 2,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 1,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 34027,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 12,
+"of": 17
+},
+"757": {
+"n": 3,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 2,
+"PRIVATE SECTOR BANKS": 1
+},
+"pop": 56839,
+"per_lakh": 5.3,
+"older_list": false,
+"rank": 14,
+"of": 17
+},
+"249": {
+"n": 9,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 107135,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 7,
+"of": 17
+},
+"250": {
+"n": 16,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 10,
+"PRIVATE SECTOR BANKS": 4,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 166343,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 5,
+"of": 17
+},
+"251": {
+"n": 12,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 9,
+"PRIVATE SECTOR BANKS": 2,
+"REGIONAL RURAL BANKS": 1
+},
+"pop": 140757,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 6,
+"of": 17
+},
+"344": {
+"n": 199,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 101,
+"SMALL FINANCE BANKS": 10,
+"REGIONAL RURAL BANKS": 32,
+"PRIVATE SECTOR BANKS": 56
+},
+"pop": 1273821,
+"per_lakh": 15.6,
+"older_list": false,
+"rank": 5,
+"of": 30
+},
+"345": {
+"n": 207,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 94,
+"SMALL FINANCE BANKS": 26,
+"REGIONAL RURAL BANKS": 44,
+"PRIVATE SECTOR BANKS": 43
+},
+"pop": 1648997,
+"per_lakh": 12.6,
+"older_list": false,
+"rank": 17,
+"of": 30
+},
+"346": {
+"n": 293,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 154,
+"SMALL FINANCE BANKS": 15,
+"REGIONAL RURAL BANKS": 53,
+"PRIVATE SECTOR BANKS": 71
+},
+"pop": 2262915,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 16,
+"of": 30
+},
+"347": {
+"n": 191,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 97,
+"SMALL FINANCE BANKS": 20,
+"REGIONAL RURAL BANKS": 35,
+"PRIVATE SECTOR BANKS": 39
+},
+"pop": 1481255,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 15,
+"of": 30
+},
+"348": {
+"n": 172,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 92,
+"SMALL FINANCE BANKS": 13,
+"REGIONAL RURAL BANKS": 30,
+"PRIVATE SECTOR BANKS": 37
+},
+"pop": 1506337,
+"per_lakh": 11.4,
+"older_list": false,
+"rank": 24,
+"of": 30
+},
+"349": {
+"n": 54,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 31,
+"REGIONAL RURAL BANKS": 8,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 441162,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 21,
+"of": 30
+},
+"351": {
+"n": 41,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 26,
+"REGIONAL RURAL BANKS": 8,
+"PRIVATE SECTOR BANKS": 6,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 312520,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 12,
+"of": 30
+},
+"352": {
+"n": 159,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 79,
+"REGIONAL RURAL BANKS": 30,
+"PRIVATE SECTOR BANKS": 35,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 1192811,
+"per_lakh": 13.3,
+"older_list": false,
+"rank": 11,
+"of": 30
+},
+"353": {
+"n": 62,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 40,
+"REGIONAL RURAL BANKS": 10,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 577817,
+"per_lakh": 10.7,
+"older_list": false,
+"rank": 27,
+"of": 30
+},
+"354": {
+"n": 472,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 283,
+"SMALL FINANCE BANKS": 32,
+"REGIONAL RURAL BANKS": 77,
+"PRIVATE SECTOR BANKS": 80
+},
+"pop": 3472209,
+"per_lakh": 13.6,
+"older_list": false,
+"rank": 10,
+"of": 30
+},
+"355": {
+"n": 170,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 96,
+"SMALL FINANCE BANKS": 8,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 38
+},
+"pop": 1136971,
+"per_lakh": 15.0,
+"older_list": false,
+"rank": 6,
+"of": 30
+},
+"356": {
+"n": 238,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 130,
+"REGIONAL RURAL BANKS": 40,
+"PRIVATE SECTOR BANKS": 59,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 1827192,
+"per_lakh": 13.0,
+"older_list": false,
+"rank": 13,
+"of": 30
+},
+"357": {
+"n": 108,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 28,
+"SMALL FINANCE BANKS": 5
+},
+"pop": 519369,
+"per_lakh": 20.8,
+"older_list": false,
+"rank": 2,
+"of": 30
+},
+"358": {
+"n": 176,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 82,
+"SMALL FINANCE BANKS": 20,
+"REGIONAL RURAL BANKS": 41,
+"PRIVATE SECTOR BANKS": 33
+},
+"pop": 1576869,
+"per_lakh": 11.2,
+"older_list": false,
+"rank": 25,
+"of": 30
+},
+"359": {
+"n": 83,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 47,
+"REGIONAL RURAL BANKS": 12,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 713746,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 23,
+"of": 30
+},
+"350": {
+"n": 490,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 287,
+"REGIONAL RURAL BANKS": 49,
+"PRIVATE SECTOR BANKS": 120,
+"SMALL FINANCE BANKS": 33,
+"FOREIGN BANKS": 1
+},
+"pop": 2624470,
+"per_lakh": 18.7,
+"older_list": false,
+"rank": 4,
+"of": 30
+},
+"360": {
+"n": 143,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 84,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 29,
+"PRIVATE SECTOR BANKS": 27
+},
+"pop": 1440361,
+"per_lakh": 9.9,
+"older_list": false,
+"rank": 29,
+"of": 30
+},
+"361": {
+"n": 220,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 122,
+"REGIONAL RURAL BANKS": 48,
+"PRIVATE SECTOR BANKS": 41,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 1801733,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 20,
+"of": 30
+},
+"362": {
+"n": 789,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 463,
+"SMALL FINANCE BANKS": 30,
+"REGIONAL RURAL BANKS": 54,
+"PRIVATE SECTOR BANKS": 237,
+"FOREIGN BANKS": 5
+},
+"pop": 2251673,
+"per_lakh": 35.0,
+"older_list": false,
+"rank": 1,
+"of": 30
+},
+"363": {
+"n": 153,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 67,
+"SMALL FINANCE BANKS": 10,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 39
+},
+"pop": 1379647,
+"per_lakh": 11.1,
+"older_list": false,
+"rank": 26,
+"of": 30
+},
+"364": {
+"n": 63,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 4,
+"REGIONAL RURAL BANKS": 14,
+"PRIVATE SECTOR BANKS": 16
+},
+"pop": 613192,
+"per_lakh": 10.3,
+"older_list": false,
+"rank": 28,
+"of": 30
+},
+"365": {
+"n": 300,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 156,
+"SMALL FINANCE BANKS": 21,
+"REGIONAL RURAL BANKS": 78,
+"PRIVATE SECTOR BANKS": 45
+},
+"pop": 2519738,
+"per_lakh": 11.9,
+"older_list": false,
+"rank": 22,
+"of": 30
+},
+"366": {
+"n": 97,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 40,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 21
+},
+"pop": 1220946,
+"per_lakh": 7.9,
+"older_list": false,
+"rank": 30,
+"of": 30
+},
+"367": {
+"n": 137,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 76,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 24,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 1096589,
+"per_lakh": 12.5,
+"older_list": false,
+"rank": 19,
+"of": 30
+},
+"368": {
+"n": 79,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 38,
+"SMALL FINANCE BANKS": 7,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 15
+},
+"pop": 610382,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 14,
+"of": 30
+},
+"369": {
+"n": 248,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 134,
+"REGIONAL RURAL BANKS": 49,
+"PRIVATE SECTOR BANKS": 52,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 1698730,
+"per_lakh": 14.6,
+"older_list": false,
+"rank": 7,
+"of": 30
+},
+"370": {
+"n": 121,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 26,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 967911,
+"per_lakh": 12.5,
+"older_list": false,
+"rank": 18,
+"of": 30
+},
+"371": {
+"n": 216,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 128,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 50,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 1101235,
+"per_lakh": 19.6,
+"older_list": false,
+"rank": 3,
+"of": 30
+},
+"372": {
+"n": 83,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 10,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 15
+},
+"pop": 610183,
+"per_lakh": 13.6,
+"older_list": false,
+"rank": 9,
+"of": 30
+},
+"373": {
+"n": 290,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 177,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 78,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 2093437,
+"per_lakh": 13.9,
+"older_list": false,
+"rank": 8,
+"of": 30
+},
+"598": {
+"n": 54,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 28,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 10,
+"FOREIGN BANKS": 2
+},
+"pop": 200222,
+"per_lakh": 27.0,
+"older_list": false,
+"rank": 1,
+"of": 2
+},
+"600": {
+"n": 233,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 117,
+"PRIVATE SECTOR BANKS": 61,
+"SMALL FINANCE BANKS": 15,
+"REGIONAL RURAL BANKS": 38,
+"FOREIGN BANKS": 2
+},
+"pop": 1047731,
+"per_lakh": 22.2,
+"older_list": false,
+"rank": 2,
+"of": 2
+},
+"27": {
+"n": 575,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 330,
+"SMALL FINANCE BANKS": 17,
+"PRIVATE SECTOR BANKS": 198,
+"REGIONAL RURAL BANKS": 28,
+"FOREIGN BANKS": 2
+},
+"pop": 2490656,
+"per_lakh": 23.1,
+"older_list": false,
+"rank": 11,
+"of": 23
+},
+"605": {
+"n": 133,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 74,
+"SMALL FINANCE BANKS": 5,
+"PRIVATE SECTOR BANKS": 38,
+"REGIONAL RURAL BANKS": 16
+},
+"pop": 595527,
+"per_lakh": 22.3,
+"older_list": false,
+"rank": 13,
+"of": 23
+},
+"28": {
+"n": 341,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 210,
+"SMALL FINANCE BANKS": 20,
+"PRIVATE SECTOR BANKS": 95,
+"REGIONAL RURAL BANKS": 16
+},
+"pop": 1388525,
+"per_lakh": 24.6,
+"older_list": false,
+"rank": 8,
+"of": 23
+},
+"29": {
+"n": 134,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 82,
+"SMALL FINANCE BANKS": 5,
+"PRIVATE SECTOR BANKS": 40,
+"REGIONAL RURAL BANKS": 7
+},
+"pop": 617508,
+"per_lakh": 21.7,
+"older_list": false,
+"rank": 16,
+"of": 23
+},
+"30": {
+"n": 162,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 92,
+"SMALL FINANCE BANKS": 4,
+"PRIVATE SECTOR BANKS": 53,
+"REGIONAL RURAL BANKS": 13
+},
+"pop": 600163,
+"per_lakh": 27.0,
+"older_list": false,
+"rank": 6,
+"of": 23
+},
+"651": {
+"n": 174,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 102,
+"SMALL FINANCE BANKS": 9,
+"PRIVATE SECTOR BANKS": 43,
+"REGIONAL RURAL BANKS": 20
+},
+"pop": 1203445,
+"per_lakh": 14.5,
+"older_list": false,
+"rank": 23,
+"of": 23
+},
+"31": {
+"n": 184,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 102,
+"SMALL FINANCE BANKS": 6,
+"PRIVATE SECTOR BANKS": 54,
+"REGIONAL RURAL BANKS": 22
+},
+"pop": 825629,
+"per_lakh": 22.3,
+"older_list": false,
+"rank": 14,
+"of": 23
+},
+"32": {
+"n": 304,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 180,
+"SMALL FINANCE BANKS": 3,
+"PRIVATE SECTOR BANKS": 88,
+"REGIONAL RURAL BANKS": 33
+},
+"pop": 1621725,
+"per_lakh": 18.7,
+"older_list": false,
+"rank": 19,
+"of": 23
+},
+"33": {
+"n": 403,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 232,
+"SMALL FINANCE BANKS": 20,
+"PRIVATE SECTOR BANKS": 106,
+"REGIONAL RURAL BANKS": 45
+},
+"pop": 1586625,
+"per_lakh": 25.4,
+"older_list": false,
+"rank": 7,
+"of": 23
+},
+"34": {
+"n": 784,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 465,
+"SMALL FINANCE BANKS": 69,
+"PRIVATE SECTOR BANKS": 225,
+"REGIONAL RURAL BANKS": 24,
+"FOREIGN BANKS": 1
+},
+"pop": 2193590,
+"per_lakh": 35.7,
+"older_list": false,
+"rank": 2,
+"of": 23
+},
+"35": {
+"n": 274,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 145,
+"SMALL FINANCE BANKS": 19,
+"PRIVATE SECTOR BANKS": 78,
+"REGIONAL RURAL BANKS": 32
+},
+"pop": 815168,
+"per_lakh": 33.6,
+"older_list": false,
+"rank": 3,
+"of": 23
+},
+"36": {
+"n": 965,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 563,
+"SMALL FINANCE BANKS": 43,
+"PRIVATE SECTOR BANKS": 340,
+"REGIONAL RURAL BANKS": 14,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 4
+},
+"pop": 3498739,
+"per_lakh": 27.6,
+"older_list": false,
+"rank": 5,
+"of": 23
+},
+"737": {
+"n": 78,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 44,
+"SMALL FINANCE BANKS": 2,
+"PRIVATE SECTOR BANKS": 26,
+"REGIONAL RURAL BANKS": 6
+},
+"pop": 429754,
+"per_lakh": 18.1,
+"older_list": false,
+"rank": 20,
+"of": 23
+},
+"37": {
+"n": 134,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 75,
+"SMALL FINANCE BANKS": 7,
+"PRIVATE SECTOR BANKS": 37,
+"REGIONAL RURAL BANKS": 15
+},
+"pop": 769751,
+"per_lakh": 17.4,
+"older_list": false,
+"rank": 21,
+"of": 23
+},
+"38": {
+"n": 223,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 138,
+"SMALL FINANCE BANKS": 7,
+"PRIVATE SECTOR BANKS": 55,
+"REGIONAL RURAL BANKS": 23
+},
+"pop": 995746,
+"per_lakh": 22.4,
+"older_list": false,
+"rank": 12,
+"of": 23
+},
+"662": {
+"n": 149,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 89,
+"SMALL FINANCE BANKS": 3,
+"PRIVATE SECTOR BANKS": 39,
+"REGIONAL RURAL BANKS": 18
+},
+"pop": 676598,
+"per_lakh": 22.0,
+"older_list": false,
+"rank": 15,
+"of": 23
+},
+"41": {
+"n": 460,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 266,
+"SMALL FINANCE BANKS": 22,
+"PRIVATE SECTOR BANKS": 143,
+"REGIONAL RURAL BANKS": 29
+},
+"pop": 1933193,
+"per_lakh": 23.8,
+"older_list": false,
+"rank": 9,
+"of": 23
+},
+"42": {
+"n": 162,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 95,
+"SMALL FINANCE BANKS": 8,
+"PRIVATE SECTOR BANKS": 39,
+"REGIONAL RURAL BANKS": 20
+},
+"pop": 684627,
+"per_lakh": 23.7,
+"older_list": false,
+"rank": 10,
+"of": 23
+},
+"43": {
+"n": 263,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 143,
+"SMALL FINANCE BANKS": 10,
+"PRIVATE SECTOR BANKS": 74,
+"REGIONAL RURAL BANKS": 36
+},
+"pop": 1225415,
+"per_lakh": 21.5,
+"older_list": false,
+"rank": 17,
+"of": 23
+},
+"608": {
+"n": 534,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 265,
+"SMALL FINANCE BANKS": 24,
+"PRIVATE SECTOR BANKS": 221,
+"REGIONAL RURAL BANKS": 24
+},
+"pop": 957121,
+"per_lakh": 55.8,
+"older_list": false,
+"rank": 1,
+"of": 23
+},
+"40": {
+"n": 179,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 112,
+"SMALL FINANCE BANKS": 10,
+"PRIVATE SECTOR BANKS": 48,
+"REGIONAL RURAL BANKS": 9
+},
+"pop": 612310,
+"per_lakh": 29.2,
+"older_list": false,
+"rank": 4,
+"of": 23
+},
+"39": {
+"n": 185,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 103,
+"SMALL FINANCE BANKS": 13,
+"PRIVATE SECTOR BANKS": 56,
+"REGIONAL RURAL BANKS": 13
+},
+"pop": 901896,
+"per_lakh": 20.5,
+"older_list": false,
+"rank": 18,
+"of": 23
+},
+"609": {
+"n": 170,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 99,
+"PRIVATE SECTOR BANKS": 53,
+"REGIONAL RURAL BANKS": 18
+},
+"pop": 1119627,
+"per_lakh": 15.2,
+"older_list": false,
+"rank": 22,
+"of": 23
+},
+"86": {
+"n": 344,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 187,
+"SMALL FINANCE BANKS": 27,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 102
+},
+"pop": 2015936,
+"per_lakh": 17.1,
+"older_list": false,
+"rank": 3,
+"of": 41
+},
+"87": {
+"n": 233,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 115,
+"REGIONAL RURAL BANKS": 46,
+"PRIVATE SECTOR BANKS": 54,
+"SMALL FINANCE BANKS": 17,
+"PAYMENTS BANKS": 1
+},
+"pop": 2015860,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 23,
+"of": 41
+},
+"775": {
+"n": 87,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 46,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1277292,
+"per_lakh": 6.8,
+"older_list": false,
+"rank": 39,
+"of": 41
+},
+"88": {
+"n": 156,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 69,
+"REGIONAL RURAL BANKS": 27,
+"PRIVATE SECTOR BANKS": 39,
+"SMALL FINANCE BANKS": 21
+},
+"pop": 1797485,
+"per_lakh": 8.7,
+"older_list": false,
+"rank": 33,
+"of": 41
+},
+"89": {
+"n": 133,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 61,
+"SMALL FINANCE BANKS": 8,
+"REGIONAL RURAL BANKS": 33,
+"PRIVATE SECTOR BANKS": 31
+},
+"pop": 1222755,
+"per_lakh": 10.9,
+"older_list": false,
+"rank": 25,
+"of": 41
+},
+"90": {
+"n": 103,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 50,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 26,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1326459,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 35,
+"of": 41
+},
+"774": {
+"n": 138,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 61,
+"REGIONAL RURAL BANKS": 31,
+"PRIVATE SECTOR BANKS": 31,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 1094918,
+"per_lakh": 12.6,
+"older_list": false,
+"rank": 16,
+"of": 41
+},
+"91": {
+"n": 136,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 77,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 25,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1475707,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 30,
+"of": 41
+},
+"92": {
+"n": 285,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 128,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 82,
+"SMALL FINANCE BANKS": 23,
+"FOREIGN BANKS": 1
+},
+"pop": 2312751,
+"per_lakh": 12.3,
+"older_list": false,
+"rank": 19,
+"of": 41
+},
+"93": {
+"n": 372,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 203,
+"REGIONAL RURAL BANKS": 71,
+"PRIVATE SECTOR BANKS": 77,
+"SMALL FINANCE BANKS": 21
+},
+"pop": 2363937,
+"per_lakh": 15.7,
+"older_list": false,
+"rank": 7,
+"of": 41
+},
+"94": {
+"n": 138,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 63,
+"REGIONAL RURAL BANKS": 34,
+"PRIVATE SECTOR BANKS": 33,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 1110906,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 17,
+"of": 41
+},
+"95": {
+"n": 207,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 95,
+"REGIONAL RURAL BANKS": 41,
+"PRIVATE SECTOR BANKS": 57,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 1544338,
+"per_lakh": 13.4,
+"older_list": false,
+"rank": 11,
+"of": 41
+},
+"96": {
+"n": 232,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 103,
+"REGIONAL RURAL BANKS": 75,
+"PRIVATE SECTOR BANKS": 39,
+"SMALL FINANCE BANKS": 15
+},
+"pop": 2039547,
+"per_lakh": 11.4,
+"older_list": false,
+"rank": 24,
+"of": 41
+},
+"97": {
+"n": 165,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 92,
+"SMALL FINANCE BANKS": 7,
+"REGIONAL RURAL BANKS": 32,
+"PRIVATE SECTOR BANKS": 34
+},
+"pop": 1634409,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 26,
+"of": 41
+},
+"767": {
+"n": 63,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 41,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 9
+},
+"pop": 1072755,
+"per_lakh": 5.9,
+"older_list": false,
+"rank": 40,
+"of": 41
+},
+"98": {
+"n": 70,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 42,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1206516,
+"per_lakh": 5.8,
+"older_list": false,
+"rank": 41,
+"of": 41
+},
+"768": {
+"n": 144,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"SMALL FINANCE BANKS": 14,
+"REGIONAL RURAL BANKS": 38,
+"PRIVATE SECTOR BANKS": 30
+},
+"pop": 1625837,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 32,
+"of": 41
+},
+"99": {
+"n": 128,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 63,
+"REGIONAL RURAL BANKS": 27,
+"PRIVATE SECTOR BANKS": 25,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 1388552,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 29,
+"of": 41
+},
+"100": {
+"n": 360,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 211,
+"SMALL FINANCE BANKS": 23,
+"REGIONAL RURAL BANKS": 45,
+"PRIVATE SECTOR BANKS": 81
+},
+"pop": 1969168,
+"per_lakh": 18.3,
+"older_list": false,
+"rank": 2,
+"of": 41
+},
+"101": {
+"n": 254,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 135,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 48,
+"PRIVATE SECTOR BANKS": 59
+},
+"pop": 1774692,
+"per_lakh": 14.3,
+"older_list": false,
+"rank": 9,
+"of": 41
+},
+"102": {
+"n": 1453,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 697,
+"SMALL FINANCE BANKS": 107,
+"REGIONAL RURAL BANKS": 111,
+"PRIVATE SECTOR BANKS": 534,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 3
+},
+"pop": 6046835,
+"per_lakh": 24.0,
+"older_list": false,
+"rank": 1,
+"of": 41
+},
+"103": {
+"n": 79,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 44,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 669919,
+"per_lakh": 11.8,
+"older_list": false,
+"rank": 22,
+"of": 41
+},
+"104": {
+"n": 168,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 60,
+"REGIONAL RURAL BANKS": 58,
+"PRIVATE SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 1828730,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 31,
+"of": 41
+},
+"105": {
+"n": 135,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 65,
+"REGIONAL RURAL BANKS": 31,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 1411129,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 27,
+"of": 41
+},
+"106": {
+"n": 279,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 122,
+"REGIONAL RURAL BANKS": 96,
+"PRIVATE SECTOR BANKS": 51,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 2137045,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 14,
+"of": 41
+},
+"107": {
+"n": 490,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 272,
+"REGIONAL RURAL BANKS": 39,
+"PRIVATE SECTOR BANKS": 154,
+"SMALL FINANCE BANKS": 23,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 1
+},
+"pop": 2950035,
+"per_lakh": 16.6,
+"older_list": false,
+"rank": 5,
+"of": 41
+},
+"108": {
+"n": 107,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1458248,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 37,
+"of": 41
+},
+"770": {
+"n": 154,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 70,
+"REGIONAL RURAL BANKS": 25,
+"PRIVATE SECTOR BANKS": 52,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 966821,
+"per_lakh": 15.9,
+"older_list": false,
+"rank": 6,
+"of": 41
+},
+"109": {
+"n": 328,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 165,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 95,
+"SMALL FINANCE BANKS": 17
+},
+"pop": 1951014,
+"per_lakh": 16.8,
+"older_list": false,
+"rank": 4,
+"of": 41
+},
+"782": {
+"n": 164,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 76,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 41,
+"SMALL FINANCE BANKS": 20,
+"FOREIGN BANKS": 1
+},
+"pop": 1270841,
+"per_lakh": 12.9,
+"older_list": false,
+"rank": 15,
+"of": 41
+},
+"110": {
+"n": 157,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 77,
+"SMALL FINANCE BANKS": 15,
+"REGIONAL RURAL BANKS": 30,
+"PRIVATE SECTOR BANKS": 35
+},
+"pop": 1681906,
+"per_lakh": 9.3,
+"older_list": false,
+"rank": 28,
+"of": 41
+},
+"111": {
+"n": 226,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 77,
+"REGIONAL RURAL BANKS": 77,
+"PRIVATE SECTOR BANKS": 59,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 1605543,
+"per_lakh": 14.1,
+"older_list": false,
+"rank": 10,
+"of": 41
+},
+"772": {
+"n": 52,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 29,
+"REGIONAL RURAL BANKS": 13,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 737130,
+"per_lakh": 7.1,
+"older_list": false,
+"rank": 38,
+"of": 41
+},
+"629": {
+"n": 75,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 34,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 867848,
+"per_lakh": 8.6,
+"older_list": false,
+"rank": 34,
+"of": 41
+},
+"112": {
+"n": 141,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 65,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 40,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 1156597,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 20,
+"of": 41
+},
+"777": {
+"n": 43,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 19,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 10,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 570775,
+"per_lakh": 7.5,
+"older_list": false,
+"rank": 36,
+"of": 41
+},
+"113": {
+"n": 160,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 103,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 27,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1335551,
+"per_lakh": 12.0,
+"older_list": false,
+"rank": 21,
+"of": 41
+},
+"114": {
+"n": 359,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 143,
+"REGIONAL RURAL BANKS": 109,
+"PRIVATE SECTOR BANKS": 78,
+"SMALL FINANCE BANKS": 29
+},
+"pop": 2677333,
+"per_lakh": 13.4,
+"older_list": false,
+"rank": 12,
+"of": 41
+},
+"115": {
+"n": 128,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"REGIONAL RURAL BANKS": 34,
+"PRIVATE SECTOR BANKS": 30,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 1036346,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 18,
+"of": 41
+},
+"116": {
+"n": 186,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 94,
+"SMALL FINANCE BANKS": 21,
+"REGIONAL RURAL BANKS": 42,
+"PRIVATE SECTOR BANKS": 29
+},
+"pop": 1421326,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 13,
+"of": 41
+},
+"117": {
+"n": 391,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 190,
+"REGIONAL RURAL BANKS": 43,
+"PRIVATE SECTOR BANKS": 133,
+"SMALL FINANCE BANKS": 24,
+"FOREIGN BANKS": 1
+},
+"pop": 2497645,
+"per_lakh": 15.7,
+"older_list": false,
+"rank": 8,
+"of": 41
+},
+"225": {
+"n": 85,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 49,
+"PRIVATE SECTOR BANKS": 32,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 219450,
+"per_lakh": 38.7,
+"older_list": false,
+"rank": 2,
+"of": 6
+},
+"228": {
+"n": 14,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 5,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 71675,
+"per_lakh": 19.5,
+"older_list": false,
+"rank": 5,
+"of": 6
+},
+"226": {
+"n": 15,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 11,
+"PRIVATE SECTOR BANKS": 4
+},
+"pop": 43709,
+"per_lakh": 34.3,
+"older_list": false,
+"rank": 3,
+"of": 6
+},
+"227": {
+"n": 38,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 23,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 146850,
+"per_lakh": 25.9,
+"older_list": false,
+"rank": 4,
+"of": 6
+},
+"741": {
+"n": 26,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 16,
+"PRIVATE SECTOR BANKS": 10
+},
+"pop": 64133,
+"per_lakh": 40.5,
+"older_list": false,
+"rank": 1,
+"of": 6
+},
+"742": {
+"n": 10,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 7,
+"SMALL FINANCE BANKS": 1,
+"PRIVATE SECTOR BANKS": 2
+},
+"pop": 64760,
+"per_lakh": 15.4,
+"older_list": false,
+"rank": 6,
+"of": 6
+},
+"610": {
+"n": 98,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 49,
+"REGIONAL RURAL BANKS": 8,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 9,
+"FOREIGN BANKS": 3
+},
+"pop": 754894,
+"per_lakh": 13.0,
+"older_list": false,
+"rank": 33,
+"of": 38
+},
+"730": {
+"n": 577,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 270,
+"REGIONAL RURAL BANKS": 10,
+"PRIVATE SECTOR BANKS": 259,
+"SMALL FINANCE BANKS": 32,
+"FOREIGN BANKS": 6
+},
+"pop": 1635993,
+"per_lakh": 35.3,
+"older_list": false,
+"rank": 2,
+"of": 38
+},
+"568": {
+"n": 2258,
+"ext": 5,
+"groups": {
+"PUBLIC SECTOR BANKS": 982,
+"FOREIGN BANKS": 45,
+"REGIONAL RURAL BANKS": 5,
+"SMALL FINANCE BANKS": 130,
+"PRIVATE SECTOR BANKS": 1095,
+"PAYMENTS BANKS": 1
+},
+"pop": 5576062,
+"per_lakh": 40.5,
+"older_list": false,
+"rank": 1,
+"of": 38
+},
+"569": {
+"n": 1063,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 484,
+"REGIONAL RURAL BANKS": 26,
+"SMALL FINANCE BANKS": 67,
+"PRIVATE SECTOR BANKS": 465,
+"FOREIGN BANKS": 21
+},
+"pop": 3458045,
+"per_lakh": 30.7,
+"older_list": false,
+"rank": 3,
+"of": 38
+},
+"570": {
+"n": 367,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 175,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 116,
+"SMALL FINANCE BANKS": 43,
+"FOREIGN BANKS": 10
+},
+"pop": 2605914,
+"per_lakh": 14.1,
+"older_list": false,
+"rank": 30,
+"of": 38
+},
+"571": {
+"n": 176,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 90,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 38,
+"SMALL FINANCE BANKS": 14,
+"FOREIGN BANKS": 6
+},
+"pop": 1506843,
+"per_lakh": 11.7,
+"older_list": false,
+"rank": 35,
+"of": 38
+},
+"572": {
+"n": 335,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 190,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 91,
+"SMALL FINANCE BANKS": 28,
+"FOREIGN BANKS": 11
+},
+"pop": 1999929,
+"per_lakh": 16.8,
+"older_list": false,
+"rank": 16,
+"of": 38
+},
+"573": {
+"n": 470,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 220,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 169,
+"SMALL FINANCE BANKS": 40,
+"FOREIGN BANKS": 13
+},
+"pop": 2251744,
+"per_lakh": 20.9,
+"older_list": false,
+"rank": 6,
+"of": 38
+},
+"729": {
+"n": 161,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 69,
+"REGIONAL RURAL BANKS": 17,
+"PRIVATE SECTOR BANKS": 50,
+"SMALL FINANCE BANKS": 18,
+"FOREIGN BANKS": 7
+},
+"pop": 1694258,
+"per_lakh": 9.5,
+"older_list": false,
+"rank": 38,
+"of": 38
+},
+"574": {
+"n": 271,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 127,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 116,
+"SMALL FINANCE BANKS": 18,
+"FOREIGN BANKS": 3
+},
+"pop": 1156680,
+"per_lakh": 23.4,
+"older_list": false,
+"rank": 4,
+"of": 38
+},
+"575": {
+"n": 356,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 201,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 111,
+"SMALL FINANCE BANKS": 17,
+"FOREIGN BANKS": 1
+},
+"pop": 1870374,
+"per_lakh": 19.0,
+"older_list": false,
+"rank": 11,
+"of": 38
+},
+"576": {
+"n": 172,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 88,
+"REGIONAL RURAL BANKS": 11,
+"PRIVATE SECTOR BANKS": 52,
+"SMALL FINANCE BANKS": 7,
+"FOREIGN BANKS": 14
+},
+"pop": 1064493,
+"per_lakh": 16.2,
+"older_list": false,
+"rank": 17,
+"of": 38
+},
+"577": {
+"n": 298,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 147,
+"REGIONAL RURAL BANKS": 36,
+"PRIVATE SECTOR BANKS": 87,
+"SMALL FINANCE BANKS": 21,
+"FOREIGN BANKS": 7
+},
+"pop": 1879809,
+"per_lakh": 15.9,
+"older_list": false,
+"rank": 19,
+"of": 38
+},
+"578": {
+"n": 606,
+"ext": 5,
+"groups": {
+"PUBLIC SECTOR BANKS": 313,
+"REGIONAL RURAL BANKS": 20,
+"PRIVATE SECTOR BANKS": 228,
+"SMALL FINANCE BANKS": 37,
+"FOREIGN BANKS": 8
+},
+"pop": 3038252,
+"per_lakh": 19.9,
+"older_list": false,
+"rank": 7,
+"of": 38
+},
+"735": {
+"n": 134,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 64,
+"REGIONAL RURAL BANKS": 5,
+"PRIVATE SECTOR BANKS": 44,
+"SMALL FINANCE BANKS": 15,
+"FOREIGN BANKS": 6
+},
+"pop": 918356,
+"per_lakh": 14.6,
+"older_list": false,
+"rank": 25,
+"of": 38
+},
+"579": {
+"n": 94,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 22,
+"SMALL FINANCE BANKS": 7,
+"FOREIGN BANKS": 2
+},
+"pop": 698094,
+"per_lakh": 13.5,
+"older_list": false,
+"rank": 31,
+"of": 38
+},
+"580": {
+"n": 316,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 159,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 105,
+"SMALL FINANCE BANKS": 19,
+"FOREIGN BANKS": 12
+},
+"pop": 1726601,
+"per_lakh": 18.3,
+"older_list": false,
+"rank": 12,
+"of": 38
+},
+"581": {
+"n": 86,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 52,
+"REGIONAL RURAL BANKS": 7,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 5,
+"FOREIGN BANKS": 1
+},
+"pop": 565223,
+"per_lakh": 15.2,
+"older_list": false,
+"rank": 23,
+"of": 38
+},
+"582": {
+"n": 240,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 128,
+"REGIONAL RURAL BANKS": 18,
+"PRIVATE SECTOR BANKS": 77,
+"SMALL FINANCE BANKS": 14,
+"FOREIGN BANKS": 3
+},
+"pop": 1618345,
+"per_lakh": 14.8,
+"older_list": false,
+"rank": 24,
+"of": 38
+},
+"583": {
+"n": 171,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 86,
+"REGIONAL RURAL BANKS": 30,
+"PRIVATE SECTOR BANKS": 49,
+"SMALL FINANCE BANKS": 5,
+"FOREIGN BANKS": 1
+},
+"pop": 1353445,
+"per_lakh": 12.6,
+"older_list": false,
+"rank": 34,
+"of": 38
+},
+"731": {
+"n": 169,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 95,
+"REGIONAL RURAL BANKS": 3,
+"PRIVATE SECTOR BANKS": 56,
+"SMALL FINANCE BANKS": 14,
+"FOREIGN BANKS": 1
+},
+"pop": 1199301,
+"per_lakh": 14.1,
+"older_list": false,
+"rank": 29,
+"of": 38
+},
+"584": {
+"n": 529,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 244,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 189,
+"SMALL FINANCE BANKS": 38,
+"FOREIGN BANKS": 21
+},
+"pop": 3641902,
+"per_lakh": 14.5,
+"older_list": false,
+"rank": 28,
+"of": 38
+},
+"585": {
+"n": 288,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 161,
+"REGIONAL RURAL BANKS": 35,
+"PRIVATE SECTOR BANKS": 74,
+"SMALL FINANCE BANKS": 16,
+"FOREIGN BANKS": 2
+},
+"pop": 1339101,
+"per_lakh": 21.5,
+"older_list": false,
+"rank": 5,
+"of": 38
+},
+"733": {
+"n": 212,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 96,
+"REGIONAL RURAL BANKS": 32,
+"PRIVATE SECTOR BANKS": 66,
+"SMALL FINANCE BANKS": 14,
+"FOREIGN BANKS": 4
+},
+"pop": 1384937,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 21,
+"of": 38
+},
+"586": {
+"n": 423,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 199,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 145,
+"SMALL FINANCE BANKS": 43,
+"FOREIGN BANKS": 13
+},
+"pop": 2405890,
+"per_lakh": 17.6,
+"older_list": false,
+"rank": 14,
+"of": 38
+},
+"588": {
+"n": 200,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 95,
+"REGIONAL RURAL BANKS": 12,
+"PRIVATE SECTOR BANKS": 68,
+"SMALL FINANCE BANKS": 21,
+"FOREIGN BANKS": 4
+},
+"pop": 1245899,
+"per_lakh": 16.1,
+"older_list": false,
+"rank": 18,
+"of": 38
+},
+"587": {
+"n": 116,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 76,
+"REGIONAL RURAL BANKS": 2,
+"PRIVATE SECTOR BANKS": 27,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 735394,
+"per_lakh": 15.8,
+"older_list": false,
+"rank": 20,
+"of": 38
+},
+"589": {
+"n": 405,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 219,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 136,
+"SMALL FINANCE BANKS": 29,
+"FOREIGN BANKS": 6
+},
+"pop": 2225368,
+"per_lakh": 18.2,
+"older_list": false,
+"rank": 13,
+"of": 38
+},
+"590": {
+"n": 193,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 92,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 62,
+"SMALL FINANCE BANKS": 26,
+"FOREIGN BANKS": 7
+},
+"pop": 1264277,
+"per_lakh": 15.3,
+"older_list": false,
+"rank": 22,
+"of": 38
+},
+"594": {
+"n": 301,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 148,
+"REGIONAL RURAL BANKS": 39,
+"PRIVATE SECTOR BANKS": 95,
+"SMALL FINANCE BANKS": 17,
+"FOREIGN BANKS": 2
+},
+"pop": 1750176,
+"per_lakh": 17.2,
+"older_list": false,
+"rank": 15,
+"of": 38
+},
+"591": {
+"n": 528,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 279,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 176,
+"SMALL FINANCE BANKS": 41,
+"FOREIGN BANKS": 17
+},
+"pop": 2722290,
+"per_lakh": 19.4,
+"older_list": false,
+"rank": 9,
+"of": 38
+},
+"592": {
+"n": 322,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 156,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 106,
+"SMALL FINANCE BANKS": 20,
+"FOREIGN BANKS": 3
+},
+"pop": 1692296,
+"per_lakh": 19.0,
+"older_list": false,
+"rank": 10,
+"of": 38
+},
+"732": {
+"n": 130,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 76,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 35,
+"SMALL FINANCE BANKS": 11,
+"FOREIGN BANKS": 2
+},
+"pop": 1224467,
+"per_lakh": 10.6,
+"older_list": false,
+"rank": 37,
+"of": 38
+},
+"634": {
+"n": 484,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 227,
+"REGIONAL RURAL BANKS": 21,
+"PRIVATE SECTOR BANKS": 197,
+"SMALL FINANCE BANKS": 30,
+"FOREIGN BANKS": 9
+},
+"pop": 2479052,
+"per_lakh": 19.5,
+"older_list": false,
+"rank": 8,
+"of": 38
+},
+"593": {
+"n": 277,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 159,
+"REGIONAL RURAL BANKS": 13,
+"SMALL FINANCE BANKS": 30,
+"PRIVATE SECTOR BANKS": 72,
+"FOREIGN BANKS": 3
+},
+"pop": 2464875,
+"per_lakh": 11.2,
+"older_list": false,
+"rank": 36,
+"of": 38
+},
+"595": {
+"n": 219,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 120,
+"REGIONAL RURAL BANKS": 5,
+"PRIVATE SECTOR BANKS": 74,
+"SMALL FINANCE BANKS": 18,
+"FOREIGN BANKS": 2
+},
+"pop": 1512563,
+"per_lakh": 14.5,
+"older_list": false,
+"rank": 27,
+"of": 38
+},
+"596": {
+"n": 235,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 119,
+"REGIONAL RURAL BANKS": 18,
+"PRIVATE SECTOR BANKS": 74,
+"SMALL FINANCE BANKS": 20,
+"FOREIGN BANKS": 4
+},
+"pop": 1764615,
+"per_lakh": 13.3,
+"older_list": false,
+"rank": 32,
+"of": 38
+},
+"597": {
+"n": 281,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 130,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 87,
+"SMALL FINANCE BANKS": 19,
+"FOREIGN BANKS": 8
+},
+"pop": 1942288,
+"per_lakh": 14.5,
+"older_list": false,
+"rank": 26,
+"of": 38
+},
+"501": {
+"n": 101,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 38,
+"PRIVATE SECTOR BANKS": 18,
+"REGIONAL RURAL BANKS": 44,
+"FOREIGN BANKS": 1
+},
+"pop": 708972,
+"per_lakh": 14.2,
+"older_list": false,
+"rank": 15,
+"of": 33
+},
+"690": {
+"n": 164,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 79,
+"PRIVATE SECTOR BANKS": 39,
+"REGIONAL RURAL BANKS": 40,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 1019174,
+"per_lakh": 16.1,
+"older_list": false,
+"rank": 9,
+"of": 33
+},
+"686": {
+"n": 188,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 111,
+"PRIVATE SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 23,
+"SMALL FINANCE BANKS": 2,
+"FOREIGN BANKS": 1
+},
+"pop": 920853,
+"per_lakh": 20.4,
+"older_list": false,
+"rank": 5,
+"of": 33
+},
+"507": {
+"n": 1274,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 676,
+"SMALL FINANCE BANKS": 33,
+"PRIVATE SECTOR BANKS": 539,
+"REGIONAL RURAL BANKS": 11,
+"FOREIGN BANKS": 15
+},
+"pop": 3943323,
+"per_lakh": 32.3,
+"older_list": false,
+"rank": 2,
+"of": 33
+},
+"681": {
+"n": 121,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"PRIVATE SECTOR BANKS": 30,
+"REGIONAL RURAL BANKS": 31,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 988913,
+"per_lakh": 12.2,
+"older_list": false,
+"rank": 21,
+"of": 33
+},
+"689": {
+"n": 65,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 35,
+"PRIVATE SECTOR BANKS": 13,
+"REGIONAL RURAL BANKS": 14,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 561422,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 24,
+"of": 33
+},
+"687": {
+"n": 49,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 21,
+"PRIVATE SECTOR BANKS": 8,
+"REGIONAL RURAL BANKS": 16,
+"SMALL FINANCE BANKS": 3,
+"FOREIGN BANKS": 1
+},
+"pop": 410963,
+"per_lakh": 11.9,
+"older_list": false,
+"rank": 22,
+"of": 33
+},
+"695": {
+"n": 62,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 35,
+"LOCAL AREA BANKS": 2,
+"PRIVATE SECTOR BANKS": 11,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 609990,
+"per_lakh": 10.2,
+"older_list": false,
+"rank": 30,
+"of": 33
+},
+"685": {
+"n": 109,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 60,
+"PRIVATE SECTOR BANKS": 18,
+"REGIONAL RURAL BANKS": 27,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 974227,
+"per_lakh": 11.2,
+"older_list": false,
+"rank": 29,
+"of": 33
+},
+"508": {
+"n": 212,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 108,
+"PRIVATE SECTOR BANKS": 58,
+"REGIONAL RURAL BANKS": 38,
+"SMALL FINANCE BANKS": 6,
+"FOREIGN BANKS": 2
+},
+"pop": 983931,
+"per_lakh": 21.5,
+"older_list": false,
+"rank": 4,
+"of": 33
+},
+"509": {
+"n": 232,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 116,
+"PRIVATE SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 55,
+"SMALL FINANCE BANKS": 7,
+"FOREIGN BANKS": 3
+},
+"pop": 1401639,
+"per_lakh": 16.6,
+"older_list": false,
+"rank": 8,
+"of": 33
+},
+"699": {
+"n": 48,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 23,
+"PRIVATE SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 20
+},
+"pop": 520719,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 32,
+"of": 33
+},
+"688": {
+"n": 68,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 39,
+"PRIVATE SECTOR BANKS": 12,
+"REGIONAL RURAL BANKS": 13,
+"SMALL FINANCE BANKS": 3,
+"FOREIGN BANKS": 1
+},
+"pop": 754845,
+"per_lakh": 9.0,
+"older_list": false,
+"rank": 33,
+"of": 33
+},
+"512": {
+"n": 136,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 74,
+"LOCAL AREA BANKS": 2,
+"PRIVATE SECTOR BANKS": 29,
+"REGIONAL RURAL BANKS": 26,
+"SMALL FINANCE BANKS": 3,
+"FOREIGN BANKS": 2
+},
+"pop": 925974,
+"per_lakh": 14.7,
+"older_list": false,
+"rank": 13,
+"of": 33
+},
+"684": {
+"n": 120,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 54,
+"PRIVATE SECTOR BANKS": 28,
+"REGIONAL RURAL BANKS": 36,
+"SMALL FINANCE BANKS": 1,
+"FOREIGN BANKS": 1
+},
+"pop": 802130,
+"per_lakh": 15.0,
+"older_list": false,
+"rank": 11,
+"of": 33
+},
+"513": {
+"n": 99,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 50,
+"PRIVATE SECTOR BANKS": 23,
+"REGIONAL RURAL BANKS": 23,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 801131,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 19,
+"of": 33
+},
+"700": {
+"n": 815,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 429,
+"LOCAL AREA BANKS": 1,
+"SMALL FINANCE BANKS": 7,
+"PRIVATE SECTOR BANKS": 327,
+"REGIONAL RURAL BANKS": 42,
+"PAYMENTS BANKS": 2,
+"FOREIGN BANKS": 7
+},
+"pop": 2440073,
+"per_lakh": 33.4,
+"older_list": false,
+"rank": 1,
+"of": 33
+},
+"720": {
+"n": 35,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 21,
+"PRIVATE SECTOR BANKS": 5,
+"REGIONAL RURAL BANKS": 8,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 300471,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 23,
+"of": 33
+},
+"694": {
+"n": 96,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 51,
+"LOCAL AREA BANKS": 1,
+"PRIVATE SECTOR BANKS": 14,
+"REGIONAL RURAL BANKS": 27,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 833087,
+"per_lakh": 11.5,
+"older_list": false,
+"rank": 25,
+"of": 33
+},
+"514": {
+"n": 233,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 119,
+"PRIVATE SECTOR BANKS": 48,
+"REGIONAL RURAL BANKS": 57,
+"SMALL FINANCE BANKS": 8,
+"FOREIGN BANKS": 1
+},
+"pop": 1618416,
+"per_lakh": 14.4,
+"older_list": false,
+"rank": 14,
+"of": 33
+},
+"721": {
+"n": 56,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 33,
+"LOCAL AREA BANKS": 1,
+"PRIVATE SECTOR BANKS": 9,
+"REGIONAL RURAL BANKS": 12,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 569942,
+"per_lakh": 9.8,
+"older_list": false,
+"rank": 31,
+"of": 33
+},
+"680": {
+"n": 90,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 42,
+"PRIVATE SECTOR BANKS": 14,
+"REGIONAL RURAL BANKS": 33,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 709418,
+"per_lakh": 12.7,
+"older_list": false,
+"rank": 18,
+"of": 33
+},
+"516": {
+"n": 271,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 163,
+"PRIVATE SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 53,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1577108,
+"per_lakh": 17.2,
+"older_list": false,
+"rank": 6,
+"of": 33
+},
+"682": {
+"n": 109,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 63,
+"PRIVATE SECTOR BANKS": 23,
+"REGIONAL RURAL BANKS": 19,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 791836,
+"per_lakh": 13.8,
+"older_list": false,
+"rank": 17,
+"of": 33
+},
+"683": {
+"n": 63,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 35,
+"PRIVATE SECTOR BANKS": 9,
+"REGIONAL RURAL BANKS": 17,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 548850,
+"per_lakh": 11.5,
+"older_list": false,
+"rank": 26,
+"of": 33
+},
+"518": {
+"n": 728,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 290,
+"LOCAL AREA BANKS": 3,
+"SMALL FINANCE BANKS": 16,
+"PRIVATE SECTOR BANKS": 369,
+"REGIONAL RURAL BANKS": 46,
+"FOREIGN BANKS": 4
+},
+"pop": 2446265,
+"per_lakh": 29.8,
+"older_list": false,
+"rank": 3,
+"of": 33
+},
+"691": {
+"n": 254,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 128,
+"SMALL FINANCE BANKS": 7,
+"PRIVATE SECTOR BANKS": 65,
+"REGIONAL RURAL BANKS": 52,
+"FOREIGN BANKS": 2
+},
+"pop": 1495503,
+"per_lakh": 17.0,
+"older_list": false,
+"rank": 7,
+"of": 33
+},
+"692": {
+"n": 150,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"PRIVATE SECTOR BANKS": 35,
+"REGIONAL RURAL BANKS": 37,
+"SMALL FINANCE BANKS": 6,
+"FOREIGN BANKS": 1
+},
+"pop": 1023577,
+"per_lakh": 14.7,
+"older_list": false,
+"rank": 12,
+"of": 33
+},
+"696": {
+"n": 167,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 100,
+"PRIVATE SECTOR BANKS": 29,
+"REGIONAL RURAL BANKS": 32,
+"SMALL FINANCE BANKS": 4,
+"FOREIGN BANKS": 2
+},
+"pop": 1099560,
+"per_lakh": 15.2,
+"older_list": false,
+"rank": 10,
+"of": 33
+},
+"698": {
+"n": 107,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 55,
+"LOCAL AREA BANKS": 2,
+"PRIVATE SECTOR BANKS": 19,
+"REGIONAL RURAL BANKS": 26,
+"SMALL FINANCE BANKS": 4,
+"FOREIGN BANKS": 1
+},
+"pop": 946109,
+"per_lakh": 11.3,
+"older_list": false,
+"rank": 28,
+"of": 33
+},
+"693": {
+"n": 66,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 37,
+"LOCAL AREA BANKS": 2,
+"PRIVATE SECTOR BANKS": 11,
+"REGIONAL RURAL BANKS": 14,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 578329,
+"per_lakh": 11.4,
+"older_list": false,
+"rank": 27,
+"of": 33
+},
+"522": {
+"n": 108,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"PRIVATE SECTOR BANKS": 26,
+"REGIONAL RURAL BANKS": 14,
+"SMALL FINANCE BANKS": 5,
+"FOREIGN BANKS": 1
+},
+"pop": 876004,
+"per_lakh": 12.3,
+"older_list": false,
+"rank": 20,
+"of": 33
+},
+"697": {
+"n": 107,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"PRIVATE SECTOR BANKS": 18,
+"REGIONAL RURAL BANKS": 29,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 770833,
+"per_lakh": 13.9,
+"older_list": false,
+"rank": 16,
+"of": 33
+},
+"465": {
+"n": 68,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 34,
+"PRIVATE SECTOR BANKS": 34
+},
+"pop": 343709,
+"per_lakh": 19.8,
+"older_list": false,
+"rank": 2,
+"of": 3
+},
+"463": {
+"n": 34,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 19,
+"PRIVATE SECTOR BANKS": 15
+},
+"pop": 191173,
+"per_lakh": 17.8,
+"older_list": false,
+"rank": 3,
+"of": 3
+},
+"464": {
+"n": 14,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 11,
+"PRIVATE SECTOR BANKS": 3
+},
+"pop": 52074,
+"per_lakh": 26.9,
+"older_list": false,
+"rank": 1,
+"of": 3
+},
+"269": {
+"n": 52,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 23,
+"PRIVATE SECTOR BANKS": 13,
+"REGIONAL RURAL BANKS": 15,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 378230,
+"per_lakh": 13.7,
+"older_list": false,
+"rank": 5,
+"of": 8
+},
+"654": {
+"n": 65,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 24,
+"PRIVATE SECTOR BANKS": 20,
+"REGIONAL RURAL BANKS": 19,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 445502,
+"per_lakh": 14.6,
+"older_list": false,
+"rank": 4,
+"of": 8
+},
+"652": {
+"n": 38,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 9,
+"PRIVATE SECTOR BANKS": 15,
+"REGIONAL RURAL BANKS": 14
+},
+"pop": 327564,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 7,
+"of": 8
+},
+"270": {
+"n": 71,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 30,
+"PRIVATE SECTOR BANKS": 22,
+"REGIONAL RURAL BANKS": 16,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 417441,
+"per_lakh": 17.0,
+"older_list": false,
+"rank": 3,
+"of": 8
+},
+"653": {
+"n": 60,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 18,
+"PRIVATE SECTOR BANKS": 22,
+"REGIONAL RURAL BANKS": 19,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 479975,
+"per_lakh": 12.5,
+"older_list": false,
+"rank": 6,
+"of": 8
+},
+"271": {
+"n": 73,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 29,
+"PRIVATE SECTOR BANKS": 22,
+"REGIONAL RURAL BANKS": 22
+},
+"pop": 430499,
+"per_lakh": 17.0,
+"older_list": false,
+"rank": 2,
+"of": 8
+},
+"655": {
+"n": 28,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 8,
+"PRIVATE SECTOR BANKS": 7,
+"REGIONAL RURAL BANKS": 11,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 276506,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 8,
+"of": 8
+},
+"272": {
+"n": 250,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 121,
+"PRIVATE SECTOR BANKS": 78,
+"REGIONAL RURAL BANKS": 41,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 918200,
+"per_lakh": 27.2,
+"older_list": false,
+"rank": 1,
+"of": 8
+},
+"45": {
+"n": 131,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 83,
+"PRIVATE SECTOR BANKS": 16,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 29
+},
+"pop": 622506,
+"per_lakh": 21.0,
+"older_list": false,
+"rank": 5,
+"of": 13
+},
+"46": {
+"n": 51,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 29,
+"PRIVATE SECTOR BANKS": 8,
+"REGIONAL RURAL BANKS": 14
+},
+"pop": 259898,
+"per_lakh": 19.6,
+"older_list": false,
+"rank": 10,
+"of": 13
+},
+"47": {
+"n": 81,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 57,
+"PRIVATE SECTOR BANKS": 10,
+"REGIONAL RURAL BANKS": 14
+},
+"pop": 391605,
+"per_lakh": 20.7,
+"older_list": false,
+"rank": 6,
+"of": 13
+},
+"48": {
+"n": 62,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 35,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 9
+},
+"pop": 259648,
+"per_lakh": 23.9,
+"older_list": false,
+"rank": 4,
+"of": 13
+},
+"49": {
+"n": 663,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 412,
+"SMALL FINANCE BANKS": 20,
+"PRIVATE SECTOR BANKS": 184,
+"REGIONAL RURAL BANKS": 46,
+"FOREIGN BANKS": 1
+},
+"pop": 1696694,
+"per_lakh": 39.1,
+"older_list": false,
+"rank": 1,
+"of": 13
+},
+"50": {
+"n": 308,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 195,
+"SMALL FINANCE BANKS": 15,
+"PRIVATE SECTOR BANKS": 79,
+"PAYMENTS BANKS": 1,
+"REGIONAL RURAL BANKS": 18
+},
+"pop": 1890422,
+"per_lakh": 16.3,
+"older_list": false,
+"rank": 13,
+"of": 13
+},
+"51": {
+"n": 255,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 144,
+"PRIVATE SECTOR BANKS": 69,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 39
+},
+"pop": 954605,
+"per_lakh": 26.7,
+"older_list": false,
+"rank": 2,
+"of": 13
+},
+"52": {
+"n": 174,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 111,
+"PRIVATE SECTOR BANKS": 19,
+"SMALL FINANCE BANKS": 3,
+"REGIONAL RURAL BANKS": 41
+},
+"pop": 687271,
+"per_lakh": 25.3,
+"older_list": false,
+"rank": 3,
+"of": 13
+},
+"53": {
+"n": 95,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 55,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 31
+},
+"pop": 483439,
+"per_lakh": 19.7,
+"older_list": false,
+"rank": 9,
+"of": 13
+},
+"54": {
+"n": 50,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 35,
+"PRIVATE SECTOR BANKS": 7,
+"REGIONAL RURAL BANKS": 8
+},
+"pop": 242285,
+"per_lakh": 20.6,
+"older_list": false,
+"rank": 7,
+"of": 13
+},
+"55": {
+"n": 114,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 81,
+"PRIVATE SECTOR BANKS": 10,
+"REGIONAL RURAL BANKS": 23
+},
+"pop": 618931,
+"per_lakh": 18.4,
+"older_list": false,
+"rank": 11,
+"of": 13
+},
+"56": {
+"n": 327,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 192,
+"PRIVATE SECTOR BANKS": 102,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 21
+},
+"pop": 1648902,
+"per_lakh": 19.8,
+"older_list": false,
+"rank": 8,
+"of": 13
+},
+"57": {
+"n": 56,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 42,
+"PRIVATE SECTOR BANKS": 6,
+"REGIONAL RURAL BANKS": 8
+},
+"pop": 330086,
+"per_lakh": 17.0,
+"older_list": false,
+"rank": 12,
+"of": 13
+},
+"118": {
+"n": 550,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 366,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 117,
+"SMALL FINANCE BANKS": 15,
+"PAYMENTS BANKS": 1
+},
+"pop": 4418797,
+"per_lakh": 12.4,
+"older_list": false,
+"rank": 8,
+"of": 75
+},
+"119": {
+"n": 339,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 187,
+"SMALL FINANCE BANKS": 15,
+"REGIONAL RURAL BANKS": 75,
+"PRIVATE SECTOR BANKS": 62
+},
+"pop": 3673889,
+"per_lakh": 9.2,
+"older_list": false,
+"rank": 27,
+"of": 75
+},
+"121": {
+"n": 189,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 110,
+"REGIONAL RURAL BANKS": 49,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 8,
+"PAYMENTS BANKS": 1
+},
+"pop": 2397888,
+"per_lakh": 7.9,
+"older_list": false,
+"rank": 50,
+"of": 75
+},
+"640": {
+"n": 202,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 114,
+"REGIONAL RURAL BANKS": 64,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 2,
+"PAYMENTS BANKS": 1
+},
+"pop": 1870191,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 15,
+"of": 75
+},
+"154": {
+"n": 204,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 65,
+"REGIONAL RURAL BANKS": 114,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1840221,
+"per_lakh": 11.1,
+"older_list": false,
+"rank": 14,
+"of": 75
+},
+"122": {
+"n": 107,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 66,
+"REGIONAL RURAL BANKS": 26,
+"PRIVATE SECTOR BANKS": 15
+},
+"pop": 1379545,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 52,
+"of": 75
+},
+"140": {
+"n": 258,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 151,
+"REGIONAL RURAL BANKS": 46,
+"PRIVATE SECTOR BANKS": 53,
+"SMALL FINANCE BANKS": 8
+},
+"pop": 2470996,
+"per_lakh": 10.4,
+"older_list": false,
+"rank": 18,
+"of": 75
+},
+"123": {
+"n": 351,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 210,
+"REGIONAL RURAL BANKS": 88,
+"PRIVATE SECTOR BANKS": 34,
+"SMALL FINANCE BANKS": 18,
+"PAYMENTS BANKS": 1
+},
+"pop": 4613913,
+"per_lakh": 7.6,
+"older_list": false,
+"rank": 57,
+"of": 75
+},
+"124": {
+"n": 135,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 109,
+"REGIONAL RURAL BANKS": 9,
+"PRIVATE SECTOR BANKS": 15,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1303048,
+"per_lakh": 10.4,
+"older_list": false,
+"rank": 19,
+"of": 75
+},
+"125": {
+"n": 215,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 90,
+"REGIONAL RURAL BANKS": 95,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 3487731,
+"per_lakh": 6.2,
+"older_list": false,
+"rank": 74,
+"of": 75
+},
+"126": {
+"n": 258,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 121,
+"REGIONAL RURAL BANKS": 85,
+"PRIVATE SECTOR BANKS": 39,
+"SMALL FINANCE BANKS": 12,
+"PAYMENTS BANKS": 1
+},
+"pop": 3239774,
+"per_lakh": 8.0,
+"older_list": false,
+"rank": 49,
+"of": 75
+},
+"127": {
+"n": 146,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 69,
+"REGIONAL RURAL BANKS": 66,
+"PRIVATE SECTOR BANKS": 11
+},
+"pop": 2148665,
+"per_lakh": 6.8,
+"older_list": false,
+"rank": 70,
+"of": 75
+},
+"128": {
+"n": 153,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 59,
+"REGIONAL RURAL BANKS": 79,
+"PRIVATE SECTOR BANKS": 15
+},
+"pop": 1799410,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 38,
+"of": 75
+},
+"129": {
+"n": 271,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 133,
+"REGIONAL RURAL BANKS": 101,
+"PRIVATE SECTOR BANKS": 35,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 3260699,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 42,
+"of": 75
+},
+"130": {
+"n": 424,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 258,
+"REGIONAL RURAL BANKS": 81,
+"PRIVATE SECTOR BANKS": 78,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 4448359,
+"per_lakh": 9.5,
+"older_list": false,
+"rank": 24,
+"of": 75
+},
+"131": {
+"n": 185,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 98,
+"REGIONAL RURAL BANKS": 60,
+"PRIVATE SECTOR BANKS": 16,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 2464464,
+"per_lakh": 7.5,
+"older_list": false,
+"rank": 58,
+"of": 75
+},
+"179": {
+"n": 138,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 82,
+"REGIONAL RURAL BANKS": 22,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 10,
+"PAYMENTS BANKS": 1
+},
+"pop": 1578213,
+"per_lakh": 8.7,
+"older_list": false,
+"rank": 33,
+"of": 75
+},
+"132": {
+"n": 315,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 164,
+"SMALL FINANCE BANKS": 12,
+"REGIONAL RURAL BANKS": 82,
+"PRIVATE SECTOR BANKS": 57
+},
+"pop": 3682713,
+"per_lakh": 8.6,
+"older_list": false,
+"rank": 35,
+"of": 75
+},
+"133": {
+"n": 175,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 96,
+"REGIONAL RURAL BANKS": 59,
+"PRIVATE SECTOR BANKS": 17,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 3127621,
+"per_lakh": 5.6,
+"older_list": false,
+"rank": 75,
+"of": 75
+},
+"134": {
+"n": 270,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 190,
+"REGIONAL RURAL BANKS": 17,
+"PRIVATE SECTOR BANKS": 54,
+"SMALL FINANCE BANKS": 9
+},
+"pop": 3499171,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 56,
+"of": 75
+},
+"135": {
+"n": 182,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 97,
+"REGIONAL RURAL BANKS": 48,
+"PRIVATE SECTOR BANKS": 26,
+"SMALL FINANCE BANKS": 10,
+"PAYMENTS BANKS": 1
+},
+"pop": 1952756,
+"per_lakh": 9.3,
+"older_list": false,
+"rank": 26,
+"of": 75
+},
+"136": {
+"n": 89,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 32,
+"REGIONAL RURAL BANKS": 43,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 991730,
+"per_lakh": 9.0,
+"older_list": false,
+"rank": 29,
+"of": 75
+},
+"137": {
+"n": 265,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 131,
+"REGIONAL RURAL BANKS": 72,
+"PRIVATE SECTOR BANKS": 36,
+"SMALL FINANCE BANKS": 25,
+"PAYMENTS BANKS": 1
+},
+"pop": 3100946,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 37,
+"of": 75
+},
+"138": {
+"n": 129,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 71,
+"REGIONAL RURAL BANKS": 46,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1774480,
+"per_lakh": 7.3,
+"older_list": false,
+"rank": 60,
+"of": 75
+},
+"139": {
+"n": 130,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 80,
+"REGIONAL RURAL BANKS": 27,
+"PRIVATE SECTOR BANKS": 23
+},
+"pop": 1581810,
+"per_lakh": 8.2,
+"older_list": false,
+"rank": 44,
+"of": 75
+},
+"141": {
+"n": 136,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 58,
+"REGIONAL RURAL BANKS": 58,
+"PRIVATE SECTOR BANKS": 19,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1885204,
+"per_lakh": 7.2,
+"older_list": false,
+"rank": 63,
+"of": 75
+},
+"142": {
+"n": 204,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 104,
+"REGIONAL RURAL BANKS": 77,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 2632733,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 55,
+"of": 75
+},
+"143": {
+"n": 173,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 107,
+"SMALL FINANCE BANKS": 5,
+"REGIONAL RURAL BANKS": 34,
+"PRIVATE SECTOR BANKS": 27
+},
+"pop": 2498156,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 69,
+"of": 75
+},
+"144": {
+"n": 778,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 332,
+"SMALL FINANCE BANKS": 30,
+"FOREIGN BANKS": 8,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 390,
+"PAYMENTS BANKS": 2
+},
+"pop": 1648115,
+"per_lakh": 47.2,
+"older_list": false,
+"rank": 1,
+"of": 75
+},
+"145": {
+"n": 542,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 324,
+"SMALL FINANCE BANKS": 21,
+"REGIONAL RURAL BANKS": 12,
+"PRIVATE SECTOR BANKS": 184,
+"FOREIGN BANKS": 1
+},
+"pop": 3343334,
+"per_lakh": 16.2,
+"older_list": false,
+"rank": 4,
+"of": 75
+},
+"146": {
+"n": 311,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 182,
+"REGIONAL RURAL BANKS": 82,
+"PRIVATE SECTOR BANKS": 34,
+"SMALL FINANCE BANKS": 12,
+"PAYMENTS BANKS": 1
+},
+"pop": 3620268,
+"per_lakh": 8.6,
+"older_list": false,
+"rank": 34,
+"of": 75
+},
+"147": {
+"n": 239,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 121,
+"REGIONAL RURAL BANKS": 94,
+"PRIVATE SECTOR BANKS": 22,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 3433919,
+"per_lakh": 7.0,
+"older_list": false,
+"rank": 66,
+"of": 75
+},
+"148": {
+"n": 516,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 297,
+"REGIONAL RURAL BANKS": 76,
+"PRIVATE SECTOR BANKS": 107,
+"SMALL FINANCE BANKS": 35,
+"PAYMENTS BANKS": 1
+},
+"pop": 4440895,
+"per_lakh": 11.6,
+"older_list": false,
+"rank": 11,
+"of": 75
+},
+"149": {
+"n": 111,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 56,
+"REGIONAL RURAL BANKS": 41,
+"PRIVATE SECTOR BANKS": 11,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1104285,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 20,
+"of": 75
+},
+"661": {
+"n": 157,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 105,
+"SMALL FINANCE BANKS": 4,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 29
+},
+"pop": 1338311,
+"per_lakh": 11.7,
+"older_list": false,
+"rank": 10,
+"of": 75
+},
+"150": {
+"n": 265,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 164,
+"REGIONAL RURAL BANKS": 68,
+"PRIVATE SECTOR BANKS": 27,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 4092845,
+"per_lakh": 6.5,
+"older_list": false,
+"rank": 73,
+"of": 75
+},
+"163": {
+"n": 141,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 79,
+"SMALL FINANCE BANKS": 4,
+"REGIONAL RURAL BANKS": 41,
+"PRIVATE SECTOR BANKS": 17
+},
+"pop": 1564708,
+"per_lakh": 9.0,
+"older_list": false,
+"rank": 28,
+"of": 75
+},
+"151": {
+"n": 140,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 72,
+"REGIONAL RURAL BANKS": 52,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1689974,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 41,
+"of": 75
+},
+"152": {
+"n": 371,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 201,
+"REGIONAL RURAL BANKS": 110,
+"PRIVATE SECTOR BANKS": 39,
+"SMALL FINANCE BANKS": 19,
+"PAYMENTS BANKS": 2
+},
+"pop": 4494204,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 40,
+"of": 75
+},
+"153": {
+"n": 250,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 149,
+"REGIONAL RURAL BANKS": 48,
+"PRIVATE SECTOR BANKS": 48,
+"SMALL FINANCE BANKS": 4,
+"PAYMENTS BANKS": 1
+},
+"pop": 1998603,
+"per_lakh": 12.5,
+"older_list": false,
+"rank": 7,
+"of": 75
+},
+"155": {
+"n": 140,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 69,
+"REGIONAL RURAL BANKS": 45,
+"PRIVATE SECTOR BANKS": 22,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 1656616,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 36,
+"of": 75
+},
+"156": {
+"n": 171,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 89,
+"REGIONAL RURAL BANKS": 67,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1796184,
+"per_lakh": 9.5,
+"older_list": false,
+"rank": 23,
+"of": 75
+},
+"157": {
+"n": 721,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 461,
+"SMALL FINANCE BANKS": 16,
+"REGIONAL RURAL BANKS": 57,
+"PRIVATE SECTOR BANKS": 186,
+"FOREIGN BANKS": 1
+},
+"pop": 4581268,
+"per_lakh": 15.7,
+"older_list": false,
+"rank": 5,
+"of": 75
+},
+"633": {
+"n": 93,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 51,
+"REGIONAL RURAL BANKS": 32,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1436719,
+"per_lakh": 6.5,
+"older_list": false,
+"rank": 71,
+"of": 75
+},
+"158": {
+"n": 140,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 84,
+"REGIONAL RURAL BANKS": 36,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 5,
+"PAYMENTS BANKS": 1
+},
+"pop": 1599596,
+"per_lakh": 8.8,
+"older_list": false,
+"rank": 32,
+"of": 75
+},
+"159": {
+"n": 284,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 168,
+"REGIONAL RURAL BANKS": 75,
+"PRIVATE SECTOR BANKS": 34,
+"SMALL FINANCE BANKS": 6,
+"PAYMENTS BANKS": 1
+},
+"pop": 4021243,
+"per_lakh": 7.1,
+"older_list": false,
+"rank": 64,
+"of": 75
+},
+"160": {
+"n": 246,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 115,
+"REGIONAL RURAL BANKS": 78,
+"PRIVATE SECTOR BANKS": 30,
+"SMALL FINANCE BANKS": 22,
+"PAYMENTS BANKS": 1
+},
+"pop": 3564544,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 68,
+"of": 75
+},
+"161": {
+"n": 103,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 57,
+"REGIONAL RURAL BANKS": 35,
+"PRIVATE SECTOR BANKS": 11
+},
+"pop": 1221592,
+"per_lakh": 8.4,
+"older_list": false,
+"rank": 39,
+"of": 75
+},
+"162": {
+"n": 1179,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 737,
+"SMALL FINANCE BANKS": 29,
+"REGIONAL RURAL BANKS": 38,
+"PRIVATE SECTOR BANKS": 371,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 3
+},
+"pop": 4589838,
+"per_lakh": 25.7,
+"older_list": false,
+"rank": 2,
+"of": 75
+},
+"165": {
+"n": 71,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 39,
+"REGIONAL RURAL BANKS": 22,
+"PRIVATE SECTOR BANKS": 9,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 875958,
+"per_lakh": 8.1,
+"older_list": false,
+"rank": 47,
+"of": 75
+},
+"164": {
+"n": 186,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 91,
+"REGIONAL RURAL BANKS": 58,
+"PRIVATE SECTOR BANKS": 21,
+"SMALL FINANCE BANKS": 15,
+"PAYMENTS BANKS": 1
+},
+"pop": 2684703,
+"per_lakh": 6.9,
+"older_list": false,
+"rank": 67,
+"of": 75
+},
+"166": {
+"n": 135,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 68,
+"REGIONAL RURAL BANKS": 44,
+"PRIVATE SECTOR BANKS": 23
+},
+"pop": 1868529,
+"per_lakh": 7.2,
+"older_list": false,
+"rank": 62,
+"of": 75
+},
+"167": {
+"n": 306,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 226,
+"REGIONAL RURAL BANKS": 15,
+"PRIVATE SECTOR BANKS": 59,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 2547184,
+"per_lakh": 12.0,
+"older_list": false,
+"rank": 9,
+"of": 75
+},
+"168": {
+"n": 181,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 98,
+"REGIONAL RURAL BANKS": 50,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 3,
+"PAYMENTS BANKS": 1
+},
+"pop": 2205968,
+"per_lakh": 8.2,
+"older_list": false,
+"rank": 43,
+"of": 75
+},
+"169": {
+"n": 505,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 345,
+"SMALL FINANCE BANKS": 20,
+"REGIONAL RURAL BANKS": 23,
+"PRIVATE SECTOR BANKS": 117
+},
+"pop": 3443689,
+"per_lakh": 14.7,
+"older_list": false,
+"rank": 6,
+"of": 75
+},
+"170": {
+"n": 222,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 123,
+"REGIONAL RURAL BANKS": 56,
+"PRIVATE SECTOR BANKS": 26,
+"SMALL FINANCE BANKS": 16,
+"PAYMENTS BANKS": 1
+},
+"pop": 2496970,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 31,
+"of": 75
+},
+"171": {
+"n": 347,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 140,
+"REGIONAL RURAL BANKS": 139,
+"PRIVATE SECTOR BANKS": 60,
+"SMALL FINANCE BANKS": 6,
+"PAYMENTS BANKS": 1,
+"FOREIGN BANKS": 1
+},
+"pop": 3126507,
+"per_lakh": 11.1,
+"older_list": false,
+"rank": 13,
+"of": 75
+},
+"172": {
+"n": 306,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 199,
+"SMALL FINANCE BANKS": 16,
+"REGIONAL RURAL BANKS": 41,
+"PRIVATE SECTOR BANKS": 50
+},
+"pop": 2869934,
+"per_lakh": 10.7,
+"older_list": false,
+"rank": 16,
+"of": 75
+},
+"173": {
+"n": 158,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 104,
+"REGIONAL RURAL BANKS": 28,
+"PRIVATE SECTOR BANKS": 24,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 2030681,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 51,
+"of": 75
+},
+"174": {
+"n": 259,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 131,
+"REGIONAL RURAL BANKS": 97,
+"PRIVATE SECTOR BANKS": 23,
+"SMALL FINANCE BANKS": 7,
+"PAYMENTS BANKS": 1
+},
+"pop": 3209141,
+"per_lakh": 8.1,
+"older_list": false,
+"rank": 46,
+"of": 75
+},
+"120": {
+"n": 634,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 359,
+"REGIONAL RURAL BANKS": 112,
+"PRIVATE SECTOR BANKS": 121,
+"SMALL FINANCE BANKS": 41,
+"PAYMENTS BANKS": 1
+},
+"pop": 5954391,
+"per_lakh": 10.6,
+"older_list": false,
+"rank": 17,
+"of": 75
+},
+"175": {
+"n": 323,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 194,
+"REGIONAL RURAL BANKS": 89,
+"PRIVATE SECTOR BANKS": 33,
+"SMALL FINANCE BANKS": 7
+},
+"pop": 2903507,
+"per_lakh": 11.1,
+"older_list": false,
+"rank": 12,
+"of": 75
+},
+"176": {
+"n": 208,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 100,
+"REGIONAL RURAL BANKS": 82,
+"PRIVATE SECTOR BANKS": 25,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 2335819,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 30,
+"of": 75
+},
+"177": {
+"n": 342,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 223,
+"SMALL FINANCE BANKS": 31,
+"REGIONAL RURAL BANKS": 19,
+"PRIVATE SECTOR BANKS": 69
+},
+"pop": 3466382,
+"per_lakh": 9.9,
+"older_list": false,
+"rank": 21,
+"of": 75
+},
+"659": {
+"n": 169,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 60,
+"SMALL FINANCE BANKS": 1,
+"REGIONAL RURAL BANKS": 89,
+"PRIVATE SECTOR BANKS": 19
+},
+"pop": 2199774,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 53,
+"of": 75
+},
+"178": {
+"n": 132,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 59,
+"REGIONAL RURAL BANKS": 52,
+"PRIVATE SECTOR BANKS": 13,
+"SMALL FINANCE BANKS": 7,
+"PAYMENTS BANKS": 1
+},
+"pop": 1715183,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 54,
+"of": 75
+},
+"180": {
+"n": 241,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 154,
+"REGIONAL RURAL BANKS": 52,
+"PRIVATE SECTOR BANKS": 29,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 3006864,
+"per_lakh": 8.0,
+"older_list": false,
+"rank": 48,
+"of": 75
+},
+"660": {
+"n": 118,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 75,
+"SMALL FINANCE BANKS": 7,
+"REGIONAL RURAL BANKS": 16,
+"PRIVATE SECTOR BANKS": 20
+},
+"pop": 1273578,
+"per_lakh": 9.3,
+"older_list": false,
+"rank": 25,
+"of": 75
+},
+"181": {
+"n": 81,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 37,
+"REGIONAL RURAL BANKS": 34,
+"PRIVATE SECTOR BANKS": 8,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 1117361,
+"per_lakh": 7.2,
+"older_list": false,
+"rank": 61,
+"of": 75
+},
+"182": {
+"n": 166,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 83,
+"REGIONAL RURAL BANKS": 59,
+"PRIVATE SECTOR BANKS": 19,
+"SMALL FINANCE BANKS": 4,
+"PAYMENTS BANKS": 1
+},
+"pop": 2559297,
+"per_lakh": 6.5,
+"older_list": false,
+"rank": 72,
+"of": 75
+},
+"183": {
+"n": 314,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 137,
+"REGIONAL RURAL BANKS": 135,
+"PRIVATE SECTOR BANKS": 39,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 4483992,
+"per_lakh": 7.0,
+"older_list": false,
+"rank": 65,
+"of": 75
+},
+"184": {
+"n": 182,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 109,
+"REGIONAL RURAL BANKS": 24,
+"PRIVATE SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 11,
+"PAYMENTS BANKS": 1
+},
+"pop": 1862559,
+"per_lakh": 9.8,
+"older_list": false,
+"rank": 22,
+"of": 75
+},
+"185": {
+"n": 196,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 90,
+"REGIONAL RURAL BANKS": 73,
+"PRIVATE SECTOR BANKS": 25,
+"SMALL FINANCE BANKS": 7,
+"PAYMENTS BANKS": 1
+},
+"pop": 2428978,
+"per_lakh": 8.1,
+"older_list": false,
+"rank": 45,
+"of": 75
+},
+"186": {
+"n": 231,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 132,
+"REGIONAL RURAL BANKS": 60,
+"PRIVATE SECTOR BANKS": 35,
+"SMALL FINANCE BANKS": 4
+},
+"pop": 3108367,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 59,
+"of": 75
+},
+"187": {
+"n": 600,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 355,
+"SMALL FINANCE BANKS": 39,
+"REGIONAL RURAL BANKS": 64,
+"PRIVATE SECTOR BANKS": 141,
+"PAYMENTS BANKS": 1
+},
+"pop": 3676841,
+"per_lakh": 16.3,
+"older_list": false,
+"rank": 3,
+"of": 75
+},
+"664": {
+"n": 132,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 59,
+"REGIONAL RURAL BANKS": 18,
+"PRIVATE SECTOR BANKS": 54,
+"SMALL FINANCE BANKS": 1
+},
+"pop": 1491250,
+"per_lakh": 8.9,
+"older_list": false,
+"rank": 14,
+"of": 23
+},
+"305": {
+"n": 290,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 170,
+"REGIONAL RURAL BANKS": 70,
+"PRIVATE SECTOR BANKS": 47,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 3596674,
+"per_lakh": 8.1,
+"older_list": false,
+"rank": 17,
+"of": 23
+},
+"307": {
+"n": 336,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 172,
+"REGIONAL RURAL BANKS": 68,
+"PRIVATE SECTOR BANKS": 90,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 3502404,
+"per_lakh": 9.6,
+"older_list": false,
+"rank": 12,
+"of": 23
+},
+"308": {
+"n": 304,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 117,
+"REGIONAL RURAL BANKS": 55,
+"PRIVATE SECTOR BANKS": 129,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 2819086,
+"per_lakh": 10.8,
+"older_list": false,
+"rank": 9,
+"of": 23
+},
+"310": {
+"n": 143,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 62,
+"REGIONAL RURAL BANKS": 29,
+"PRIVATE SECTOR BANKS": 49,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1676276,
+"per_lakh": 8.5,
+"older_list": false,
+"rank": 15,
+"of": 23
+},
+"309": {
+"n": 325,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 167,
+"REGIONAL RURAL BANKS": 27,
+"PRIVATE SECTOR BANKS": 120,
+"SMALL FINANCE BANKS": 10,
+"FOREIGN BANKS": 1
+},
+"pop": 1595181,
+"per_lakh": 20.4,
+"older_list": false,
+"rank": 2,
+"of": 23
+},
+"312": {
+"n": 608,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 361,
+"REGIONAL RURAL BANKS": 38,
+"PRIVATE SECTOR BANKS": 195,
+"SMALL FINANCE BANKS": 14
+},
+"pop": 5519145,
+"per_lakh": 11.0,
+"older_list": false,
+"rank": 8,
+"of": 23
+},
+"313": {
+"n": 572,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 285,
+"SMALL FINANCE BANKS": 16,
+"REGIONAL RURAL BANKS": 51,
+"PRIVATE SECTOR BANKS": 220
+},
+"pop": 4850029,
+"per_lakh": 11.8,
+"older_list": false,
+"rank": 6,
+"of": 23
+},
+"314": {
+"n": 279,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 133,
+"SMALL FINANCE BANKS": 6,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 103
+},
+"pop": 2381596,
+"per_lakh": 11.7,
+"older_list": false,
+"rank": 7,
+"of": 23
+},
+"703": {
+"n": 103,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 80,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 14,
+"SMALL FINANCE BANKS": 3
+},
+"pop": 1136548,
+"per_lakh": 9.1,
+"older_list": false,
+"rank": 13,
+"of": 23
+},
+"702": {
+"n": 33,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 19,
+"REGIONAL RURAL BANKS": 6,
+"PRIVATE SECTOR BANKS": 8
+},
+"pop": 251642,
+"per_lakh": 13.1,
+"older_list": false,
+"rank": 4,
+"of": 23
+},
+"315": {
+"n": 1703,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 915,
+"SMALL FINANCE BANKS": 60,
+"REGIONAL RURAL BANKS": 1,
+"PRIVATE SECTOR BANKS": 707,
+"FOREIGN BANKS": 20
+},
+"pop": 4496694,
+"per_lakh": 37.9,
+"older_list": false,
+"rank": 1,
+"of": 23
+},
+"316": {
+"n": 297,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 137,
+"REGIONAL RURAL BANKS": 60,
+"PRIVATE SECTOR BANKS": 90,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 3988845,
+"per_lakh": 7.4,
+"older_list": false,
+"rank": 22,
+"of": 23
+},
+"319": {
+"n": 549,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 274,
+"REGIONAL RURAL BANKS": 74,
+"PRIVATE SECTOR BANKS": 189,
+"SMALL FINANCE BANKS": 11,
+"PAYMENTS BANKS": 1
+},
+"pop": 7103807,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 20,
+"of": 23
+},
+"320": {
+"n": 516,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 236,
+"REGIONAL RURAL BANKS": 67,
+"PRIVATE SECTOR BANKS": 202,
+"SMALL FINANCE BANKS": 11
+},
+"pop": 5167028,
+"per_lakh": 10.0,
+"older_list": false,
+"rank": 11,
+"of": 23
+},
+"303": {
+"n": 1187,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 655,
+"SMALL FINANCE BANKS": 30,
+"REGIONAL RURAL BANKS": 61,
+"PRIVATE SECTOR BANKS": 441
+},
+"pop": 10009781,
+"per_lakh": 11.9,
+"older_list": false,
+"rank": 5,
+"of": 23
+},
+"704": {
+"n": 412,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 252,
+"SMALL FINANCE BANKS": 11,
+"REGIONAL RURAL BANKS": 14,
+"PRIVATE SECTOR BANKS": 135
+},
+"pop": 2882031,
+"per_lakh": 14.3,
+"older_list": false,
+"rank": 3,
+"of": 23
+},
+"318": {
+"n": 398,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 270,
+"REGIONAL RURAL BANKS": 31,
+"PRIVATE SECTOR BANKS": 87,
+"SMALL FINANCE BANKS": 10
+},
+"pop": 4776909,
+"per_lakh": 8.3,
+"older_list": false,
+"rank": 16,
+"of": 23
+},
+"306": {
+"n": 490,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 274,
+"REGIONAL RURAL BANKS": 60,
+"PRIVATE SECTOR BANKS": 143,
+"SMALL FINANCE BANKS": 13
+},
+"pop": 4835532,
+"per_lakh": 10.1,
+"older_list": false,
+"rank": 10,
+"of": 23
+},
+"317": {
+"n": 400,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 241,
+"SMALL FINANCE BANKS": 16,
+"REGIONAL RURAL BANKS": 49,
+"PRIVATE SECTOR BANKS": 94
+},
+"pop": 5095875,
+"per_lakh": 7.8,
+"older_list": false,
+"rank": 19,
+"of": 23
+},
+"321": {
+"n": 199,
+"ext": 1,
+"groups": {
+"PUBLIC SECTOR BANKS": 130,
+"REGIONAL RURAL BANKS": 30,
+"PRIVATE SECTOR BANKS": 37,
+"SMALL FINANCE BANKS": 2
+},
+"pop": 2930115,
+"per_lakh": 6.8,
+"older_list": false,
+"rank": 23,
+"of": 23
+},
+"304": {
+"n": 655,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 352,
+"REGIONAL RURAL BANKS": 72,
+"PRIVATE SECTOR BANKS": 217,
+"SMALL FINANCE BANKS": 13,
+"FOREIGN BANKS": 1
+},
+"pop": 8161961,
+"per_lakh": 8.0,
+"older_list": false,
+"rank": 18,
+"of": 23
+},
+"311": {
+"n": 232,
+"ext": 0,
+"groups": {
+"PUBLIC SECTOR BANKS": 87,
+"REGIONAL RURAL BANKS": 37,
+"PRIVATE SECTOR BANKS": 102,
+"SMALL FINANCE BANKS": 6
+},
+"pop": 3007134,
+"per_lakh": 7.7,
+"older_list": false,
+"rank": 21,
+"of": 23
+}
+}
+}

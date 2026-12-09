@@ -547,11 +547,21 @@
     s += `<li>${ext("https://njdg.ecourts.gov.in/njdgnew/index.php", "National Judicial Data Grid")} <small>pending cases, pick State and district</small></li>
       <li>${ext("https://nalsa.gov.in/", "NALSA")} <small>free legal aid via your District Legal Services Authority; call <a href="tel:15100">15100</a></small></li>
       <li>${ext("https://www.tele-law.in/", "Tele-Law")} <small>free legal advice by video at Common Service Centres</small></li></ul>`;
+    const bk = c.bk, bm = meta.bank;
+    if (bm) {
+      s += `<h4>Bank branches</h4>`;
+      if (bk) {
+        s += `<div class="bank"><span class="bn">${IN(bk.n)}</span> <small>bank branches in the district</small></div>`;
+        if (bk.pl != null) s += `<div class="meta"><b>${IN(bk.pl)}</b> per lakh people (uses Census 2011 population, re-aggregated to today's boundary)${bk.rk ? ` · rank <b>${bk.rk}</b> of ${bk.of} in the State` : ""}</div>`;
+        if (bk.old) s += `<div class="caut">⚠ RBI still files Delhi's branches under the older district list, so this count may cover a different area than today's district. Per-lakh figure and rank are not shown.</div>`;
+      } else s += `<div class="meta">No branches listed for this district in RBI's locator (it may still be counted under the older parent district).</div>`;
+      s += `<div class="meta"><span class="badge">as of ${esc(bm.as_of)}</span> ${ext(bm.url, "RBI DBIE Banking Outlet &amp; ATM Locator")}, branches and extension counters of commercial, regional rural, small finance, payments, local area and foreign banks. Cooperative banks are not included.</div>`;
+    }
     s += `<h4>Find nearby</h4><ul class="links"><li>${ext("https://www.indiapost.gov.in/locate-postoffice", "Post offices")} <small>India Post locator</small></li>
       <li>${ext("https://kys.udiseplus.gov.in/", "Schools")} <small>UDISE+ Know Your School</small></li>
-      <li>${ext("https://dbie.rbihub.in/", "Bank branch statistics")} <small>RBI DBIE</small></li>
+      <li>${ext("https://data.rbi.org.in/#/banking-outlet", "Find a bank branch or ATM")} <small>RBI locator</small></li>
       <li>${ext("https://ndap.niti.gov.in/", "District datasets")} <small>NITI Aayog NDAP</small></li></ul>
-      <div class="meta">Counts of post offices, bank branches, schools and health centres are not shown yet: see Sources for why. Links ${chk}</div></section>`;
+      <div class="meta">Counts of post offices, schools and health centres are not shown yet: see Sources for why. Links ${chk}</div></section>`;
     return h + s;
   }
   function fillContact(d) {

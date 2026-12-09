@@ -229,12 +229,21 @@ Only Government of India sources are used for data and boundaries. Cached copies
   - `pipeline/cache/v32/transfer_sources.json` from https://s3waas.gov.in/ ; https://ecommitteesci.gov.in/service/district-courts-portal/ ; https://dpar.py.gov.in/Scroll.htm (downloaded 2026-12-09 22:40 IST, sha256 `3572eb854ea5999d…`)
   - `pipeline/cache/v32/manual_flags.json` from https://s3waas.gov.in/ ; https://ecommitteesci.gov.in/service/district-courts-portal/ ; https://dpar.py.gov.in/Scroll.htm (downloaded 2026-12-09 22:40 IST, sha256 `c19b45a1884ba4f7…`)
 
+## Services (v3.2): bank branches per district, branches per lakh people and rank in the State
+- **Dataset:** Banking Outlet & ATM Locator, Branch/Extension Counter channel, all-India export (170,881 rows: 170,808 branches and 73 extension counters) covering public and private sector banks, foreign banks, regional rural banks, small finance banks, payments banks and local area banks. Cooperative banks are not in this export and are not counted. Counted per RBI State + district and matched to LGD districts with name rules plus an alias table (pipeline/bank/rbi_district_aliases.json): all 788 RBI districts matched (100% of rows). Old Delhi and Sankoo (Ladakh) have no RBI district of their own. Per lakh people uses Census 2011 population re-aggregated to today's district boundary. Delhi: RBI still uses the older district list, so Delhi shows the count only, with a caution, and no per-lakh figure or rank.
+- **Publisher:** Reserve Bank of India (Database on Indian Economy, DBIE)
+- **URL:** https://data.rbi.org.in/#/banking-outlet
+- **Year:** As of 09-Dec-2026
+- **Licence / attribution:** RBI public data; attribute 'Reserve Bank of India, DBIE'.
+- **Cached files:**
+  - `pipeline/cache/browser/bank/rbi_banking_outlets_branches_all_banks_all_india_2026-12-09.csv` from https://data.rbi.org.in/#/banking-outlet (downloaded 2026-12-09 21:55 IST, sha256 `28e51d8da3b8e69a…`)
+
 ## Looked at but not used in this version (and why)
 
+- **Cooperative bank branches** (RBI / NABARD): Not in RBI's Banking Outlet Locator export used for the bank card; the card says cooperative banks are not included.
 - **Block officers, tehsildars, zila parishad heads, ward councillors (names)** (District administrations / State governments): Rarely listed on district Who's Who pages and no national source has them. Not shown.
 - **IAS / IPS civil lists (DoPT, MHA) as a source of current postings** (DoPT / MHA): Yearly snapshots (as on 1 Jan 2026); in a check only 2 of 7 senior police postings were still right. Used only by eye as a cross-check, never as a feed.
 - **Post offices per district (India Post / data.gov.in All India Pincode Directory)** (Department of Posts): The directory is only on data.gov.in, whose API needs a personal key (the public sample key was rate-limited) and which was intermittently down; India Post's own locator has no bulk download. LGD's PIN-code mapping was checked as a stand-in but is far from complete (e.g. one PIN per Arunachal district, none for Kolkata), so no count is shown. The card links to India Post's locator.
-- **Bank branches per district (RBI DBIE / Statement 4A, Master Office File)** (Reserve Bank of India): rbi.org.in refuses non-browser requests (HTTP 418) and DBIE (dbie.rbihub.in) is an app with no static download reachable from the build machine. Needs a browser session to download; the card links to DBIE.
 - **Schools per district (UDISE+)** (Ministry of Education): UDISE+ reports are app-only (no static file); the card links to Know Your School instead.
 - **Health facilities per district (Health Dynamics of India 2023-24, HFR/HMIS)** (MoHFW): HDI 2023-24's district tables are scanned images (no text layer), and HFR needs a login. Not added rather than read by OCR without checks.
 - **District Legal Services Authority (DLSA) office per district** (NALSA / State Legal Services Authorities): No national list of DLSA office pages with stable URLs was found; the card links to NALSA, Tele-Law and the 15100 helpline.
