@@ -479,6 +479,34 @@
     if (nm0(r.nm) !== nm0(d.name)) cauts.push(`IMD lists this district as "${r.nm}".`);
     return `<article class="card" id="raincard">${T}<div class="val">${IN(r.a)} <small>mm since 1 Oct</small></div><div class="rank">Normal ${IN(r.n)} mm · ${dep} (${RCAT[r.c] || r.c})</div>${src}${cauts.map(x => `<div class="caut">⚠ ${esc(x)}</div>`).join("")}</article>`;
   }
+  // ---------------- v3.2: officer names, shown only while our check is under 30 days old (computed on the viewer's clock) ----------------
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const isoDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+  const fmtISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}` : ""; };
+  const OFF_MAX_DAYS = 30;
+  function istTodayUTC() { const n = new Date(Date.now() + 330 * 60000); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); }
+  function offAgeDays(iso) { const t = isoDay(iso); return isNaN(t) ? Infinity : Math.round((istTodayUTC() - t) / 86400000); }
+  function offLabel(o) {
+    const t = (o.t || "").toLowerCase();
+    if (o.p === "collector") return /deputy commissioner/.test(t) ? "Deputy Commissioner" : /district commissioner/.test(t) ? "District Commissioner" : (/collector/.test(t) ? "Collector" : /magistrate|\bdm\b/.test(t) ? "District Magistrate" : "Collector");
+    if (o.p === "sp") return /senior|\bsr\b|ssp|s\.s\.p/.test(t) ? "Senior Superintendent of Police" : /rural/.test(t) ? "Superintendent of Police (Rural)" : "Superintendent of Police";
+    if (o.p === "cp") return "Commissioner of Police";
+    if (o.p === "judge") return /principal|prl|\bpr\b/.test(t) ? "Principal District & Sessions Judge" : "District & Sessions Judge";
+    return o.p;
+  }
+  const OFF_GENERIC = { collector: "Collector / District Magistrate", sp: "Superintendent of Police", cp: "Commissioner of Police", judge: "District & Sessions Judge" };
+  function officersHTML(c, kind) {
+    const list = (c.o || []).filter(o => kind === "judge" ? o.p === "judge" : o.p !== "judge");
+    if (!list.length) return "";
+    const rows = list.map(o => {
+      if (o.k) return `<li><b>${esc(OFF_GENERIC[o.p] || o.p)}:</b> <span class="null">name not shown</span> <small>Two official sources name different people. Check the official page.</small></li>`;
+      if (o.f) return `<li><b>${esc(OFF_GENERIC[o.p] || o.p)}:</b> <span class="null">name not shown</span> <small>A State transfer order dated ${esc(fmtISO(o.fd))} names this post, so the page may be out of date. Check the official page.</small></li>`;
+      const age = offAgeDays(o.c);
+      if (!(age >= -1 && age <= OFF_MAX_DAYS)) return `<li><b>${esc(offLabel(o))}:</b> <span class="null">see the official page</span> <small>(our last check, ${esc(fmtISO(o.c))}, is more than ${OFF_MAX_DAYS} days old)</small></li>`;
+      return `<li><b>${esc(offLabel(o))}:</b> ${esc(o.n)} <small>(checked ${esc(fmtISO(o.c))}, ${ext(o.u, "source")})</small></li>`;
+    }).join("");
+    return `<ul class="offs">${rows}</ul>`;
+  }
   function contactHTML(d, c, meta) {
     const chk = `<span class="badge">checked ${esc(meta.checked)}</span>`;
     let h = `<section class="ccard" aria-labelledby="ct-h"><h3 id="ct-h">Who to contact <span class="hi" lang="hi">किससे संपर्क करें</span></h3>`;
@@ -486,8 +514,9 @@
     h += `<h4>District administration</h4>`;
     if (c.w) {
       const y = yearOf(c.wd), old = y && y < 2024;
-      h += `<p>${ext(c.w, "Officers and office contacts (Who's Who)")} <small>on the official district website</small></p>
-        <div class="meta">${c.wd ? `Page says last updated <b>${esc(c.wd)}</b> · ` : "Page shows no update date · "}${chk}</div>${old ? `<div class="caut">⚠ This page was last updated in ${y}. Officers are transferred often; confirm on the page or call the office.</div>` : ""}`;
+      const offs = officersHTML(c, "admin");
+      h += offs + `<p>${ext(c.w, "Officers and office contacts (Who's Who)")} <small>on the official district website</small></p>
+        <div class="meta">${c.wd ? `Page says last updated <b>${esc(c.wd)}</b> · ` : "Page shows no update date · "}${chk}</div>${old ? `<div class="caut">⚠ The page footer says it was last updated in ${y}. Footers are often out of date, but confirm on the page or call the office.</div>` : ""}`;
     } else if (c.h) {
       h += `<p>${ext(c.h, "Official district website")}</p><div class="meta">No Who's Who page found on it${d.st == 8 ? " (Rajasthan's district sites load as an app, so we couldn't check for one)" : ""} · ${chk}</div>`;
       if (c.hu) h += `<div class="caut">⚠ Listed in the State's official district-site directory, but it could not be opened when checked.</div>`;
@@ -495,7 +524,7 @@
     } else {
       h += `<p>No district website found yet (new district or site not reachable).</p>${meta.portal ? `<div class="meta">State portal: ${ext(meta.portal, esc(meta.portal.replace(/^https?:\/\/(www\.)?/, "")))}</div>` : ""}<div class="meta">${chk}</div>`;
     }
-    h += `<div class="meta">We link to the official page instead of copying names, so it stays current.</div>`;
+    h += `<div class="meta offnote">Officers are transferred often; confirm on the official page.${(c.o || []).some(o => o.n) ? ` Names are read from the official page and shown only for ${OFF_MAX_DAYS} days after we checked; after that only the post and link are shown.` : ""}</div>`;
     // MPs
     const mp = c.mp || [];
     h += `<h4>Your Lok Sabha MP${mp.length > 1 ? "s" : ""}</h4>`;
@@ -513,6 +542,7 @@
     // services
     let s = `<section class="ccard" aria-labelledby="sv-h"><h3 id="sv-h">Services <span class="hi" lang="hi">सेवाएँ</span></h3><h4>Courts and free legal help</h4><ul class="links">`;
     (c.ct || []).forEach(x => s += `<li>${ext(x.u, esc(x.n.replace(/\s*-\s*[^-]+$/, "") || "District court"))} <small>cause lists, case status</small></li>`);
+    const jud = officersHTML(c, "judge"); if (jud) s += `</ul>${jud}<ul class="links">`;
     if (!(c.ct || []).length) s += `<li>${ext("https://services.ecourts.gov.in/ecourtindia_v6/", "eCourts services")} <small>case status for every district court</small></li>`;
     s += `<li>${ext("https://njdg.ecourts.gov.in/njdgnew/index.php", "National Judicial Data Grid")} <small>pending cases, pick State and district</small></li>
       <li>${ext("https://nalsa.gov.in/", "NALSA")} <small>free legal aid via your District Legal Services Authority; call <a href="tel:15100">15100</a></small></li>

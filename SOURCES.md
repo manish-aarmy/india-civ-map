@@ -1,4 +1,4 @@
-# SOURCES: India Civ Map v3.1
+# SOURCES: India Civ Map v3.2
 
 AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible.
 
@@ -218,8 +218,21 @@ Only Government of India sources are used for data and boundaries. Cached copies
 - **Cached files:**
   - `pipeline/cache/v31/igod_courts.json` from https://igod.gov.in/ ; https://njdg.ecourts.gov.in/ ; https://services.ecourts.gov.in/ecourtindia_v6/ (downloaded 2026-12-08 01:15 IST, sha256 `a7e13723ad50a3db…`)
 
+## Who to contact (v3.2): names of the Collector / District Magistrate / Deputy Commissioner, the Superintendent of Police (or Commissioner of Police) and the Principal District & Sessions Judge
+- **Dataset:** Read weekly from each district's official Who's Who page (the same page the card links to) and from the district court's 'List of Judges' page on dcourts.gov.in. Only the name and designation of those posts are kept; no phone numbers, emails, photos or addresses. A post is left blank when the page lists more than one person for it, or when the name or designation cannot be read with confidence. A name is shown only for 30 days after it was checked (the browser hides it after that), and never when a State transfer order dated in the last 30 days names that post or officer (scanned automatically: Puducherry DPAR; recorded by hand from the order: Karnataka DPAR e-DPAR 206 SPS 2026 of 18 Nov 2026 for Vijayapura SP).
+- **Publisher:** District administrations (NIC S3WaaS district websites); district courts (eCommittee, Supreme Court of India, dcourts.gov.in); State Departments of Personnel / General Administration for transfer orders
+- **URL:** https://s3waas.gov.in/ ; https://ecommitteesci.gov.in/service/district-courts-portal/ ; https://dpar.py.gov.in/Scroll.htm
+- **Year:** Checked weekly; the date of the check is shown next to each name (first run 09 Dec 2026 IST).
+- **Licence / attribution:** Government websites; name and designation only, with a link to the page each was read from.
+- **Cached files:**
+  - `pipeline/cache/v32/officers_2026-12-09.json` from https://s3waas.gov.in/ ; https://ecommitteesci.gov.in/service/district-courts-portal/ ; https://dpar.py.gov.in/Scroll.htm (downloaded 2026-12-09 22:40 IST, sha256 `1b3b9e3f49321acd…`)
+  - `pipeline/cache/v32/transfer_sources.json` from https://s3waas.gov.in/ ; https://ecommitteesci.gov.in/service/district-courts-portal/ ; https://dpar.py.gov.in/Scroll.htm (downloaded 2026-12-09 22:40 IST, sha256 `3572eb854ea5999d…`)
+  - `pipeline/cache/v32/manual_flags.json` from https://s3waas.gov.in/ ; https://ecommitteesci.gov.in/service/district-courts-portal/ ; https://dpar.py.gov.in/Scroll.htm (downloaded 2026-12-09 22:40 IST, sha256 `c19b45a1884ba4f7…`)
+
 ## Looked at but not used in this version (and why)
 
+- **Block officers, tehsildars, zila parishad heads, ward councillors (names)** (District administrations / State governments): Rarely listed on district Who's Who pages and no national source has them. Not shown.
+- **IAS / IPS civil lists (DoPT, MHA) as a source of current postings** (DoPT / MHA): Yearly snapshots (as on 1 Jan 2026); in a check only 2 of 7 senior police postings were still right. Used only by eye as a cross-check, never as a feed.
 - **Post offices per district (India Post / data.gov.in All India Pincode Directory)** (Department of Posts): The directory is only on data.gov.in, whose API needs a personal key (the public sample key was rate-limited) and which was intermittently down; India Post's own locator has no bulk download. LGD's PIN-code mapping was checked as a stand-in but is far from complete (e.g. one PIN per Arunachal district, none for Kolkata), so no count is shown. The card links to India Post's locator.
 - **Bank branches per district (RBI DBIE / Statement 4A, Master Office File)** (Reserve Bank of India): rbi.org.in refuses non-browser requests (HTTP 418) and DBIE (dbie.rbihub.in) is an app with no static download reachable from the build machine. Needs a browser session to download; the card links to DBIE.
 - **Schools per district (UDISE+)** (Ministry of Education): UDISE+ reports are app-only (no static file); the card links to Know Your School instead.

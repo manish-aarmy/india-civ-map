@@ -154,3 +154,6 @@ footer span{overflow:hidden;text-overflow:ellipsis}footer .nog{flex-shrink:0}
 .ccard .tel{font-weight:700;font-size:15px;margin-right:4px;min-width:44px}
 .null{color:#c9a3a3}
 @media (max-width:380px){.ccard ul.help{grid-template-columns:1fr}}
+.ccard ul.offs{margin:2px 0 6px;border-left:3px solid var(--gold);padding-left:8px}
+.ccard ul.offs li{padding:4px 0;border-bottom:0}
+.ccard .offnote{font-style:italic}

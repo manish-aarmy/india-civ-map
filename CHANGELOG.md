@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.2 (9 Dec 2026): Officer names, only while freshly checked
+- **Who to contact card now names the officers** where the official page lists them clearly: the Collector / District Magistrate / Deputy Commissioner (533 districts), the Superintendent of Police (317) or Commissioner of Police (15), and the Principal District & Sessions Judge (461, in the Services card, read from the district court's own List of Judges page). Each name shows the date we checked it and a link to the page it was read from.
+- **Names hide themselves after 30 days.** The browser compares the check date with today's date on your device; once a check is more than 30 days old, the card shows only the post and the official link (as in v3.1). A weekly refresh re-reads every page.
+- **Transfer orders win over pages.** If a State transfer order dated in the last 30 days names the post or the officer, no name is shown ("a State transfer order dated … names this post"). Example: Vijayapura's page still lists the SP who was transferred on 18 Nov 2026, so the map shows no SP name there. Puducherry's DPAR order list is scanned automatically; other States are recorded from the order when found.
+- **Disagreeing sources show no name.** Tamil Nadu's State Collector directory is compared with each district page; where they name different people (Karur, Tenkasi, Theni, Tiruppur on 9 Dec), no name is shown.
+- **Only name and designation are kept.** No phone numbers, emails, photos or addresses. If a page lists more than one person for a post, or the name or post can't be read with confidence, nothing is shown for that post.
+- Note on the card: "Officers are transferred often; confirm on the official page."
+
 ## v3.1 (8 Dec 2026): Who to contact
 - **Who to contact card** on every district: a link to the official district website's Who's Who page (officers and office contacts) for 671 districts, with the page's own "last updated" date and our "checked" date; older pages (before 2024) carry a caution. Where no Who's Who page was found, the official district website (764 districts have one) or the State portal is linked. No officer names or phone numbers are copied, so the link stays current.
 - **Your Lok Sabha MP(s):** name, party, seat and official @sansad.in email from sansad.in (sitting members, 8 Dec 2026), for every district whose seats are mapped. A district can have several seats, and a seat can cover several districts; both are said on the card. Vacant seats (Basirhat, Shillong, Srinagar, Tamluk) say so. Delhi's re-drawn districts are not in the official seat mapping yet, so Delhi cards list all 7 Delhi MPs with a link to ECI's search. No personal phone, address, date of birth or family details are stored.
