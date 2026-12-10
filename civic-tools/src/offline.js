@@ -176,6 +176,8 @@ export class OfflineBrain {
 
   /** Bounded fallback for questions with no metric, no known topic and no district named in them. */
   async boundedFallback(text, ctx = {}, lang = 'en') {
+    // Topics the data does not have but that have an official pointer (election results, schools, ...) keep that answer.
+    for (const n of NOT_IN_DATA) if (n.re.test(text) && !(n.skipIf && n.skipIf.test(text))) return null;
     const ms = metricsIn(text);
     if (ms.length) return null;
     const r = await this.resolveOne(text, ctx);
