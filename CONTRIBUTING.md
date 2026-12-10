@@ -3,7 +3,7 @@
 Thank you for helping. This is a small, unofficial, AI-built project that shows Government of India data about every district. It is not an official Government of India product.
 
 ## Ground rules
-1. **Government sources only.** Every number needs a named official source, its year and a link. Add new sources to `pipeline/sources.py` (which writes `SOURCES.md`).
+1. **Government sources only.** Every number needs a named official source, its year and a link. New sources are listed in `SOURCES.md`.
 2. **No sensitive data.** No caste, religion or crime data, no candidate affidavits, and no personal phone numbers, addresses, dates of birth or family details. Office-level contacts only.
 3. **No trackers, cookies or ads.**
 4. **Keep the notices.** "AI-built and developed, may have mistakes" and "Not an official Government of India product" must stay visible on every page.
