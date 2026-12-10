@@ -1,4 +1,4 @@
-/* My District: India map v3. Static app. AI-built and AI-developed: mistakes are possible. Not an official Government of India product.
+/* My District: India map v4. Static app. AI-built and AI-developed: mistakes are possible. Not an official Government of India product.
    Data: data/core.js (window.CIV), data/geo.json (Survey of India district outlines), data/hexes.js (Civ view tiles, loaded on demand). */
 (function () {
   "use strict";
@@ -11,6 +11,8 @@
   if (!window.CIV || !window.CIV.districts) { fail("Check your internet connection and reload the page."); return; }
   const D = window.CIV, DIST = D.districts, ST = D.states, META = D.meta || {}, SRC = (D.sources && D.sources.used) || [], SKIP = (D.sources && D.sources.skipped) || [], NOP = D.no_polygon || {};
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tr = (k, fb) => window.CIVI18N ? window.CIVI18N.T(k, fb) : fb; // v4: interface language (i18n.js); English fallback
+  const curLang = () => window.CIVI18N ? window.CIVI18N.lang : "en";
   const pretty = n => String(n || "").replace(/ And /g, " and ");
   const sname = c => pretty((ST[c] || {}).name || "?");
   const IN = n => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 1 });
@@ -82,7 +84,7 @@
   }
   function card(id, d) {
     const I = IND[id];
-    const T = `<h3><span class="en">${I.en}</span><span class="hi" lang="hi">${I.hi}</span></h3>`;
+    const T = curLang() === "en" ? `<h3><span class="en">${I.en}</span><span class="hi" lang="hi">${I.hi}</span></h3>` : `<h3><span class="en">${tr("ind." + id, I.en)}</span><span class="hi" lang="en">${I.en}</span></h3>`;
     if (id === "air") {
       const a = d.air; if (!a) return `<article class="card na">${T}<div class="val">no outline to measure from</div></article>`;
       return `<article class="card">${T}<div class="val">${a.n_in ? a.n_in + " <small>station" + (a.n_in > 1 ? "s" : "") + " in district</small>" : "<small>No station in district</small>"}</div>
@@ -171,7 +173,7 @@
   function curLens() { return lensList().find(l => l.id === (S.mode === "civ" ? S.hlens : S.dlens)); }
   function renderLenses() {
     const cur = curLens().id;
-    $("#lenses").innerHTML = lensList().map(l => `<button type="button" class="lens" data-l="${l.id}" aria-pressed="${l.id === cur}"><span aria-hidden="true">${l.icon}</span> ${l.en}</button>`).join("");
+    $("#lenses").innerHTML = lensList().map(l => `<button type="button" class="lens" data-l="${l.id}" aria-pressed="${l.id === cur}"><span aria-hidden="true">${l.icon}</span> ${tr("lens." + S.mode + "." + l.id, l.en)}</button>`).join("");
   }
   $("#lenses").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b) return;
     if (S.mode === "civ") S.hlens = b.dataset.l; else S.dlens = b.dataset.l;
@@ -410,21 +412,23 @@
   function renderPanel() {
     const P = $("#panelbody");
     if (!S.sel) { const W = META.wonders || [];
-      P.innerHTML = `<div class="intro"><h2>Find your district</h2><p class="hint">Search above or tap the map. Each district gets plain cards for water, electricity, jobs, farming and income, with the year and the government source of every number, and its rank in the State and in India.</p>
-        <div class="dbox"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Check the source before relying on a number.</div>
-        <h4>Or start with a World Heritage site <small>(ASI)</small></h4><div class="wlist">${W.filter(w => w.dt).slice(0, 44).map(w => `<button type="button" data-dc="${w.dt}">★ ${esc(w.name)} <small>· ${esc((DIST[w.dt] || {}).name || "")}</small></button>`).join("")}</div></div>`;
+      P.innerHTML = `<div class="intro"><h2>${tr("intro.h", "Find your district")}</h2><p class="hint">${tr("intro.p", "Search above or tap the map. Each district gets plain cards for water, electricity, jobs, farming and income, with the year and the government source of every number, and its rank in the State and in India.")}</p>
+        <div class="dbox">${tr("notice.box", "<b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Check the source before relying on a number.")}</div>
+        <div id="v4intro"></div>
+        <h4>${tr("intro.wh", "Or start with a World Heritage site")} <small>(ASI)</small></h4><div class="wlist">${W.filter(w => w.dt).slice(0, 44).map(w => `<button type="button" data-dc="${w.dt}">★ ${esc(w.name)} <small>· ${esc((DIST[w.dt] || {}).name || "")}</small></button>`).join("")}</div></div>`;
       $("#grab").setAttribute("aria-label", "Show or hide the district panel"); return; }
     const d = DIST[S.sel], np = NOP[S.sel];
-    let html = `<div class="dhead"><div style="flex:1;min-width:0"><h2 id="dname">${esc(d.name)}</h2><div class="sub">District of ${sname(d.st)} · LGD code ${d.code}</div></div>
-      <div class="acts"><button type="button" class="btn" id="copylink" aria-label="Copy a link to this district">🔗 <span class="lbl">Copy link</span></button><button type="button" class="btn" id="closesel" aria-label="Close district">✕</button></div></div>`;
+    let html = `<div class="dhead"><div style="flex:1;min-width:0"><h2 id="dname">${esc(d.name)}</h2><div class="sub">${tr("panel.districtof", "District of")} ${sname(d.st)} · LGD ${tr("panel.code", "code")} ${d.code}</div></div>
+      <div class="acts"><button type="button" class="btn" id="copylink" aria-label="Copy a link to this district">🔗 <span class="lbl">${tr("panel.copy", "Copy link")}</span></button><button type="button" class="btn" id="closesel" aria-label="Close district">✕</button></div></div>`;
     if (np) html += `<div class="dbox">No official boundary yet: built from the villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). The map shows, hatched, the polygon of <b>${esc((DIST[np.parent] || {}).name || "")}</b>, where most of its villages are.</div>`;
-    html += `<div class="summary">${summary(d)}</div><div class="cards">${CARD_ORDER.map(id => card(id, d)).join("")}${rainCard(d, null, null).replace("Not in IMD's district rainfall table", "Loading…")}</div><div id="contactbox" aria-busy="true"><p class="hint">Loading who to contact…</p></div>`;
-    html += `<details class="more"><summary>All figures and notes${S.mode === "civ" && S.tile ? " · this tile" : ""}</summary>${details(d)}</details>`;
+    html += `<div class="summary">${summary(d)}</div><div class="cards">${CARD_ORDER.map(id => card(id, d)).join("")}${rainCard(d, null, null).replace("Not in IMD's district rainfall table", "Loading…")}</div><div id="v4act"></div><div id="contactbox" aria-busy="true"><p class="hint">${tr("panel.loadingct", "Loading who to contact…")}</p></div>`;
+    html += `<details class="more"><summary>${tr("panel.more", "All figures and notes")}${S.mode === "civ" && S.tile ? " · this tile" : ""}</summary>${details(d)}</details>`;
     P.innerHTML = html; $("#grab").setAttribute("aria-label", `Show more or less about ${d.name}`);
     $("#copylink").onclick = async () => { const u = shareURL(d.code); try { await navigator.clipboard.writeText(u); toast("Link copied"); } catch (e) { window.prompt("Copy this link:", u); } };
     $("#closesel").onclick = clearSel;
     if (S.mode === "civ" && S.tile) { const m = P.querySelector("details.more"); m.open = true; }
     fillContact(d);
+    document.dispatchEvent(new CustomEvent("civ:panel", { detail: { code: d.code } }));
   }
   $("#panelbody").addEventListener("click", e => { const b = e.target.closest("[data-dc]"); if (b) select(+b.dataset.dc, { fly: true }); });
   function details(d) {
@@ -509,9 +513,9 @@
   }
   function contactHTML(d, c, meta) {
     const chk = `<span class="badge">checked ${esc(meta.checked)}</span>`;
-    let h = `<section class="ccard" aria-labelledby="ct-h"><h3 id="ct-h">Who to contact <span class="hi" lang="hi">किससे संपर्क करें</span></h3>`;
+    let h = `<section class="ccard" aria-labelledby="ct-h"><h3 id="ct-h">${tr("ct.h", "Who to contact")} ${curLang() === "en" ? '<span class="hi" lang="hi">किससे संपर्क करें</span>' : ""}</h3>`;
     // district administration
-    h += `<h4>District administration</h4>`;
+    h += `<h4>${tr("ct.admin", "District administration")}</h4>`;
     if (c.w) {
       const y = yearOf(c.wd), old = y && y < 2024;
       const offs = officersHTML(c, "admin");
@@ -527,20 +531,20 @@
     h += `<div class="meta offnote">Officers are transferred often; confirm on the official page.${(c.o || []).some(o => o.n) ? ` Names are read from the official page and shown only for ${OFF_MAX_DAYS} days after we checked; after that only the post and link are shown.` : ""}</div>`;
     // MPs
     const mp = c.mp || [];
-    h += `<h4>Your Lok Sabha MP${mp.length > 1 ? "s" : ""}</h4>`;
+    h += `<h4>${mp.length > 1 ? tr("ct.mps", "Your Lok Sabha MPs") : tr("ct.mp", "Your Lok Sabha MP")}</h4>`;
     if (c.mh === "delhi_all") h += `<div class="caut">⚠ The official seat-to-district list does not yet cover Delhi's re-drawn districts, so all 7 Delhi MPs are shown. ${ext("https://electoralsearch.eci.gov.in/", "Find your exact seat (ECI)")}</div>`;
     else if (mp.length > 1) h += `<div class="meta">This district is split across ${mp.length} Lok Sabha seats. ${ext("https://electoralsearch.eci.gov.in/", "Find your exact seat (ECI)")}</div>`;
     h += `<ul class="mps">` + mp.map(m => m.v ? `<li><b>${esc(m.pc)}</b> seat: <span class="null">vacant</span> <small>(no sitting member on sansad.in)</small></li>`
       : `<li><b>${esc(m.n)}</b> <small>${esc(m.p || "")}</small><br><small>${esc(m.pc)} seat${m.s ? " (also covers other districts)" : ""}</small>${(m.e && m.e.length) ? `<br>${[...new Set(m.e)].map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(", ")}` : ""}</li>`).join("") + `</ul>`;
     h += `<div class="meta"><span class="badge">sansad.in · ${esc(meta.sansad_fetched.split("-").reverse().join("."))}</span> Official @sansad.in email only. Seats matched to districts with LGD's constituency mapping.</div>`;
     // complaints + helplines
-    h += `<h4>Complaints and RTI</h4><ul class="links"><li>${ext("https://pgportal.gov.in/", "CPGRAMS")} <small>complaints to any central ministry</small></li>`;
+    h += `<h4>${tr("ct.compl", "Complaints and RTI")}</h4><ul class="links"><li>${ext("https://pgportal.gov.in/", "CPGRAMS")} <small>complaints to any central ministry</small></li>`;
     if (meta.griev) h += `<li>${ext(meta.griev[1], esc(meta.griev[0]))} <small>${esc(meta.state.replace(/ And /g, " and "))} grievance portal</small></li>`;
     h += `<li>${ext("https://rtionline.gov.in/", "RTI Online")} <small>central public authorities only; State RTI goes to the State's own portal or office</small></li></ul>`;
-    h += `<h4>Helplines</h4><ul class="help">${[["112", "Emergency (police, fire, ambulance)"], ["1098", "Child helpline"], ["181", "Women helpline"], ["1930", "Cyber fraud"], ["15100", "Free legal aid (NALSA)"]].map(([n, t]) => `<li><a href="tel:${n}" class="tel">${n}</a> ${t}</li>`).join("")}</ul>
+    h += `<h4>${tr("ct.help", "Helplines")}</h4><ul class="help">${[["112", "Emergency (police, fire, ambulance)"], ["1098", "Child helpline"], ["181", "Women helpline"], ["1930", "Cyber fraud"], ["15100", "Free legal aid (NALSA)"]].map(([n, t]) => `<li><a href="tel:${n}" class="tel">${n}</a> ${tr("help." + n, t)}</li>`).join("")}</ul>
       <div class="meta">Cyber complaints can also be filed at ${ext("https://cybercrime.gov.in/", "cybercrime.gov.in")}.</div></section>`;
     // services
-    let s = `<section class="ccard" aria-labelledby="sv-h"><h3 id="sv-h">Services <span class="hi" lang="hi">सेवाएँ</span></h3><h4>Courts and free legal help</h4><ul class="links">`;
+    let s = `<section class="ccard" aria-labelledby="sv-h"><h3 id="sv-h">${tr("sv.h", "Services")} ${curLang() === "en" ? '<span class="hi" lang="hi">सेवाएँ</span>' : ""}</h3><h4>${tr("sv.courts", "Courts and free legal help")}</h4><ul class="links">`;
     (c.ct || []).forEach(x => s += `<li>${ext(x.u, esc(x.n.replace(/\s*-\s*[^-]+$/, "") || "District court"))} <small>cause lists, case status</small></li>`);
     const jud = officersHTML(c, "judge"); if (jud) s += `</ul>${jud}<ul class="links">`;
     if (!(c.ct || []).length) s += `<li>${ext("https://services.ecourts.gov.in/ecourtindia_v6/", "eCourts services")} <small>case status for every district court</small></li>`;
@@ -549,7 +553,7 @@
       <li>${ext("https://www.tele-law.in/", "Tele-Law")} <small>free legal advice by video at Common Service Centres</small></li></ul>`;
     const bk = c.bk, bm = meta.bank;
     if (bm) {
-      s += `<h4>Bank branches</h4>`;
+      s += `<h4>${tr("sv.bank", "Bank branches")}</h4>`;
       if (bk) {
         s += `<div class="bank"><span class="bn">${IN(bk.n)}</span> <small>bank branches in the district</small></div>`;
         if (bk.pl != null) s += `<div class="meta"><b>${IN(bk.pl)}</b> per lakh people (uses Census 2011 population, re-aggregated to today's boundary)${bk.rk ? ` · rank <b>${bk.rk}</b> of ${bk.of} in the State` : ""}</div>`;
@@ -557,7 +561,7 @@
       } else s += `<div class="meta">No branches listed for this district in RBI's locator (it may still be counted under the older parent district).</div>`;
       s += `<div class="meta"><span class="badge">as of ${esc(bm.as_of)}</span> ${ext(bm.url, "RBI DBIE Banking Outlet &amp; ATM Locator")}, branches and extension counters of commercial, regional rural, small finance, payments, local area and foreign banks. Cooperative banks are not included.</div>`;
     }
-    s += `<h4>Find nearby</h4><ul class="links"><li>${ext("https://www.indiapost.gov.in/locate-postoffice", "Post offices")} <small>India Post locator</small></li>
+    s += `<h4>${tr("sv.nearby", "Find nearby")}</h4><ul class="links"><li>${ext("https://www.indiapost.gov.in/locate-postoffice", "Post offices")} <small>India Post locator</small></li>
       <li>${ext("https://kys.udiseplus.gov.in/", "Schools")} <small>UDISE+ Know Your School</small></li>
       <li>${ext("https://data.rbi.org.in/#/banking-outlet", "Find a bank branch or ATM")} <small>RBI locator</small></li>
       <li>${ext("https://ndap.niti.gov.in/", "District datasets")} <small>NITI Aayog NDAP</small></li></ul>
@@ -571,6 +575,7 @@
       const c = j.d[d.code] || {};
       const rc = $("#raincard"); if (rc) rc.outerHTML = rainCard(d, c, j.meta);
       box.innerHTML = contactHTML(d, c, j.meta); box.removeAttribute("aria-busy");
+      document.dispatchEvent(new CustomEvent("civ:contact", { detail: { code: d.code, c, meta: j.meta } }));
     }).catch(() => { if (S.sel !== d.code) return; box.innerHTML = `<div class="dbox">Contact details could not load. Check your connection and reopen the district.</div>`; const rc = $("#raincard"); if (rc) rc.querySelector(".val").textContent = "Could not load"; });
   }
 
@@ -641,13 +646,15 @@
     }
     lastFocus = document.activeElement; $("#modal-body").innerHTML = html; $("#modal").classList.remove("hidden"); $("#modal .close").focus();
   }
+  function showModal(html) { lastFocus = document.activeElement; $("#modal-body").innerHTML = html; $("#modal").classList.remove("hidden"); $("#modal .close").focus(); }
   function closeModal() { if ($("#modal").classList.contains("hidden")) return; $("#modal").classList.add("hidden"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  document.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) { e.preventDefault(); modal(t.dataset.open); } });
+  document.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t && (t.dataset.open === "sources" || t.dataset.open === "about")) { e.preventDefault(); modal(t.dataset.open); } });
   $("#modal .close").onclick = closeModal; $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#modal").classList.contains("hidden")) closeModal(); else if (S.sel && document.activeElement !== $("#search")) clearSel(); }
-    if (e.key === "Tab" && !$("#modal").classList.contains("hidden")) { const f = $$("#modal button, #modal a[href]"); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (e.key === "Tab" && !$("#modal").classList.contains("hidden")) { const f = $$("#modal button, #modal a[href], #modal input, #modal select, #modal textarea"); if (!f.length) return; const a = f[0], z = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
   window.addEventListener("hashchange", () => { const prev = S.sel; readHash(); if (S.sel && S.sel !== prev) select(S.sel, { fly: true }); });
+  document.addEventListener("civ:lang", () => { renderLenses(); legend(); renderPanel(); });
 
   // ---------------- resize ----------------
   new ResizeObserver(() => { if (S.mode === "civ" && hexReady) { hexDraw(); } if (map) map.resize(); }).observe($("#mapwrap"));
@@ -658,5 +665,5 @@
   renderLenses(); legend(); renderPanel(); sheet(S.sel ? "peek" : "min"); syncBasemapBtn();
   if (S.mode === "civ") setMode("civ"); else initDistrictMap();
   window.CIVAPP = { pt: code => { const f = FEAT[code]; if (!f || !map) return null; const p = map.project([f.properties.lx, f.properties.ly]), r = $("#dmap").getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
-    hexpt: id => { const h = byId && byId[id]; if (!h) return null; const r = cv.getBoundingClientRect(); return [r.left + X(h.cx), r.top + Y(h.cy)]; }, select, clearSel, setMode, setBasemap, sheet, search, state: () => ({ ...S, mapReady, hexReady, sheet: sheetState }), setLens: id => { const b = document.querySelector(`[data-l="${id}"]`); if (b) b.click(); }, modal };
+    hexpt: id => { const h = byId && byId[id]; if (!h) return null; const r = cv.getBoundingClientRect(); return [r.left + X(h.cx), r.top + Y(h.cy)]; }, select, clearSel, setMode, setBasemap, sheet, search, state: () => ({ ...S, mapReady, hexReady, sheet: sheetState }), setLens: id => { const b = document.querySelector(`[data-l="${id}"]`); if (b) b.click(); }, modal, showModal, closeModal, loadContact, D, esc, people, IN, sname, tr, ranks };
 })();

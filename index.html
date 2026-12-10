@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My District: India map from government data (v3.2)</title>
+<title>My District: India map from government data (v4.0)</title>
 <meta name="description" content="Find your district and see water, electricity, jobs, farming, income and more, each with its year and Government of India source. AI-built; mistakes are possible. Not an official Government of India product.">
 <link rel="canonical" href="https://map.voiceless.in/">
 <meta name="theme-color" content="#0f141b">
@@ -28,25 +28,25 @@
 </head>
 <body>
 <header id="top">
-  <div class="brand"><span class="logo" aria-hidden="true">⬢</span> <span class="title">My District</span> <span class="ver">India map · v3.2</span></div>
-  <p class="notice" id="notice" role="note"><span class="long"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Every number comes from a government source, <a href="#" data-open="sources">listed here</a>.</span><span class="short"><b>AI-built, may have mistakes.</b> Not an official Govt of India product. <a href="#" data-open="sources">Sources</a></span></p>
-  <nav aria-label="Site"><button type="button" data-open="about">About</button><button type="button" data-open="sources">Sources</button></nav>
+  <div class="brand"><span class="logo" aria-hidden="true">⬢</span> <span class="title">My District</span> <span class="ver">India map · v4.0</span></div>
+  <p class="notice" id="notice" role="note"><span class="long" data-i18n="notice.long"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Every number comes from a government source, <a href="#" data-open="sources">listed here</a>.</span><span class="short" data-i18n="notice.short"><b>AI-built, may have mistakes.</b> Not an official Govt of India product. <a href="#" data-open="sources">Sources</a></span></p>
+  <nav aria-label="Site"><button type="button" data-open="schemes" class="v4b"><span aria-hidden="true">🎯</span> <span data-i18n="nav.schemes">Schemes</span></button><button type="button" data-open="compare" class="v4b"><span aria-hidden="true">⚖</span> <span data-i18n="nav.compare">Compare</span></button><button type="button" data-open="about" data-i18n="nav.about">About</button><button type="button" data-open="sources" data-i18n="nav.sources">Sources</button><label class="langl"><span class="sr">Language</span><select id="lang" aria-label="Language / भाषा"><option value="en">English</option></select></label></nav>
 </header>
 <main id="app">
   <div id="searchbox" role="search">
     <label for="search" class="sr">Find a district</label>
-    <input id="search" type="search" placeholder="Search a district, e.g. Pune" autocomplete="off" spellcheck="false" aria-controls="results" aria-autocomplete="list">
+    <input id="search" type="search" placeholder="Search a district, e.g. Pune" data-i18n-ph="search.ph" autocomplete="off" spellcheck="false" aria-controls="results" aria-autocomplete="list">
     <div id="results" role="listbox" aria-label="Search results"></div>
   </div>
   <div id="lensbox">
-    <div class="boxhead" id="lenshead">Colour the map by</div>
+    <div class="boxhead" id="lenshead" data-i18n="lens.head">Colour the map by</div>
     <div id="lenses" role="toolbar" aria-labelledby="lenshead"></div>
   </div>
   <section id="mapwrap" aria-label="Map">
     <div id="dmap" role="region" aria-label="District map of India. Use the search box to pick a district with the keyboard."></div>
     <canvas id="hexmap" hidden tabindex="0" aria-label="Civ view: equal-area tiles of India. Use the search box to pick a district."></canvas>
     <div id="modebar" role="group" aria-label="Map type">
-      <button type="button" data-mode="district" aria-pressed="true">District map</button><button type="button" data-mode="civ" aria-pressed="false">Civ view</button><button type="button" id="basemapbtn" aria-pressed="true" title="Show or hide the street map under the districts">Streets</button>
+      <button type="button" data-mode="district" aria-pressed="true" data-i18n="mode.district">District map</button><button type="button" data-mode="civ" aria-pressed="false" data-i18n="mode.civ">Civ view</button><button type="button" id="basemapbtn" aria-pressed="true" title="Show or hide the street map under the districts">Streets</button>
     </div>
     <div id="zoomctl" hidden><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset view">⟳</button></div>
     <details id="legend"><summary id="legsum"></summary><div id="legbody"></div></details>
@@ -60,14 +60,17 @@
   </aside>
 </main>
 <footer>
-  <span class="nog"><b>Not an official Government of India product.</b> AI-built.</span>
-  <span>Boundaries: Survey of India (via GSI / NWIC). Districts: LGD. Data: Census 2011, PLFS 2025, NFHS-6, Jal Jeevan Mission, CPCB, DES / UPAg, State DES, MoSPI, ASI. <a href="#" data-open="sources">All sources</a> · <a href="#" data-open="about">About</a></span>
+  <span class="nog" data-i18n="footer.nog"><b>Not an official Government of India product.</b> AI-built.</span>
+  <span class="flinks"><a href="api/">Open data API</a> · <a href="impact/">Impact</a> · <a href="privacy/">Privacy</a></span>
+  <span>Boundaries: Survey of India (via GSI / NWIC). Districts: LGD. Data: Census 2011, PLFS 2025, NFHS-6, Jal Jeevan Mission, CPCB, DES / UPAg, State DES, MoSPI, ASI, RBI, IMD, NITI Aayog. <a href="#" data-open="sources">All sources</a> · <a href="#" data-open="about">About</a></span>
 </footer>
 <div id="err" role="alert" hidden></div>
 <div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="box"><button type="button" class="close" aria-label="Close">✕</button><div id="modal-body"></div></div></div>
 <noscript><div class="noscript">This map needs JavaScript. AI-built and AI-developed: mistakes are possible. Not an official Government of India product.</div></noscript>
 <script src="vendor/maplibre-gl.js" defer></script>
 <script src="data/core.js" defer></script>
+<script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
+<script src="v4.js" defer></script>
 </body>
 </html>

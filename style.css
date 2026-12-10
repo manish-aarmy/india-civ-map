@@ -158,3 +158,57 @@ footer span{overflow:hidden;text-overflow:ellipsis}footer .nog{flex-shrink:0}
 .ccard ul.offs li{padding:4px 0;border-bottom:0}
 .ccard .offnote{font-style:italic}
 .ccard .bank .bn{font-size:22px;font-weight:700;color:var(--gold)}
+/* ---------- v4.0: Act card, RTI helper, scheme finder, compare, language ---------- */
+.langl select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 8px;font:inherit;max-width:120px}
+#v4act{margin-top:10px}
+.act{border-color:#4d6b3f;background:#18241c}
+.actrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.actrow .btn{font-size:13.5px;padding:7px 10px;text-align:left}
+.actrow .btn[aria-pressed="true"]{background:#2c3a2a;border-color:#7fb069}
+.btn.ln{display:inline-flex;flex-direction:column;justify-content:center;text-decoration:none;color:var(--gold)}
+.btn.ln small{color:var(--muted);font-size:11.5px}
+.intro4 .btn{flex:1 1 200px}
+.priv{font-size:12.5px;background:#17283a;border:1px solid #2f5577;color:#cfe3f5;border-radius:6px;padding:5px 8px;margin:8px 0}
+.caut.big{font-size:13px;color:var(--warnt);background:var(--warn);border:1px solid var(--warnb);border-radius:6px;padding:6px 8px;margin:8px 0}
+.v4form{display:grid;gap:8px;margin:8px 0}
+.v4form.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v4form label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.v4form label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.v4form input[type=text],.v4form textarea,.v4form select,.cmpadd input{background:#10151c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:44px;width:100%}
+.v4form input[type=checkbox]{width:22px;height:22px}
+.v4form .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v4form details summary{cursor:pointer;color:var(--gold);min-height:32px;font-size:13px}
+pre.letter{white-space:pre-wrap;word-break:break-word;background:#f7f3e8;color:#1b1b1b;border-radius:8px;padding:14px 16px;font:14px/1.55 "Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;max-height:46vh;overflow:auto}
+ul.guide{padding-left:18px}ul.guide li{margin:4px 0;font-size:13.5px}
+ul.schl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+li.sch{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
+li.sch p{margin:4px 0}li.sch small{color:var(--muted)}li.sch .hi{color:var(--muted)}
+.cmpchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#24384a;border:1px solid #3f6382;border-radius:18px;padding:2px 4px 2px 12px}
+.chip small{color:var(--muted)}.chip button{background:none;border:0;color:var(--ink);min-width:36px;min-height:36px;cursor:pointer}
+.cmpadd{position:relative;max-width:420px}
+#cmpres{position:absolute;left:0;right:0;top:48px;background:#10151c;border:1px solid var(--line);border-radius:8px;display:none;z-index:5;max-height:300px;overflow:auto}
+#cmpres.open{display:block}#cmpres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #222c39;padding:10px 12px;min-height:44px;cursor:pointer}
+#cmpres button:hover{background:#2a3444}
+.cmpwrap{overflow-x:auto;margin-top:8px}
+#modal table.cmp{table-layout:auto;min-width:520px;font-size:13px}
+table.cmp th[scope=row]{font-weight:400;text-align:left}table.cmp tr.grp th{background:#22303f;color:var(--gold);text-align:left}
+table.cmp td.s,table.cmp th.s{color:var(--muted);font-size:11.5px;max-width:180px}table.cmp td.na{color:var(--muted)}table.cmp small{color:var(--muted)}
+table.cmp .warn{color:var(--warnt)}
+@media (max-width:800px){
+  nav .v4b{padding:6px 8px}nav .v4b span[data-i18n]{display:none}
+  .langl select{max-width:92px;padding:4px 6px;font-size:13px}
+  .v4form.grid{grid-template-columns:1fr 1fr}
+  ul.schl{grid-template-columns:1fr}
+  .actrow .btn{flex:1 1 calc(50% - 6px)}
+  #modal .box{padding:12px 12px}
+}
+@media (max-width:380px){.v4form.grid,.v4form .row2{grid-template-columns:1fr}nav button{padding:6px 8px}}
+@media print{body *{visibility:hidden}#rtiout,#rtiout *{visibility:visible}#rtiout{position:absolute;left:0;top:0;max-height:none;background:#fff}}
+footer .flinks{flex-shrink:0}
+/* v4: Indic script fallbacks (device fonts first) and a phone nav that never wraps */
+:lang(hi),:lang(mr){font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari","Hind",sans-serif}
+:lang(bn){font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI","Kohinoor Bangla","Hind Siliguri",sans-serif}
+:lang(ta){font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Tamil","Nirmala UI","Tamil Sangam MN","Hind Madurai",sans-serif}
+:lang(te){font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Telugu","Nirmala UI","Kohinoor Telugu","Hind Guntur",sans-serif}
+@media (max-width:800px){nav{flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav>*{flex-shrink:0}}
