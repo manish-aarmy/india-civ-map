@@ -11,5 +11,6 @@ Also published at https://map.voiceless.in/privacy/
 - **Hosting:** GitHub Pages receives standard web-server data (IP address, browser) when a page loads. The optional street background is served by OpenFreeMap only when you turn it on. Links to government sites follow those sites' own policies.
 - **Data about people:** aggregate district statistics only. Office-level contacts only; no personal phone numbers, addresses, dates of birth or family details. Officer names (where shown) are name and designation from the official page, hidden 30 days after the check, and are not in the API.
 - **Changes:** if analytics are ever added, they will be cookieless and listed here first.
+- **Who is responsible and how to reach them:** the owner, Manish (personally). Questions, corrections or removal requests: [manish@assistarmy.in](mailto:manish@assistarmy.in), or a [GitHub issue](https://github.com/manish-aarmy/india-civ-map/issues). GitHub issues are public; email is not.
 
 This is an unofficial, AI-built project and may have mistakes. Not an official Government of India product.
