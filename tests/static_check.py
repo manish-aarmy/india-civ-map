@@ -7,7 +7,7 @@
 import json, re, sys, os
 from pathlib import Path
 from urllib.parse import urlparse, unquote
-import html5lib, jsonschema
+import html5lib, jsonschema, yaml
 ROOT = Path(".").resolve(); fails = []
 def fail(m): fails.append(m); print("FAIL", m)
 SKIP = {".git", "node_modules", ".venv"}
@@ -39,6 +39,16 @@ for pl in plans:
     t = pl["name"].split(": ", 1)[-1]
     if t not in rm: fail(f"funding.json plan not in ROADMAP.md: {t}")
 print(len(plans), "funding milestones match ROADMAP.md")
+# GitHub issue forms and workflows must be valid YAML with the fields the site prefills
+for p in sorted((ROOT / ".github").rglob("*.yml")):
+    try: d = yaml.safe_load(p.read_text())
+    except Exception as e: fail(f"yaml {p.relative_to(ROOT)}: {str(e)[:150]}"); continue
+    if p.parent.name == "ISSUE_TEMPLATE" and p.name != "config.yml":
+        if not all(k in d for k in ("name", "description", "body")): fail(f"issue form {p.name}: name/description/body missing")
+        if p.name == "data-error.yml":
+            ids = {b.get("id") for b in d["body"]}
+            if not {"where", "section", "page", "version"} <= ids: fail("data-error.yml: prefill ids missing")
+print("issue forms and workflows: valid YAML")
 # i18n
 en = js["i18n/en.json"]
 for k, v in js.items():
