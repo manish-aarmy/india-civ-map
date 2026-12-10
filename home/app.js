@@ -220,7 +220,7 @@ function renderTile(a) {
   return card;
 }
 function renderChat(q, a) {
-  const card = el('section', 'answer' + (a.refused ? ' refused' : '')); card.dataset.kind = a.kind; card.dataset.engine = a.engine || (agent.llm ? agent.llm.provider : 'offline');
+  const card = el('section', 'answer' + (a.refused ? ' refused' : '')); card.dataset.kind = a.kind; card.dataset.engine = a.engine || (['safety', 'out_of_scope', 'howto'].includes(a.kind) ? 'rules' : agent.llm ? agent.llm.provider : 'offline');
   card.append(el('p', 'q', `${S.f('you')}: “${q}”`));
   if (a.kind === 'safety') card.classList.add('safety');
   const L = byCode(lang);
