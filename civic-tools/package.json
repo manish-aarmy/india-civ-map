@@ -1,0 +1,23 @@
+{
+  "name": "@voiceless/civic-tools",
+  "version": "0.1.0",
+  "description": "Read-only civic data tools over My District's government data (map.voiceless.in): districts, schemes, grievance routes, RTI. Used by the Ask My District chat page, the Twilio helpline, and an MCP server for Voiceless Bots (Rakazo). AI-built; not an official Government of India product.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manish Kumar",
+  "exports": {
+    ".": "./src/index.js",
+    "./tools": "./src/tools.js",
+    "./agent": "./src/agent.js",
+    "./guards": "./src/guards.js",
+    "./data": "./src/data.js"
+  },
+  "bin": { "civic-mcp": "./mcp/server.mjs" },
+  "scripts": {
+    "mcp:stdio": "node mcp/server.mjs --stdio",
+    "mcp:http": "node mcp/server.mjs --http --port 8787",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.2" }
+}

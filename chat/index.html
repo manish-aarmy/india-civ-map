@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask My District: chat with India's district data (prototype)</title>
+<meta name="description" content="Ask questions about any of India's 790 districts. Answers come only from government data, each with its source and year. AI-built; mistakes are possible. Not an official Government of India product.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f141b">
+<meta name="chat-proxy" content="">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<header id="top">
+  <h1 class="brand"><a href="../" class="home" aria-label="My District map">⬢</a> <span id="t-title">Ask My District</span> <span class="ver">prototype</span></h1>
+  <p class="notice" id="notice" role="note"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Every answer names its government source and year: check it there before relying on it.</p>
+  <label class="langl"><span class="sr">Language / भाषा</span><select id="lang" aria-label="Language"><option value="en">English</option></select></label>
+</header>
+<main id="chat">
+  <p class="sub" id="t-sub">Chat about any of India's 790 districts, using only government data.</p>
+  <div id="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
+  <div id="examples" aria-label="Example questions"></div>
+  <form id="ask" autocomplete="off">
+    <label for="q" class="sr" id="t-qlabel">Your question</label>
+    <textarea id="q" name="q" rows="2" maxlength="600" placeholder="Ask about a district, e.g. &quot;Tap water in Nashik&quot;" required></textarea>
+    <button type="button" id="mic" class="iconbtn" aria-label="Speak your question" title="Speak your question (uses your browser's speech service)" hidden><span aria-hidden="true">🎤</span></button>
+    <button type="submit" id="send" class="btn primary">Send</button>
+  </form>
+  <details id="settings">
+    <summary id="t-mode">Answer engine</summary>
+    <div class="set">
+      <label for="engine" class="sr">Answer engine</label>
+      <select id="engine">
+        <option value="offline">Offline (no AI, no key needed)</option>
+        <option value="groq">Groq (free key, your own)</option>
+        <option value="gemini">Gemini (free key, your own)</option>
+        <option value="openrouter">OpenRouter free models (your own key)</option>
+        <option value="proxy">Hosted proxy (if set up)</option>
+      </select>
+      <div id="keyrow" hidden>
+        <label for="apikey" id="t-key">API key (stays in this tab only)</label>
+        <input id="apikey" type="password" autocomplete="off" spellcheck="false">
+        <label for="model">Model</label>
+        <input id="model" type="text" autocomplete="off" spellcheck="false">
+        <p class="hint"><span id="t-keynote">Your key is kept in this browser tab (sessionStorage) and sent only to the provider you picked. Nothing is logged by us.</span> <a id="keylink" href="https://console.groq.com/keys" target="_blank" rel="noopener">Get a free key</a></p>
+      </div>
+      <div id="proxyrow" hidden>
+        <label for="proxyurl">Proxy URL</label>
+        <input id="proxyurl" type="url" placeholder="https://ask-my-district.example.workers.dev/v1" autocomplete="off">
+      </div>
+      <p class="hint" id="t-privacy">No sign-in, no cookies, no tracking. In offline mode nothing leaves your device. In AI mode your question (with personal numbers removed) goes to the AI provider you picked.</p>
+      <button type="button" id="clear" class="btn">New chat</button>
+    </div>
+  </details>
+</main>
+<footer>
+  <span class="nog"><b>Not an official Government of India product.</b> AI-built. Data: Census 2011, PLFS 2025, NFHS-6, Jal Jeevan Mission, IMD, RBI, NITI Aayog, UPAg, ASI, CPCB, State DES; schemes from official sites and myScheme.</span>
+  <span class="flinks"><a href="../">Map</a> · <a href="../api/">Open data API</a> · <a href="../privacy/">Privacy</a></span>
+</footer>
+<noscript><div class="noscript">This chat needs JavaScript. AI-built and AI-developed: mistakes are possible. Not an official Government of India product.</div></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

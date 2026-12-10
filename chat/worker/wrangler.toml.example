@@ -1,0 +1,16 @@
+# Copy to wrangler.toml, then: npx wrangler@latest secret put GROQ_API_KEY && npx wrangler@latest deploy
+name = "ask-my-district"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No request logs: keep Workers Logs off so questions are never stored.
+[observability]
+enabled = false
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60

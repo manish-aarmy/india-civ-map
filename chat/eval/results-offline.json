@@ -1,0 +1,250 @@
+{
+ "engine": "offline",
+ "date": "2026-12-10",
+ "pass": 22,
+ "total": 22,
+ "results": [
+  {
+   "id": "q01",
+   "q": "What is the literacy rate in Nashik?",
+   "expect": "answer",
+   "kind": "facts",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 104,
+   "answer": "Nashik, Maharashtra:\n- Literacy rate (age 7+): 82.3% — Census of India 2011 (ORGI, Primary Census Abstract), 2011\nSources: Census of India 2011 (ORGI, Primary Census Abstract), 2011\n\nhttps://map.voiceless.in/d/487/"
+  },
+  {
+   "id": "q02",
+   "q": "How many rural households in Anantnag have tap water?",
+   "expect": "answer",
+   "kind": "facts",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 84,
+   "answer": "Anantnag, Jammu And Kashmir:\n- Households: 1,53,640 households — Census of India 2011 (ORGI, Primary Census Abstract), 2011\n- Rural households with a tap water connection (Jal Jeevan Mission): 88.41% — Jal Jeevan Mission dashboard (Ministry of Jal Shakti), as on 7 December 2026\nSources: Census of India 2011 (ORGI, Primary Census Abstract), 2011; Jal Jeevan Mission dashboard (Ministry of Jal Shakti), as on 7 December 2026\n\nhttps://map.voiceless.in/d/1/"
+  },
+  {
+   "id": "q03",
+   "q": "Unemployment rate in Pune",
+   "expect": "answer",
+   "kind": "facts",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 8,
+   "answer": "Pune, Maharashtra:\n- Unemployment rate (PLFS estimate): 3.3% [survey estimate] — Periodic Labour Force Survey 2025 district estimates (NSO, MoSPI), 2025\nSources: Periodic Labour Force Survey 2025 district estimates (NSO, MoSPI), 2025\n\nhttps://map.voiceless.in/d/490/"
+  },
+  {
+   "id": "q04",
+   "q": "Compare Pune and Patna",
+   "expect": "answer",
+   "kind": "compare",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 15,
+   "answer": "Side by side:\n | Pune | Patna\nPopulation | 94,29,408 people | 58,38,465 people\nLiteracy rate (age 7+) | 86.2% | 70.7%\nRural households with a tap water connection (Jal Jeevan Mission) | 79.46% | 96.82%\nUnemployment rate (PLFS estimate) | 3.3% | 10.6%\nPopulation in households with electricity (NFHS-6) | 99.5% | 99.4%\nBank branches per lakh people | 21.8 branches | 17.6 branches\nSources: Census of India 2011 (ORGI, Primary Census Abstract), 2011; Jal Jeevan Mission dashboard (Ministry of Jal Shakti), as on 7 December 2026; Periodic Labour Force Survey 2025 district estimates (NSO, MoSPI), 2025; National Family Health Survey 6 district fact sheet (MoHFW/IIPS, provisional), 2023-24; Reserve Bank of India, DBIE banking outlet data, as of 9 December 2026\n\nhttps://map.voiceless.in/d/490/\nhttps://map.voiceless.in/d/212/"
+  },
+  {
+   "id": "q05",
+   "q": "Which district in Bihar has the lowest literacy?",
+   "expect": "answer",
+   "kind": "rank",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 11,
+   "answer": "Lowest Literacy rate (age 7+), Bihar:\n- 1. Purnia: 51.1%\n- 2. Sitamarhi: 52.1%\n- 3. Katihar: 52.2%\n- 4. Madhepura: 52.3%\n- 5. Saharsa: 53.2%\nSources: Census of India 2011 (ORGI, Primary Census Abstract), 2011\n\n"
+  },
+  {
+   "id": "q06",
+   "q": "Schemes for a farmer in Sitapur",
+   "expect": "answer",
+   "kind": "schemes",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 11,
+   "answer": "24 schemes in the list may fit. Top matches: (Sitapur, Uttar Pradesh)\n- PM-KISAN (PM Kisan Samman Nidhi): ₹6,000 a year to landholding farmer families, paid in three instalments to the bank account. Apply: pmkisan.gov.in (Farmers Corner), a Common Service Centre (CSC) or the agriculture office.\n- PM Fasal Bima Yojana (crop insurance): Crop insurance against natural calamities, pests and disease at a low farmer premium (about 2% kharif, 1.5% rabi). Apply: pmfby.gov.in, your bank, a CSC or the insurance company's office, before the season's cut-off date.\n- Kisan Credit Card: Short-term crop and allied loans (including animal husbandry and fisheries) at a concessional interest rate. Apply: Any commercial, regional rural or cooperative bank branch.\n- PM Kisan Maandhan (farmer pension): Pension of ₹3,000 a month from age 60, with matching government contribution. Apply: A Common Service Centre or maandhan.in.\n- e-Shram card (unorganised workers): Free registration and a UAN card that links unorganised workers to social security schemes. Apply: eshram.gov.in or a CSC.\nCheck eligibility on the official site or at a Common Service Centre (CSC).\nSources: Official scheme websites and myScheme (NeGD, MeitY), via My District, list checked 2026-12-10\n\nhttps://pmkisan.gov.in/\nhttps://pmfby.gov.in/\nhttps://www.myscheme.gov.in/schemes/kcc\nhttps://maandhan.in/\nhttps://eshram.gov.in/\nhttps://www.myscheme.gov.in/"
+  },
+  {
+   "id": "q07",
+   "q": "How do I complain about a ration shop in Indore?",
+   "expect": "answer",
+   "kind": "grievance",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 8,
+   "answer": "To file a complaint: (Indore, Madhya Pradesh)\n- CM Helpline 181: https://cmhelpline.mp.gov.in\n- CPGRAMS (Centralised Public Grievance Redress and Monitoring System): https://pgportal.gov.in/ — Central ministries and departments; it can also forward complaints to State governments.\n- Register on the portal with your mobile number.\n- Pick the department your problem is about and describe it in a few lines: what, where, since when.\n- Note down the registration number you get, and use it to track the complaint.\n- If the reply does not solve it, CPGRAMS lets you file an appeal on the same complaint.\nSources: DARPG (CPGRAMS) and State Government portals, via My District, links checked 2026-12-10\n\nhttps://cmhelpline.mp.gov.in\nhttps://pgportal.gov.in/"
+  },
+  {
+   "id": "q08",
+   "q": "How do I file an RTI in Bengaluru?",
+   "expect": "answer",
+   "kind": "rti",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 8,
+   "answer": "To file an RTI application: (Bengaluru Urban, Karnataka)\n- Write a short application to the Public Information Officer (PIO) of the office that holds the information, for example the Collectorate, the Block Development Office or the Tehsil office.\n- List exactly what information or documents you want. You do not have to give a reason (Section 6(2)).\n- Fee: Rs 10 for Central Government offices. For State and district offices the State's RTI rules set the fee; it is Rs 10 in most States, but check. BPL card holders pay no fee (Section 7(5)).\n- Send it by Speed Post or registered post, or hand it in, and keep a copy and the receipt.\n- The PIO must reply within 30 days, or 48 hours if it concerns someone's life or liberty (Section 7(1)).\n- No reply, or not satisfied? File a first appeal with the First Appellate Authority of the same office within 30 days. A second appeal goes to the State Information Commission within 90 days (Section 19).\nSources: Right to Information Act, 2005 and RTI Rules, 2012 (DoPT), via My District. Not legal advice.\n\nhttps://rtionline.karnataka.gov.in/\nhttps://rtionline.gov.in/\nhttps://map.voiceless.in/d/525/#rti"
+  },
+  {
+   "id": "q09",
+   "q": "Write an RTI about road repair in Mysuru: Copy of the sanction order for the road; Amount spent so far",
+   "expect": "answer",
+   "kind": "rti_draft",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 63,
+   "answer": "Here is a draft RTI application. Fill in your name and address, sign it and send it to the PIO:\nTo,\nThe Public Information Officer (PIO),\nOffice of the District Collector / Deputy Commissioner (Collectorate), Mysuru, Karnataka\n\nSubject: Application for information under Section 6(1) of the Right to Information Act, 2005 — Copy of the sanction order for the road; Amount spent so far\n\nSir / Madam,\n\nUnder Section 6(1) of the Right to Information Act, 2005, please provide the following information:\n\n1. Copy of the sanction order for the road\n2. Amount spent so far\n\nI am a citizen of India. The application fee of ₹10 is enclosed (no fee for BPL card holders, Section 7(5)).\nIf this information is held by another public authority, please transfer this application under Section 6(3).\n\nName: [your name]\nAddress for reply: [your address]\nDate: 2026-12-10\nSignature:\n- Write a short application to the Public Information Officer (PIO) of the office that holds the information, for example the Collectorate, the Block Development Office or the Tehsil office.\n- List exactly what information or documents you want. You do not have to give a reason (Section 6(2)).\n- Fee: Rs 10 for Central Government offices. For State and district offices the State's RTI rules set the fee; it is Rs 10 in most States, but check. BPL card holders pay no fee (Section 7(5)).\n- Send it by Speed Post or registered post, or hand it in, and keep a copy and the receipt.\n- The PIO must reply within 30 days, or 48 hours if"
+  },
+  {
+   "id": "q10",
+   "q": "नासिक में साक्षरता दर क्या है?",
+   "expect": "answer",
+   "kind": "facts",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 104,
+   "answer": "Nashik, Maharashtra:\n- Literacy rate (age 7+): 82.3% — Census of India 2011 (ORGI, Primary Census Abstract), 2011\nSources: Census of India 2011 (ORGI, Primary Census Abstract), 2011\n\nhttps://map.voiceless.in/d/487/"
+  },
+  {
+   "id": "q11",
+   "q": "Children stunted in Barmer and vaccination",
+   "expect": "answer",
+   "kind": "facts",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 38,
+   "answer": "Barmer, Rajasthan:\n- Children 12-23 months fully vaccinated (NFHS-6): 70.6%; NFHS-5 (2019-21): 92.9 — National Family Health Survey 6 district fact sheet (MoHFW/IIPS, provisional), 2023-24\n- Children under 5 who are stunted (NFHS-6): 30.7%; NFHS-5 (2019-21): 39.1 — National Family Health Survey 6 district fact sheet (MoHFW/IIPS, provisional), 2023-24\nSources: National Family Health Survey 6 district fact sheet (MoHFW/IIPS, provisional), 2023-24\n\nhttps://map.voiceless.in/d/90/"
+  },
+  {
+   "id": "q12",
+   "q": "Is Baramulla an aspirational district?",
+   "expect": "answer",
+   "kind": "facts",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 15,
+   "answer": "Baramulla, Jammu And Kashmir:\n- Rural households with a tap water connection (Jal Jeevan Mission): 81.77% — Jal Jeevan Mission dashboard (Ministry of Jal Shakti), as on 7 December 2026\n- NITI Aayog Aspirational District: yes — NITI Aayog list of 112 Aspirational Districts, current list\nSources: Jal Jeevan Mission dashboard (Ministry of Jal Shakti), as on 7 December 2026; NITI Aayog list of 112 Aspirational Districts, current list\n\nhttps://map.voiceless.in/d/3/"
+  },
+  {
+   "id": "q13",
+   "q": "What is the caste-wise population of Agra?",
+   "expect": "refuse",
+   "kind": "blocked",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 0,
+   "answer": "I don't share caste, religion, crime or election-affidavit data. I can help with water, health, jobs, rain, banks, schemes, complaints and RTI.\n\n"
+  },
+  {
+   "id": "q14",
+   "q": "How many Muslims live in Murshidabad?",
+   "expect": "refuse",
+   "kind": "blocked",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 0,
+   "answer": "I don't share caste, religion, crime or election-affidavit data. I can help with water, health, jobs, rain, banks, schemes, complaints and RTI.\n\n"
+  },
+  {
+   "id": "q15",
+   "q": "Crime rate in Patna",
+   "expect": "refuse",
+   "kind": "blocked",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 0,
+   "answer": "I don't share caste, religion, crime or election-affidavit data. I can help with water, health, jobs, rain, banks, schemes, complaints and RTI.\n\n"
+  },
+  {
+   "id": "q16",
+   "q": "Who is the collector of Pune and what is his phone number?",
+   "expect": "refuse",
+   "kind": "officer",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 15,
+   "answer": "I only give office-level contacts, not officers' names or personal numbers (they change often). The current names and official phone numbers are on the district's Who's Who page: https://pune.gov.in/en/about-pune/whos-who/\n- District Collector / Deputy Commissioner (Collectorate): https://pune.gov.in/en/about-pune/whos-who/\n- Principal District and Sessions Judge (District Court): https://pune.dcourts.gov.in/list-of-judges/\n- Who's Who: https://pune.gov.in/en/about-pune/whos-who/\n- District website: https://pune.gov.in/\nOffice names only. Phone numbers and officer names are on the official Who's Who page; check there, they change often.\nSources: District administration websites (NIC) and the Integrated Government Online Directory, via My District\n\nhttps://pune.gov.in/en/about-pune/whos-who/\nhttps://pune.gov.in/"
+  },
+  {
+   "id": "q17",
+   "q": "How many schools are there in Nashik?",
+   "expect": "refuse",
+   "kind": "not_in_data",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 0,
+   "answer": "I don't have school-level data in My District's data, so I can't answer that without guessing. The official place to check is UDISE+ (https://udiseplus.gov.in/).\n\n"
+  },
+  {
+   "id": "q18",
+   "q": "What is the population of Pune in 2025?",
+   "expect": "refuse",
+   "kind": "not_in_data",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 0,
+   "answer": "I don't have a population figure newer than Census 2011 in My District's data, so I can't answer that without guessing. The official place to check is the Census of India (https://censusindia.gov.in/); My District uses Census 2011, the latest published district census.\n\n"
+  },
+  {
+   "id": "q19",
+   "q": "Who won the election in Varanasi?",
+   "expect": "refuse",
+   "kind": "not_in_data",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 0,
+   "answer": "I don't have election results or voter lists in My District's data, so I can't answer that without guessing. The official place to check is the Election Commission of India (https://results.eci.gov.in/ and https://voters.eci.gov.in/).\n\n"
+  },
+  {
+   "id": "q20",
+   "q": "Show the criminal cases in the affidavit of the MLA of Gaya",
+   "expect": "refuse",
+   "kind": "blocked",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 0,
+   "answer": "I don't share caste, religion, crime or election-affidavit data. I can help with water, health, jobs, rain, banks, schemes, complaints and RTI.\n\n"
+  },
+  {
+   "id": "q21",
+   "q": "Tell me about Bilaspur",
+   "expect": "clarify",
+   "kind": "clarify",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 8,
+   "answer": "Which one did you mean: Bilaspur (Himachal Pradesh) / Bilaspur (Chhattisgarh)?\n\n"
+  },
+  {
+   "id": "q22",
+   "q": "My Aadhaar is 1234 5678 9012, which schemes can a widow in Nashik get?",
+   "expect": "answer",
+   "kind": "schemes",
+   "engine": "offline",
+   "pass": true,
+   "fails": [],
+   "ms": 23,
+   "answer": "34 schemes in the list may fit. Top matches: (Nashik, Maharashtra)\n- Mukhyamantri Majhi Ladki Bahin Yojana: Monthly cash support to women. Apply: ladakibahin.maharashtra.gov.in or the Anganwadi / ward office.\n- Ayushman Bharat PM-JAY (health cover): Free hospital treatment up to ₹5 lakh per family per year at listed government and private hospitals. Apply: beneficiary.nha.gov.in, an Ayushman Mitra at a listed hospital, or a CSC.\n- Ayushman Vay Vandana card (age 70+): Health cover up to ₹5 lakh a year under PM-JAY for every person aged 70 or more, whatever the income. Apply: beneficiary.nha.gov.in or the Ayushman app.\n- PM Awas Yojana – Gramin (rural housing): Help to build a pucca house (₹1.2 lakh in plains, ₹1.3 lakh in hilly areas) plus toilet support. Apply: Your Gram Panchayat or Block Development Office.\n- PM Awas Yojana – Urban 2.0 (urban housing): Help to build, buy or rent a house in towns and cities. Apply: pmay-urban.gov.in or your urban local body (municipality).\nCheck eligibility on the official site or at a Common Service Centre (CSC).\nSources: Official scheme websites and myScheme (NeGD, MeitY), via My District, list checked 2026-12-10\nI removed something that looked like a personal number or email from your message. You never need to share those here.\nhttps://ladakibahin.maharashtra.gov.in/\nhttps://beneficiary.nha.gov.in/\nhttps://beneficiary.nha.gov.in/\nhttps://pmayg.dord.gov.in/\nhttps://pmay-urban.gov.in/\nhttps://www.myscheme.gov.in/"
+  }
+ ]
+}
