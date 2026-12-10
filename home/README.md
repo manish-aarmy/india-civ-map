@@ -18,6 +18,7 @@ The proposed new voiceless.in homepage: a voice-first, low-literacy front door t
 | `engine.js` | answer-engine choice and the fallback chain |
 | `voice.js` | speech in/out: Web Speech API first, optional Bhashini via the Worker, else text |
 | `geo.js`, `district-shapes.json` | on-device "find my district" (`tools/make_district_shapes.py` rebuilds it from `data/geo.json`) |
-| `tools/export_standalone.py` | builds the folder to publish on voiceless.in |
+| `check/` | scheme eligibility checker for the Bengaluru Urban pilot (ration card, PM-Kisan, old-age pension; Kannada / Hindi / English). Rules and evaluator are shared with the WhatsApp bot in `data/eligibility/` |
+| `tools/export_standalone.py` | builds the folder to publish on voiceless.in (copies `data/eligibility/` into `check/`) |
 
-Tests: `node --test tests/home_unit.test.mjs` and `python tests/home_check.py <base> <shots>`. Plan, gaps and go-live steps: `notes/VOICE-HOME.md`.
+Tests: `node --test tests/home_unit.test.mjs tests/eligibility.test.mjs`, `python tests/eligibility_check.py <base> <shots>` and `python tests/home_check.py <base> <shots>`. Plan, gaps and go-live steps: `notes/VOICE-HOME.md`.

@@ -45,10 +45,12 @@ jobs:
         run: python tests/chat_check.py http://127.0.0.1:8000 test-shots/chat
       - name: Voiceless home (voice-first homepage; fake speech + mocked AI, phone 390 + desktop; no real API calls)
         run: python tests/home_check.py http://127.0.0.1:8000 test-shots/home
+      - name: Scheme eligibility checker (/home/check/: Kannada default, kn/hi/en picker, 3 schemes end to end, share link, print; phone 390 + desktop)
+        run: python tests/eligibility_check.py http://127.0.0.1:8000 test-shots/eligibility
       - name: Chat eval (22 questions, offline engine), home unit tests (languages, tiles, engine fallback, Worker) and civic-tools MCP server test
         run: |
           node chat/eval/run_eval.mjs
-          node --test tests/home_unit.test.mjs
+          node --test tests/home_unit.test.mjs tests/eligibility.test.mjs
           cd civic-tools && npm ci --no-audit --no-fund && CIVIC_QUIET=1 npm test
       - name: Upload screenshots and results
         if: always()
