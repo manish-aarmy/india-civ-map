@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.3 (10 Dec 2026): FOSS United plans and MIT licence
+- **funding.json:** added the six FOSS United grant milestones as **active** plans (₹1.5 lakh + ₹2 lakh + ₹1 lakh + ₹1 lakh + ₹50,000 + ₹1 lakh = ₹7 lakh). They are part of the ₹1 crore roadmap, not additional; the ₹1 crore plans stay proposed. The unused "fill-in" payment channel placeholder is removed. The CI check now treats grant plans (guid `fu-*`) separately, so the ₹1 crore sum check still holds.
+- **Roadmap** (ROADMAP.md and /roadmap/): new "FOSS United grant: ₹7 lakh milestone ask" section with the same six milestones.
+- **LICENSE:** now the plain MIT text only, so GitHub detects MIT. The appended note about code and vendored libraries moved to DATA-LICENSE.md.
+
 ## v4.2.1 (10 Dec 2026): Legal name and payment
 - **Legal name:** the owner is Manish; his legal name is **Manish Kumar**. Updated in LICENSE (copyright), funding.json (entity), GOVERNANCE.md, README and the privacy pages.
 - **Payments:** funding.json now has a bank-transfer channel: by bank transfer to the owner's current account, or through a non-profit fiscal sponsor or partner entity that can accept the money. Bank details are shared privately on request and never published.

@@ -95,6 +95,20 @@ Spending will be reported publicly here, per milestone, quarterly (proposed). No
 - **Done when:** A WhatsApp number answers district and scheme questions with links to the official pages.
 - **Needs:** Owner sets up a Meta Business account and a WhatsApp Business API provider; per-message costs.
 
+## FOSS United grant: ₹7 lakh milestone ask
+
+The owner is applying to the FOSS United grants with a first ask of **₹7 lakh**, split into six milestones below. These are **part of** the ₹1 crore roadmap above, not additional. They are listed as active plans in `funding.json`; the ₹1 crore plans stay proposed.
+
+| FOSS United milestone | Amount |
+|---|---|
+| FU 1: native-speaker review of 5 interface languages (₹1.5 lakh) | ₹1.5 lakh (₹1,50,000) |
+| FU 2: six months of data refresh and link checks (₹2 lakh) | ₹2 lakh (₹2,00,000) |
+| FU 3: independent accessibility audit with screen-reader users (₹1 lakh) | ₹1 lakh (₹1,00,000) |
+| FU 4: legal review of the RTI guide, officer names and data licences (₹1 lakh) | ₹1 lakh (₹1,00,000) |
+| FU 5: usage counter, Zenodo DOI releases, published data pipeline (₹50,000) | ₹50 thousand (₹50,000) |
+| FU 6: outreach pilots and quarterly community updates (₹1 lakh) | ₹1 lakh (₹1,00,000) |
+| **Total FOSS United ask** | **₹7 lakh (₹7,00,000)** |
+
 ## Not planned
 Caste, religion or crime data, candidate affidavits, personal contact details, "best district" scores, ads, cookies and trackers.
 

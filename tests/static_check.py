@@ -32,22 +32,32 @@ for d in js.get("api/v1/districts.json", {}).get("districts", []):
     except Exception as e: fail(f"{k} schema: {str(e)[:200]}")
 print(n, "district API files valid")
 if js["api/v1/districts.json"]["count"] != len(js["api/v1/districts.json"]["districts"]): fail("districts.json count mismatch")
-# funding.json milestones vs roadmap
+# funding.json plans vs roadmap
+# Two kinds of plans: the roadmap plans (initial-ask = total, plus core-* and m1..m8 that add up to it) and
+# grant-application plans (guid "fu-*", e.g. the FOSS United ₹7 lakh ask), which are PART OF the ₹1 crore plan, not additional.
 rm = (ROOT / "ROADMAP.md").read_text() if (ROOT / "ROADMAP.md").exists() else ""
 plans = js["funding.json"]["funding"]["plans"]
-for pl in plans:
-    t = pl["name"].split(": ", 1)[-1]
-    if pl["guid"] == "initial-ask": continue
-    if t not in rm and re.sub(r" \(₹.*\)$", "", t) not in rm: fail(f"funding.json plan not in ROADMAP.md: {t}")
+fu = [pl for pl in plans if pl["guid"].startswith("fu-")]
 tot = [pl for pl in plans if pl["guid"] == "initial-ask"]
-sub = [pl for pl in plans if pl["guid"] != "initial-ask"]
-if tot:
-    if sum(pl["amount"] for pl in sub) != tot[0]["amount"]: fail(f"funding.json: plans sum {sum(pl['amount'] for pl in sub)} != total ask {tot[0]['amount']}")
-    for pl in sub:
-        if f"{pl['amount']:,}" not in rm.replace(",", ""):
-            # compare in Indian format too
-            if str(pl["amount"]) not in rm.replace(",", ""): fail(f"ROADMAP.md missing amount for {pl['guid']}: {pl['amount']}")
-print(len(plans), "funding plans checked against ROADMAP.md")
+sub = [pl for pl in plans if pl["guid"] != "initial-ask" and not pl["guid"].startswith("fu-")]
+def in_rm(pl):
+    t = pl["name"].split(": ", 1)[-1]
+    return t in rm or re.sub(r" \(₹.*\)$", "", t) in rm
+for pl in sub:
+    if not in_rm(pl): fail(f"funding.json roadmap plan not in ROADMAP.md: {pl['name']}")
+    if str(pl["amount"]) not in rm.replace(",", ""): fail(f"ROADMAP.md missing amount for {pl['guid']}: {pl['amount']}")
+for pl in fu:
+    if not in_rm(pl): fail(f"funding.json grant plan not in ROADMAP.md: {pl['name']}")
+    if "part of" not in (pl["description"] + " " + pl["name"]).lower(): fail(f"{pl['guid']}: grant plan must say it is part of the roadmap plan")
+    if str(pl["amount"]) not in rm.replace(",", ""): fail(f"ROADMAP.md missing amount for {pl['guid']}: {pl['amount']}")
+if tot and sum(pl["amount"] for pl in sub) != tot[0]["amount"]: fail(f"funding.json: roadmap plans sum {sum(pl['amount'] for pl in sub)} != total ask {tot[0]['amount']}")
+if fu and tot and sum(pl["amount"] for pl in fu) > tot[0]["amount"]: fail("funding.json: grant plans exceed the total ask")
+chans = {c["guid"] for c in js["funding.json"]["funding"]["channels"]}
+if any("fill" in c for c in chans): fail(f"placeholder channel present: {chans}")
+for pl in plans:
+    for c in pl["channels"]:
+        if c not in chans: fail(f"{pl['guid']}: unknown channel {c}")
+print(len(sub), "roadmap plans and", len(fu), f"grant plans ({sum(pl['amount'] for pl in fu)}) checked against ROADMAP.md")
 # GitHub issue forms and workflows must be valid YAML with the fields the site prefills
 for p in sorted((ROOT / ".github").rglob("*.yml")):
     try: d = yaml.safe_load(p.read_text())

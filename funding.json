@@ -45,15 +45,81 @@
     "type": "bank",
     "address": "",
     "description": "Bank transfer to the owner's current account, or through a non-profit fiscal sponsor or partner entity that can accept the money. Bank details are shared privately on request; they are never published here. Contact: manish@assistarmy.in."
-   },
-   {
-    "guid": "fill-in-channel",
-    "type": "other",
-    "address": "",
-    "description": "PLACEHOLDER for any other channel (for example a payment link) the owner may add later."
    }
   ],
   "plans": [
+   {
+    "guid": "fu-m1-translation-review",
+    "status": "active",
+    "name": "FU 1: native-speaker review of 5 interface languages (₹1.5 lakh)",
+    "description": "Part of the ₹1 crore roadmap plan (not additional). Personal milestone. Paid review of the Hindi, Bengali, Marathi, Tamil and Telugu interface (RTI fee and appeal wording first). Done when each language file is signed off by a named native-speaker reviewer (with consent) in the CHANGELOG. Target: within 3 months of funding.",
+    "amount": 150000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "bank-transfer"
+    ]
+   },
+   {
+    "guid": "fu-m2-data-upkeep",
+    "status": "active",
+    "name": "FU 2: six months of data refresh and link checks (₹2 lakh)",
+    "description": "Part of the ₹1 crore roadmap plan (not additional). Personal milestone. Weekly officer-page checks, monthly link checks, updates when NFHS, IMD, RBI and MoSPI publish; reported data errors answered within 14 days. Done when every source in SOURCES.md was re-checked inside its publication cycle and a public log is kept. Six months.",
+    "amount": 200000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "bank-transfer"
+    ]
+   },
+   {
+    "guid": "fu-m3-accessibility-audit",
+    "status": "active",
+    "name": "FU 3: independent accessibility audit with screen-reader users (₹1 lakh)",
+    "description": "Part of the ₹1 crore roadmap plan (not additional). Personal milestone. A WCAG 2.1 AA audit that includes real screen-reader users (NVDA, TalkBack, VoiceOver) on the main flows, then fixes. Done when the report is published in the repo and open findings are fixed. Within 4 months.",
+    "amount": 100000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "bank-transfer"
+    ]
+   },
+   {
+    "guid": "fu-m4-legal-review",
+    "status": "active",
+    "name": "FU 4: legal review of the RTI guide, officer names and data licences (₹1 lakh)",
+    "description": "Part of the ₹1 crore roadmap plan (not additional). Personal milestone. A lawyer reviews the RTI letter templates and guide, the officer-name feature, the privacy page and the data-licence note (NFHS, LGD, Survey of India layers). Done when written advice is received and any changes are shipped. Within 3 months.",
+    "amount": 100000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "bank-transfer"
+    ]
+   },
+   {
+    "guid": "fu-m5-usage-and-citation",
+    "status": "active",
+    "name": "FU 5: usage counter, Zenodo DOI releases, published data pipeline (₹50,000)",
+    "description": "Part of the ₹1 crore roadmap plan (not additional). Personal milestone. Add a cookieless visitor counter with public totals on /impact/ (privacy page updated first), archive tagged releases on Zenodo with a DOI, and publish the data pipeline scripts in the repo. Within 2 months.",
+    "amount": 50000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "bank-transfer"
+    ]
+   },
+   {
+    "guid": "fu-m6-outreach",
+    "status": "active",
+    "name": "FU 6: outreach pilots and quarterly community updates (₹1 lakh)",
+    "description": "Part of the ₹1 crore roadmap plan (not additional). Personal milestone. Pilot with at least 3 NGOs or Common Service Centres, publish one community update per quarter on the FOSS United forum, and give one talk or write one guest blog. Done when the pilots' feedback and the posts are public. Over 6 months.",
+    "amount": 100000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "bank-transfer"
+    ]
+   },
    {
     "guid": "initial-ask",
     "status": "inactive",

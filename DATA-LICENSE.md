@@ -38,3 +38,7 @@ Where we add anything of our own (matching districts across sources, re-aggregat
 ## What we leave out on purpose
 
 No personal data, no officer names in the API, no caste, religion or crime data, and no candidate affidavits. See `SOURCES.md` (Skipped) for the full list.
+
+## Code and libraries
+
+The MIT licence in `LICENSE` covers the code (HTML, CSS, JavaScript and the build scripts). The vendored MapLibre GL JS library keeps its own BSD-3-Clause licence (`vendor/LICENSE.txt`).

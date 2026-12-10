@@ -1,4 +1,4 @@
-# My District: India map from government data (v4.2.1)
+# My District: India map from government data (v4.3)
 
 [![Site checks](https://github.com/manish-aarmy/india-civ-map/actions/workflows/ci.yml/badge.svg)](https://github.com/manish-aarmy/india-civ-map/actions/workflows/ci.yml)
 
@@ -56,7 +56,7 @@ Static files only. Map drawing uses MapLibre GL JS (BSD-3-Clause, `vendor/`).
 
 ## Licence and contributing
 
-Code: [MIT](LICENSE). Data: each government source's own terms; see [DATA-LICENSE.md](DATA-LICENSE.md). How to help (corrections, translations): [CONTRIBUTING.md](CONTRIBUTING.md). Privacy: [PRIVACY.md](PRIVACY.md).
+Code: [MIT](LICENSE). Data: each government source's own terms, plus the note on the code and vendored libraries; see [DATA-LICENSE.md](DATA-LICENSE.md). How to help (corrections, translations): [CONTRIBUTING.md](CONTRIBUTING.md). Privacy: [PRIVACY.md](PRIVACY.md).
 
 ## Owner and contact
 
