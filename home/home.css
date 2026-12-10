@@ -113,3 +113,5 @@ footer .small{font-size:15px;margin:6px 0}
 .fb .thumb:disabled{cursor:default}
 .fb .thumb:disabled:not([aria-pressed="true"]){opacity:.6}
 .fbthanks{color:var(--green);font-weight:700}
+@media (max-width:480px){.notice{font-size:14px;padding:6px 8px;letter-spacing:-.1px}.notice .more{font-size:14px}}
+.fb .fbq{flex-basis:100%}

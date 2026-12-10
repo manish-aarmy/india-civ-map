@@ -113,7 +113,7 @@ async def main():
         await pg.reload(); await ready(pg); await pg.wait_for_timeout(300)
         ok("English choice survives reload, no picker on return", await pg.evaluate("document.documentElement.lang === 'en' && !document.querySelector('#langSheet').open"))
         n = await visible_notice(pg)
-        ok("English: AI-built / not-official notice visible", n["vis"] and "Made by AI" in n["text"] and "Not a government website" in n["text"] and "Not an official Government of India website" in n["footer"], n)
+        ok("English: AI-built / not-official notice visible", n["vis"] and "Made by AI" in n["text"] and "Not a govt website" in n["text"] and n["h"] <= 40 and "Not an official Government of India website" in n["footer"], n)
         await pg.evaluate("scrollTo(0,0)"); await pg.screenshot(path=f"{OUT}/home-en.png")
         await pg.evaluate("window.__spoken = []"); await pg.click('.tile[data-tile="pension"]')
         a = await answer(pg)

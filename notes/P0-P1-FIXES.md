@@ -22,7 +22,7 @@
 
 ## Machine-drafted strings
 
-New UI strings (`purpose`, `noticeMore`, `shareWA`, `shareFrom`, `helpful`, `thumbUp`, `thumbDown`, `thanks`) in hi, kn, bn, mr, te, ta, gu, ml, pa; the kn/hi lines on the share card and in `404.html`; the Hindi privacy line about counts: **machine-drafted** (Gemini 3.5 Flash via the free API key, 10 Dec 2026; Marathi punctuation fixed by hand) and need a native-speaker review, Kannada and Hindi first (Bengaluru pilot).
+New UI strings (`noticeTop` (shorter top-bar notice; kn, ta, ml, pa and en reworded to fit one line at 390 px), `purpose`, `noticeMore`, `shareWA`, `shareFrom`, `helpful`, `thumbUp`, `thumbDown`, `thanks`) in hi, kn, bn, mr, te, ta, gu, ml, pa; the kn/hi lines on the share card and in `404.html`; the Hindi privacy line about counts: **machine-drafted** (Gemini 3.5 Flash via the free API key, 10 Dec 2026; Marathi punctuation fixed by hand) and need a native-speaker review, Kannada and Hindi first (Bengaluru pilot).
 
 ## HTTPS (P0-1)
 

@@ -4,6 +4,7 @@ export default {
   brand: 'Voiceless',
   tagline: 'Ask about your district. Speak or tap a picture.',
   noticeShort: 'Made by AI · May have mistakes · Not a government website',
+  noticeTop: "Made by AI · May be wrong · Not a govt website",
   noticeLong: 'AI-built and AI-developed: mistakes are possible. Not an official Government of India website. Every answer names its government source and year: check it there before relying on it.',
   language: 'Language',
   chooseLanguage: 'Choose your language',

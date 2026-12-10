@@ -2,6 +2,7 @@
 export default {
   tagline: 'ਆਪਣੇ ਜ਼ਿਲ੍ਹੇ ਬਾਰੇ ਪੁੱਛੋ। ਬੋਲੋ ਜਾਂ ਤਸਵੀਰ ਦਬਾਓ।',
   noticeShort: 'AI ਨਾਲ ਬਣਿਆ · ਗਲਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ · ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਨਹੀਂ',
+  noticeTop: "AI ਨਾਲ ਬਣਿਆ · ਗਲਤੀ ਹੋ ਸਕਦੀ · ਸਰਕਾਰੀ ਸਾਈਟ ਨਹੀਂ", // machine-drafted shorter top-bar notice (Gemini, 10 Dec 2026), needs review
   noticeLong: 'ਇਹ AI ਨਾਲ ਬਣਾਇਆ ਅਤੇ ਵਿਕਸਿਤ ਕੀਤਾ ਗਿਆ ਹੈ: ਗਲਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਹ ਭਾਰਤ ਸਰਕਾਰ ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਨਹੀਂ ਹੈ। ਹਰ ਜਵਾਬ ਵਿੱਚ ਸਰਕਾਰੀ ਸਰੋਤ ਅਤੇ ਸਾਲ ਲਿਖਿਆ ਹੈ: ਭਰੋਸਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਉੱਥੇ ਜਾਂਚ ਕਰੋ।',
   language: 'ਭਾਸ਼ਾ', chooseLanguage: 'ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ', suggested: 'ਸੁਝਾਅ',
   micIdle: 'ਦਬਾਓ ਅਤੇ ਬੋਲੋ', micListening: 'ਸੁਣ ਰਿਹਾ ਹਾਂ… ਹੁਣ ਬੋਲੋ', micThinking: 'ਜਵਾਬ ਲੱਭ ਰਿਹਾ ਹਾਂ…',
