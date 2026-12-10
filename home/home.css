@@ -94,3 +94,4 @@ footer .small{font-size:15px;margin:6px 0}
 .locmsg{min-height:1.2em;font-weight:700;margin:6px 0}
 .locmsg .row{margin-top:8px;justify-content:flex-start}
 .noscript{padding:14px;background:var(--warn)}
+[hidden]{display:none!important}
