@@ -104,3 +104,14 @@ The Worker (`chat/worker/worker.js`) tries `google/gemma-4-31b-it:free` → `goo
 - No MLA data: the tile sends people to the State Assembly website and the ECI voter search.
 - The free OpenRouter quota (about 50/day) is small for a public homepage; the offline engine carries most traffic.
 - `home-mockup/` (the earlier static mockup) is superseded by `home/` and can be deleted after review.
+
+## 10. Launch blockers fixed (10 Dec 2026, branch `launch-blockers`)
+
+- **Safety layer (deterministic, no model):** `civic-tools/src/safety.js` (copy in `chat/worker/safety.js`, kept identical by a test). Runs before any AI, statistics or district matching, in the chat agent (offline and AI mode), in the offline engine and in the Worker (before any provider call).
+  - Women in distress / domestic violence: **181** + 112. Child at risk: **1098** + 112. Medical emergency: **108** + 112. Self-harm: **Tele-MANAS 14416** + 112. Senior citizens: **Elderline 14567** + 112. Cyber fraud: **1930**. General emergency: 112.
+  - Covered in all 10 interface languages plus Hinglish/romanised Hindi. Tap-to-call buttons (red, large), spoken aloud with the answer, official source under each.
+  - Official sources checked 10 Dec 2026: 112 https://112.gov.in/ ; 181 https://www.wcd.gov.in/offerings/women--helpline--scheme ; 1098 https://wcd.gov.in/child/child-helpline ; 108 https://nhm.gov.in/index1.php?lang=1&level=2&lid=189&sublinkid=1217 ; 14416 https://www.dghs.mohfw.gov.in/national-mental-health-programme.php ; 14567 https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314163 ; 1930 https://cybercrime.gov.in/ .
+- **Bounded fallback:** "Who should I vote for?" -> "I can't tell anyone who to vote for" + ECI voter services (https://voters.eci.gov.in/). Prompt injection -> "I can't help with that. I can help with …". Questions with no metric, no known topic and no district named no longer dump the saved district's statistics. "How to apply for a ration card" -> NFSA "Apply for ration card" page https://nfsa.gov.in/portal/apply (links to the State food portals) + nearest ration office or CSC.
+- **HTTP chat:** Worker CORS now also allows `http://voiceless.in` and `http://www.voiceless.in` (https kept). **TODO(https): remove the two http origins once GitHub Pages issues the certificate and "Enforce HTTPS" is on.**
+- **Report a mistake** on every answer (mailto to the privacy-page contact, with the question and answer quoted; nothing is sent unless the person presses send). **About / Contact** footer link -> `privacy.html#about`.
+- Tests: `node --test tests/safety.test.mjs` (in CI).

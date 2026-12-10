@@ -60,6 +60,7 @@ export default {
   footerData: 'Data: Census 2011, NFHS-6, PLFS 2025, Jal Jeevan Mission, IMD, RBI, NITI Aayog, State and central government websites. Every answer shows its source and year.',
   privacyLine: 'No sign-in, no ads, no tracking. Voice typing uses your browser\'s speech service.',
   privacyLink: 'Privacy',
+  aboutLink: 'About / Contact', reportMistake: 'Report a mistake',
   prevAnswers: 'Earlier answers',
   you: 'You asked',
   offlineNote: 'Answered from the saved government data on this page (no AI).',

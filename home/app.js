@@ -172,6 +172,14 @@ function citesBox(cites) {
   cites.filter(x => x && x.source).forEach((s, i) => { if (i) c.append('; '); const label = s.source + (s.year ? `, ${s.year}` : ''); if (s.url && /^https:\/\//.test(s.url)) c.append(link(label, s.url)); else c.append(label); });
   return c;
 }
+// "Report a mistake" on every answer: opens the person's email app with the question and answer quoted
+// (goes to the contact address on the privacy page). Nothing is sent unless they press send.
+const REPORT_EMAIL = 'manish@assistarmy.in';
+function reportMailto(box) {
+  const body = (box.innerText || '').replace(/\n{3,}/g, '\n\n').slice(0, 1200);
+  return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('voiceless.in: report a mistake')}&body=${encodeURIComponent('What is wrong in this answer?\n\n---\n' + body + '\n---\nPage: ' + location.href)}`;
+}
+
 function showCard(card, sayText, sayLocale) {
   const box = $('#answer'), hist = $('#history');
   if (!box.hidden && box.firstChild) { const old = box.cloneNode(true); old.removeAttribute('id'); old.removeAttribute('aria-live'); old.hidden = false; old.querySelector('.controls')?.remove(); hist.prepend(old); $('#historyBox').hidden = false; while (hist.children.length > 5) hist.lastChild.remove(); }
@@ -182,6 +190,7 @@ function showCard(card, sayText, sayLocale) {
   const rp = el('button', null, '🔊 ' + S.f('replay')); rp.type = 'button'; rp.id = 'replay'; rp.onclick = () => speak(sayText, { force: true, locale: sayLocale });
   const st = el('button', null, '⏹ ' + S.f('stop')); st.type = 'button'; st.onclick = () => voice.stop();
   ctr.append(rp, st); box.append(ctr);
+  if (box.dataset.kind !== 'error') { const rep = el('p', 'report'); const rl = link(S.f('reportMistake'), reportMailto(box)); rep.append(rl); box.append(rep); }
   box.append(el('p', 'disc', S.f('noticeShort')));
   box.hidden = false;
   box.scrollIntoView({ block: 'start' }); // no smooth scroll: it stutters on low-end phones
@@ -213,11 +222,13 @@ function renderTile(a) {
 function renderChat(q, a) {
   const card = el('section', 'answer' + (a.refused ? ' refused' : '')); card.dataset.kind = a.kind; card.dataset.engine = a.engine || (agent.llm ? agent.llm.provider : 'offline');
   card.append(el('p', 'q', `${S.f('you')}: “${q}”`));
+  if (a.kind === 'safety') card.classList.add('safety');
   const L = byCode(lang);
   const englishOut = (a.engine || 'offline').startsWith('offline') && L.level === 'ui' || (!agent.llm && L.level === 'ui');
   if (englishOut) card.append(el('p', 'note eng', S.f('englishAnswers')));
   for (const n of a.notes || []) card.append(el('p', 'note', n));
   for (const para of String(a.text || '').split(/\n{2,}/)) { const p = el('p'); linkify(p, para.replace(/\n/g, ' ')); card.append(p); }
+  if (a.actions?.length) { const w = el('div', 'acts'); for (const x of a.actions) { const l = link(x.label, x.url); l.className = 'act' + (x.primary ? ' primary' : ''); if (/^tel:/.test(x.url)) l.removeAttribute('target'); w.append(l); } card.append(w); }
   for (const b of a.blocks || []) {
     if (b.type === 'list') { const ul = el('ul'); for (const it of b.items) { const li = el('li'); linkify(li, it); ul.append(li); } card.append(ul); }
     else if (b.type === 'table') {
@@ -269,6 +280,7 @@ async function ask(q) {
     }
     const { card, englishOut } = renderChat(q, a);
     let say = toPlain({ ...a, citations: [], links: [] }).replace(/https?:\/\/\S+/g, '').replace(/\*\*|__/g, '');
+    if (a.kind === 'safety' && a.actions?.length) say += '\n' + a.actions.map(x => x.label.replace('📞 ', '')).join('. ');
     if (say.length > 600) say = say.slice(0, 600).replace(/\s\S*$/, '') + '…';
     showCard(card, say, englishOut ? 'en-IN' : undefined);
   } catch (e) {

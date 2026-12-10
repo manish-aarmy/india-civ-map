@@ -68,6 +68,7 @@ function renderAnswer(a) {
   box.dataset.kind = a.kind; box.dataset.engine = a.engine || ($('#engine').value === 'offline' ? 'offline' : $('#engine').value);
   for (const n of a.notes || []) box.appendChild(el('p', 'note', n));
   for (const para of String(a.text).split(/\n{2,}/)) { const p = el('p'); linkify(p, para.replace(/\n/g, ' ')); box.appendChild(p); }
+  if (a.actions?.length) { const w = el('div', 'acts'); for (const x of a.actions) { const l = el('a', 'act' + (x.primary ? ' primary' : ''), x.label); l.href = x.url; w.appendChild(l); } box.appendChild(w); }
   for (const b of a.blocks || []) {
     if (b.type === 'list') { const ul = el('ul'); for (const it of b.items) { const li = el('li'); linkify(li, it); ul.appendChild(li); } box.appendChild(ul); }
     else if (b.type === 'table') {
