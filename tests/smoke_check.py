@@ -87,7 +87,7 @@ async def run(p, w, h, tag):
     ok(f"{tag}: persisted lang", await pg.evaluate("localStorage.getItem('lang')") == "en")
     ok(f"{tag}: no cookies set", len(await ctx.cookies()) == 0, await ctx.cookies())
     # Static pages + API
-    for path, must in [("/api/", "Open data API"), ("/impact/", "Impact"), ("/privacy/", "Privacy")]:
+    for path, must in [("/api/", "Open data API"), ("/impact/", "Impact"), ("/privacy/", "Privacy"), ("/roadmap/", "Roadmap")]:
         r = await pg.goto(BASE + path, wait_until="load"); txt = await pg.evaluate("document.body.innerText")
         ok(f"{tag}: {path} 200 + notices", r.status == 200 and must in txt and "AI-built" in txt and "Not an official Government of India product" in txt, txt[:200])
         ow = await pg.evaluate("document.documentElement.scrollWidth-innerWidth"); ok(f"{tag}: {path} no overflow", ow <= 1, ow)
