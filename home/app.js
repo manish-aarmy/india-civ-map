@@ -1,11 +1,14 @@
 // Voiceless home: voice-first, low-literacy front door to My District's government data.
-// No cookies, no analytics. Saved on this phone only: language, district code, answer-engine choice (localStorage);
+// No cookies, no identifiers. Anonymous counts only (P1-1, home/topics.js): visits, questions, unanswered topics, thumbs
+// and language go to the Worker as fixed labels, never the question text; off in "Offline only" mode or with Do Not Track / GPC.
+// Saved on this phone only: language, district code, answer-engine choice (localStorage);
 // a BYO AI key stays in sessionStorage (this tab only). Location is used on the phone and never sent.
 import { LANGS, byCode, suggestLang, loadStrings } from './langs.js';
 import { tileAnswer, mapLinks } from './tiles.js';
 import { buildEngine } from './engine.js';
 import { Voice, hasRecognition } from './voice.js';
 import { districtAt, getPosition } from './geo.js';
+import { topicOf, isUnanswered } from './topics.js';
 
 const $ = s => document.querySelector(s);
 const meta = n => (document.querySelector(`meta[name="${n}"]`)?.content || '').trim();
@@ -42,6 +45,15 @@ const voice = new Voice({ proxy: VOICE_PROXY, onState: s => { document.body.data
 
 window.VH = { agent, voice, state: () => ({ lang, district, mode, ready: booted, engine: agent.llm ? agent.llm.provider : 'offline', lastSpoken, voiceNote }) }; // for tests
 
+// ---------------- anonymous counts (no cookies, no IDs, no question text) ----------------
+const counted = [];
+function count(t, extra = {}) {
+  if (!PROXY || mode === 'offline' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  const ev = { t, lang, ...extra }; counted.push(ev);
+  try { fetch(PROXY.replace(/\/$/, '') + '/event', { method: 'POST', body: JSON.stringify(ev), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(() => { }); } catch { }
+}
+window.VH_counted = counted; // for tests
+
 // ---------------- language ----------------
 const speechLocale = () => byCode(lang).speech;
 function applyLang() {
@@ -53,6 +65,7 @@ function applyLang() {
     if (k in S && typeof S[k] === 'string') el.textContent = S.f(k);
   }
   $('#en-notice').hidden = lang === 'en';
+  $('#noticeLongTop').textContent = S.f('noticeLong'); $('#noticeAbout').textContent = S.f('aboutLink');
   $('#micLabel').textContent = S.f('micIdle');
   $('#q').placeholder = S.f('typePh'); $('#t-typeLabel').textContent = S.f('typePh'); $('#send').textContent = S.f('ask');
   $('#chatLink').textContent = S.f('openChat');
@@ -80,6 +93,7 @@ async function setLang(code) {
   S = await loadStrings(lang); applyLang();
   voice.stop();
 }
+$('#noticeMore').onclick = () => { const f = $('#noticeFull'), open = f.hidden; f.hidden = !open; $('#noticeMore').setAttribute('aria-expanded', String(open)); };
 $('#langBtn').onclick = () => { renderLangList(); $('#langSheet').showModal(); };
 
 // ---------------- district ----------------
@@ -180,7 +194,31 @@ function reportMailto(box) {
   return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('voiceless.in: report a mistake')}&body=${encodeURIComponent('What is wrong in this answer?\n\n---\n' + body + '\n---\nPage: ' + location.href)}`;
 }
 
-function showCard(card, sayText, sayLocale) {
+const SITE = 'https://voiceless.in/';
+function shareUrl(text, card) {
+  const short = String(text || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+  const cut = short.length > 300 ? short.slice(0, 300).replace(/\s\S*$/, '') + '…' : short;
+  const p = new URLSearchParams(); if (card.dataset.tile) p.set('tile', card.dataset.tile); if (district) p.set('d', district.code);
+  const link = SITE + (p.toString() ? '?' + p : '');
+  return 'https://wa.me/?text=' + encodeURIComponent(`${cut}\n\n${S.f('shareFrom')}\n${link}`);
+}
+function feedbackRow(topic) {
+  const w = el('div', 'fb'); const lab = el('span', 'fbq', S.f('helpful')); w.append(lab);
+  for (const [v, icon, key] of [['up', '👍', 'thumbUp'], ['down', '👎', 'thumbDown']]) {
+    const b = el('button', 'thumb'); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', 'false');
+    b.append(el('span', null, icon), ' ', S.f(key)); b.querySelector('span').setAttribute('aria-hidden', 'true');
+    b.onclick = () => {
+      if (w.dataset.done) return; w.dataset.done = v; b.setAttribute('aria-pressed', 'true');
+      for (const x of w.querySelectorAll('button')) x.disabled = true;
+      count(v === 'up' ? 'up' : 'down', { topic });
+      w.append(el('span', 'fbthanks', S.f('thanks')));
+    };
+    w.append(b);
+  }
+  return w;
+}
+
+function showCard(card, sayText, sayLocale, topic = 'other', shareText = sayText) {
   const box = $('#answer'), hist = $('#history');
   if (!box.hidden && box.firstChild) { const old = box.cloneNode(true); old.removeAttribute('id'); old.removeAttribute('aria-live'); old.hidden = false; old.querySelector('.controls')?.remove(); hist.prepend(old); $('#historyBox').hidden = false; while (hist.children.length > 5) hist.lastChild.remove(); }
   box.textContent = ''; box.className = card.className; box.dataset.kind = card.dataset.kind || ''; box.dataset.engine = card.dataset.engine || '';
@@ -190,6 +228,10 @@ function showCard(card, sayText, sayLocale) {
   const rp = el('button', null, '🔊 ' + S.f('replay')); rp.type = 'button'; rp.id = 'replay'; rp.onclick = () => speak(sayText, { force: true, locale: sayLocale });
   const st = el('button', null, '⏹ ' + S.f('stop')); st.type = 'button'; st.onclick = () => voice.stop();
   ctr.append(rp, st); box.append(ctr);
+  if (box.dataset.kind !== 'error') {
+    const sh = link('🟢 ' + S.f('shareWA'), shareUrl(shareText, card)); sh.className = 'act share'; sh.id = 'shareWA';
+    const sw = el('div', 'acts sharerow'); sw.append(sh); box.append(sw, feedbackRow(topic));
+  }
   if (box.dataset.kind !== 'error') { const rep = el('p', 'report'); const rl = link(S.f('reportMistake'), reportMailto(box)); rep.append(rl); box.append(rep); }
   box.append(el('p', 'disc', S.f('noticeShort')));
   box.hidden = false;
@@ -249,6 +291,7 @@ function setMic(state) {
   mic.setAttribute('aria-pressed', String(state === 'listening')); mic.classList.toggle('busy', state === 'thinking');
   $('#micLabel').textContent = S.f(state === 'listening' ? 'micListening' : state === 'thinking' ? 'micThinking' : 'micIdle');
 }
+const TILE_TOPIC = { mp: 'mp_mla', office: 'office', police: 'police', hospital: 'health', ration: 'ration', pension: 'pension', complaint: 'complaint', map: 'map' };
 async function runTile(id) {
   voice.stop(); $('#micStatus').textContent = '';
   if (id === 'helpline') {
@@ -262,7 +305,10 @@ async function runTile(id) {
   setMic('thinking');
   try {
     const a = await tileAnswer(id, { tools: agent.tools, data, S, district: district && { ...district }, mapBase: MAP_BASE });
-    showCard(renderTile(a), a.say, a.englishDetail ? 'en-IN' : undefined);
+    const topic = TILE_TOPIC[id] || 'other';
+    const shareText = [a.title, ...(a.paras || []), ...(a.list || []), ...(a.actions || []).filter(x => /^tel:/.test(x.url)).map(x => x.label.replace('📞 ', ''))].filter(Boolean).join('\n');
+    showCard(renderTile(a), a.say, a.englishDetail ? 'en-IN' : undefined, topic, shareText);
+    count('tile', { topic });
   } catch (e) { $('#micStatus').textContent = String(e.message || e); }
   setMic('idle');
 }
@@ -282,9 +328,14 @@ async function ask(q) {
     let say = toPlain({ ...a, citations: [], links: [] }).replace(/https?:\/\/\S+/g, '').replace(/\*\*|__/g, '');
     if (a.kind === 'safety' && a.actions?.length) say += '\n' + a.actions.map(x => x.label.replace('📞 ', '')).join('. ');
     if (say.length > 600) say = say.slice(0, 600).replace(/\s\S*$/, '') + '…';
-    showCard(card, say, englishOut ? 'en-IN' : undefined);
+    const topic = topicOf(q, a.kind);
+    let shareText = toPlain({ ...a, citations: [], links: [] }).replace(/https?:\/\/\S+/g, '').replace(/\*\*|__/g, '').trim();
+    if (a.kind === 'safety' && a.actions?.length) shareText += '\n' + a.actions.map(x => x.label.replace('📞 ', '')).join('\n');
+    showCard(card, say, englishOut ? 'en-IN' : undefined, topic, shareText);
+    count('question', { topic, u: isUnanswered(a) ? 1 : 0 });
   } catch (e) {
     const card = el('section', 'answer refused'); card.dataset.kind = 'error'; card.append(el('p', null, String(e.message || e))); showCard(card, '');
+    count('question', { topic: topicOf(q), u: 1 });
   }
   $('#q').value = ''; busy = false; setMic('idle'); $('#send').disabled = false;
 }
@@ -311,6 +362,7 @@ $('#mic').onclick = async () => {
 // ---------------- start ----------------
 if (params.get('d')) { const code = Number(params.get('d')); const d = (await data.districtIndex()).find(x => x.code === code); if (d) setDistrict(d); }
 applyLang(); configure(); booted = true;
+try { if (!sessionStorage.getItem('vh-counted')) { sessionStorage.setItem('vh-counted', '1'); count('visit'); } } catch { }
 if (!hasRecognition() && voice.sttMode() === 'none') $('#mic').classList.add('nostt');
 if (firstVisit) { renderLangList(); try { $('#langSheet').showModal(); } catch { } }
 if (params.get('q')) ask(params.get('q'));

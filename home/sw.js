@@ -1,11 +1,11 @@
 // Voiceless home service worker: works on 2G and offline after the first visit.
 // Network first (so updates show at once), falling back to the saved copy. Only GET requests; nothing is sent anywhere.
 // ?base= is where the site's data and civic-tools live ("..", or https://map.voiceless.in on voiceless.in).
-const VERSION = 'vh-4';
+const VERSION = 'vh-5';
 const BASE = new URL(location).searchParams.get('base') || '..';
 const B = BASE.replace(/\/$/, '');
 const C = (new URL(location).searchParams.get('code') || BASE).replace(/\/$/, ''); // where civic-tools/ lives
-const SHELL = ['./', 'index.html', 'home.css', 'app.js', 'langs.js', 'tiles.js', 'engine.js', 'voice.js', 'geo.js', 'strings/en.js', 'strings/hi.js', 'manifest.webmanifest', 'privacy.html'];
+const SHELL = ['./', 'index.html', 'home.css', 'app.js', 'langs.js', 'tiles.js', 'engine.js', 'voice.js', 'geo.js', 'topics.js', 'strings/en.js', 'strings/hi.js', 'manifest.webmanifest', 'privacy.html'];
 const CODE = ['data.js', 'agent.js', 'llm.js', 'offline.js', 'tools.js', 'guards.js', 'i18n.js', 'helpline-tools.js', 'helpline-resolve.js'].map(f => `${C}/civic-tools/src/${f}`);
 const DATA = [...CODE, ...['api/v1/districts.json', 'api/v1/states.json', 'api/v1/meta.json', 'data/schemes.json', 'data/act.json'].map(p => `${B}/${p}`)];
 

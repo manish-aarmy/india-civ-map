@@ -78,7 +78,7 @@ export class ChatAgent {
     if (fb) return fb;
     if (!this.llm) return this.offline.answer(text, this.ctx, lang);
     try {
-      const r = await this.llm.run({ history: this.history, user: text, lang, tools: TOOL_DEFS, runTool: (n, a) => runTool(this.tools, n, a) });
+      const r = await this.llm.run({ history: this.history, user: text, lang, ctx: this.ctx, tools: TOOL_DEFS, runTool: (n, a) => runTool(this.tools, n, a) });
       const bad = ungroundedNumbers(r.text, r.toolResults);
       if (!r.text || bad.length) {
         const f = await this.offline.answer(text, this.ctx, lang);

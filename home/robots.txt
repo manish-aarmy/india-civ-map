@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /civic-tools/
+
+Sitemap: https://voiceless.in/sitemap.xml

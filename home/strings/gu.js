@@ -29,6 +29,8 @@ export default {
   footerData: 'આંકડા: વસ્તી ગણતરી 2011, NFHS-6, PLFS 2025, જલ જીવન મિશન, IMD, RBI, નીતિ આયોગ, રાજ્ય અને કેન્દ્ર સરકારની વેબસાઇટ. દરેક જવાબમાં સ્ત્રોત અને વર્ષ દેખાય છે.',
   privacyLine: 'લૉગિન નહીં, જાહેરાત નહીં, ટ્રેકિંગ નહીં. બોલીને લખવા માટે બ્રાઉઝરની સ્પીચ સેવા વપરાય છે.',
   privacyLink: 'ગોપનીયતા',
+  // machine-drafted (Gemini, 10 Dec 2026), needs native-speaker review
+  purpose: "તમારા જિલ્લાના સરકારી દફતર, યોજનાઓ અને હેલ્પલાઇન શોધવા માટે મફત મદદ.", noticeMore: "વધુ", shareWA: "WhatsApp પર શેર કરો", shareFrom: "voiceless.in તરફથી (AI દ્વારા બનાવેલ, ભૂલો હોઈ શકે છે, સરકારી વેબસાઇટ નથી)", helpful: "શું આ મદદરૂપ હતું?", thumbUp: "હા", thumbDown: "ના", thanks: "આભાર. આનાથી અમને સુધારો કરવામાં મદદ મળશે.",
   aboutLink: 'અમારા વિશે / સંપર્ક', reportMistake: 'ભૂલ જણાવો',
   prevAnswers: 'અગાઉના જવાબો', you: 'તમે પૂછ્યું', offlineNote: 'આ પેજમાં સાચવેલા સરકારી આંકડામાંથી જવાબ (AI નહીં).',
 };

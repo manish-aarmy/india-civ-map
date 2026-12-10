@@ -17,7 +17,7 @@
 <main class="doc">
 <a class="back" href="./">← Back to Voiceless / वापस</a>
 <h1>Privacy</h1>
-<p><b>Short version:</b> no sign-in, no ads, no tracking, no cookies. We do not keep your questions.</p>
+<p><b>Short version:</b> no sign-in, no ads, no tracking, no cookies. We do not keep your questions. We keep only anonymous totals (how many visits, questions, thumbs up or down, by language and topic) with no way to tell who you are.</p>
 <h2>On your phone</h2>
 <ul>
 <li>The home page stores your <b>language</b>, <b>district code</b>, <b>AI mode</b> and whether to read answers aloud on your device (browser local storage). Clear it any time in your browser settings.</li>
@@ -30,6 +30,9 @@
 <li><b>Speech recognition</b> (the mic button) is handled by your browser maker's service (for example Google in Chrome). We do not receive your voice.</li>
 <li><b>Optional AI and voice:</b> when AI mode is Automatic, your question and your chosen district go to our small free Cloudflare Worker, which passes them to free AI models on OpenRouter to write the answer. Do not type names, phone numbers, Aadhaar or other personal details. The Worker does not store questions or log requests, but the AI providers and Cloudflare handle the traffic under their own policies, and free models may keep prompts. If the AI is busy or off, the page answers from its built-in government data instead. Choose <b>Offline only</b> in Settings to send nothing.</li>
 <li><b>Optional Bhashini voice</b> (if switched on) sends the short text or audio through the same Worker to the Government of India's Bhashini service.</li>
+<li><b>Anonymous counts:</b> when AI mode is Automatic, the page sends one small message to the same Worker when you open it (once per visit), ask a question, tap a topic tile, or press 👍 / 👎. Each message holds only: the kind of event, your interface language (for example <code>kn</code>), a fixed topic label picked on your phone from a short list (for example <code>ration</code>, <code>pension</code>, <code>health</code> or <code>other</code>), and whether the answer was "not answered". <b>Never</b> your question text, district, location, IP address, cookies or any ID. The Worker adds 1 to a daily total in a Cloudflare D1 database (for example "12 Kannada questions about ration on 10 Dec") and keeps nothing else. Your IP address is used only in memory for a few seconds to limit abuse and is never stored. The public totals are at <a href="https://ask-my-district.voiceless-in.workers.dev/v1/stats">/v1/stats</a>. Nothing is sent in <b>Offline only</b> mode, or if your browser sends Do Not Track or Global Privacy Control.</li>
+<li><b>Answer cache:</b> to save free AI quota, an AI answer to a common question is kept for up to 3 days in Cloudflare KV, filed under a one-way fingerprint (SHA-256) of the conversation, language and district, so the next person asking the same thing gets it at once. The fingerprint cannot be turned back into the question. Questions that contain long numbers (phone, Aadhaar) or an email address are never cached. Emergency and helpline answers are fixed text and are never cached as AI output.</li>
+<li><b>Backup AI:</b> if the free OpenRouter models are busy, the Worker asks Cloudflare Workers AI (Google's open Gemma model, run by Cloudflare; Cloudflare states it does not keep these prompts) instead, within Cloudflare's free daily allowance.</li>
 <li>The page loads government data files from map.voiceless.in. <b>GitHub</b> hosts both sites and, like any web server, sees your IP address and browser details when you load a page.</li>
 </ul>
 <h2 id="about">About Voiceless and contact</h2>
@@ -44,6 +47,7 @@
 <li>अगर आप अपनी AI कुंजी (key) डालते हैं, तो वह सिर्फ़ इसी ब्राउज़र सत्र में रहती है।</li>
 <li>लोकेशन सिर्फ़ आपके फ़ोन पर ज़िला ढूँढने के लिए इस्तेमाल होती है, कहीं भेजी नहीं जाती।</li>
 <li>बोलकर लिखने (स्पीच रिकग्निशन) का काम आपके ब्राउज़र बनाने वाली कंपनी की सेवा करती है।</li>
+<li>हम सिर्फ़ गुमनाम गिनती रखते हैं: कितनी बार पेज खुला, कितने सवाल पूछे गए, 👍/👎, भाषा और विषय (जैसे "राशन")। आपका सवाल, ज़िला, IP पता या कोई पहचान नहीं रखी जाती। "Offline only" में कुछ नहीं भेजा जाता।</li>
 <li>वैकल्पिक AI और आवाज़ के अनुरोध हमारे Worker से होकर जाते हैं। कोई निजी जानकारी (नाम, फ़ोन नंबर, आधार) न लिखें। कुछ भी न भेजना हो तो सेटिंग में "Offline only" चुनें।</li>
 </ul>
 <p lang="hi" class="small">यह AI से बनी साइट है, गलतियाँ हो सकती हैं। यह भारत सरकार की आधिकारिक वेबसाइट नहीं है।</p>

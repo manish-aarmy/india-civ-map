@@ -100,3 +100,16 @@ footer .small{font-size:15px;margin:6px 0}
 .answer.safety .acts .act.primary{background:var(--red);color:#fff}
 .answer .report{margin:8px 0 0;font-size:15px}
 .answer .report a{color:var(--muted)}
+/* P1-9 one-line notice with More; P0-5 share; P1-13 thumbs */
+.notice{display:block}
+.notice .more{background:none;border:0;padding:0 2px;margin:0;font:inherit;font-size:15px;font-weight:700;color:#1e3a8a;text-decoration:underline;cursor:pointer;min-height:24px}
+.notice .nfull{margin:6px auto 2px;max-width:720px;font-size:15px;text-align:left}
+.purpose{font-size:19px;line-height:1.35;font-weight:700;margin:2px 0 10px;color:var(--green)}
+.sharerow{margin-top:10px}
+.answer .acts .act.share,.answer.safety .acts .act.share{background:#15803d;border-color:#15803d;color:#fff;font-size:18px}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:17px}
+.fb .thumb{min-height:48px;min-width:72px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;padding:6px 12px}
+.fb .thumb[aria-pressed="true"]{border-color:var(--green);background:#ecfdf5}
+.fb .thumb:disabled{cursor:default}
+.fb .thumb:disabled:not([aria-pressed="true"]){opacity:.6}
+.fbthanks{color:var(--green);font-weight:700}

@@ -48,7 +48,7 @@ jobs:
       - name: Chat eval (22 questions, offline engine), home unit tests (languages, tiles, engine fallback, Worker) and civic-tools MCP server test
         run: |
           node chat/eval/run_eval.mjs
-          node --test tests/home_unit.test.mjs tests/safety.test.mjs
+          node --test tests/home_unit.test.mjs tests/safety.test.mjs tests/p0p1.test.mjs
           cd civic-tools && npm ci --no-audit --no-fund && CIVIC_QUIET=1 npm test
       - name: Upload screenshots and results
         if: always()

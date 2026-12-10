@@ -14,3 +14,18 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 10
   period = 60
+
+# P1-4 answer cache (Workers KV, free: 100k reads + 1k writes a day; writes past that fail quietly and the answer is just not cached).
+[[kv_namespaces]]
+binding = "CACHE"
+id = "43bd557b11e44d5583076c8afbe52445"
+
+# P1-1 anonymous counts (D1, free: 5M rows read + 100k rows written a day, 5 GB). Schema: see STATS_SCHEMA in worker.js / stats-schema.sql.
+[[d1_databases]]
+binding = "STATS"
+database_name = "voiceless-stats"
+database_id = "9c77e270-501a-4923-b7e6-094ea00edbc7"
+
+# P1-4 fallback model when the OpenRouter free models fail: Workers AI free allocation (10,000 Neurons a day; on the Workers Free plan it errors past that, it never bills).
+[ai]
+binding = "AI"

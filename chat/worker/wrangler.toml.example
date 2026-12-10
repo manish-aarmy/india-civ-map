@@ -14,3 +14,16 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 10
   period = 60
+
+# Optional, all free tier (see notes/P0-P1-FIXES.md). Create with:
+#   npx wrangler kv namespace create voiceless-answer-cache
+#   npx wrangler d1 create voiceless-stats && npx wrangler d1 execute voiceless-stats --remote --file stats-schema.sql
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "<kv id>"
+# [[d1_databases]]
+# binding = "STATS"
+# database_name = "voiceless-stats"
+# database_id = "<d1 id>"
+# [ai]
+# binding = "AI"
