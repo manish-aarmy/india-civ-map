@@ -1,4 +1,4 @@
-# Copy to wrangler.toml, then: npx wrangler@latest secret put GROQ_API_KEY && npx wrangler@latest deploy
+# Copy to wrangler.toml, then: npx wrangler@latest secret put OPENROUTER_API_KEY (and optionally GROQ_API_KEY, BHASHINI_USER_ID, BHASHINI_API_KEY) && npx wrangler@latest deploy
 name = "ask-my-district"
 main = "worker.js"
 compatibility_date = "2026-12-01"

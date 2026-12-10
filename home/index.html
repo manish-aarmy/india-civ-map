@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voiceless: ask about your district by voice, in your language (AI-built, not official)</title>
+<meta name="description" content="Speak or tap to learn about your district: MP seats, district offices, helplines, ration, pension, complaints and the My District map. Government data only, with sources. AI-built; mistakes are possible. Not an official Government of India website.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14532d">
+<!-- Where the site's data and civic-tools live. ".." inside the map repo; "https://map.voiceless.in" when this page is served from voiceless.in. -->
+<meta name="data-base" content="..">
+<!-- My District map. ".." for previews inside the repo; "https://map.voiceless.in" on voiceless.in. -->
+<meta name="map-url" content="..">
+<!-- Cloudflare Worker (chat/worker): "https://<worker>.workers.dev/v1". Empty = offline engine only. -->
+<meta name="chat-proxy" content="">
+<!-- Same Worker, only if Bhashini keys are set on it. Empty = phone's own voice only. -->
+<meta name="voice-proxy" content="">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="brand" id="brand">Voiceless</span>
+    <button type="button" id="langBtn" class="pill" aria-haspopup="dialog"><span aria-hidden="true">🗣️</span> <span id="langName">English</span></button>
+  </div>
+  <p class="notice" id="notice" role="note"><b id="t-noticeShort">Made by AI · May have mistakes · Not a government website</b><span class="en-notice" id="en-notice"> (AI-built. Not an official Government of India product.)</span></p>
+</header>
+
+<main id="main">
+  <button type="button" id="distBtn" class="dist" aria-haspopup="dialog"><span aria-hidden="true">📍</span> <span id="distLabel">Choose your district</span> <span class="chg" id="t-change" hidden>Change</span></button>
+
+  <section class="voice" aria-labelledby="micLabel">
+    <button type="button" id="mic" class="mic" aria-describedby="micStatus"><span class="micicon" aria-hidden="true">🎤</span><span id="micLabel" class="miclabel">Tap and speak</span></button>
+    <p id="micStatus" class="status" role="status" aria-live="polite"></p>
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="sr" id="t-typeLabel">Or type your question here</label>
+      <input id="q" name="q" type="text" maxlength="600" placeholder="Or type your question here" enterkeyhint="send">
+      <button type="submit" id="send" class="btn">Ask</button>
+    </form>
+  </section>
+
+  <section id="answer" class="answer" aria-live="polite" aria-atomic="false" hidden></section>
+
+  <nav class="tiles" aria-label="Topics">
+    <button type="button" class="tile" data-tile="mp"><span class="ti" aria-hidden="true">🏛️</span><span class="tl" id="t-tile_mp">My MP / MLA</span></button>
+    <button type="button" class="tile" data-tile="office"><span class="ti" aria-hidden="true">🏢</span><span class="tl" id="t-tile_office">District office</span></button>
+    <button type="button" class="tile" data-tile="police"><span class="ti" aria-hidden="true">🚓</span><span class="tl" id="t-tile_police">Police / Emergency</span></button>
+    <button type="button" class="tile" data-tile="hospital"><span class="ti" aria-hidden="true">🏥</span><span class="tl" id="t-tile_hospital">Hospital</span></button>
+    <button type="button" class="tile" data-tile="ration"><span class="ti" aria-hidden="true">🌾</span><span class="tl" id="t-tile_ration">Ration</span></button>
+    <button type="button" class="tile" data-tile="pension"><span class="ti" aria-hidden="true">👵</span><span class="tl" id="t-tile_pension">Pension</span></button>
+    <button type="button" class="tile" data-tile="complaint"><span class="ti" aria-hidden="true">📢</span><span class="tl" id="t-tile_complaint">Complaint</span></button>
+    <button type="button" class="tile" data-tile="map"><span class="ti" aria-hidden="true">🗺️</span><span class="tl" id="t-tile_map">Map</span></button>
+    <button type="button" class="tile wide" data-tile="helpline"><span class="ti" aria-hidden="true">📞</span><span class="tl" id="t-tile_helpline">Call the helpline</span></button>
+  </nav>
+
+  <a class="sos" id="sos" href="tel:112"><span aria-hidden="true">🚨</span> <span id="t-emergency">Emergency? Call 112</span></a>
+
+  <details id="historyBox" class="history" hidden><summary id="t-prevAnswers">Earlier answers</summary><div id="history"></div></details>
+
+  <details id="settings" class="settings">
+    <summary><span aria-hidden="true">⚙️</span> <span id="t-settings">Settings</span></summary>
+    <fieldset>
+      <legend id="t-engine">Answer engine</legend>
+      <label class="opt"><input type="radio" name="mode" value="auto" checked> <span id="t-engineAuto">Automatic</span></label>
+      <label class="opt"><input type="radio" name="mode" value="offline"> <span id="t-engineOffline">Offline only</span></label>
+      <label class="opt"><input type="radio" name="mode" value="own"> <span id="t-engineOwn">My own free AI key</span></label>
+      <div id="ownRow" class="own" hidden>
+        <label for="provider">Provider</label>
+        <select id="provider"><option value="openrouter">OpenRouter (free models only)</option><option value="groq">Groq (free tier)</option><option value="gemini">Gemini (free tier; Google may use free-tier data)</option></select>
+        <label for="apikey">API key</label>
+        <input id="apikey" type="password" autocomplete="off" spellcheck="false">
+        <label for="model">Model (optional)</label>
+        <input id="model" type="text" autocomplete="off" spellcheck="false" placeholder="google/gemma-4-31b-it:free">
+        <p class="hint" id="t-keyNote">Your key stays in this browser tab only.</p>
+      </div>
+    </fieldset>
+    <label class="opt"><input type="checkbox" id="autoSpeak" checked> <span id="t-autoSpeak">Read answers aloud</span></label>
+    <p class="hint"><a id="chatLink" href="../chat/">Open the full chat</a></p>
+  </details>
+</main>
+
+<footer>
+  <p class="nog"><b>Not an official Government of India website.</b> AI-built and AI-developed: mistakes are possible.</p>
+  <p id="t-noticeLong" class="small">AI-built and AI-developed: mistakes are possible. Not an official Government of India website.</p>
+  <p id="t-footerData" class="small">Data: Census 2011, NFHS-6, PLFS 2025, Jal Jeevan Mission, IMD, RBI, NITI Aayog, State and central government websites.</p>
+  <p id="t-privacyLine" class="small">No sign-in, no ads, no tracking.</p>
+  <p class="small links"><a id="mapLink" href="../">My District map</a> · <a href="../api/">Open data API</a> · <a href="../privacy/">Privacy</a> · <a href="https://github.com/manish-aarmy/india-civ-map">Source code</a></p>
+</footer>
+
+<dialog id="langSheet" class="sheet" aria-labelledby="t-chooseLanguage">
+  <h2 id="t-chooseLanguage">Choose your language</h2>
+  <div id="langList" class="langs"></div>
+  <form method="dialog"><button class="btn ghost" id="t-close1">Close</button></form>
+</dialog>
+
+<dialog id="distSheet" class="sheet" aria-labelledby="t-dist_title">
+  <h2 id="t-dist_title">Your district</h2>
+  <button type="button" id="useLoc" class="btn big"><span aria-hidden="true">📍</span> <span id="t-useLoc">Use my location</span></button>
+  <p id="t-locNote" class="hint">Your location stays on this phone.</p>
+  <div id="locMsg" class="locmsg" role="status" aria-live="polite"></div>
+  <div class="pick">
+    <label for="state" id="t-pickState">State</label>
+    <select id="state"><option value="">—</option></select>
+    <label for="district" id="t-pickDistrict">District</label>
+    <select id="district" disabled><option value="">—</option></select>
+  </div>
+  <div class="row">
+    <button type="button" id="distDone" class="btn primary" disabled><span id="t-done">Done</span></button>
+    <form method="dialog"><button class="btn ghost" id="t-close2">Close</button></form>
+  </div>
+</dialog>
+
+<noscript><div class="noscript">This page needs JavaScript. <b>AI-built and AI-developed: mistakes are possible. Not an official Government of India product.</b> Open the <a href="../">My District map</a>.</div></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

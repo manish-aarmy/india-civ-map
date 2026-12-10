@@ -194,3 +194,20 @@ export const NOT_IN_DATA = [
   { re: /budget|spending|expenditure|बजट/iu, topic: 'district budget or spending data', where: 'your State finance department or the district\'s official website' },
   { re: /gdp of india|stock|share price|cricket|movie|recipe|joke|poem/iu, topic: 'that', where: '' },
 ];
+
+// Indicator labels in Hindi for offline answers (English stays the reference; other languages keep English labels for now).
+// Machine-drafted: needs a native-speaker review. Source names stay in English so they match the official datasets.
+export const METRIC_LABELS = {
+  hi: {
+    population: 'जनसंख्या', households: 'परिवार', literacy: 'साक्षरता दर (7+ आयु)', urban_population: 'शहरी जनसंख्या', area: 'क्षेत्रफल', density: 'जनसंख्या घनत्व',
+    non_farm: 'खेती के बाहर काम करने वाले (सभी कामगारों में हिस्सा)', tap: 'नल के पानी के कनेक्शन वाले ग्रामीण परिवार (जल जीवन मिशन)', unemployment: 'बेरोज़गारी दर (PLFS अनुमान)',
+    lfpr: 'श्रम बल भागीदारी दर (PLFS अनुमान)', neet: '15-29 के युवा जो न पढ़ाई, न नौकरी, न प्रशिक्षण में हैं (PLFS अनुमान)',
+    nfhs_elec: 'बिजली वाले घरों में रहने वाले लोग (NFHS-6)', nfhs_water: 'बेहतर पेयजल स्रोत वाले घरों के लोग (NFHS-6)', nfhs_ins: 'जिन परिवारों में किसी सदस्य का स्वास्थ्य बीमा है (NFHS-6)',
+    nfhs_hhbank: 'जिन परिवारों में किसी का बैंक या डाकघर खाता है (NFHS-6)', nfhs_fsch: '6+ आयु की महिलाएँ/लड़कियाँ जो कभी स्कूल गईं (NFHS-6)', nfhs_w10: '10+ साल पढ़ी 15-49 आयु की महिलाएँ (NFHS-6)',
+    nfhs_wnet: 'इंटरनेट इस्तेमाल कर चुकीं 15-49 आयु की महिलाएँ (NFHS-6)', nfhs_inst: 'अस्पताल या स्वास्थ्य केंद्र में प्रसव (NFHS-6)', nfhs_vacc: 'पूरा टीकाकरण वाले 12-23 महीने के बच्चे (NFHS-6)',
+    nfhs_stunt: '5 साल से कम उम्र के बौने (stunted) बच्चे (NFHS-6)', nfhs_wbank: 'अपना बैंक खाता इस्तेमाल करने वाली 15-49 आयु की महिलाएँ (NFHS-6)',
+    rain: '1 अक्टूबर से बारिश, सामान्य की तुलना में (+ ज़्यादा, - कम)', bank: 'प्रति लाख लोगों पर बैंक शाखाएँ', rice: 'चावल उत्पादन', wheat: 'गेहूँ उत्पादन', sugarcane: 'गन्ना उत्पादन', cotton: 'कपास उत्पादन',
+    irrigated: 'बोए गए क्षेत्र में सिंचित हिस्सा', gddp_pc: 'प्रति व्यक्ति ज़िला घरेलू उत्पाद (वर्तमान मूल्य)', monuments: 'केंद्रीय संरक्षित स्मारक', aq_stations: 'ज़िले में वायु गुणवत्ता निगरानी केंद्र', aspirational: 'नीति आयोग आकांक्षी ज़िला',
+  },
+};
+export const metricLabel = (lang, id, fallback) => METRIC_LABELS[lang]?.[id] || fallback;
