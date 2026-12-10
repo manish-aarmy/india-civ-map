@@ -4,9 +4,9 @@
  "entity": {
   "type": "individual",
   "role": "owner",
-  "name": "Manish (manish-aarmy) [DRAFT: Manish to confirm legal name, or an organisation]",
-  "email": "fill-in@example.com",
-  "description": "DRAFT, to be completed by the owner. Maintainer of My District (map.voiceless.in), an unofficial, AI-built, open-source map that explains Government of India data for every district in plain language. [Manish: add who you are, where you are based, and any organisation behind the project. Replace the placeholder email above with a real contact address.]",
+  "name": "Manish",
+  "email": "manish@assistarmy.in",
+  "description": "Owner and maintainer (personally) of My District (map.voiceless.in), an unofficial, AI-built, open-source map that explains Government of India data for every district in plain language, with a complaint and RTI helper, a scheme finder and six languages. Seeking an initial ₹1 crore (₹1,00,00,000) to work on social causes in this space over about 12-18 months.",
   "webpageUrl": {
    "url": "https://map.voiceless.in/"
   }
@@ -44,16 +44,64 @@
     "guid": "fill-in-channel",
     "type": "other",
     "address": "",
-    "description": "DRAFT: Manish to add a real payment channel (bank transfer details on request, a payment link, or the grant programme's own channel). Nothing here accepts money yet."
+    "description": "PLACEHOLDER: payment channel not set. For now, contact the owner at manish@assistarmy.in to discuss support. Nothing here accepts money yet."
    }
   ],
   "plans": [
    {
+    "guid": "initial-ask",
+    "status": "inactive",
+    "name": "Initial ask: ₹1 crore (proposed) for about 12-18 months",
+    "description": "Total for all the plans below combined (not additional). Proposed by the owner for social causes in this space. See ROADMAP.md.",
+    "amount": 10000000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "fill-in-channel"
+    ]
+   },
+   {
+    "guid": "core-engineering",
+    "status": "inactive",
+    "name": "Core: engineering time (one or two engineers) (₹40 lakh, proposed)",
+    "description": "Proposed: one or two engineers for about 12-18 months to build and maintain the site, its data pipeline and the open data API.",
+    "amount": 4000000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "fill-in-channel"
+    ]
+   },
+   {
+    "guid": "core-outreach",
+    "status": "inactive",
+    "name": "Core: outreach and partnerships with NGOs and Common Service Centres (₹12 lakh, proposed)",
+    "description": "Proposed: working with NGOs, community organisations and Common Service Centres (CSCs) so people learn about the tool and use it for complaints, RTI and schemes.",
+    "amount": 1200000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "fill-in-channel"
+    ]
+   },
+   {
+    "guid": "core-hosting",
+    "status": "inactive",
+    "name": "Core: hosting and infrastructure (₹3 lakh, proposed)",
+    "description": "Proposed: hosting and infrastructure, including account-based services such as API keys if the owner decides to add them.",
+    "amount": 300000,
+    "currency": "INR",
+    "frequency": "one-time",
+    "channels": [
+     "fill-in-channel"
+    ]
+   },
+   {
     "guid": "m1-native-review",
     "status": "inactive",
-    "name": "Milestone 1 (placeholder amount): Native-speaker review of the interface languages",
-    "description": "DRAFT: Paid review of the Hindi, Bengali, Marathi, Tamil and Telugu interface by native speakers (RTI fee and appeal wording first), then add Gujarati, Kannada and Malayalam. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 1: native-speaker review of the interface languages (₹6 lakh, proposed)",
+    "description": "Proposed amount. Paid review of the Hindi, Bengali, Marathi, Tamil and Telugu interface by native speakers (RTI fee and appeal wording first), then add Gujarati, Kannada and Malayalam. Done when: Each language file is signed off by at least one native-speaker reviewer, named in the changelog with their consent. Needs: Reviewers; budget to be set by the owner.",
+    "amount": 600000,
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
@@ -63,11 +111,11 @@
    {
     "guid": "m2-data-refresh",
     "status": "inactive",
-    "name": "Milestone 2 (placeholder amount): One year of data refresh and link checks",
-    "description": "DRAFT: Keep sources current: weekly officer-page and transfer-order checks (running since v3.2), link checks, and updates when NFHS, PLFS, Jal Jeevan Mission, IMD and RBI publish new figures. Fix reported mistakes. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 2: data operations, refresh and link checks (₹15 lakh, proposed)",
+    "description": "Proposed amount. Keep sources current: weekly officer-page and transfer-order checks (running since v3.2), link checks, and updates when NFHS, PLFS, Jal Jeevan Mission, IMD and RBI publish new figures. Fix reported mistakes. Done when: Every source in SOURCES.md has been re-checked within its publication cycle; reported data errors are answered within 14 days. Needs: Maintainer time; budget to be set by the owner.",
+    "amount": 1500000,
     "currency": "INR",
-    "frequency": "yearly",
+    "frequency": "one-time",
     "channels": [
      "fill-in-channel"
     ]
@@ -75,9 +123,9 @@
    {
     "guid": "m3-access-offline",
     "status": "inactive",
-    "name": "Milestone 3 (placeholder amount): Accessibility and offline mode",
-    "description": "DRAFT: v4.1: keyboard access, skip links, a district list as an alternative to the map, screen-reader announcements, reduced motion, automated axe checks, and an offline mode (installable app). Next: an independent WCAG 2.1 AA audit with screen-reader users, and fixes. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 3: accessibility and offline mode (external audit and fixes) (₹6 lakh, proposed)",
+    "description": "Proposed amount. v4.1: keyboard access, skip links, a district list as an alternative to the map, screen-reader announcements, reduced motion, automated axe checks, and an offline mode (installable app). Next: an independent WCAG 2.1 AA audit with screen-reader users, and fixes. Done when: An external audit finds no WCAG 2.1 AA failures on the main flows. Needs: An accessibility auditor; budget to be set by the owner.",
+    "amount": 600000,
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
@@ -87,9 +135,9 @@
    {
     "guid": "m4-legal-review",
     "status": "inactive",
-    "name": "Milestone 4 (placeholder amount): Legal and data-licence review",
-    "description": "DRAFT: A lawyer's review of the RTI guide and letter templates, the officer-name feature, the data-licence note (GODL-India and sources without a stated licence) and the privacy statement. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 4: legal and data-licence review (₹4 lakh, proposed)",
+    "description": "Proposed amount. A lawyer's review of the RTI guide and letter templates, the officer-name feature, the data-licence note (GODL-India and sources without a stated licence) and the privacy statement. Done when: Written advice received and any changes shipped. Needs: A lawyer (pro bono or paid); owner decision.",
+    "amount": 400000,
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
@@ -99,11 +147,11 @@
    {
     "guid": "m5-visitor-counter",
     "status": "inactive",
-    "name": "Milestone 5 (placeholder amount): Privacy-friendly visitor counter",
-    "description": "DRAFT: A cookieless, aggregate visitor count shown publicly on /impact/ (options: GoatCounter, Cloudflare Web Analytics, Plausible). The privacy page is updated first. No cookies, no personal data. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 5: privacy-friendly visitor counter (₹1 lakh, proposed)",
+    "description": "Proposed amount. A cookieless, aggregate visitor count shown publicly on /impact/ (options: GoatCounter, Cloudflare Web Analytics, Plausible). The privacy page is updated first. No cookies, no personal data. Done when: Counter live and listed on /privacy/ before it starts. Needs: Owner sign-up with the chosen service.",
+    "amount": 100000,
     "currency": "INR",
-    "frequency": "yearly",
+    "frequency": "one-time",
     "channels": [
      "fill-in-channel"
     ]
@@ -111,9 +159,9 @@
    {
     "guid": "m6-zenodo-doi",
     "status": "inactive",
-    "name": "Milestone 6 (placeholder amount): Citable releases (Zenodo DOI)",
-    "description": "DRAFT: Archive each tagged release of the code and data on Zenodo so researchers and journalists can cite a fixed version with a DOI. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 6: citable releases (Zenodo DOI) (₹50 thousand, proposed)",
+    "description": "Proposed amount. Archive each tagged release of the code and data on Zenodo so researchers and journalists can cite a fixed version with a DOI. Done when: A DOI badge in the README and a CITATION.cff file. Needs: Owner links a Zenodo account to the GitHub repository.",
+    "amount": 50000,
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
@@ -123,9 +171,9 @@
    {
     "guid": "m7-bhashini-voice",
     "status": "inactive",
-    "name": "Milestone 7 (placeholder amount): Indian-language voice (Bhashini)",
-    "description": "DRAFT: Better read-aloud and translation in Indian languages using Bhashini (MeitY), for devices without a voice for the chosen language. Today the browser's own voices are used and fall back to English. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 7: Indian-language voice (Bhashini) (₹5 lakh, proposed)",
+    "description": "Proposed amount. Better read-aloud and translation in Indian languages using Bhashini (MeitY), for devices without a voice for the chosen language. Today the browser's own voices are used and fall back to English. Done when: Read-aloud works in all interface languages on a basic Android phone. Needs: Owner signs up for Bhashini and gets an API key; check its terms.",
+    "amount": 500000,
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
@@ -135,9 +183,9 @@
    {
     "guid": "m8-whatsapp",
     "status": "inactive",
-    "name": "Milestone 8 (placeholder amount): WhatsApp access",
-    "description": "DRAFT: Ask for a district card or scheme list on WhatsApp, for people who don't use websites. Only public data; no personal data stored. Amount to be set by Manish.",
-    "amount": 0,
+    "name": "Milestone 8: WhatsApp access (₹7.5 lakh, proposed)",
+    "description": "Proposed amount. Ask for a district card or scheme list on WhatsApp, for people who don't use websites. Only public data; no personal data stored. Done when: A WhatsApp number answers district and scheme questions with links to the official pages. Needs: Owner sets up a Meta Business account and a WhatsApp Business API provider; per-message costs.",
+    "amount": 750000,
     "currency": "INR",
     "frequency": "one-time",
     "channels": [

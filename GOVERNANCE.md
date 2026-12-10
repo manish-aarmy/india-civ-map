@@ -1,9 +1,9 @@
-# Governance (DRAFT for the owner to confirm)
+# Governance (DRAFT: owner confirmed; a few details still open)
 
-> **Draft.** Written for the owner (Manish) to review and change. Items marked **[OWNER]** need a decision.
+> **Draft.** The owner is Manish, personally (confirmed 10 Dec 2026). Items marked **[OWNER]** are still open. Contact: [manish@assistarmy.in](mailto:manish@assistarmy.in).
 
 ## Who decides
-- **Owner and lead maintainer:** Manish (GitHub `manish-aarmy`) **[OWNER: confirm legal name or organisation, and a contact email]**. The owner has final say on what is published.
+- **Owner and lead maintainer:** Manish, personally (not an organisation); GitHub `manish-aarmy`; contact [manish@assistarmy.in](mailto:manish@assistarmy.in). **[Legal name for contracts: to be filled in]**. The owner has final say on what is published.
 - **Maintainers:** none yet besides the owner. Regular contributors can be invited as maintainers by the owner. **[OWNER: decide the bar, e.g. 5 merged pull requests]**
 - **AI assistance:** much of the code and text is AI-built. Every change is published under the owner's account and the owner is responsible for it.
 
@@ -21,10 +21,10 @@
 
 ## Corrections and takedowns
 - Data errors reported with an official source are fixed in the next release; the changelog says what changed.
-- A request from a named person to remove their name is acted on promptly, even if the name is on an official page. **[OWNER: add the contact route and target time, e.g. 72 hours]**
+- A request from a named person to remove their name is acted on promptly, even if the name is on an official page. Send it to [manish@assistarmy.in](mailto:manish@assistarmy.in). Target: within 72 hours **[OWNER: confirm target time]**.
 
 ## Money
-- Any grants or donations are listed publicly in `funding.json` (history) and the changelog. **[OWNER: decide who holds funds and how spending is reported]**
+- Any grants or donations are listed publicly in `funding.json` (history) and the changelog. The owner (Manish) is seeking an initial ₹1 crore (₹1,00,00,000) for about 12-18 months for social causes in this space; the proposed split is in `ROADMAP.md` and `funding.json`. **[OWNER: say who holds the funds (personal account or an entity) and how spending is reported]**
 
 ## Changes to this document
 By the owner, announced in the changelog.

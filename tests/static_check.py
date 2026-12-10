@@ -37,8 +37,17 @@ rm = (ROOT / "ROADMAP.md").read_text() if (ROOT / "ROADMAP.md").exists() else ""
 plans = js["funding.json"]["funding"]["plans"]
 for pl in plans:
     t = pl["name"].split(": ", 1)[-1]
-    if t not in rm: fail(f"funding.json plan not in ROADMAP.md: {t}")
-print(len(plans), "funding milestones match ROADMAP.md")
+    if pl["guid"] == "initial-ask": continue
+    if t not in rm and re.sub(r" \(₹.*\)$", "", t) not in rm: fail(f"funding.json plan not in ROADMAP.md: {t}")
+tot = [pl for pl in plans if pl["guid"] == "initial-ask"]
+sub = [pl for pl in plans if pl["guid"] != "initial-ask"]
+if tot:
+    if sum(pl["amount"] for pl in sub) != tot[0]["amount"]: fail(f"funding.json: plans sum {sum(pl['amount'] for pl in sub)} != total ask {tot[0]['amount']}")
+    for pl in sub:
+        if f"{pl['amount']:,}" not in rm.replace(",", ""):
+            # compare in Indian format too
+            if str(pl["amount"]) not in rm.replace(",", ""): fail(f"ROADMAP.md missing amount for {pl['guid']}: {pl['amount']}")
+print(len(plans), "funding plans checked against ROADMAP.md")
 # GitHub issue forms and workflows must be valid YAML with the fields the site prefills
 for p in sorted((ROOT / ".github").rglob("*.yml")):
     try: d = yaml.safe_load(p.read_text())

@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.2 (10 Dec 2026): Ownership and funding plan
+- **Owner:** the owner confirmed he owns My District personally, as Manish, with the contact email [manish@assistarmy.in](mailto:manish@assistarmy.in). This is now stated in LICENSE, GOVERNANCE.md, CODE_OF_CONDUCT.md (conduct reports), PRIVACY.md and /privacy/ (questions, corrections and removal requests), ROADMAP.md and funding.json.
+- **funding.json:** the entity is the individual Manish (email above). It lists an **initial ask of ₹1 crore (₹1,00,00,000) for about 12-18 months**, split into proposed plans in INR: core work (engineering time, outreach and partnerships with NGOs and Common Service Centres, hosting and infrastructure) and the 8 roadmap milestones. All amounts are proposed. The payment channel is still a placeholder; nothing accepts money yet.
+- **Roadmap** (ROADMAP.md and /roadmap/): shows the same proposed budget table.
+- Governance still lists a few open items in brackets (legal name for contracts, target time for removals, who holds funds).
+
 ## v4.1 (10 Dec 2026): Easier to use, works offline, easy to correct
 - **Keyboard and screen readers:** "Skip to district search" and "Skip to district details" links; a **list of all 790 districts by State** (☰ next to the search box, and on the start panel) that works without the map; opening a district moves focus to its name and announces it; clearer focus outlines; buttons that show only an icon on phones now have names; the compare table can be scrolled with the keyboard; motion is reduced when your device asks for it; English text inside a translated page is marked as English for screen readers. Automated checks (axe, WCAG 2.1 A and AA) now find no problems on the main views.
 - **Works offline (installable app):** the site keeps a copy of its own files on your device. Without a connection the map, the RTI writer, the scheme finder and districts you opened before still work, and a red notice says you are offline and that saved copies may be out of date. When online, everything is fetched fresh first, so updates arrive straight away; officer names still hide 30 days after their check. Nothing about you is stored, and street-map tiles and government sites are not cached.

@@ -1,11 +1,11 @@
-/* My District service worker (v4.1-0d40c33607). AI-built and AI-developed: mistakes are possible. Not an official Government of India product.
+/* My District service worker (v4.2-0062573971). AI-built and AI-developed: mistakes are possible. Not an official Government of India product.
    What it does: keeps a copy of this site's own files on your device so the map, the RTI writer, the scheme finder and districts you
    opened before work offline. It stores nothing about you and sends nothing anywhere; it never touches other sites (street-map tiles
    and government links are not cached).
    Freshness: every request goes to the network first; the saved copy is used only when the network fails or is very slow.
    Officer names keep their 30-day limit: the page checks each name's "checked" date against your device's clock, saved copy or not. */
 "use strict";
-const BUILD = "v4.1-0d40c33607";
+const BUILD = "v4.2-0062573971";
 const SHELL_CACHE = "md-shell-" + BUILD, DATA_CACHE = "md-data-v1";
 const SHELL = ["./", "index.html", "style.css", "app.js", "v4.js", "v41.js", "i18n.js", "data/core.js", "data/geo.json", "data/schemes.json", "data/act.json", "data/scorecard.json", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "favicon.svg", "manifest.webmanifest", "icon-192.png", "i18n/bn.json", "i18n/en.json", "i18n/hi.json", "i18n/mr.json", "i18n/ta.json", "i18n/te.json"];
 const SLOW_MS = 6000;
