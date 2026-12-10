@@ -95,3 +95,8 @@ footer .small{font-size:15px;margin:6px 0}
 .locmsg .row{margin-top:8px;justify-content:flex-start}
 .noscript{padding:14px;background:var(--warn)}
 [hidden]{display:none!important}
+.answer.safety{border-color:var(--red);border-width:3px}
+.answer.safety .acts .act{border-color:var(--red);color:var(--red);font-size:20px}
+.answer.safety .acts .act.primary{background:var(--red);color:#fff}
+.answer .report{margin:8px 0 0;font-size:15px}
+.answer .report a{color:var(--muted)}

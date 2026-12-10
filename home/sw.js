@@ -1,7 +1,7 @@
 // Voiceless home service worker: works on 2G and offline after the first visit.
 // Network first (so updates show at once), falling back to the saved copy. Only GET requests; nothing is sent anywhere.
 // ?base= is where the site's data and civic-tools live ("..", or https://map.voiceless.in on voiceless.in).
-const VERSION = 'vh-3';
+const VERSION = 'vh-4';
 const BASE = new URL(location).searchParams.get('base') || '..';
 const B = BASE.replace(/\/$/, '');
 const C = (new URL(location).searchParams.get('code') || BASE).replace(/\/$/, ''); // where civic-tools/ lives

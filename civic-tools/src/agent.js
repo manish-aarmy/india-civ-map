@@ -4,6 +4,7 @@
 import { ChatTools, TOOL_DEFS, runTool } from './tools.js';
 import { OfflineBrain, toPlain } from './offline.js';
 import { classify, redactPII, scrubOutput, ungroundedNumbers } from './guards.js';
+import { detectSafety, safetyAnswer, detectScope, scopeAnswer } from './safety.js';
 import { t } from './i18n.js';
 
 function collectCitations(results) {
@@ -45,15 +46,24 @@ export class ChatAgent {
     a.text = scrubOutput(a.text);
     if (a.blocks) a.blocks = a.blocks.map(b => (b.items ? { ...b, items: b.items.map(scrubOutput) } : b.text ? { ...b, text: scrubOutput(b.text) } : b));
     a.links = (a.links || []).filter(l => /^https:\/\//.test(l.url || ''));
+    if (a.actions) a.actions = a.actions.filter(l => /^tel:\d{3,5}$/.test(l.url || ''));
     this.history.push({ role: 'user', content: text }, { role: 'assistant', content: toPlain(a).slice(0, 600) });
     this.history = this.history.slice(-8);
     return a;
   }
 
   async _answer(text, lang) {
+    // Safety first: helplines before any AI, statistics or district matching.
+    const safe = detectSafety(text);
+    if (safe) return safetyAnswer(safe, lang);
     const kind = classify(text);
-    if (kind === 'self_harm') return { kind: 'safety', refused: true, text: t(lang, 'selfHarm') };
-    if (kind === 'emergency') return { kind: 'safety', refused: true, text: t(lang, 'emergency') };
+    if (kind === 'self_harm') return safetyAnswer('self_harm', lang);
+    if (kind === 'emergency') return safetyAnswer('emergency', lang);
+    // Bounded fallback: prompt injection, political advice, and how-to pointers (ration card) are answered
+    // here, with no district lookup, so "Did you mean Pali?" style guesses never appear.
+    const scope = detectScope(text);
+    if (scope && scope !== 'out_of_scope') return scopeAnswer(scope, lang);
+    // 'out_of_scope' is decided inside the offline engine, after it has looked for a district name.
     if (kind === 'blocked') return { kind: 'blocked', refused: true, text: t(lang, 'blocked') };
     if (kind === 'officer') {
       const r = await this.offline.resolveOne(text, this.ctx);
@@ -63,6 +73,9 @@ export class ChatAgent {
       const a = this.offline.officesAnswer(res, r.district, lang, ['get_offices']);
       return { ...a, kind: 'officer', refused: true, text: `${t(lang, 'officer')} ${res.whos_who_page || res.district_website || ''}`.trim() };
     }
+    // Out-of-scope questions never reach the AI: the offline engine checks for a named district first.
+    const fb = await this.offline.boundedFallback(text, this.ctx, lang);
+    if (fb) return fb;
     if (!this.llm) return this.offline.answer(text, this.ctx, lang);
     try {
       const r = await this.llm.run({ history: this.history, user: text, lang, tools: TOOL_DEFS, runTool: (n, a) => runTool(this.tools, n, a) });

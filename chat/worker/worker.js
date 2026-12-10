@@ -19,7 +19,9 @@
 //  Only from allowed origins; per-IP rate limit; model allowlist; body and token caps; no logging of
 //  requests, IPs or answers (observability is off in wrangler.toml).
 
-export const ALLOWED_ORIGINS = ['https://voiceless.in', 'https://www.voiceless.in', 'https://map.voiceless.in', 'http://127.0.0.1:8000', 'http://localhost:8000'];
+// TODO(https): remove the two plain-http origins ('http://voiceless.in', 'http://www.voiceless.in') once GitHub Pages
+// has issued the certificate for voiceless.in and "Enforce HTTPS" is on. Added 10 Dec 2026 so AI chat works meanwhile.
+export const ALLOWED_ORIGINS = ['https://voiceless.in', 'https://www.voiceless.in', 'https://map.voiceless.in', 'http://voiceless.in', 'http://www.voiceless.in', 'http://127.0.0.1:8000', 'http://localhost:8000'];
 export const OPENROUTER_FREE = ['google/gemma-4-31b-it:free', 'google/gemma-4-26b-a4b-it:free', 'nvidia/nemotron-3.5-super-vl:free'];
 export const GROQ_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
 const OPENROUTER = 'https://openrouter.ai/api/v1/chat/completions';
@@ -27,6 +29,8 @@ const GROQ = 'https://api.groq.com/openai/v1/chat/completions';
 const BHASHINI_CONFIG = 'https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/getModelsPipeline';
 const BHASHINI_PIPELINE = '64392f96daac500b55c543cd'; // "initial pipeline": ASR, translation, transliteration, TTS
 const VOICE_LANGS = ['hi', 'en', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml', 'pa', 'or'];
+import { detectSafety, safetyAnswer, detectScope, scopeAnswer, scriptLang } from './safety.js';
+
 const MAX_BODY = 32 * 1024, MAX_AUDIO = 600 * 1024;
 
 const hits = new Map(); // ip -> request times in the last minute; in memory only, never stored or logged
@@ -72,11 +76,53 @@ async function readJson(request, max) {
   try { const text = await request.text(); if (text.length > max) return { err: 413 }; return { body: JSON.parse(text) }; } catch { return { err: 400 }; }
 }
 
+/** Last user message of an OpenAI-style request, as plain text. */
+function lastUserText(messages) {
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i];
+    if (m && m.role === 'user') {
+      if (typeof m.content === 'string') return m.content;
+      if (Array.isArray(m.content)) return m.content.map(c => (c && typeof c.text === 'string' ? c.text : '')).join(' ');
+    }
+  }
+  return '';
+}
+/** Language asked for in the system prompt ("Reply in the user's language: Hindi (Devanagari)"), else by script. */
+function requestLang(messages, userText) {
+  const sys = messages.find(m => m && m.role === 'system');
+  const m = sys && typeof sys.content === 'string' && sys.content.match(/Reply in the user's language:\s*([A-Za-z]+)/);
+  const name = m ? m[1].toLowerCase() : '';
+  const byName = { english: 'en', hindi: 'hi', marathi: 'mr', bengali: 'bn', tamil: 'ta', telugu: 'te', gujarati: 'gu', kannada: 'kn', malayalam: 'ml', punjabi: 'pa' }[name];
+  return byName || scriptLang(userText);
+}
+/** Safety / bounded answers that must not depend on a model. Returns {kind, text} or null. */
+export function fixedAnswer(body) {
+  const messages = Array.isArray(body?.messages) ? body.messages : [];
+  const userText = lastUserText(messages).slice(0, 1000);
+  if (!userText.trim()) return null;
+  const lang = requestLang(messages, userText);
+  const safe = detectSafety(userText);
+  if (safe) {
+    const a = safetyAnswer(safe, lang);
+    return { kind: 'safety:' + safe, text: [a.text, ...a.actions.map(x => x.label.replace('📞 ', '')), 'Source: ' + a.citations.map(c => `${c.source} (${c.url})`).join('; ')].join('\n') };
+  }
+  const scope = detectScope(userText);
+  if (scope && scope !== 'out_of_scope') {
+    const a = scopeAnswer(scope, lang);
+    return { kind: scope, text: [a.text, ...(a.blocks || []).map(b => b.text)].filter(Boolean).join('\n\n') };
+  }
+  return null;
+}
+
 async function chat(request, env, origin, fetchImpl) {
   const { body, err } = await readJson(request, MAX_BODY);
   if (err) return json(err, { error: err === 413 ? 'too large' : 'bad json' }, origin);
   if (!Array.isArray(body.messages) || body.messages.length > 24) return json(400, { error: 'bad messages' }, origin);
   if (!modelAllowed(body.model)) return json(400, { error: 'model_not_allowed', detail: 'Only free models are allowed.' }, origin);
+  // Deterministic safety layer, before any model: danger -> helplines; out-of-scope -> polite bounded answer.
+  const fixed = fixedAnswer(body);
+  if (fixed) return new Response(JSON.stringify({ id: 'fixed', object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: fixed.text }, finish_reason: 'stop' }], voiceless_fixed: fixed.kind }),
+    { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': 'fixed:' + fixed.kind, ...cors(origin) } });
   const chain = providerChain(env, body.model);
   if (!chain.length) return json(429, { error: 'no_provider', detail: 'No AI key is configured; the page answers offline.' }, origin);
   for (const p of chain) {
