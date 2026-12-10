@@ -142,3 +142,21 @@ test('share previews and page basics in home/index.html; 404, robots, sitemap ex
   assert.match(await readFile(path.join(ROOT, 'home/robots.txt'), 'utf8'), /Sitemap: https:\/\/voiceless\.in\/sitemap\.xml/);
   assert.match(await readFile(path.join(ROOT, 'home/sitemap.xml'), 'utf8'), /<loc>https:\/\/voiceless\.in\/<\/loc>/);
 });
+
+test('a reply cut off by the token cap (reasoning model returns just "For") is skipped, not shown or cached; OpenRouter gets low hidden reasoning', async () => {
+  const sent = [], kv = { puts: [], get: async () => null, put: async (...a) => { kv.puts.push(a); } };
+  let n = 0;
+  const fetchImpl = async (url, init) => { sent.push(JSON.parse(init.body)); n++;
+    return n === 1 ? new Response(JSON.stringify({ choices: [{ finish_reason: 'length', message: { role: 'assistant', content: 'For' } }] }), { status: 200 })
+      : new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: 'The Collectorate (Collector Office, Nashik) handles land records.' } }] }), { status: 200 }); };
+  const r = await worker.fetch(req('/v1/chat/completions', { messages: [{ role: 'user', content: 'land records office in my district' }] }), { OPENROUTER_API_KEY: 'or', CACHE: kv }, ctx, fetchImpl);
+  assert.equal(r.status, 200);
+  assert.match((await r.json()).choices[0].message.content, /Collectorate/);
+  assert.ok(sent.length >= 2);
+  assert.deepEqual(sent[0].reasoning, { effort: 'low', exclude: true });
+  assert.equal(kv.puts.length, 1); assert.doesNotMatch(kv.puts[0][1], /"For"/);
+  // a cut-off tool call is still a usable step
+  const r2 = await worker.fetch(req('/v1/chat/completions', { messages: [{ role: 'user', content: 'offices in Nashik' }] }), { OPENROUTER_API_KEY: 'or' }, ctx,
+    async () => new Response(JSON.stringify({ choices: [{ finish_reason: 'length', message: { role: 'assistant', content: null, tool_calls: [{ id: 'a', type: 'function', function: { name: 'get_offices', arguments: '{"code":487}' } }] } }] }), { status: 200 }));
+  assert.equal((await r2.json()).choices[0].message.tool_calls[0].function.name, 'get_offices');
+});

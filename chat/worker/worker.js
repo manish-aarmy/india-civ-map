@@ -135,6 +135,9 @@ export async function cacheKey(body) {
 /** Personal details (phone / Aadhaar-like digit runs, email) -> never cache that conversation. */
 export const cacheable = body => !(body.messages || []).some(m => m.role === 'user' && /\d{6,}|\d{4}\s\d{4}\s\d{4}|[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(msgText(m)));
 const okMessage = j => j && Array.isArray(j.choices) && j.choices[0] && j.choices[0].message && (j.choices[0].message.content || (j.choices[0].message.tool_calls || []).length);
+// A reply cut off by the token cap with no tool call (e.g. a free reasoning model spending the budget on hidden
+// reasoning and returning just "For") is not an answer: try the next free model instead of showing or caching it.
+export const cutOff = j => !!(j && Array.isArray(j.choices) && j.choices[0] && j.choices[0].finish_reason === 'length' && !((j.choices[0].message || {}).tool_calls || []).length);
 
 /** Workers AI (free allocation) -> OpenAI chat.completion shape. Accepts both of Workers AI's response shapes. */
 export async function workersAI(env, upstream) {
@@ -167,6 +170,9 @@ async function chat(request, env, origin, fetchImpl, ctx) {
     tools: Array.isArray(body.tools) ? body.tools.slice(0, 12) : undefined,
     tool_choice: body.tools ? 'auto' : undefined,
     temperature: 0.1, max_tokens: Math.min(Number(body.max_tokens) || 700, 700),
+    // OpenRouter: keep hidden reasoning short and out of the reply; reasoning tokens count against max_tokens,
+    // so free reasoning models get extra room (still free; ignored by models that do not reason).
+    ...(p.name === 'openrouter' ? { reasoning: { effort: 'low', exclude: true }, max_tokens: 1600 } : {}),
   });
   for (const p of chain) {
     const upstream = upstreamFor(p);
@@ -179,14 +185,15 @@ async function chat(request, env, origin, fetchImpl, ctx) {
     let text, j;
     try { text = await r.text(); j = JSON.parse(text); } catch { continue; }
     if (j && j.error) continue; // OpenRouter sometimes answers 200 with an error body
-    if (okMessage(j)) save(text);
+    if (cutOff(j) || !okMessage(j)) continue; // cut off or empty: try the next free model
+    save(text);
     return new Response(text, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': `${p.name}:${p.model}`, ...cors(origin) } });
   }
   // Last resort before the page's offline engine: Cloudflare Workers AI (free daily allocation; errors once used up).
   if (env.AI) {
     try {
       const j = await workersAI(env, upstreamFor({ model: WORKERS_AI_MODEL }));
-      if (okMessage(j)) { const text = JSON.stringify(j); save(text); return new Response(text, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': 'workers-ai:' + WORKERS_AI_MODEL, ...cors(origin) } }); }
+      if (okMessage(j) && !cutOff(j)) { const text = JSON.stringify(j); save(text); return new Response(text, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': 'workers-ai:' + WORKERS_AI_MODEL, ...cors(origin) } }); }
     } catch { }
   }
   return json(429, { error: 'rate_limited' }, origin);
