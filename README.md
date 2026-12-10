@@ -1,5 +1,8 @@
 # My District: India map from government data (v4)
 
+[![Site checks](https://github.com/manish-aarmy/india-civ-map/actions/workflows/ci.yml/badge.svg)](https://github.com/manish-aarmy/india-civ-map/actions/workflows/ci.yml)
+
+
 Find your district and see water, electricity, jobs, farming and income in plain words, with the year and Government of India source of every number. Live at https://map.voiceless.in/
 
 **AI-built and AI-developed: mistakes are possible.** Data has been checked against government sources. **Not an official Government of India product.**
@@ -10,6 +13,13 @@ Find your district and see water, electricity, jobs, farming and income in plain
 - **Civ view:** the original Civilization-style map of equal-area tiles (1,770 km² each).
 - **Streets (optional):** a background street map (OpenFreeMap / © OpenStreetMap contributors) under the districts, picture only. Its own boundary lines and country/State labels are off, place labels in J&K and Ladakh are hidden, and the Survey of India outline is drawn on top.
 - Share a district with `https://map.voiceless.in/#district=<LGD code>` or the short `/d/<LGD code>/` link from "Copy link".
+
+## New in v4.1
+
+- **Accessibility:** skip links, a list of all districts (☰) as an alternative to the map, focus moves to the opened district, reduced motion, axe-checked (WCAG 2.1 A/AA).
+- **Offline mode (installable):** the map, the RTI writer, the scheme finder and districts you opened work without a connection; a notice says when you are offline. Data is fetched fresh first when online.
+- **Report a mistake** on every card and scheme: opens a prefilled public GitHub issue (needs a GitHub account). See the [roadmap](ROADMAP.md), [code of conduct](CODE_OF_CONDUCT.md) and [draft governance](GOVERNANCE.md).
+- **Automated checks** on every push and pull request (`tests/`, GitHub Actions).
 
 ## New in v4.0
 

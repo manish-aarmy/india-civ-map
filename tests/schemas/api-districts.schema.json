@@ -1,0 +1,11 @@
+{"$schema": "http://json-schema.org/draft-07/schema#", "title": "My District API v1: districts.json", "type": "object",
+ "required": ["version", "notice", "licence", "count", "districts"],
+ "properties": {
+  "version": {"type": "string", "pattern": "^v\\d+\\.\\d+"}, "notice": {"type": "string", "pattern": "AI-built"}, "licence": {"type": "string"},
+  "count": {"type": "integer", "minimum": 780},
+  "districts": {"type": "array", "minItems": 780, "items": {"type": "object", "additionalProperties": false,
+   "required": ["code", "name", "state_code", "state", "detail", "niti_aspirational"],
+   "properties": {"code": {"type": "integer"}, "name": {"type": "string", "minLength": 2}, "state_code": {"type": "integer", "minimum": 1, "maximum": 40}, "state": {"type": "string"},
+    "population_2011": {"type": ["integer", "null"]}, "literacy_rate_pct": {"type": ["number", "null"]}, "tap_water_pct": {"type": ["number", "null"]},
+    "nfhs6_electricity_pct": {"type": ["number", "null"]}, "niti_aspirational": {"type": "boolean"}, "bank_branches_per_lakh": {"type": ["number", "null"]},
+    "rain_departure_pct": {"type": ["number", "null"]}, "detail": {"type": "string", "pattern": "^/api/v1/district/\\d+\\.json$"}}}}}}

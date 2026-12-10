@@ -1,0 +1,11 @@
+{"$schema": "http://json-schema.org/draft-07/schema#", "title": "My District API v1: district/<code>.json", "type": "object",
+ "required": ["code", "name", "state_code", "state", "url", "census_2011", "official_links", "notice", "niti_aspirational_district"],
+ "not": {"anyOf": [{"required": ["officers"]}, {"required": ["o"]}, {"required": ["mp"]}, {"required": ["phone"]}, {"required": ["email"]}]},
+ "properties": {
+  "code": {"type": "integer"}, "name": {"type": "string"}, "state_code": {"type": "integer"}, "state": {"type": "string"},
+  "url": {"type": "string", "pattern": "^https://map\\.voiceless\\.in/d/\\d+/$"},
+  "census_2011": {"type": "object", "required": ["population", "source"], "properties": {"source": {"const": "census_pca"}}},
+  "nfhs": {"type": "object", "required": ["values", "source"], "properties": {"values": {"type": "object", "additionalProperties": {"type": "object", "required": ["nfhs6_2023_24", "nfhs5_2019_21", "low_sample"]}}}},
+  "official_links": {"type": "object", "required": ["cpgrams"], "additionalProperties": {"anyOf": [{"type": "string", "pattern": "^https?://"}, {"type": "array", "items": {"type": "string", "pattern": "^https?://"}}]}},
+  "notice": {"type": "string", "pattern": "Not an official Government of India product"},
+  "niti_aspirational_district": {"type": "boolean"}}}
