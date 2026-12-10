@@ -9,6 +9,10 @@
 <meta name="theme-color" content="#14532d">
 <!-- Where the site's data and civic-tools live. ".." inside the map repo; "https://map.voiceless.in" when this page is served from voiceless.in. -->
 <meta name="data-base" content="..">
+<!-- Where civic-tools/ (the answer engine code) lives. Empty = same as data-base. The stand-alone voiceless.in build ships its own copy ("."). -->
+<meta name="code-base" content="">
+<!-- Full chat page. Empty = data-base + "/chat/"; "none" hides the link. -->
+<meta name="chat-page" content="">
 <!-- My District map. ".." for previews inside the repo; "https://map.voiceless.in" on voiceless.in. -->
 <meta name="map-url" content="..">
 <!-- Cloudflare Worker (chat/worker): "https://<worker>.workers.dev/v1". Empty = offline engine only. -->

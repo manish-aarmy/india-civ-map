@@ -18,10 +18,13 @@ const MAP_BASE = (meta('map-url') || '..').replace(/\/$/, '');
 const PROXY = meta('chat-proxy');
 const VOICE_PROXY = meta('voice-proxy');
 const absBase = new URL(DATA_BASE + '/', location.href).href.replace(/\/$/, '');
+const CODE_BASE = (meta('code-base') || DATA_BASE).replace(/\/$/, '');
+const absCode = new URL(CODE_BASE + '/', location.href).href.replace(/\/$/, '');
+const CHAT_PAGE = meta('chat-page') || `${DATA_BASE}/chat/`;
 
 const [{ DataSource }, { ChatAgent }, { OpenAICompatibleLLM }, { toPlain }] = await Promise.all([
-  import(absBase + '/civic-tools/src/data.js'), import(absBase + '/civic-tools/src/agent.js'),
-  import(absBase + '/civic-tools/src/llm.js'), import(absBase + '/civic-tools/src/offline.js'),
+  import(absCode + '/civic-tools/src/data.js'), import(absCode + '/civic-tools/src/agent.js'),
+  import(absCode + '/civic-tools/src/llm.js'), import(absCode + '/civic-tools/src/offline.js'),
 ]);
 const data = new DataSource({ base: absBase });
 const agent = new ChatAgent({ data });
@@ -53,7 +56,8 @@ function applyLang() {
   $('#micLabel').textContent = S.f('micIdle');
   $('#q').placeholder = S.f('typePh'); $('#t-typeLabel').textContent = S.f('typePh'); $('#send').textContent = S.f('ask');
   $('#chatLink').textContent = S.f('openChat');
-  $('#chatLink').href = `${DATA_BASE}/chat/?lang=${['en', 'hi', 'mr', 'ta', 'te', 'bn'].includes(lang) ? lang : 'en'}${district ? '&d=' + district.code : ''}`;
+  $('#chatLink').parentElement.hidden = CHAT_PAGE === 'none';
+  $('#chatLink').href = `${CHAT_PAGE}?lang=${['en', 'hi', 'mr', 'ta', 'te', 'bn'].includes(lang) ? lang : 'en'}${district ? '&d=' + district.code : ''}`;
   $('#mapLink').href = MAP_BASE + '/';
   renderDistrict();
   renderLangList();
@@ -298,4 +302,4 @@ if (!hasRecognition() && voice.sttMode() === 'none') $('#mic').classList.add('no
 if (firstVisit) { renderLangList(); try { $('#langSheet').showModal(); } catch { } }
 if (params.get('q')) ask(params.get('q'));
 if (params.get('tile')) runTile(params.get('tile'));
-if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js?base=' + encodeURIComponent(DATA_BASE)).catch(() => { });
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js?base=' + encodeURIComponent(DATA_BASE) + '&code=' + encodeURIComponent(CODE_BASE)).catch(() => { });
