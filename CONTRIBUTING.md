@@ -28,6 +28,8 @@ python -m http.server 8000 &   # then:
 python tests/smoke_check.py http://127.0.0.1:8000
 AXE_PATH=/tmp/axe/node_modules/axe-core/axe.min.js python tests/a11y_check.py http://127.0.0.1:8000
 ```
+Questions to the owner (Manish; legal name Manish Kumar): [manish@assistarmy.in](mailto:manish@assistarmy.in).
+
 Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md). How decisions are made: [GOVERNANCE.md](GOVERNANCE.md) (draft). What's planned: [ROADMAP.md](ROADMAP.md).
 
 This repository holds the published site. The data pipeline (Python scripts that read the cached government files, and the Playwright tests) is kept by the maintainer and not yet published here; publishing it is on the to-do list. Sources and cached-file checksums are listed in `SOURCES.md`.

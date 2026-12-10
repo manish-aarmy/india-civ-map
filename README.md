@@ -1,4 +1,4 @@
-# My District: India map from government data (v4.2)
+# My District: India map from government data (v4.2.1)
 
 [![Site checks](https://github.com/manish-aarmy/india-civ-map/actions/workflows/ci.yml/badge.svg)](https://github.com/manish-aarmy/india-civ-map/actions/workflows/ci.yml)
 
@@ -60,4 +60,4 @@ Code: [MIT](LICENSE). Data: each government source's own terms; see [DATA-LICENS
 
 ## Owner and contact
 
-Owned personally by **Manish** (unofficial project; not an official Government of India product). Contact: [manish@assistarmy.in](mailto:manish@assistarmy.in). For corrections, translation fixes and ideas, use ["Report a mistake"](https://github.com/manish-aarmy/india-civ-map/issues/new/choose) on the map or a GitHub issue. Proposed budget and plans: [ROADMAP.md](ROADMAP.md) and [funding.json](funding.json).
+Owned personally by **Manish** (legal name: **Manish Kumar**; unofficial project; not an official Government of India product). Contact: [manish@assistarmy.in](mailto:manish@assistarmy.in). For corrections, translation fixes and ideas, use ["Report a mistake"](https://github.com/manish-aarmy/india-civ-map/issues/new/choose) on the map or a GitHub issue. Proposed budget and plans: [ROADMAP.md](ROADMAP.md) and [funding.json](funding.json).

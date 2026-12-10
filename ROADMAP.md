@@ -23,6 +23,14 @@ AI-built and AI-developed: mistakes are possible. Not an official Government of 
 | Milestone 8: WhatsApp access | ₹7.5 lakh (₹7,50,000) |
 | **Total initial ask (about 12-18 months)** | **₹1 crore (₹1,00,00,000)** |
 
+## How to pay
+
+By bank transfer to the owner's current account, or through a non-profit fiscal sponsor or partner entity that can accept the money. Bank details are shared privately on request and are never published; ask [manish@assistarmy.in](mailto:manish@assistarmy.in). If a non-profit receives contributions from abroad, it must be registered under the Foreign Contribution (Regulation) Act, 2010 (FCRA).
+
+## Spending reports
+
+Spending will be reported publicly here, per milestone, quarterly (proposed). No funds have been received yet.
+
 ## Core work
 
 - **Core: engineering time (one or two engineers):** ₹40 lakh (proposed). One or two engineers for about 12-18 months to build and maintain the site, its data pipeline and the open data API.

@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.2.1 (10 Dec 2026): Legal name and payment
+- **Legal name:** the owner is Manish; his legal name is **Manish Kumar**. Updated in LICENSE (copyright), funding.json (entity), GOVERNANCE.md, README and the privacy pages.
+- **Payments:** funding.json now has a bank-transfer channel: by bank transfer to the owner's current account, or through a non-profit fiscal sponsor or partner entity that can accept the money. Bank details are shared privately on request and never published.
+- **Governance:** GOVERNANCE.md explains who holds the funds, notes that a non-profit receiving foreign contributions must be registered under the Foreign Contribution (Regulation) Act, 2010 (FCRA), and proposes quarterly public spending reports per milestone on /roadmap/.
+- **Roadmap** (ROADMAP.md and /roadmap/): new "How to pay" and "Spending reports" sections.
+- **Contributing:** the contact email added to CONTRIBUTING.md.
+
 ## v4.2 (10 Dec 2026): Ownership and funding plan
 - **Owner:** the owner confirmed he owns My District personally, as Manish, with the contact email [manish@assistarmy.in](mailto:manish@assistarmy.in). This is now stated in LICENSE, GOVERNANCE.md, CODE_OF_CONDUCT.md (conduct reports), PRIVACY.md and /privacy/ (questions, corrections and removal requests), ROADMAP.md and funding.json.
 - **funding.json:** the entity is the individual Manish (email above). It lists an **initial ask of ₹1 crore (₹1,00,00,000) for about 12-18 months**, split into proposed plans in INR: core work (engineering time, outreach and partnerships with NGOs and Common Service Centres, hosting and infrastructure) and the 8 roadmap milestones. All amounts are proposed. The payment channel is still a placeholder; nothing accepts money yet.

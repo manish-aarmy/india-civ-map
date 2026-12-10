@@ -4,7 +4,7 @@
  "entity": {
   "type": "individual",
   "role": "owner",
-  "name": "Manish",
+  "name": "Manish Kumar",
   "email": "manish@assistarmy.in",
   "description": "Owner and maintainer (personally) of My District (map.voiceless.in), an unofficial, AI-built, open-source map that explains Government of India data for every district in plain language, with a complaint and RTI helper, a scheme finder and six languages. Seeking an initial ₹1 crore (₹1,00,00,000) to work on social causes in this space over about 12-18 months.",
   "webpageUrl": {
@@ -41,10 +41,16 @@
  "funding": {
   "channels": [
    {
+    "guid": "bank-transfer",
+    "type": "bank",
+    "address": "",
+    "description": "Bank transfer to the owner's current account, or through a non-profit fiscal sponsor or partner entity that can accept the money. Bank details are shared privately on request; they are never published here. Contact: manish@assistarmy.in."
+   },
+   {
     "guid": "fill-in-channel",
     "type": "other",
     "address": "",
-    "description": "PLACEHOLDER: payment channel not set. For now, contact the owner at manish@assistarmy.in to discuss support. Nothing here accepts money yet."
+    "description": "PLACEHOLDER for any other channel (for example a payment link) the owner may add later."
    }
   ],
   "plans": [
@@ -57,7 +63,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -69,7 +75,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -81,7 +87,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -93,7 +99,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -105,7 +111,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -117,7 +123,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -129,7 +135,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -141,7 +147,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -153,7 +159,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -165,7 +171,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -177,7 +183,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    },
    {
@@ -189,7 +195,7 @@
     "currency": "INR",
     "frequency": "one-time",
     "channels": [
-     "fill-in-channel"
+     "bank-transfer"
     ]
    }
   ]
