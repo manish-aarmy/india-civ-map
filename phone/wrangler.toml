@@ -36,3 +36,9 @@ class_name = "CallSession"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["SenderSession", "CallSession"]
+
+# Meta WhatsApp Cloud API (free test number) at /wa/webhook. Secrets, never committed. See docs/META-WHATSAPP-SETUP.md:
+#   npx wrangler@latest secret put WA_VERIFY_TOKEN     (any random string; the same one goes into Meta's webhook form)
+#   npx wrangler@latest secret put WA_APP_SECRET       (Meta app > App settings > Basic > App secret)
+#   npx wrangler@latest secret put WA_TOKEN            (access token; the test one lasts 24 hours)
+#   npx wrangler@latest secret put WA_PHONE_NUMBER_ID  (the test "Phone number ID", not the phone number)
