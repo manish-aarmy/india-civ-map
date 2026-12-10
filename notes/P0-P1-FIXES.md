@@ -31,4 +31,6 @@ New UI strings (`purpose`, `noticeMore`, `shareWA`, `shareFrom`, `helpful`, `thu
 ## Deploy
 
 Worker: from `chat/worker/` (wrangler bundles `../../home/topics.js`): `npx wrangler deploy`. Secrets unchanged. Re-create the D1 table with `npx wrangler d1 execute voiceless-stats --remote --file stats-schema.sql`.
+Performance: safety.js and guards.js built one Unicode-boundary lookbehind per word, which cost ~400 ms of main-thread time on a throttled phone at load; now one pair per word list (same matches). Lighthouse mobile performance went from ~80 to 93–98 locally.
+
 Site: `python3 home/tools/export_standalone.py <out> --proxy https://ask-my-district.voiceless-in.workers.dev/v1`, then publish to `manish-aarmy/voiceless-home`.

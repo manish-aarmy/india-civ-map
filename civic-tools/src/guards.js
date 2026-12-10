@@ -3,7 +3,8 @@
 
 // Letters/marks so "word boundary" also works in Indian scripts (JS \b only knows ASCII).
 const B = '(?<![\\p{L}\\p{M}\\p{N}])', E = '(?![\\p{L}\\p{M}])';
-const w = list => new RegExp(list.map(x => B + x + E).join('|'), 'iu');
+// One boundary pair around the whole group (not one per word): same matches, far cheaper to compile on slow phones.
+const w = list => new RegExp(B + '(?:' + list.map(x => '(?:' + x + ')').join('|') + ')' + E, 'iu');
 
 // Caste, religion, crime, affidavits: never answered, in any of the six site languages (plus common romanised Hindi).
 export const BLOCKED = w([
