@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Voiceless (AI-built, not official)</title>
+<meta name="description" content="What Voiceless stores on your phone and what it sends. No sign-in, no ads, no tracking. AI-built; mistakes are possible. Not an official Government of India website.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="home.css">
+<style>.doc{max-width:720px;margin:0 auto;padding:12px 14px 40px}.doc h1{font-size:28px;margin:.5em 0 .3em}.doc h2{font-size:22px;margin:1.3em 0 .3em}.doc ul{padding-left:1.2em}.doc li{margin:.5em 0}.back{display:inline-block;margin:10px 0;font-weight:700}</style>
+</head>
+<body>
+<header class="top"><div class="bar"><span class="brand">Voiceless</span></div>
+<p class="notice" role="note"><b>Made by AI · May have mistakes · Not a government website</b></p></header>
+<main class="doc">
+<a class="back" href="./">← Back to Voiceless / वापस</a>
+<h1>Privacy</h1>
+<p><b>Short version:</b> no sign-in, no ads, no tracking, no cookies. We do not keep your questions.</p>
+<h2>On your phone</h2>
+<ul>
+<li>The home page stores your <b>language</b>, <b>district code</b>, <b>AI mode</b> and whether to read answers aloud on your device (browser local storage). Clear it any time in your browser settings.</li>
+<li>If you type your <b>own AI key</b> in Settings, it is kept only for this browser session (this tab). It is gone when you close the tab.</li>
+<li><b>Location</b> is used only on your phone, to find your district. It is never sent anywhere. You can pick your district by hand instead.</li>
+<li>A service worker saves copies of this site's own files and the government data files so the page works on a slow or offline connection. It holds nothing about you.</li>
+</ul>
+<h2>What leaves your phone</h2>
+<ul>
+<li><b>Speech recognition</b> (the mic button) is handled by your browser maker's service (for example Google in Chrome). We do not receive your voice.</li>
+<li><b>Optional AI and voice:</b> when AI mode is Automatic, your question and your chosen district go to our small free Cloudflare Worker, which passes them to free AI models on OpenRouter to write the answer. Do not type names, phone numbers, Aadhaar or other personal details. The Worker does not store questions or log requests, but the AI providers and Cloudflare handle the traffic under their own policies, and free models may keep prompts. If the AI is busy or off, the page answers from its built-in government data instead. Choose <b>Offline only</b> in Settings to send nothing.</li>
+<li><b>Optional Bhashini voice</b> (if switched on) sends the short text or audio through the same Worker to the Government of India's Bhashini service.</li>
+<li>The page loads government data files from map.voiceless.in. <b>GitHub</b> hosts both sites and, like any web server, sees your IP address and browser details when you load a page.</li>
+</ul>
+<h2>Contact and data</h2>
+<p>Contact information shown is office-level only. No caste, religion, crime or personal data. Data comes from government sources named on the site. Questions or corrections: <a href="mailto:manish@assistarmy.in">manish@assistarmy.in</a>, or <a href="https://github.com/manish-aarmy/india-civ-map/issues">open an issue</a>. See also the <a href="https://map.voiceless.in/privacy/">map's privacy page</a>.</p>
+<p class="small"><b>AI-built and AI-developed: mistakes are possible. Not an official Government of India website.</b></p>
+
+<h1 lang="hi">गोपनीयता</h1>
+<p lang="hi"><b>संक्षेप में:</b> कोई लॉगिन नहीं, कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं। हम आपके सवाल सहेजते नहीं।</p>
+<ul lang="hi">
+<li>होम पेज आपके फ़ोन पर आपकी भाषा, ज़िले का कोड और AI मोड सहेजता है।</li>
+<li>अगर आप अपनी AI कुंजी (key) डालते हैं, तो वह सिर्फ़ इसी ब्राउज़र सत्र में रहती है।</li>
+<li>लोकेशन सिर्फ़ आपके फ़ोन पर ज़िला ढूँढने के लिए इस्तेमाल होती है, कहीं भेजी नहीं जाती।</li>
+<li>बोलकर लिखने (स्पीच रिकग्निशन) का काम आपके ब्राउज़र बनाने वाली कंपनी की सेवा करती है।</li>
+<li>वैकल्पिक AI और आवाज़ के अनुरोध हमारे Worker से होकर जाते हैं। कोई निजी जानकारी (नाम, फ़ोन नंबर, आधार) न लिखें। कुछ भी न भेजना हो तो सेटिंग में "Offline only" चुनें।</li>
+</ul>
+<p lang="hi" class="small">यह AI से बनी साइट है, गलतियाँ हो सकती हैं। यह भारत सरकार की आधिकारिक वेबसाइट नहीं है।</p>
+</main>
+</body>
+</html>

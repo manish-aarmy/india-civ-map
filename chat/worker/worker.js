@@ -1,5 +1,5 @@
 // Voiceless / Ask My District: optional Cloudflare Worker proxy (Workers Free plan), so citizens need no AI key.
-// Not deployed. To deploy (from this folder, with a free Cloudflare account):
+// Deployed on the free workers.dev plan (https://ask-my-district.voiceless-in.workers.dev). To deploy (from this folder, with a free Cloudflare account):
 //   npx wrangler@latest login
 //   npx wrangler@latest secret put OPENROUTER_API_KEY   # free OpenRouter key with a $0 credit limit; never commit it
 //   npx wrangler@latest secret put GROQ_API_KEY         # optional: free Groq key, used when OpenRouter is rate-limited
@@ -28,6 +28,15 @@ const BHASHINI_CONFIG = 'https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/g
 const BHASHINI_PIPELINE = '64392f96daac500b55c543cd'; // "initial pipeline": ASR, translation, transliteration, TTS
 const VOICE_LANGS = ['hi', 'en', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml', 'pa', 'or'];
 const MAX_BODY = 32 * 1024, MAX_AUDIO = 600 * 1024;
+
+const hits = new Map(); // ip -> request times in the last minute; in memory only, never stored or logged
+export function memLimit(ip, now = Date.now(), max = 12) {
+  const recent = (hits.get(ip) || []).filter(t => now - t < 60000);
+  if (recent.length >= max) { hits.set(ip, recent); return false; }
+  recent.push(now); hits.set(ip, recent);
+  if (hits.size > 2000) for (const [k, v] of hits) if (!v.some(t => now - t < 60000)) hits.delete(k);
+  return true;
+}
 
 const cors = origin => ({
   'access-control-allow-origin': origin,
@@ -139,6 +148,8 @@ export default {
     if (request.method !== 'POST') return json(404, { error: 'not found' }, okOrigin);
 
     // Per-IP limit: 10 requests / 60 s per location. The key is the IP, used only in memory by Cloudflare's limiter.
+    // Second, simple limit kept in this Worker instance's memory (Cloudflare's limiter above is approximate and per location).
+    if (!memLimit(request.headers.get('cf-connecting-ip') || 'unknown')) return json(429, { error: 'rate_limited' }, okOrigin);
     if (env.RATE_LIMITER) {
       const ip = request.headers.get('cf-connecting-ip') || 'unknown';
       const { success } = await env.RATE_LIMITER.limit({ key: ip });

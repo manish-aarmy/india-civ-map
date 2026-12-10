@@ -162,6 +162,7 @@ $('#autoSpeak').onchange = () => { autoSpeak = $('#autoSpeak').checked; ls.set('
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 function link(label, url) { const a = el('a', null, label); a.href = url; if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
 function linkify(parent, text) {
+  text = String(text).replace(/\*\*|__/g, ''); // AI models sometimes add markdown bold; show and speak plain text
   const re = /https:\/\/[^\s)<>"]+[^\s)<>".,;:]/g; let i = 0, m;
   while ((m = re.exec(text))) { parent.append(text.slice(i, m.index)); parent.append(link(m[0], m[0])); i = m.index + m[0].length; }
   parent.append(text.slice(i));
@@ -267,7 +268,7 @@ async function ask(q) {
       if (d && !district) setDistrict(d);
     }
     const { card, englishOut } = renderChat(q, a);
-    let say = toPlain({ ...a, citations: [], links: [] }).replace(/https?:\/\/\S+/g, '');
+    let say = toPlain({ ...a, citations: [], links: [] }).replace(/https?:\/\/\S+/g, '').replace(/\*\*|__/g, '');
     if (say.length > 600) say = say.slice(0, 600).replace(/\s\S*$/, '') + '…';
     showCard(card, say, englishOut ? 'en-IN' : undefined);
   } catch (e) {
