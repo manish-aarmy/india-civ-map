@@ -10,23 +10,16 @@ Thank you for helping. This is a small, unofficial, AI-built project that shows 
 
 ## Easy ways to help
 - **Report a wrong number or a broken link:** open an issue with the district, the figure, and the official page that shows the right value.
-- **Review a translation (native speakers wanted):** the interface strings are in `app/i18n/<code>.json` (Hindi `hi`, Bengali `bn`, Marathi `mr`, Tamil `ta`, Telugu `te`). They were machine-assisted and need review. Edit `pipeline/v4/i18n_src/<code>.json`, run `python3 pipeline/v4/build_i18n.py`, and open a pull request. Keep `{placeholders}` and HTML tags as they are.
-- **Add a language:** copy `app/i18n/en.json` to `pipeline/v4/i18n_src/<code>.json`, translate the values, add the language to `LANGS` in `app/i18n.js` and to the list in `build_i18n.py`.
-- **Add a scheme:** edit `pipeline/v4/build_schemes.py`. Only schemes with an official page; no caste- or religion-based eligibility questions.
-- **Add a State grievance or RTI portal:** edit `pipeline/v4/build_act.py` with the official URL you checked.
+- **Review a translation (native speakers wanted):** the interface strings are in `i18n/<code>.json` (Hindi `hi`, Bengali `bn`, Marathi `mr`, Tamil `ta`, Telugu `te`). They were machine-assisted and need review. Edit `i18n/<code>.json` in this repository and open a pull request. Keep `{placeholders}` and HTML tags as they are.
+- **Add a language:** copy `i18n/en.json` to `i18n/<code>.json`, translate the values, and add the language to `LANGS` in `i18n.js`.
+- **Add a scheme:** open an issue with the official page (or edit `data/schemes.json`). Only schemes with an official page; no caste- or religion-based eligibility questions.
+- **Add a State grievance or RTI portal:** open an issue (or edit `data/act.json`) with the official URL you checked.
 
 ## Running locally
 ```
-cd app && python3 -m http.server 8000     # open http://localhost:8000
+python3 -m http.server 8000     # in the repository root; open http://localhost:8000
 ```
-Build steps (Python 3, Node for one helper):
-```
-python3 pipeline/v4/build_i18n.py   # translations
-python3 pipeline/v4/build_api.py    # /api/v1/*.json
-python3 pipeline/v4/build_pages.py  # /api/, /impact/, /privacy/
-cd pipeline && python3 sources.py   # SOURCES.md
-```
-Tests: `pipeline/.venv/bin/python pipeline/v4/v4_check.py` (Playwright, Chromium).
+This repository holds the published site. The data pipeline (Python scripts that read the cached government files, and the Playwright tests) is kept by the maintainer and not yet published here; publishing it is on the to-do list. Sources and cached-file checksums are listed in `SOURCES.md`.
 
 ## Code of conduct
 Be kind and specific. Disagree about data with sources, not opinions. Political, caste or religious arguments will be closed.
