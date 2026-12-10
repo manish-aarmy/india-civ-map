@@ -2,6 +2,7 @@
 //   POST /voice/incoming  TwiML webhook for "A call comes in" -> <Connect><ConversationRelay url="wss://…/voice/ws">
 //   GET  /voice/ws        ConversationRelay WebSocket -> CallSession Durable Object (one per call, memory only)
 //   POST /msg/incoming    Messaging webhook (WhatsApp Sandbox "When a message comes in", or an SMS number)
+//   GET/POST /wa/webhook  Meta WhatsApp Cloud API (free test number): verify handshake + messages, X-Hub-Signature-256
 //   GET  /health          which pieces are configured (true/false only)
 // Every Twilio route requires a valid X-Twilio-Signature made with TWILIO_AUTH_TOKEN (a Worker secret). Until that
 // secret is set the routes answer 503: verification is enforced, never skipped.
@@ -13,6 +14,7 @@ import { makeLLM } from './brain.js';
 import { VoiceCall } from './voice.js';
 import { MessageSession } from './messaging.js';
 import { s } from './i18n.js';
+import { verifyHandshake, validWaSignature, processWa, WA_MAX, MAX_BODY } from './wa.js';
 
 const text = (status, body, type = 'text/plain; charset=utf-8') => new Response(body, { status, headers: { 'content-type': type, 'cache-control': 'no-store' } });
 const xml = body => text(200, body, 'text/xml; charset=utf-8');
@@ -30,7 +32,7 @@ export function dataSource(env) {
 
 /** Keyed hash of the sender's number: names the per-sender Durable Object, so the number itself is never kept. */
 export async function senderKey(env, from) {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.HASH_KEY || env.TWILIO_AUTH_TOKEN || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.HASH_KEY || env.TWILIO_AUTH_TOKEN || env.WA_APP_SECRET || env.WA_VERIFY_TOKEN || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('voiceless-phone:v1:' + String(from || '').replace(/^whatsapp:/, ''))));
   return [...sig].map(b => b.toString(16).padStart(2, '0')).join('');
 }
@@ -54,11 +56,32 @@ async function verified(request, env, params, opts) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     if (request.method === 'GET' && (path === '/' || path === '/health')) {
-      return json(200, { service: 'voiceless-phone', note: 'AI-built, not an official government service.', signature_check: 'enforced', auth_token_set: !!env.TWILIO_AUTH_TOKEN, voice_notes: !!env.AI, ai_answers: !!(env.ASK || env.ASK_URL) && env.USE_LLM !== '0', routes: ['/voice/incoming', '/voice/ws', '/msg/incoming'] });
+      return json(200, { service: 'voiceless-phone', note: 'AI-built, not an official government service.', signature_check: 'enforced', auth_token_set: !!env.TWILIO_AUTH_TOKEN, voice_notes: !!env.AI, ai_answers: !!(env.ASK || env.ASK_URL) && env.USE_LLM !== '0', wa_signature_check: env.WA_APP_SECRET ? 'enforced' : 'not_configured', wa_token_set: !!env.WA_TOKEN, wa_verify_token_set: !!env.WA_VERIFY_TOKEN, wa_app_secret_set: !!env.WA_APP_SECRET, wa_phone_number_id_set: !!env.WA_PHONE_NUMBER_ID, routes: ['/voice/incoming', '/voice/ws', '/msg/incoming', '/wa/webhook'] });
+    }
+    if (path === '/wa/webhook') {
+      if (request.method === 'GET') {
+        const challenge = await verifyHandshake(request.url, env);
+        return challenge === null ? text(403, 'forbidden') : text(200, challenge);
+      }
+      if (request.method !== 'POST') return text(405, 'GET or POST only');
+      if (Number(request.headers.get('content-length') || 0) > MAX_BODY) return text(413, 'too large');
+      const raw = await request.text();
+      if (raw.length > MAX_BODY) return text(413, 'too large');
+      // Until WA_APP_SECRET is set the check is skipped (reported as not_configured in /health); once set it is enforced.
+      if (env.WA_APP_SECRET && !(await validWaSignature(env.WA_APP_SECRET, request.headers.get('x-hub-signature-256'), raw))) return text(403, 'bad signature');
+      let payload; try { payload = JSON.parse(raw); } catch { return text(400, 'bad json'); }
+      const work = processWa(payload, env, async m => {
+        const sender = env.SENDER.get(env.SENDER.idFromName(await senderKey(env, m.from)));
+        const msg = m.type === 'text' || m.text ? { body: m.text, maxReply: WA_MAX, defaultLang: 'kn' } : { body: '', numMedia: 1, mediaType: 'unsupported', textOnly: true, maxReply: WA_MAX, defaultLang: 'kn' };
+        const r = await sender.fetch('https://do/msg', { method: 'POST', body: JSON.stringify(msg) });
+        return (await r.json()).reply;
+      }, env.FETCH_IMPL).catch(() => {});
+      if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
+      return text(200, 'ok');
     }
     const twilioRoute = ['/voice/incoming', '/voice/ws', '/msg/incoming'].includes(path);
     if (!twilioRoute) return text(404, 'not found');

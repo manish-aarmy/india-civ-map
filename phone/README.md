@@ -33,11 +33,13 @@ Phone call   ─▶ Twilio ─POST /voice/incoming─▶ TwiML <ConversationRela
 | `src/schemes/` | scheme module over the vendored shared rules (`eligibility/VENDORED.md` says how to refresh) |
 | `src/voice.js` / `src/messaging.js` | call flow / WhatsApp session |
 | `src/i18n.js` | strings per language code, voices, language detection |
+| `src/wa.js` | Meta WhatsApp Cloud API: webhook handshake, `X-Hub-Signature-256`, payload parsing, Graph send |
+| `docs/META-WHATSAPP-SETUP.md` | free WhatsApp test number on Meta (Twilio's sandbox webhook needs a paid upgrade) |
 | `docs/TWILIO-SETUP.md` | exact console steps, free-tier limits, production costs |
 | `docs/DEMO-SCRIPT.md` | 2-minute hackathon demo |
 
 ```bash
-npm test                      # 47 tests, no network
+npm test                      # 59 tests, no network
 npx wrangler@latest deploy    # Workers Free plan
 SMOKE_TOKEN=… node bin/smoke.mjs   # signed fake Twilio requests against the live Worker
 ```
