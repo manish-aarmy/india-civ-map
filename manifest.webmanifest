@@ -1,0 +1,19 @@
+{
+ "name": "My District: India map from government data (unofficial, AI-built)",
+ "short_name": "My District",
+ "description": "Find your district: water, electricity, jobs, farming, income, with the year and government source of every number. AI-built and AI-developed: mistakes are possible. Not an official Government of India product.",
+ "id": "/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#141a22",
+ "theme_color": "#0f141b",
+ "lang": "en-IN",
+ "dir": "ltr",
+ "categories": ["education", "government", "reference"],
+ "icons": [
+  {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
