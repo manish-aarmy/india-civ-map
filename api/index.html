@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open data API · My District (map.voiceless.in)</title><meta name="description" content="Free static JSON API of district figures from Government of India sources."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>body{margin:0;background:#141a22;color:#ece6d6;font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 18px 60px}a{color:#e8bd55}h1{font-size:1.6rem;margin:.4em 0}h2{font-size:1.2rem;margin-top:1.6em}
+.n{background:#3a2f14;border:1px solid #6b5520;color:#f6e6b6;padding:8px 12px;border-radius:8px;font-size:14px}
+code,pre{background:#0d1218;border:1px solid #2a3442;border-radius:6px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}code{padding:1px 4px}
+pre{padding:10px;overflow:auto;white-space:pre-wrap;word-break:break-word}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #2a3442;padding:6px 4px;text-align:left;vertical-align:top}
+.big{font-size:1.8rem;font-weight:700;color:#e8bd55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.card{background:#1b2330;border:1px solid #2a3442;border-radius:10px;padding:12px}
+nav{font-size:14px;margin-bottom:8px}footer{margin-top:40px;font-size:13px;color:#a9a294}</style></head>
+<body><main><nav><a href="/">← District map</a> · <a href="/api/">Open data API</a> · <a href="/impact/">Impact</a> · <a href="/privacy/">Privacy</a></nav>
+<p class="n"><b>AI-built and developed: may have mistakes.</b> Not an official Government of India product.</p>
+<h1>Open data API</h1>
+<p>Static JSON files with the district figures shown on the map: free, no key, no sign-up, no tracking. Served from GitHub Pages with CORS open (<code>Access-Control-Allow-Origin: *</code>), so you can call them from a browser.</p>
+<h2>Endpoints</h2><table>
+<tr><th>URL</th><th>What</th></tr>
+<tr><td><a href="/api/v1/districts.json"><code>/api/v1/districts.json</code></a></td><td>All 790 LGD districts with a few headline figures and a link to each detail file (about 221 KB).</td></tr>
+<tr><td><a href="/api/v1/district/466.json"><code>/api/v1/district/&lt;code&gt;.json</code></a></td><td>One district: Census 2011 (re-aggregated to today's boundary), PLFS 2025, NFHS-6 and NFHS-5, NITI Aspirational District flag, Jal Jeevan Mission, crops 2024-25, district GDP where published, RBI bank branches, IMD rain since 1 October, and official links. <code>code</code> is the LGD district code.</td></tr>
+<tr><td><a href="/api/v1/states.json"><code>/api/v1/states.json</code></a></td><td>States and UTs: LGD district count, GSDP (MoSPI), State portal and grievance portal.</td></tr>
+<tr><td><a href="/api/v1/meta.json"><code>/api/v1/meta.json</code></a></td><td>Version, licence, and every source id used in the files with publisher and URL.</td></tr>
+</table>
+<h2>Example</h2><pre>fetch("https://map.voiceless.in/api/v1/district/466.json").then(r =&gt; r.json()).then(d =&gt; console.log(d.name, d.census_2011.population))</pre>
+<pre>{
+ &quot;code&quot;: 466,
+ &quot;name&quot;: &quot;Ahilyanagar&quot;,
+ &quot;state&quot;: &quot;Maharashtra&quot;,
+ &quot;census_2011&quot;: {
+  &quot;population&quot;: 4543159,
+  &quot;households&quot;: 930024,
+  &quot;literate&quot;: 3151890,
+  &quot;literacy_rate_7plus_pct&quot;: 79.1,
+  &quot;workers&quot;: 2204590,
+  &quot;non_farm_worker_share_pct&quot;: 27.9,
+  &quot;urban_population&quot;: 912617,
+  &quot;area_km2&quot;: 17099.9,
+  &quot;density_per_km2&quot;: 265.7,
+  &quot;note&quot;: &quot;Census 2011 re-aggregated to today&#x27;s LGD district boundary&quot;,
+  &quot;source&quot;: &quot;census_pca&quot;
+ },
+ &quot;niti_aspirational_district&quot;: false
+}</pre>
+<h2>Rules of the road</h2><ul>
+<li>Every block carries a <code>source</code> id; look it up in <code>meta.json</code> or <a href="https://github.com/manish-aarmy/india-civ-map/blob/main/SOURCES.md">SOURCES.md</a>. Cite the original government source.</li>
+<li>Each source's own terms apply. Many are published under the Government Open Data License - India (GODL-India), which allows reuse with attribution. See the <a href="https://github.com/manish-aarmy/india-civ-map/blob/main/DATA-LICENSE.md">data licence note</a>, which lists sources whose terms we could not confirm.</li>
+<li>Figures have dates; old and provisional data are labelled (NFHS-6 is provisional; Census is 2011). Check the original before relying on a number.</li>
+<li>Not included on purpose: officer names, MP details, personal contact details, and anything on caste, religion or crime.</li>
+<li>The version is <code>v1</code>. Fields may be added; existing fields will not be renamed within v1. Data refreshes are listed in the <a href="https://github.com/manish-aarmy/india-civ-map/blob/main/CHANGELOG.md">changelog</a>.</li>
+<li>Found a mistake? <a href="https://github.com/manish-aarmy/india-civ-map/issues">Open an issue</a>.</li></ul>
+<footer>My District v4.0. Code: MIT licence. Data: from the government sources named on each figure (<a href="https://github.com/manish-aarmy/india-civ-map/blob/main/SOURCES.md">SOURCES.md</a>, <a href="https://github.com/manish-aarmy/india-civ-map/blob/main/DATA-LICENSE.md">data licence note</a>). <a href="https://github.com/manish-aarmy/india-civ-map">Source code</a>.</footer></main></body></html>

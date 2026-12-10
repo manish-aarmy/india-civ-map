@@ -1,0 +1,131 @@
+{
+ "version": "v4.0",
+ "notice": "AI-built and developed: may have mistakes. Not an official Government of India product. Check figures at the named source before relying on them.",
+ "licence": {
+  "code": "MIT (see /LICENSE)",
+  "data": "Figures are from Government of India and State Government publications; each field names its source. Reuse terms are those of each source (many follow the Government Open Data License - India, GODL-India, which requires attribution). See /DATA-LICENSE.md. Our own compilation and field structure: CC0 where we hold any rights.",
+  "attribution": "Cite the original government source named in each field, and optionally 'via map.voiceless.in (unofficial)'."
+ },
+ "sources": {
+  "soi_admin": {
+   "publisher": "Survey of India (SoI) data, published by Geological Survey of India on the National Water Data Portal (NWIC, Ministry of Jal Shakti)",
+   "url": "https://nwdp.nwic.gov.in/dataset/state-boundary ; https://nwdp.nwic.gov.in/dataset/district-boundary ; https://nwdp.nwic.gov.in/dataset/sub-district-boundary"
+  },
+  "lgd": {
+   "publisher": "Local Government Directory (LGD), Ministry of Panchayati Raj, Government of India (NIC)",
+   "url": "https://lgdirectory.gov.in/"
+  },
+  "census_pca": {
+   "publisher": "Office of the Registrar General & Census Commissioner, India (ORGI), Ministry of Home Affairs",
+   "url": "https://censusindia.mha.gov.in/nada/index.php/catalog/6191"
+  },
+  "census_landuse": {
+   "publisher": "Census of India 2011 (ORGI) figures as published with the SoI/GSI sub-district layer on NWDP",
+   "url": "https://nwdp.nwic.gov.in/dataset/sub-district-boundary"
+  },
+  "mospi_nas": {
+   "publisher": "Ministry of Statistics and Programme Implementation (MoSPI), via the official eSankhyiki MCP server; estimates prepared by State DES with NSO",
+   "url": "https://esankhyiki.mospi.gov.in/macroindicators?product=nas (data via https://mcp.mospi.gov.in/)"
+  },
+  "asi_cpm": {
+   "publisher": "Archaeological Survey of India (ASI), Ministry of Culture",
+   "url": "https://asi.nic.in/admin/whatsnew/download/585"
+  },
+  "asi_whs": {
+   "publisher": "Archaeological Survey of India (ASI), Ministry of Culture",
+   "url": "https://asi.nic.in/pages/World-Heritage/HQ"
+  },
+  "soi_village": {
+   "publisher": "Survey of India (SoI) data, published by Geological Survey of India on the National Water Data Portal (NWIC, Ministry of Jal Shakti); village figures Census of India 2011 (ORGI)",
+   "url": "https://nwdp.nwic.gov.in/dataset/9bad17f2-9d88-428d-98ad-831ef01ae2e4"
+  },
+  "census_pca_tv": {
+   "publisher": "Office of the Registrar General & Census Commissioner, India (ORGI), Ministry of Home Affairs",
+   "url": "https://censusindia.gov.in/nada/index.php/catalog/6194 ; https://censusindia.gov.in/nada/index.php/catalog/6195"
+  },
+  "ladakh_so180": {
+   "publisher": "Administration of Union Territory of Ladakh, Revenue Department",
+   "url": "https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2026/04/202604271425803221.pdf"
+  },
+  "plfs2025": {
+   "publisher": "National Statistics Office (NSO), Ministry of Statistics and Programme Implementation (MoSPI)",
+   "url": "https://www.mospi.gov.in/uploads/documents/documents/1789722874113-All_Districts_Annexure.xlsx ; https://www.mospi.gov.in/uploads/publications_reports/publications_reports1789723407069_3196eda8-6346-42ca-a271-bc24d443dcb6_Labour_Market_Snapshot_of_Selected_Districts-PLFS_2025.pdf"
+  },
+  "ddp_states": {
+   "publisher": "Directorate of Economics & Statistics: Govt of Maharashtra; Govt of Rajasthan; Govt of Karnataka; Govt of Kerala",
+   "url": "https://mahaces.maharashtra.gov.in/files/report/DDP_Pub_Final.pdf ; https://desddp.rajasthan.gov.in/PDF/Publication_8142026%2013139%20PM.pdf ; https://des.karnataka.gov.in/uploads/DDP%202024%2025%20ENG_1781942638.pdf ; https://www.ecostat.kerala.gov.in/storage/publications/1843.pdf"
+  },
+  "ddp_up": {
+   "publisher": "Directorate of Economics & Statistics, Government of Uttar Pradesh",
+   "url": "https://updes.up.nic.in/updes/ddp_annual.html"
+  },
+  "upag_crops": {
+   "publisher": "Directorate of Economics & Statistics, Ministry of Agriculture & Farmers Welfare (via UPAg)",
+   "url": "https://upag.gov.in/dash-reports/desdistrictwisereport"
+  },
+  "nfhs6": {
+   "publisher": "Ministry of Health and Family Welfare (MoHFW) / International Institute for Population Sciences (IIPS), Government of India",
+   "url": "https://www.nfhsiips.in/nfhsuser/publication.php"
+  },
+  "jjm_j17": {
+   "publisher": "Department of Drinking Water and Sanitation, Ministry of Jal Shakti, Government of India (JJM reports, NIC)",
+   "url": "https://ejalshakti.gov.in/JJM/JJMReports/Physical/JJMRep_DistrictWiseFHTCCoverage.aspx"
+  },
+  "cpcb_caaqms": {
+   "publisher": "Central Pollution Control Board (CPCB), Ministry of Environment, Forest and Climate Change",
+   "url": "https://airquality.cpcb.gov.in/caaqms/iit_rss_feed_with_coordinates ; live readings: https://airquality.cpcb.gov.in/AQI_India/"
+  },
+  "district_sites": {
+   "publisher": "District administrations / State governments, hosted by National Informatics Centre (NIC), MeitY",
+   "url": "https://s3waas.gov.in/ ; https://igod.gov.in/"
+  },
+  "sansad_ls": {
+   "publisher": "Lok Sabha Secretariat, Parliament of India (Digital Sansad)",
+   "url": "https://sansad.in/api_ls/member ; https://sansad.in/ls"
+  },
+  "lgd_constituency": {
+   "publisher": "Local Government Directory (LGD), Ministry of Panchayati Raj (NIC); constituencies as delimited by the Election Commission of India",
+   "url": "https://lgdirectory.gov.in/ ; archive copy: https://ramseraph.github.io/opendata/lgd/"
+  },
+  "imd_district_rain": {
+   "publisher": "India Meteorological Department (IMD), Ministry of Earth Sciences",
+   "url": "https://mausam.imd.gov.in/Rainfall/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf ; https://mausam.imd.gov.in/imd_latest/contents/rainfall_statistics_3.php"
+  },
+  "igod_courts": {
+   "publisher": "Integrated Government Online Directory (igod.gov.in), NIC / MeitY; district court sites by the eCommittee, Supreme Court of India",
+   "url": "https://igod.gov.in/ ; https://njdg.ecourts.gov.in/ ; https://services.ecourts.gov.in/ecourtindia_v6/"
+  },
+  "officer_names": {
+   "publisher": "District administrations (NIC S3WaaS district websites); district courts (eCommittee, Supreme Court of India, dcourts.gov.in); State Departments of Personnel / General Administration for transfer orders",
+   "url": "https://s3waas.gov.in/ ; https://ecommitteesci.gov.in/service/district-courts-portal/ ; https://dpar.py.gov.in/Scroll.htm"
+  },
+  "rbi_bank_branches": {
+   "publisher": "Reserve Bank of India (Database on Indian Economy, DBIE)",
+   "url": "https://data.rbi.org.in/#/banking-outlet"
+  },
+  "nfhs6_scorecard": {
+   "publisher": "NFHS-6 (2023-24, provisional) district fact sheets, State compendia, MoHFW / IIPS; NFHS-5 (2019-21) values as printed on the same sheet",
+   "url": "https://www.nfhsiips.in/nfhsuser/nfhs6.php"
+  },
+  "niti_adp": {
+   "publisher": "NITI Aayog, List of 112 Aspirational Districts",
+   "url": "https://www.niti.gov.in/aspirational-districts-programme"
+  },
+  "schemes": {
+   "publisher": "Ministries and departments of the Government of India; State Governments (Maharashtra, Madhya Pradesh, Odisha, Jharkhand, Uttar Pradesh); myScheme (NeGD, MeitY)",
+   "url": "https://www.myscheme.gov.in/"
+  },
+  "grievance_rti": {
+   "publisher": "DARPG (CPGRAMS); DoPT (RTI Online, RTI Rules 2012); State Governments' grievance and RTI portals",
+   "url": "https://pgportal.gov.in/ ; https://rtionline.gov.in/ ; https://rti.gov.in/"
+  }
+ },
+ "excluded": "No officer names, no MP or personal details, nothing on caste, religion or crime.",
+ "endpoints": {
+  "districts": "/api/v1/districts.json",
+  "district": "/api/v1/district/{code}.json (code = LGD district code)",
+  "states": "/api/v1/states.json",
+  "meta": "/api/v1/meta.json"
+ },
+ "count": 790
+}
