@@ -9,7 +9,7 @@ import { tileAnswer, tilePlain, ALLOWED_NUMBERS } from '../home/tiles.js';
 import { ChainLLM, buildEngine, FREE_OPENROUTER_MODELS } from '../home/engine.js';
 import { chunks, pickVoice } from '../home/voice.js';
 import { districtAt } from '../home/geo.js';
-import worker, { providerChain, modelAllowed } from '../chat/worker/worker.js';
+import worker, { providerChain, modelAllowed, memLimit } from '../chat/worker/worker.js';
 import { DataSource } from '../civic-tools/src/data.js';
 import { ChatAgent } from '../civic-tools/src/agent.js';
 import { OpenAICompatibleLLM } from '../civic-tools/src/llm.js';
@@ -202,4 +202,14 @@ test('find my district from a location, on the device', async () => {
   const idx = JSON.parse(await readFile(path.join(ROOT, 'api/v1/districts.json'), 'utf8')).districts;
   assert.equal(idx.find(d => d.code === districtAt(shapes, 25.5941, 85.1376)).name, 'Patna');
   assert.equal(districtAt(shapes, 51.5, -0.12), null);
+});
+
+test('worker: in-memory per-IP limit (12 a minute), and every language has a Privacy footer label', async () => {
+  const t0 = 1_000_000;
+  for (let i = 0; i < 12; i++) assert.equal(memLimit('9.9.9.9', t0 + i), true);
+  assert.equal(memLimit('9.9.9.9', t0 + 20), false, '13th request in a minute is refused');
+  assert.equal(memLimit('9.9.9.9', t0 + 61_000), true, 'allowed again after a minute');
+  assert.equal(memLimit('8.8.8.8', t0 + 20), true, 'other IPs are not affected');
+  for (const L of LANGS) assert.ok((await importer(L.code)).default.privacyLink, `${L.code} has privacyLink`);
+  assert.ok((await readFile(path.join(ROOT, 'home/privacy.html'), 'utf8')).includes('AI-built'));
 });

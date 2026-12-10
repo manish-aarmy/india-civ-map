@@ -64,14 +64,24 @@ The Worker (`chat/worker/worker.js`) tries `google/gemma-4-31b-it:free` → `goo
 | Test | Result (10 Dec 2026, box) |
 |---|---|
 | `node chat/eval/run_eval.mjs` | 22/22 |
-| `node --test tests/home_unit.test.mjs` (languages, tiles, engine fallback, Worker, voice helpers, geolocation) | 10/10 |
+| `node --test tests/home_unit.test.mjs` (languages, tiles, engine fallback, Worker, rate limit, privacy labels, voice helpers, geolocation) | 12/12 |
 | `python tests/home_check.py` (phone 390 + desktop; Hindi/English/Tamil; switching; tiles; voice; geolocation; proxy 429 → offline; no-voice phone) | 37/37 |
 | `python tests/chat_check.py` | 56/56 |
 | `python tests/a11y_check.py` (axe, now includes two home views) | 0 violations |
 | `python tests/static_check.py` | pass |
 | civic-tools MCP test | pass |
 
-## 8. Go live (Manish's steps; nothing here was done)
+## Current state (10 Dec 2026, IST)
+
+- **Live:** voiceless.in is served from the public repo `manish-aarmy/voiceless-home` (GitHub Pages, free). DNS switched at 9:54 PM IST; HTTPS certificate issued by GitHub after that (Enforce HTTPS is switched on once the certificate exists). `map.voiceless.in` is unchanged (this repo's Pages).
+- **Merged:** PR #1 (voice home) and PR #2 (stand-alone bundle). Published build: `voiceless-home` commit `b91adf2`.
+- **AI chat:** Cloudflare Worker `ask-my-district` on the free workers.dev plan: `https://ask-my-district.voiceless-in.workers.dev/v1` (source: `chat/worker/`, config `chat/worker/wrangler.toml`). The OpenRouter key is a Worker secret only (never in the repo or the page). Only OpenRouter `:free` models are allowed (anything else gets 400 `model_not_allowed`); chain: `google/gemma-4-31b-it:free`, `google/gemma-4-26b-a4b-it:free`, `nvidia/nemotron-3.5-super-vl:free`. CORS only for voiceless.in, www.voiceless.in, map.voiceless.in and local test origins. Rate limits: Cloudflare limiter (10 a minute per IP) plus an in-memory limit (12 a minute per IP). Workers Logs are off. Free OpenRouter quota is about 50 requests a day, so the offline engine answers when it runs out. `--voice-proxy` is set to the same Worker; Bhashini keys are not set, so it answers 501 and the phone's own voice is used.
+- **Privacy page:** `home/privacy.html` (English and a short Hindi section), linked in the footer with a label translated into all ten interface languages. It describes what the code does: language, district code, AI mode and read-aloud choice in local storage; own AI key in sessionStorage only; location used on the phone only; speech recognition by the browser maker's service; optional AI and Bhashini voice via the Worker.
+- **Icons:** the home has its own icon set (`home/icons/`: map pin with a V, green and saffron), linked with `?v=2` so browsers drop a cached favicon, and also placed at the site root (`/favicon.ico`, `/apple-touch-icon.png`). No Lovable file, script, badge or meta tag exists in the published build or in map.voiceless.in. A Lovable favicon seen in a browser tab is an old cached copy from before the DNS switch.
+- **Redeploy the Worker:** copy `chat/worker/worker.js` and `wrangler.toml` to an empty folder with a `package.json`, `npx wrangler@latest deploy`. Re-set the secret only if the OpenRouter key changes: `printf %s "$OPENROUTER_API_KEY" | npx wrangler@latest secret put OPENROUTER_API_KEY`.
+- **Open:** native-speaker review of all non-English text (including the privacy link labels and the Hindi privacy section); real-device voice test; Bhashini not configured; free-model prompts may be kept by the model provider (stated on the privacy page, to be reviewed by Manish).
+
+## 8. Go live (the steps below were followed; kept for reference)
 
 1. **Merge** `chatbot-prototype` and then `voice-home` into `main` (GitHub Pages then serves `civic-tools/`, `api/`, `data/` at map.voiceless.in, with `Access-Control-Allow-Origin: *`, which voiceless.in needs). Until then, the home works only inside this repo at `/home/`.
 2. **Build the site folder**: `python3 home/tools/export_standalone.py ../voiceless-home-site` (adds `CNAME` = voiceless.in, points data and map links at https://map.voiceless.in). Add `--proxy https://<worker>.workers.dev/v1` after step 4.
