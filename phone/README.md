@@ -6,9 +6,11 @@ WhatsApp (main channel) and a Twilio ConversationRelay voice line that give the 
 **Bengaluru Urban pilot**, in **Kannada, Hindi and English** (replies follow the user's language; strings are keyed by
 language code in `src/i18n.js`, so more languages can be added).
 
-- **Three pilot schemes**: ration card, PM-Kisan, old-age pension: who can get it, who can't, documents, where to apply,
-  with official sources. Scheme content lives in a **pluggable rules file** (`src/schemes/pilot-bengaluru-urban.json`,
-  format `voiceless-scheme-rules/v0`); `createSchemeModule(rules)` accepts the shared eligibility rules when they're ready.
+- **Three pilot schemes**: ration card, PM-Kisan, old-age pension, from the **shared eligibility rules** (the same
+  `data/eligibility/schemes.json` + `eligibility.js` as the website checker, vendored in `src/schemes/eligibility/`):
+  overview with warnings first (e.g. *new ration card applications are currently suspended*), documents, where to apply,
+  benefit, sources, and a **question-by-question eligibility check** on WhatsApp (reply numbers; answers kept in memory
+  only until the result). `createSchemeModule(data)` takes any rules file of that format.
 - **Emergencies first, deterministic**: 112, 181, 1098, 108, 14416, 14567, 1930 (`src/safety.js`), before any data or AI.
 - **Everything else** goes to the website's engine (`civic-tools` ChatAgent: same guards, data and free-model Worker
   `ask-my-district`), or gets a polite out-of-scope reply.
@@ -28,14 +30,14 @@ Phone call   ─▶ Twilio ─POST /voice/incoming─▶ TwiML <ConversationRela
 | `src/worker.js` | routes, signature check, Durable Objects |
 | `src/brain.js` | the one answer path for calls and messages |
 | `src/safety.js` | helplines (adapter; to be pointed at the shared `civic-tools/src/safety.js` once it's merged) |
-| `src/schemes/` | pluggable scheme rules + formatter |
+| `src/schemes/` | scheme module over the vendored shared rules (`eligibility/VENDORED.md` says how to refresh) |
 | `src/voice.js` / `src/messaging.js` | call flow / WhatsApp session |
 | `src/i18n.js` | strings per language code, voices, language detection |
 | `docs/TWILIO-SETUP.md` | exact console steps, free-tier limits, production costs |
 | `docs/DEMO-SCRIPT.md` | 2-minute hackathon demo |
 
 ```bash
-npm test                      # 40 tests, no network
+npm test                      # 47 tests, no network
 npx wrangler@latest deploy    # Workers Free plan
 SMOKE_TOKEN=… node bin/smoke.mjs   # signed fake Twilio requests against the live Worker
 ```

@@ -5,7 +5,7 @@
 import { ChatAgent, toPlain, classify, OpenAICompatibleLLM } from '../../civic-tools/src/index.js';
 import { safetyReply } from './safety.js';
 import { createSchemeModule } from './schemes/index.js';
-import { s, detectLang, requestedLang, MENU, DEFAULT_LANG } from './i18n.js';
+import { s, detectLang, requestedLang, MENU, STOP, DEFAULT_LANG } from './i18n.js';
 
 export const PILOT_DISTRICT = { code: 525, name: 'Bengaluru Urban', state: 'Karnataka' };
 export const DISTRICT_NAMES = { en: 'Bengaluru Urban', hi: 'बेंगलुरु अर्बन', kn: 'ಬೆಂಗಳೂರು ನಗರ' };
@@ -36,6 +36,7 @@ export class Conversation {
     this.lang = null;      // set by the first message that shows a language, or by an explicit choice
     this.scheme = null;    // last scheme talked about, so "documents?" works as a follow-up
     this.greeted = false;
+    this.check = null;     // a running eligibility check: {id, answers}; answers live in memory only and are dropped at the end
   }
 
   setDistrict(d) { Object.assign(this.agent.ctx, { code: d.code, name: d.name, state: d.state }); }
@@ -55,17 +56,36 @@ export class Conversation {
     const sos = safetyReply(text, lang, { spoken });
     if (sos) return out('emergency', sos.text);
 
+    if (this.check && !spoken) {
+      const qLang = this.check.lang || lang;
+      if (STOP.test(text) || MENU.test(text)) { this.check = null; return out('check', `${s(qLang, 'checkStopped')}\n\n${s(qLang, 'menu')}`, qLang); }
+      if (this.schemes.answer(this.check, text).ok) {
+        const next = this.schemes.question(this.check, qLang);
+        if (next) return out('check', next, qLang);
+        const res = this.schemes.result(this.check, qLang);
+        this.check = null; // answers are not kept after the result
+        return out('check_result', res, qLang);
+      }
+      if (!this.schemes.match(text) && !requestedLang(text)) return out('check', `${this.schemes.needAnswer(qLang)}\n\n${this.schemes.question(this.check, qLang)}`, qLang);
+      this.check = null; // they moved on to another topic
+    }
+
     const want = requestedLang(text);
     if (want) { this.lang = want; return out('language', spoken ? s(want, 'langSet') : `${s(want, 'langSet')}\n\n${s(want, 'menu')}`, want); }
 
     if (MENU.test(text) || !text.trim()) return out('menu', spoken ? s(lang, 'sayMore') : `${s(lang, 'welcome')}\n\n${s(lang, 'menu')}`);
 
-    const id = this.schemes.match(text) || (this.scheme && this.schemes.facet(text) ? this.scheme : null);
-    if (!id && this.schemes.facet(text) && text.length < 40) return out('menu', spoken ? s(lang, 'whichScheme') : s(lang, 'menu'));
+    const facet = this.schemes.facet(text);
+    const id = this.schemes.match(text) || (this.scheme && facet ? this.scheme : null);
+    if (!id && facet && text.length < 40) return out('menu', spoken ? s(lang, 'whichScheme') : s(lang, 'menu'));
     if (id) {
       this.scheme = id;
-      const facet = this.schemes.facet(text);
-      return out('scheme', spoken ? this.schemes.spoken(id, lang, facet) : this.schemes.text(id, lang, facet) + (facet ? '' : `\n\n${s(lang, 'more')}`));
+      if (facet === 'check') {
+        if (spoken) return out('scheme', `${this.schemes.spoken(id, lang)} ${s(lang, 'checkOnWhatsApp')}`);
+        this.check = { ...this.schemes.startCheck(id), lang }; // the check stays in the language it started in
+        return out('check', `*${this.schemes.name(id, lang)}*\n\n${this.schemes.question(this.check, lang)}`);
+      }
+      return out('scheme', spoken ? this.schemes.spoken(id, lang, facet) : this.schemes.text(id, lang, facet, facet ? '' : s(lang, 'more')));
     }
 
     const guard = classify(text);

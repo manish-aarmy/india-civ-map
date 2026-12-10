@@ -20,5 +20,6 @@ ${languages}
 export const sayHangupTwiml = (text, lang = 'en') => `<?xml version="1.0" encoding="UTF-8"?>
 <Response><Say language="${esc(LANGS[lang]?.code || 'en-IN')}">${esc(text)}</Say><Hangup/></Response>`;
 
-export const messageTwiml = text => `<?xml version="1.0" encoding="UTF-8"?>
-<Response>${text ? `<Message>${esc(text)}</Message>` : ''}</Response>`;
+/** One reply, or several (Twilio sends each <Message> as its own WhatsApp/SMS message, in order). */
+export const messageTwiml = reply => `<?xml version="1.0" encoding="UTF-8"?>
+<Response>${[].concat(reply || []).filter(Boolean).map(m => `<Message>${esc(m)}</Message>`).join('')}</Response>`;

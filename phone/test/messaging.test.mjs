@@ -34,8 +34,9 @@ for (const f of await fixture('messages.json')) {
     const t = unxml(x);
     for (const e of f.expect || []) assert.ok(t.includes(e), `expected "${e}" in:\n${t}`);
     for (const e of f.notExpect || []) assert.ok(!t.includes(e), `did not expect "${e}" in:\n${t}`);
+    if (f.warningBeforeDocs) assert.ok(t.indexOf('suspended') < t.indexOf('Documents'), 'warning first');
     if (f.startsWith) assert.ok(t.trim().startsWith(f.startsWith), `helplines must come first:\n${t}`);
-    assert.ok(t.length <= 1600);
+    for (const m of x.split('</Message>').filter(v => v.includes('<Message>'))) assert.ok(unxml(m).length <= 1600, 'each message within Twilio\'s 1,600 limit');
   });
 }
 
@@ -45,7 +46,7 @@ test('WhatsApp: memory per sender (follow-up "documents" after a scheme), discla
   const a = unxml(await (await call(env, await signedPost('/msg/incoming', waParams('2', from)))).text());
   assert.match(a, /PM-Kisan/); assert.match(a, /not an official government service/);
   const b = unxml(await (await call(env, await signedPost('/msg/incoming', waParams('documents', from)))).text());
-  assert.match(b, /RTC \(Pahani\)/); assert.doesNotMatch(b, /Where to apply/); assert.doesNotMatch(b, /not an official government service/);
+  assert.match(b, /Aadhaar/); assert.doesNotMatch(b, /Where and how to apply/); assert.doesNotMatch(b, /not an official government service/);
   assert.match(b, /AI-built, not official/);
   // the sender's number is not used as the Durable Object name
   for (const k of env.SENDER.live.keys()) { assert.ok(!k.includes('9900001111')); assert.match(k, /^[0-9a-f]{64}$/); }
@@ -76,7 +77,7 @@ test('WhatsApp voice note: transcribed with Workers AI Whisper, answered in the 
     const p = waParams('', 'whatsapp:+919900005555', { NumMedia: '1', MediaUrl0: 'https://api.twilio.com/2010-04-01/Accounts/AC0/Messages/MM0/Media/ME0', MediaContentType0: 'audio/ogg' });
     const t = unxml(await (await call(env, await signedPost('/msg/incoming', p))).text());
     assert.deepEqual(seen, ['@cf/openai/whisper-large-v3-turbo']);
-    assert.match(t, /ನೀವು ಹೇಳಿದ್ದು/); assert.match(t, /ಆಧಾರ್/);
+    assert.match(t, /ನೀವು ಹೇಳಿದ್ದು/); assert.match(t, /ಆಧಾರ್/); assert.match(t, /ಸ್ಥಗಿತ/);
   } finally { globalThis.fetch = realFetch; }
 });
 
@@ -85,4 +86,39 @@ test('WhatsApp: image gets "text or voice notes only"', async () => {
   const p = waParams('', 'whatsapp:+919900006666', { NumMedia: '1', MediaUrl0: 'https://api.twilio.com/x', MediaContentType0: 'image/jpeg' });
   const t = unxml(await (await call(env, await signedPost('/msg/incoming', p))).text());
   assert.match(t, /text and voice notes only/);
+});
+
+test('WhatsApp eligibility check: question by question with the shared rules, result with verdict, documents, disclaimer', async () => {
+  const env = makeEnv();
+  const from = 'whatsapp:+919900008888';
+  const say = async b => unxml(await (await call(env, await signedPost('/msg/incoming', waParams(b, from)))).text());
+  let t = await say('old age pension check');
+  assert.match(t, /Question 1 of \d+: Do you live in Karnataka\?/); assert.match(t, /1\. Yes/);
+  t = await say('1'); assert.match(t, /age/i);
+  t = await say('sixty'); assert.match(t, /Please choose or type an answer/); // not a number: asked again
+  t = await say('67'); assert.match(t, /other pension/i);
+  t = await say('no'); assert.match(t, /BPL ration card/);
+  t = await say('1');
+  assert.match(t, /Likely eligible/i); assert.match(t, /Documents to keep ready/); assert.match(t, /sevasindhu\.karnataka\.gov\.in/);
+  assert.match(t, /Built with AI, not an official government service/);
+  // answers are dropped after the result: the next "1" is the menu again (ration card)
+  t = await say('1'); assert.match(t, /Ration card/);
+});
+
+test('WhatsApp eligibility check: an emergency mid-check still gets helplines; "stop" ends it', async () => {
+  const env = makeEnv();
+  const from = 'whatsapp:+919900009999';
+  const say = async b => unxml(await (await call(env, await signedPost('/msg/incoming', waParams(b, from)))).text());
+  await say('ಪಿಎಂ ಕಿಸಾನ್ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ');
+  let t = await say('ನನ್ನ ಗಂಡ ನನಗೆ ಹೊಡೆಯುತ್ತಾನೆ'); assert.match(t, /181/);
+  t = await say('stop'); assert.match(t, /ನಿಲ್ಲಿಸಲಾಗಿದೆ/);
+});
+
+test('ration card check ends with the suspension warning even when likely eligible', async () => {
+  const env = makeEnv();
+  const from = 'whatsapp:+919900001234';
+  const say = async b => unxml(await (await call(env, await signedPost('/msg/incoming', waParams(b, from)))).text());
+  let t = await say('ration card check');
+  for (let i = 0; i < 12 && /Question \d+ of/.test(t); i++) t = await say(/earn|rupees/i.test(t) ? '90000' : 'no');
+  assert.match(t, /suspended/);
 });

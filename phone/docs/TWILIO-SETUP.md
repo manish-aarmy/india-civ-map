@@ -38,8 +38,8 @@ Everything below stays inside the **free trial**. Don't click Upgrade, Buy (beyo
    Sandbox membership lasts 72 hours; after that, send the join phrase again.
 3. Open the **Sandbox settings** tab. In **When a message comes in**, paste
    `https://voiceless-phone.voiceless-in.workers.dev/msg/incoming`, method **HTTP POST**. Leave the status callback empty. **Save**.
-4. Test from WhatsApp: send `hi` (menu), `1` (ration card), `ದಾಖಲೆಗಳು` (documents, in Kannada), `वृद्धावस्था पेंशन`,
-   or a voice note. Replies come back in the language you wrote or spoke in.
+4. Test from WhatsApp: send `hi` (menu), `1` (ration card, with the "applications suspended" warning), `ದಾಖಲೆಗಳು`
+   (documents, in Kannada), `वृद्धावस्था पेंशन`, `pm kisan check` (eligibility questions; answer with numbers), or a voice note. Replies come back in the language you wrote or spoke in.
 
 Notes: the sandbox shows "Twilio Sandbox" as the sender name and only works for numbers that joined. Messages use the
 trial's free allowance. Voice notes are transcribed with Workers AI Whisper (free daily allowance, then it asks the

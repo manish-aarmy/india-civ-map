@@ -46,10 +46,21 @@ export class MessageSession {
   wrap(text, lang, kind = '') {
     const head = this.disclaimed ? '' : `_${s(lang, 'disclaimer')}_\n\n`;
     this.disclaimed = true;
-    if (kind === 'emergency') return (text + (head ? `\n\n${head.trim()}` : '')).slice(0, MAX_REPLY); // helplines always first
-    const foot = `\n\n_${s(lang, 'footer')}_`;
-    let out = head + text + foot;
-    if (out.length > MAX_REPLY) out = (head + text).slice(0, MAX_REPLY - foot.length - 2).replace(/\s+\S*$/, '') + '…' + foot;
-    return out;
+    if (kind === 'emergency') return splitMessages(text + (head ? `\n\n${head.trim()}` : '')); // helplines always first
+    const foot = kind === 'check_result' ? '' : `\n\n_${s(lang, 'footer')}_`; // the result already ends with the shared disclaimer
+    return splitMessages(head + text + foot);
   }
+}
+
+/** Twilio allows 1,600 characters per WhatsApp/SMS body; longer replies go out as up to 3 messages, split between paragraphs. */
+export function splitMessages(text, max = MAX_REPLY, most = 3) {
+  if (text.length <= max) return text;
+  const out = []; let cur = '';
+  for (const para of text.split('\n\n')) {
+    const p = para.length > max ? para.slice(0, max - 1) + '…' : para;
+    if (cur && (cur + '\n\n' + p).length > max) { out.push(cur); cur = p; } else cur = cur ? cur + '\n\n' + p : p;
+  }
+  if (cur) out.push(cur);
+  if (out.length > most) { out.length = most; out[most - 1] = out[most - 1].slice(0, max - 1) + '…'; }
+  return out;
 }

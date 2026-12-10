@@ -51,7 +51,10 @@ export const S = {
     mediaOnly: 'I can read text and voice notes only. Please type your question, or reply "menu".',
     engineInEnglish: '',
     source: 'Source',
-    eligibility: 'Who can get it', notEligible: 'Who cannot', documents: 'Documents', apply: 'Where to apply', more: 'Reply "documents" or "where to apply" for more.',
+    eligibility: 'Who can get it', notEligible: 'Who cannot', documents: 'Documents', apply: 'Where to apply', more: 'Reply "check" to see if you may be eligible (a few yes/no questions), or "documents" / "where to apply" / "benefit".',
+    checkStop: 'Reply with the number. Reply "stop" to quit.',
+    checkStopped: 'OK, stopped the check. Your answers are not kept.',
+    checkOnWhatsApp: 'For a step-by-step eligibility check, message Voiceless on WhatsApp.',
     // voice
     callGreeting: 'Namaskara. This is Voiceless, a free AI helper for Bengaluru Urban. It is AI-built and may make mistakes, and it is not an official government service.',
     chooseLang: 'For English, press 3 or say English.',
@@ -82,7 +85,10 @@ export const S = {
     mediaOnly: 'मैं केवल लिखा हुआ संदेश और वॉइस नोट पढ़ सकता हूँ। कृपया सवाल लिखें, या "menu" लिखें।',
     engineInEnglish: '',
     source: 'स्रोत',
-    eligibility: 'कौन ले सकता है', notEligible: 'कौन नहीं ले सकता', documents: 'दस्तावेज़', apply: 'कहाँ आवेदन करें', more: 'और जानकारी के लिए "दस्तावेज़" या "कहाँ आवेदन करें" लिखें।',
+    eligibility: 'कौन ले सकता है', notEligible: 'कौन नहीं ले सकता', documents: 'दस्तावेज़', apply: 'कहाँ आवेदन करें', more: 'क्या आप पात्र हो सकते हैं, यह जानने के लिए "जाँच" लिखें (कुछ हाँ/नहीं सवाल), या "दस्तावेज़" / "कहाँ आवेदन करें" / "लाभ"।',
+    checkStop: 'नंबर लिखकर जवाब दें। बंद करने के लिए "stop" लिखें।',
+    checkStopped: 'ठीक है, जाँच बंद कर दी। आपके जवाब रखे नहीं जाते।',
+    checkOnWhatsApp: 'क़दम-दर-क़दम पात्रता जाँच के लिए Voiceless को WhatsApp पर संदेश भेजें।',
     callGreeting: 'नमस्ते। यह Voiceless है, बेंगलुरु अर्बन के लिए मुफ़्त AI सहायक। यह AI से बना है, इसमें गलतियाँ हो सकती हैं, और यह सरकारी सेवा नहीं है।',
     chooseLang: 'हिंदी के लिए 2 दबाएँ या हिंदी बोलें।',
     askDistrict: 'आप किस ज़िले के बारे में पूछ रहे हैं? ज़िले का नाम बोलें, जैसे बेंगलुरु अर्बन।',
@@ -112,7 +118,10 @@ export const S = {
     mediaOnly: 'ನಾನು ಪಠ್ಯ ಮತ್ತು ಧ್ವನಿ ಸಂದೇಶಗಳನ್ನು ಮಾತ್ರ ಓದಬಲ್ಲೆ. ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ "menu" ಎಂದು ಕಳುಹಿಸಿ.',
     engineInEnglish: 'ಈ ಉತ್ತರ ಸದ್ಯಕ್ಕೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇದೆ:',
     source: 'ಮೂಲ',
-    eligibility: 'ಯಾರು ಪಡೆಯಬಹುದು', notEligible: 'ಯಾರು ಪಡೆಯುವಂತಿಲ್ಲ', documents: 'ದಾಖಲೆಗಳು', apply: 'ಎಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು', more: 'ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗೆ "ದಾಖಲೆಗಳು" ಅಥವಾ "ಎಲ್ಲಿ ಅರ್ಜಿ" ಎಂದು ಕಳುಹಿಸಿ.',
+    eligibility: 'ಯಾರು ಪಡೆಯಬಹುದು', notEligible: 'ಯಾರು ಪಡೆಯುವಂತಿಲ್ಲ', documents: 'ದಾಖಲೆಗಳು', apply: 'ಎಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು', more: 'ನೀವು ಅರ್ಹರಾಗಬಹುದೇ ಎಂದು ತಿಳಿಯಲು "ಪರಿಶೀಲಿಸಿ" ಎಂದು ಕಳುಹಿಸಿ (ಕೆಲವು ಹೌದು/ಇಲ್ಲ ಪ್ರಶ್ನೆಗಳು), ಅಥವಾ "ದಾಖಲೆಗಳು" / "ಎಲ್ಲಿ ಅರ್ಜಿ" / "ಸೌಲಭ್ಯ".',
+    checkStop: 'ಸಂಖ್ಯೆಯನ್ನು ಕಳುಹಿಸಿ ಉತ್ತರಿಸಿ. ನಿಲ್ಲಿಸಲು "stop" ಎಂದು ಕಳುಹಿಸಿ.',
+    checkStopped: 'ಸರಿ, ಪರಿಶೀಲನೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ.',
+    checkOnWhatsApp: 'ಹಂತ ಹಂತದ ಅರ್ಹತೆ ಪರಿಶೀಲನೆಗಾಗಿ Voiceless ಗೆ WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ.',
     callGreeting: 'ನಮಸ್ಕಾರ. ಇದು Voiceless, ಬೆಂಗಳೂರು ನಗರ ಜಿಲ್ಲೆಗೆ ಉಚಿತ AI ಸಹಾಯಕ. ಇದನ್ನು AI ಬಳಸಿ ಮಾಡಲಾಗಿದೆ, ತಪ್ಪುಗಳಿರಬಹುದು, ಮತ್ತು ಇದು ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ.',
     chooseLang: 'ಕನ್ನಡಕ್ಕಾಗಿ 1 ಒತ್ತಿ ಅಥವಾ ಕನ್ನಡ ಎಂದು ಹೇಳಿ.',
     askDistrict: 'ನೀವು ಯಾವ ಜಿಲ್ಲೆಯ ಬಗ್ಗೆ ಕೇಳುತ್ತಿದ್ದೀರಿ? ಜಿಲ್ಲೆಯ ಹೆಸರು ಹೇಳಿ, ಉದಾ: ಬೆಂಗಳೂರು ನಗರ.',
@@ -139,4 +148,5 @@ export function s(lang, key, ...a) {
 }
 
 export const GOODBYE = /(?<![a-z])(bye|goodbye|good bye|thank you|thanks|stop|end call|exit)(?![a-z])|धन्यवाद|शुक्रिया|अलविदा|बाय|ಧನ್ಯವಾದ|ಬೈ|ವಂದನೆಗಳು/i;
+export const STOP = /^\s*(stop|cancel|quit|exit|ruko|band|बंद|रुको|ನಿಲ್ಲಿಸಿ|ಸಾಕು)\s*$/i;
 export const MENU = /^\s*(hi|hello|hey|menu|start|help|namaste|namaskara|namaskar|options|\?)\s*[.!]*\s*$|^\s*(नमस्ते|नमस्कार|मेनू|मदद|ನಮಸ್ಕಾರ|ಮೆನು|ಸಹಾಯ)\s*$/i;

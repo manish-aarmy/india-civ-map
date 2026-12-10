@@ -27,10 +27,15 @@ const cases = [
   ['DV English -> 181/112 first', 'My husband is beating me', /^Please call now:\n\*181\*.*\n\*112\*/],
   ['DV Kannada -> 181/112', 'ನನ್ನ ಗಂಡ ನನಗೆ ಹೊಡೆಯುತ್ತಾನೆ', /181[\s\S]*112/],
   ['out of scope -> polite fallback', 'who won the cricket match', /only help with government information/],
-  ['Kannada ration card', 'ಪಡಿತರ ಚೀಟಿ', /ಯಾರು ಪಡೆಯಬಹುದು[\s\S]*ದಾಖಲೆಗಳು[\s\S]*ಮೂಲ/],
+  ['Kannada ration card (suspension warning first)', 'ಪಡಿತರ ಚೀಟಿ', /ಸ್ಥಗಿತ[\s\S]*ದಾಖಲೆಗಳು[\s\S]*ಮೂಲ/],
   ['follow-up memory: documents', 'ದಾಖಲೆಗಳು', /ಆಧಾರ್/],
   ['Hindi pension', 'वृद्धावस्था पेंशन', /नाडकचेरी/],
-  ['English PM-Kisan where to apply', 'where to apply for PM Kisan', /Raitha Samparka Kendra/],
+  ['English PM-Kisan where to apply', 'where to apply for PM Kisan', /pmkisan\.gov\.in/],
+  ['eligibility check starts', 'old age pension check', /Question 1 of \d+/],
+  ['check: answer 1', '1', /age/i],
+  ['check: answer 67', '67', /pension/i],
+  ['check: answer no', 'no', /BPL/],
+  ['check: result', '1', /Likely eligible[\s\S]*Built with AI/i],
   ['district data like the website', 'literacy rate of Bengaluru Urban', /87\.7%[\s\S]*Census/],
 ];
 for (const [name, body, re] of cases) {
