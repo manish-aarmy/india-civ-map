@@ -33,7 +33,7 @@ async def answer(pg, prev_text=None):
 
 async def visible_notice(pg):
     return await pg.evaluate("""() => { const n = document.querySelector('#notice'); const r = n.getBoundingClientRect();
-      return { vis: r.height > 0 && r.top >= 0 && r.top < innerHeight, text: n.innerText, footer: document.querySelector('footer .nog').innerText, ow: document.documentElement.scrollWidth - innerWidth } }""")
+      return { vis: r.height > 0 && r.top >= 0 && r.top < innerHeight, h: Math.round(n.querySelector('b').getBoundingClientRect().height), text: n.innerText, footer: document.querySelector('footer .nog').innerText, ow: document.documentElement.scrollWidth - innerWidth } }""")
 
 async def new_page(b, ext, init="", **kw):
     ctx = await b.new_context(viewport=kw.pop("viewport", {"width": 390, "height": 844}), is_mobile=kw.pop("mobile", True), has_touch=True, device_scale_factor=2, service_workers="block", **kw)
@@ -59,10 +59,16 @@ async def main():
         st = await pg.evaluate("() => ({ lang: document.documentElement.lang, mic: document.querySelector('#micLabel').innerText, tile: document.querySelector('#t-tile_ration').innerText, saved: localStorage.getItem('vh-lang') })")
         ok("Hindi UI: html lang, mic and tiles in Hindi, choice saved", st["lang"] == "hi" and "बोलिए" in st["mic"] and st["tile"] == "राशन" and st["saved"] == "hi", st)
         n = await visible_notice(pg)
-        ok("Hindi: AI-built / not-official notice visible in Hindi and English", n["vis"] and "AI" in n["text"] and "सरकारी वेबसाइट नहीं" in n["text"] and "Not an official Government of India product" in n["text"], n)
+        ok("Hindi: AI-built / not-official notice visible in Hindi, on one line, with a More link", n["vis"] and "AI" in n["text"] and "सरकारी वेबसाइट नहीं" in n["text"] and n["h"] <= 40, n)
+        await pg.click("#noticeMore")
+        full = await pg.evaluate("() => ({ open: !document.querySelector('#noticeFull').hidden, exp: document.querySelector('#noticeMore').getAttribute('aria-expanded'), text: document.querySelector('#noticeFull').innerText })")
+        ok("More opens the full notice (Hindi + English not-official line + About)", full["open"] and full["exp"] == "true" and "Not an official Government of India product" in full["text"] and "भारत सरकार" in full["text"], full)
+        await pg.click("#noticeMore")
+        h1 = await pg.evaluate("() => [...document.querySelectorAll('h1')].map(h => h.innerText)")
+        ok("exactly one h1: what this is for, in Hindi", len(h1) == 1 and "हेल्पलाइन" in h1[0], h1)
         ok("phone: no horizontal overflow", n["ow"] <= 1, n["ow"])
-        sizes = await pg.evaluate("() => ({ mic: document.querySelector('#mic').getBoundingClientRect().height, tiles: [...document.querySelectorAll('.tile')].map(t => t.getBoundingClientRect().height), n: document.querySelectorAll('.tile').length })")
-        ok("big targets: mic >= 150px, 9 tiles >= 64px", sizes["mic"] >= 150 and sizes["n"] == 9 and min(sizes["tiles"]) >= 64, sizes)
+        sizes = await pg.evaluate("() => ({ mic: document.querySelector('#mic').getBoundingClientRect().height, tiles: [...document.querySelectorAll('.tile:not([hidden])')].map(t => t.getBoundingClientRect().height), n: document.querySelectorAll('.tile:not([hidden])').length })")
+        ok("big targets: mic >= 150px, 8 visible tiles >= 64px (helpline tile hidden until it has a number)", sizes["mic"] >= 150 and sizes["n"] == 8 and min(sizes["tiles"]) >= 64, sizes)
         await pg.screenshot(path=f"{OUT}/home-hi.png")
 
         # tile without a district -> district picker; pick Maharashtra / Nashik -> the tile runs
@@ -107,7 +113,7 @@ async def main():
         await pg.reload(); await ready(pg); await pg.wait_for_timeout(300)
         ok("English choice survives reload, no picker on return", await pg.evaluate("document.documentElement.lang === 'en' && !document.querySelector('#langSheet').open"))
         n = await visible_notice(pg)
-        ok("English: AI-built / not-official notice visible", n["vis"] and "Made by AI" in n["text"] and "Not a government website" in n["text"] and "Not an official Government of India website" in n["footer"], n)
+        ok("English: AI-built / not-official notice visible", n["vis"] and "Made by AI" in n["text"] and "Not a govt website" in n["text"] and n["h"] <= 40 and "Not an official Government of India website" in n["footer"], n)
         await pg.evaluate("scrollTo(0,0)"); await pg.screenshot(path=f"{OUT}/home-en.png")
         await pg.evaluate("window.__spoken = []"); await pg.click('.tile[data-tile="pension"]')
         a = await answer(pg)
@@ -115,10 +121,12 @@ async def main():
         await pg.click('.tile[data-tile="police"]')
         a = await answer(pg, a["text"])
         ok("police tile: national helplines with tel: links and sources", "tel:112" in a["links"] and "tel:1930" in a["links"] and "112.gov.in" in " ".join(l or "" for l in a["links"]) + a["cites"] or "Emergency Response Support System" in a["cites"], a)
-        await pg.click('.tile[data-tile="helpline"]')
-        a = await answer(pg, a["text"])
-        nums = set(re.findall(r"\b\d{3,}\b", a["text"]))
-        ok("helpline placeholder: no invented number (only 112)", "no number yet" in a["text"] and nums <= {"112"}, nums)
+        ok("helpline tile with no number is hidden", await pg.evaluate("document.querySelector('.tile[data-tile=\"helpline\"]').hidden"))
+        sw = await pg.evaluate("""() => { const a = document.querySelector('#shareWA'); const u = new URL(a.href); return { host: u.host, text: u.searchParams.get('text') || '', thumbs: document.querySelectorAll('#answer .fb .thumb').length } }""")
+        ok("answer has Share on WhatsApp (wa.me, short answer + voiceless.in link + AI notice) and 👍/👎", sw["host"] == "wa.me" and "https://voiceless.in/?tile=police" in sw["text"] and "made by AI" in sw["text"] and "112" in sw["text"] and sw["thumbs"] == 2, sw)
+        await pg.click('#answer .thumb[data-v="up"]')
+        fb = await pg.evaluate("() => ({ pressed: document.querySelector('#answer .thumb[data-v=\"up\"]').getAttribute('aria-pressed'), dis: document.querySelector('#answer .thumb[data-v=\"down\"]').disabled, thanks: (document.querySelector('#answer .fbthanks')||{}).innerText || '' })")
+        ok("thumb up: pressed, other disabled, thanks shown", fb["pressed"] == "true" and fb["dis"] and "Thank" in fb["thanks"], fb)
         await pg.click('.tile[data-tile="mp"]')
         a = await answer(pg, a["text"])
         ok("MP tile: Lok Sabha seats only, links to sansad.in, no names", "Dindori" in a["text"] and "https://sansad.in/ls/members" in a["links"] and "Shri" not in a["text"], a)
@@ -153,8 +161,12 @@ async def main():
                 await route.fulfill(response=r, body=body.replace('<meta name="chat-proxy" content="">', '<meta name="chat-proxy" content="https://proxy.test/v1">'))
             await pg.route(re.compile(r".*/home/(\?.*)?$"), inject)
             calls = []
+            events = []
             async def proxy(route):
-                body = json.loads(route.request.post_data or "{}"); calls.append(body.get("model"))
+                body = json.loads(route.request.post_data or "{}")
+                if route.request.url.endswith("/v1/event"):
+                    events.append(body); return await route.fulfill(status=204, headers={"access-control-allow-origin": "*"})
+                calls.append(body.get("model"))
                 if scenario == "429": return await route.fulfill(status=429, content_type="application/json", headers={"access-control-allow-origin": "*"}, body='{"error":"rate_limited"}')
                 tools = [m for m in body["messages"] if m.get("role") == "tool"]
                 if not tools: msg = {"role": "assistant", "content": "", "tool_calls": [{"id": "1", "type": "function", "function": {"name": "find_district", "arguments": '{"query":"Nashik"}'}}]}
@@ -171,6 +183,9 @@ async def main():
                 ok("no speech recognition -> clear message, typing still works", "does not work in this browser" in await pg.inner_text("#micStatus"))
             else:
                 ok("proxy AI answer: tool-grounded, cites the data", a["engine"] == "proxy" and "82.3%" in a["text"] and "Census of India 2011" in a["cites"] and calls and calls[0] == "auto", a)
+                await pg.wait_for_timeout(300)
+                kinds = [e.get("t") for e in events]; keys = set(k for e in events for k in e)
+                ok("anonymous counts: visit + question sent as fixed labels only (no question text, no district)", "visit" in kinds and "question" in kinds and keys <= {"t", "lang", "topic", "u"} and not any("Nashik" in json.dumps(e) for e in events), events)
             await ctx.close()
 
         # ---- 5. a phone without a voice for the language: text stays, note explains ----

@@ -169,7 +169,7 @@ test('worker: no key -> 429 (page answers offline); OpenRouter :free first, Groq
   r = await worker.fetch(req('/v1/tts', { text: 'नमस्ते', lang: 'hi' }), env, {}, okBody);
   assert.equal(r.status, 501);
   r = await worker.fetch(req('/v1/health', null, ORIGIN, 'GET'), env, {}, okBody);
-  assert.deepEqual(await r.json(), { chat: true, openrouter: true, groq: true, voice: false });
+  assert.deepEqual(await r.json(), { chat: true, workers_ai: false, cache: false, stats: false, openrouter: true, groq: true, voice: false });
   assert.equal(providerChain({}).length, 0);
 });
 

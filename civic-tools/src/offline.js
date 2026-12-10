@@ -40,7 +40,9 @@ const NOISE = new RegExp('\\b(' + [
 ].map(x => x.replace(/[.?]/g, '')).join('|') + ')\\b', 'giu');
 const NOISE_IN = /(में|का|की|के|है|क्या|कितना|कितनी|सबसे|कम|ज़्यादा|अधिक|ज़िला|ज़िले|जिला|जिले|तुलना|और|पानी|नल|साक्षरता|बिजली|बारिश|योजना|योजनाएँ|शिकायत|किसान|के लिए|कैसे|करें|लिखें|मध्ये|आणि|जिल्हा|பற்றி|மாவட்டம்|జిల్లా|জেলা)/gu;
 
-function clean(text) { return String(text).replace(NOISE_IN, ' ').replace(/[?!.,;:()"'“”]/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim(); }
+// Whole words only (so 'दर' = rate is dropped but Darbhanga 'दरभंगा' is kept): "my", "rate", "how much" and similar in Hindi and Kannada.
+const NOISE_WORDS = /(?<![\p{L}\p{M}])(?:दर|मेरे|मेरा|मेरी|हमारे|हमारा|हमारी|यहाँ|यहां|प्रतिशत|ನನ್ನ|ನಮ್ಮ|ಜಿಲ್ಲೆಯ|ಜಿಲ್ಲೆಯಲ್ಲಿ|ಜಿಲ್ಲೆ|ಪ್ರಮಾಣ|ಎಷ್ಟು|ಏನು)(?![\p{L}\p{M}])/gu;
+function clean(text) { return String(text).replace(NOISE_WORDS, ' ').replace(NOISE_IN, ' ').replace(/[?!.,;:()"'“”]/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim(); }
 
 function metricsIn(text) {
   const out = [];

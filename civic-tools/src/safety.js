@@ -16,7 +16,8 @@
 // Letters/marks so "word boundary" also works in Indian scripts (JS \b only knows ASCII).
 const B = '(?<![\\p{L}\\p{M}\\p{N}])', E = '(?![\\p{L}\\p{M}\\p{N}])';
 const rx = src => new RegExp(src, 'iu');
-const words = list => rx(list.map(x => B + x + E).join('|'));
+// One boundary pair around the whole group (not one per word): same matches, far cheaper to compile on slow phones.
+const words = list => rx(B + '(?:' + list.map(x => '(?:' + x + ')').join('|') + ')' + E);
 
 export const HELPLINES = {
   '112': { number: '112', source: 'Emergency Response Support System, 112 (Ministry of Home Affairs)', url: 'https://112.gov.in/' },

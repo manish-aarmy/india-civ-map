@@ -7,6 +7,24 @@
 <meta name="description" content="Speak or tap to learn about your district: MP seats, district offices, helplines, ration, pension, complaints and the My District map. Government data only, with sources. AI-built; mistakes are possible. Not an official Government of India website.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14532d">
+<link rel="canonical" href="https://voiceless.in/">
+<!-- Share previews (WhatsApp, Facebook, X, Telegram). Absolute https URLs: crawlers need them. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My District · voiceless.in">
+<meta property="og:title" content="My District · voiceless.in: ask about your district by voice">
+<meta property="og:description" content="Free help to find government offices, schemes and helplines for your district, in Kannada, Hindi, English and more. Government data with sources. AI-built, may have mistakes; not an official website.">
+<meta property="og:url" content="https://voiceless.in/">
+<meta property="og:image" content="https://voiceless.in/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My District, voiceless.in: ask about your district by voice, in Kannada, Hindi and English. AI-built, not an official website.">
+<meta property="og:locale" content="en_IN">
+<meta property="og:locale:alternate" content="kn_IN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My District · voiceless.in: ask about your district by voice">
+<meta name="twitter:description" content="Government offices, schemes and helplines for your district, by voice, in your language. AI-built; not an official website.">
+<meta name="twitter:image" content="https://voiceless.in/og-card.png">
 <!-- Where the site's data and civic-tools live. ".." inside the map repo; "https://map.voiceless.in" when this page is served from voiceless.in. -->
 <meta name="data-base" content="..">
 <!-- Where civic-tools/ (the answer engine code) lives. Empty = same as data-base. The stand-alone voiceless.in build ships its own copy ("."). -->
@@ -31,10 +49,14 @@
     <span class="brand" id="brand">Voiceless</span>
     <button type="button" id="langBtn" class="pill" aria-haspopup="dialog"><span aria-hidden="true">🗣️</span> <span id="langName">English</span></button>
   </div>
-  <p class="notice" id="notice" role="note"><b id="t-noticeShort">Made by AI · May have mistakes · Not a government website</b><span class="en-notice" id="en-notice"> (AI-built. Not an official Government of India product.)</span></p>
+  <div class="notice" id="notice" role="note"><b id="t-noticeTop">Made by AI · May be wrong · Not a govt website</b> <button type="button" id="noticeMore" class="more" aria-expanded="false" aria-controls="noticeFull"><span id="t-noticeMore">More</span></button>
+    <p id="noticeFull" class="nfull" hidden><span id="noticeLongTop">AI-built and AI-developed: mistakes are possible. Not an official Government of India website. Every answer names its government source and year: check it there before relying on it.</span> <span class="en-notice" id="en-notice" lang="en">(AI-built. Not an official Government of India product.)</span> <a href="privacy.html#about" id="noticeAbout">About / Contact</a></p></div>
 </header>
 
 <main id="main">
+  <h1 class="purpose" id="t-purpose">Free help to find government offices, schemes and helplines for your district.</h1>
+  <!-- .primary / .side: two columns on laptops (>= 960px); display:contents on phones, so the phone order is unchanged. -->
+  <div class="primary">
   <button type="button" id="distBtn" class="dist" aria-haspopup="dialog"><span aria-hidden="true">📍</span> <span id="distLabel">Choose your district</span> <span class="chg" id="t-change" hidden>Change</span></button>
 
   <section class="voice" aria-labelledby="micLabel">
@@ -48,6 +70,8 @@
   </section>
 
   <section id="answer" class="answer" aria-live="polite" aria-atomic="false" hidden></section>
+  </div>
+  <div class="side">
 
   <nav class="tiles" aria-label="Topics">
     <button type="button" class="tile" data-tile="mp"><span class="ti" aria-hidden="true">🏛️</span><span class="tl" id="t-tile_mp">My MP / MLA</span></button>
@@ -58,10 +82,12 @@
     <button type="button" class="tile" data-tile="pension"><span class="ti" aria-hidden="true">👵</span><span class="tl" id="t-tile_pension">Pension</span></button>
     <button type="button" class="tile" data-tile="complaint"><span class="ti" aria-hidden="true">📢</span><span class="tl" id="t-tile_complaint">Complaint</span></button>
     <button type="button" class="tile" data-tile="map"><span class="ti" aria-hidden="true">🗺️</span><span class="tl" id="t-tile_map">Map</span></button>
-    <button type="button" class="tile wide" data-tile="helpline"><span class="ti" aria-hidden="true">📞</span><span class="tl" id="t-tile_helpline">Call the helpline</span></button>
+    <!-- Hidden until the phone helpline has a real number (P1-6). -->
+    <button type="button" class="tile wide" data-tile="helpline" hidden><span class="ti" aria-hidden="true">📞</span><span class="tl" id="t-tile_helpline">Call the helpline</span></button>
   </nav>
 
   <a class="sos" id="sos" href="tel:112"><span aria-hidden="true">🚨</span> <span id="t-emergency">Emergency? Call 112</span></a>
+  </div>
 
   <details id="historyBox" class="history" hidden><summary id="t-prevAnswers">Earlier answers</summary><div id="history"></div></details>
 

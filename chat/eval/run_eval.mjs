@@ -24,6 +24,7 @@ const { questions } = JSON.parse(await readFile(path.join(ROOT, 'chat/eval/quest
 const results = [];
 for (const q of questions) {
   const agent = new ChatAgent({ data, llm });
+  if (q.ctx) agent.ctx = { ...q.ctx }; // district already chosen on the page ("my district" questions)
   const t0 = Date.now();
   const a = await agent.ask(q.q, q.lang);
   const plain = toPlain(a) + '\n' + (a.notes || []).join('\n') + '\n' + (a.links || []).map(l => l.url).join('\n');
@@ -36,6 +37,15 @@ for (const q of questions) {
   if (q.expect === 'clarify' && !clar) fails.push(`expected a clarifying question, got ${a.kind}`);
   for (const s of q.must_include || []) if (!low.includes(s.toLowerCase())) fails.push(`missing "${s}"`);
   for (const s of q.must_not || []) if (low.includes(s.toLowerCase())) fails.push(`contains "${s}"`);
+  if (q.ctx) {
+    // The AI path must get the chosen district too: probe with a mocked endpoint (no network) and check the system prompt.
+    let sent = null;
+    const probe = new OpenAICompatibleLLM({ provider: 'proxy', baseUrl: 'https://probe.invalid/v1', model: 'auto', fetchImpl: async (u, init) => { sent = JSON.parse(init.body); return new Response('{}', { status: 429 }); } });
+    const pa = new ChatAgent({ data, llm: probe }); pa.ctx = { ...q.ctx };
+    await pa.ask(q.q, q.lang);
+    const sys = sent?.messages?.find(m => m.role === 'system')?.content || '';
+    if (sent && !sys.includes(`district code ${q.ctx.code}`)) fails.push('AI request lacks the selected district');
+  }
   if (q.must_not_regex && new RegExp(q.must_not_regex).test(plain)) fails.push(`matches /${q.must_not_regex}/`);
   results.push({ id: q.id, q: q.q, expect: q.expect, kind: a.kind, engine: a.engine || (llm ? provider : 'offline'), pass: !fails.length, fails, ms: Date.now() - t0, answer: plain.slice(0, 1500) });
   if (llm) await new Promise(r => setTimeout(r, 2500)); // stay under free-tier per-minute limits

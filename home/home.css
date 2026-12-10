@@ -100,3 +100,43 @@ footer .small{font-size:15px;margin:6px 0}
 .answer.safety .acts .act.primary{background:var(--red);color:#fff}
 .answer .report{margin:8px 0 0;font-size:15px}
 .answer .report a{color:var(--muted)}
+/* P1-9 one-line notice with More; P0-5 share; P1-13 thumbs */
+.notice{display:block}
+.notice .more{background:none;border:0;padding:0 2px;margin:0;font:inherit;font-size:15px;font-weight:700;color:#1e3a8a;text-decoration:underline;cursor:pointer;min-height:24px}
+.notice .nfull{margin:6px auto 2px;max-width:720px;font-size:15px;text-align:left}
+.purpose{font-size:19px;line-height:1.35;font-weight:700;margin:2px 0 10px;color:var(--green)}
+.sharerow{margin-top:10px}
+.answer .acts .act.share,.answer.safety .acts .act.share{background:#15803d;border-color:#15803d;color:#fff;font-size:18px}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:17px}
+.fb .thumb{min-height:48px;min-width:72px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;padding:6px 12px}
+.fb .thumb[aria-pressed="true"]{border-color:var(--green);background:#ecfdf5}
+.fb .thumb:disabled{cursor:default}
+.fb .thumb:disabled:not([aria-pressed="true"]){opacity:.6}
+.fbthanks{color:var(--green);font-weight:700}
+@media (max-width:480px){.notice{font-size:14px;padding:6px 8px;letter-spacing:-.1px}.notice .more{font-size:14px}}
+.fb .fbq{flex-basis:100%}
+/* Laptops and desktops (also 1280px at 125% zoom): wider page, two columns (ask + answer | topics + emergency),
+   smaller mic, everything important above the fold at 768px height. Phones keep the one-column layout. */
+.primary,.side{display:contents}
+@media (min-width:960px){
+  .bar,.notice .nfull{max-width:1180px}
+  #main{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;align-items:start;padding:14px 24px 28px}
+  #main>.purpose{grid-column:1/-1}
+  #main>.history,#main>.settings{grid-column:1;min-width:0}
+  .primary{display:block;grid-column:1;grid-row:2;min-width:0}
+  .side{display:block;grid-column:2;grid-row:2;position:sticky;top:112px}
+  .purpose{font-size:22px;margin:4px 0 12px}
+  .voice{padding:12px 0 4px}
+  .mic{width:176px;height:176px}
+  .mic .micicon{font-size:58px}
+  .ask{max-width:640px;margin-left:auto;margin-right:auto}
+  .ask .btn{min-width:96px}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 12px}
+  .tile{flex-direction:row;justify-content:flex-start;gap:12px;min-height:72px;padding:8px 14px;text-align:left}
+  .tile .ti{font-size:34px}
+  .tile .tl{text-align:left;font-size:18px}
+  .sos{min-height:56px;font-size:20px}
+  .answer{scroll-margin-top:120px}
+  footer{max-width:1180px;padding:14px 24px 40px}
+}
+@media (min-width:960px) and (max-height:700px){.mic{width:150px;height:150px}.mic .micicon{font-size:48px}.voice{padding-top:6px}}

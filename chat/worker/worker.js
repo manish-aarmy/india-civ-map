@@ -30,11 +30,18 @@ const BHASHINI_CONFIG = 'https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/g
 const BHASHINI_PIPELINE = '64392f96daac500b55c543cd'; // "initial pipeline": ASR, translation, transliteration, TTS
 const VOICE_LANGS = ['hi', 'en', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml', 'pa', 'or'];
 import { detectSafety, safetyAnswer, detectScope, scopeAnswer, scriptLang } from './safety.js';
+import { TOPICS } from '../../home/topics.js';
+
+// ---- P1-4: answer cache (KV) and Workers AI fallback; P1-1: privacy-safe counts (D1). All on Cloudflare's free tier. ----
+export const WORKERS_AI_MODEL = '@cf/google/gemma-4-26b-a4b-it'; // Workers AI free allocation: 10,000 Neurons/day; on Workers Free it errors past that, never bills
+export const CACHE_TTL = 3 * 24 * 3600; // 3 days
+const UI_LANGS = ['hi', 'en', 'bn', 'mr', 'te', 'ta', 'gu', 'kn', 'ml', 'pa'];
+const EVENT_TYPES = ['visit', 'question', 'up', 'down', 'tile'];
 
 const MAX_BODY = 32 * 1024, MAX_AUDIO = 600 * 1024;
 
-const hits = new Map(); // ip -> request times in the last minute; in memory only, never stored or logged
-export function memLimit(ip, now = Date.now(), max = 12) {
+const chatHits = new Map(); // ip -> request times in the last minute; in memory only, never stored or logged
+export function memLimit(ip, now = Date.now(), max = 12, hits = chatHits) {
   const recent = (hits.get(ip) || []).filter(t => now - t < 60000);
   if (recent.length >= max) { hits.set(ip, recent); return false; }
   recent.push(now); hits.set(ip, recent);
@@ -114,7 +121,30 @@ export function fixedAnswer(body) {
   return null;
 }
 
-async function chat(request, env, origin, fetchImpl) {
+/** Same question, same district, same language -> same key. User text is lower-cased, spaces and end punctuation
+ *  collapsed; the system prompt (which carries the language and the chosen district) and tool results are kept as-is. */
+export function normalizeQ(t) { return String(t || '').toLowerCase().normalize('NFC').replace(/[\s\u200b]+/g, ' ').replace(/[?!.।,;:\s]+$/u, '').trim(); }
+function msgText(m) { return typeof m.content === 'string' ? m.content : Array.isArray(m.content) ? m.content.map(c => (c && typeof c.text === 'string' ? c.text : '')).join(' ') : ''; }
+export async function cacheKey(body) {
+  const msgs = (body.messages || []).map(m => ({ r: m.role, c: m.role === 'user' ? normalizeQ(msgText(m)) : msgText(m), t: m.tool_calls ? m.tool_calls.map(x => [x.function?.name, x.function?.arguments]) : undefined }));
+  const tools = (Array.isArray(body.tools) ? body.tools : []).map(t => t?.function?.name || t?.name).join(',');
+  const raw = JSON.stringify({ v: 1, msgs, tools });
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+  return 'a1:' + [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+/** Personal details (phone / Aadhaar-like digit runs, email) -> never cache that conversation. */
+export const cacheable = body => !(body.messages || []).some(m => m.role === 'user' && /\d{6,}|\d{4}\s\d{4}\s\d{4}|[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(msgText(m)));
+const okMessage = j => j && Array.isArray(j.choices) && j.choices[0] && j.choices[0].message && (j.choices[0].message.content || (j.choices[0].message.tool_calls || []).length);
+
+/** Workers AI (free allocation) -> OpenAI chat.completion shape. Accepts both of Workers AI's response shapes. */
+export async function workersAI(env, upstream) {
+  const out = await env.AI.run(WORKERS_AI_MODEL, { messages: upstream.messages, tools: upstream.tools, temperature: 0.1, max_tokens: upstream.max_tokens });
+  if (out && Array.isArray(out.choices)) return { id: 'wai', object: 'chat.completion', choices: out.choices.slice(0, 1).map(c => ({ index: 0, message: { role: 'assistant', content: c.message?.content || '', ...(c.message?.tool_calls?.length ? { tool_calls: c.message.tool_calls } : {}) }, finish_reason: c.finish_reason || 'stop' })) };
+  const calls = (out?.tool_calls || []).map((c, i) => ({ id: c.id || 'wai' + i, type: 'function', function: { name: c.name || c.function?.name, arguments: typeof (c.arguments ?? c.function?.arguments) === 'string' ? (c.arguments ?? c.function.arguments) : JSON.stringify(c.arguments ?? c.function?.arguments ?? {}) } }));
+  return { id: 'wai', object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: typeof out?.response === 'string' ? out.response : '', ...(calls.length ? { tool_calls: calls } : {}) }, finish_reason: 'stop' }] };
+}
+
+async function chat(request, env, origin, fetchImpl, ctx) {
   const { body, err } = await readJson(request, MAX_BODY);
   if (err) return json(err, { error: err === 413 ? 'too large' : 'bad json' }, origin);
   if (!Array.isArray(body.messages) || body.messages.length > 24) return json(400, { error: 'bad messages' }, origin);
@@ -123,24 +153,91 @@ async function chat(request, env, origin, fetchImpl) {
   const fixed = fixedAnswer(body);
   if (fixed) return new Response(JSON.stringify({ id: 'fixed', object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: fixed.text }, finish_reason: 'stop' }], voiceless_fixed: fixed.kind }),
     { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': 'fixed:' + fixed.kind, ...cors(origin) } });
+  // Answer cache (only model output; the safety/fixed answers above never reach here, so they are never cached).
+  const useCache = env.CACHE && cacheable(body);
+  const key = useCache ? await cacheKey(body) : null;
+  if (key) {
+    try { const hit = await env.CACHE.get(key); if (hit) return new Response(hit, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': 'cache', ...cors(origin) } }); } catch { }
+  }
+  const save = text => { if (key) { const p = env.CACHE.put(key, text, { expirationTtl: CACHE_TTL }).catch(() => { }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); } };
   const chain = providerChain(env, body.model);
-  if (!chain.length) return json(429, { error: 'no_provider', detail: 'No AI key is configured; the page answers offline.' }, origin);
+  if (!chain.length && !env.AI) return json(429, { error: 'no_provider', detail: 'No AI key is configured; the page answers offline.' }, origin);
+  const upstreamFor = p => ({
+    model: p.model, messages: body.messages,
+    tools: Array.isArray(body.tools) ? body.tools.slice(0, 12) : undefined,
+    tool_choice: body.tools ? 'auto' : undefined,
+    temperature: 0.1, max_tokens: Math.min(Number(body.max_tokens) || 700, 700),
+  });
   for (const p of chain) {
-    const upstream = {
-      model: p.model, messages: body.messages,
-      tools: Array.isArray(body.tools) ? body.tools.slice(0, 12) : undefined,
-      tool_choice: body.tools ? 'auto' : undefined,
-      temperature: 0.1, max_tokens: Math.min(Number(body.max_tokens) || 700, 700),
-    };
+    const upstream = upstreamFor(p);
     if (p.name === 'openrouter' && !isFreeOpenRouterModel(p.model)) continue; // belt and braces: never call OpenRouter with a non-free id
     let r;
     try { r = await fetchImpl(p.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${p.key}`, ...p.extra }, body: JSON.stringify(upstream) }); }
     catch { continue; }
     if (r.status === 429 || r.status >= 500 || r.status === 402 || r.status === 404) continue; // quota, outage, paid-only or retired model: try the next one
-    if (!r.ok) return json(502, { error: `upstream ${r.status}` }, origin);
-    return new Response(r.body, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': `${p.name}:${p.model}`, ...cors(origin) } });
+    if (!r.ok) continue; // any other upstream error: try the next free provider, then Workers AI
+    let text, j;
+    try { text = await r.text(); j = JSON.parse(text); } catch { continue; }
+    if (j && j.error) continue; // OpenRouter sometimes answers 200 with an error body
+    if (okMessage(j)) save(text);
+    return new Response(text, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': `${p.name}:${p.model}`, ...cors(origin) } });
+  }
+  // Last resort before the page's offline engine: Cloudflare Workers AI (free daily allocation; errors once used up).
+  if (env.AI) {
+    try {
+      const j = await workersAI(env, upstreamFor({ model: WORKERS_AI_MODEL }));
+      if (okMessage(j)) { const text = JSON.stringify(j); save(text); return new Response(text, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': 'workers-ai:' + WORKERS_AI_MODEL, ...cors(origin) } }); }
+    } catch { }
   }
   return json(429, { error: 'rate_limited' }, origin);
+}
+
+// ---- P1-1 privacy-safe counts: fixed labels only, one row per (day, metric, label); no IPs, no cookies, no question text ----
+const evHits = new Map();
+export function eventRows(ev) {
+  if (!ev || typeof ev !== 'object' || !EVENT_TYPES.includes(ev.t)) return null;
+  const lang = UI_LANGS.includes(ev.lang) ? ev.lang : 'other';
+  const topic = TOPICS.includes(ev.topic) ? ev.topic : 'other';
+  switch (ev.t) {
+    case 'visit': return [['visit', ''], ['visit_lang', lang]];
+    case 'tile': return [['tile', topic]];
+    case 'question': return [['question', ''], ['question_lang', lang], ['question_topic', topic], ...(ev.u === 1 ? [['unanswered', ''], ['unanswered_topic', topic], ['unanswered_lang', lang]] : [])];
+    case 'up': return [['thumb_up', ''], ['thumb_up_topic', topic]];
+    case 'down': return [['thumb_down', ''], ['thumb_down_topic', topic], ['thumb_down_lang', lang]];
+  }
+  return null;
+}
+export const STATS_SCHEMA = "CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, metric TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, metric, label))";
+async function event(request, env, origin, ctx) {
+  if (!memLimit(request.headers.get('cf-connecting-ip') || 'unknown', Date.now(), 30, evHits)) return new Response(null, { status: 204, headers: cors(origin) });
+  const { body, err } = await readJson(request, 512);
+  if (err) return json(400, { error: 'bad event' }, origin);
+  const rows = eventRows(body);
+  if (!rows) return json(400, { error: 'bad event' }, origin);
+  if (env.STATS) {
+    const day = new Date().toISOString().slice(0, 10);
+    const st = env.STATS.prepare('INSERT INTO counts (day, metric, label, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, metric, label) DO UPDATE SET n = n + 1');
+    const p = env.STATS.batch(rows.map(([m, l]) => st.bind(day, m, l))).catch(() => { });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+  }
+  return new Response(null, { status: 204, headers: cors(origin) });
+}
+/** GET /v1/stats: public totals only (no per-day rows, no text). */
+export async function statsBody(env) {
+  const out = { about: 'Anonymous totals from voiceless.in: fixed labels only, no IPs, no cookies, no question text. See https://voiceless.in/privacy.html', since: null, visits: 0, questions: 0, unanswered: 0, thumbs_up: 0, thumbs_down: 0, last_7_days: { visits: 0, questions: 0, unanswered: 0 }, visits_by_language: {}, questions_by_language: {}, questions_by_topic: {}, unanswered_by_topic: {}, thumbs_down_by_topic: {}, tiles: {} };
+  if (!env.STATS) return out;
+  const week = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
+  const [all, recent, first] = await env.STATS.batch([
+    env.STATS.prepare('SELECT metric, label, SUM(n) AS n FROM counts GROUP BY metric, label'),
+    env.STATS.prepare("SELECT metric, SUM(n) AS n FROM counts WHERE day >= ?1 AND label = '' GROUP BY metric").bind(week),
+    env.STATS.prepare('SELECT MIN(day) AS d FROM counts'),
+  ]);
+  const top = { visit: 'visits', question: 'questions', unanswered: 'unanswered', thumb_up: 'thumbs_up', thumb_down: 'thumbs_down' };
+  const by = { visit_lang: 'visits_by_language', question_lang: 'questions_by_language', question_topic: 'questions_by_topic', unanswered_topic: 'unanswered_by_topic', thumb_down_topic: 'thumbs_down_by_topic', tile: 'tiles' };
+  for (const r of all.results || []) { if (top[r.metric] && r.label === '') out[top[r.metric]] = r.n; else if (by[r.metric]) out[by[r.metric]][r.label] = r.n; }
+  for (const r of recent.results || []) { const k = { visit: 'visits', question: 'questions', unanswered: 'unanswered' }[r.metric]; if (k) out.last_7_days[k] = r.n; }
+  out.since = first.results?.[0]?.d || null;
+  return out;
 }
 
 // ---- optional Bhashini voice (untested against the live API: needs Bhashini PoC keys) ----
@@ -188,10 +285,17 @@ export default {
     const origin = request.headers.get('origin') || '';
     const okOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : null;
     const url = new URL(request.url);
+    // Public totals (any origin, read-only, cached 5 minutes at the edge/browser).
+    if (request.method === 'GET' && url.pathname === '/v1/stats') {
+      if (!memLimit(request.headers.get('cf-connecting-ip') || 'unknown', Date.now(), 30, evHits)) return json(429, { error: 'rate_limited' }, '*');
+      let body; try { body = await statsBody(env); } catch { return json(503, { error: 'stats unavailable' }, '*'); }
+      return new Response(JSON.stringify(body, null, 1), { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' } });
+    }
     if (request.method === 'OPTIONS') return okOrigin ? new Response(null, { status: 204, headers: cors(okOrigin) }) : new Response(null, { status: 403 });
     if (!okOrigin) return json(403, { error: 'origin not allowed' });
-    if (request.method === 'GET' && url.pathname === '/v1/health') return json(200, { chat: providerChain(env).length > 0, openrouter: !!env.OPENROUTER_API_KEY, groq: !!env.GROQ_API_KEY, voice: !!(env.BHASHINI_USER_ID && env.BHASHINI_API_KEY) }, okOrigin);
+    if (request.method === 'GET' && url.pathname === '/v1/health') return json(200, { chat: providerChain(env).length > 0 || !!env.AI, workers_ai: !!env.AI, cache: !!env.CACHE, stats: !!env.STATS, openrouter: !!env.OPENROUTER_API_KEY, groq: !!env.GROQ_API_KEY, voice: !!(env.BHASHINI_USER_ID && env.BHASHINI_API_KEY) }, okOrigin);
     if (request.method !== 'POST') return json(404, { error: 'not found' }, okOrigin);
+    if (url.pathname === '/v1/event') return event(request, env, okOrigin, ctx); // own small limit; not counted against chat
 
     // Per-IP limit: 10 requests / 60 s per location. The key is the IP, used only in memory by Cloudflare's limiter.
     // Second, simple limit kept in this Worker instance's memory (Cloudflare's limiter above is approximate and per location).
@@ -201,7 +305,7 @@ export default {
       const { success } = await env.RATE_LIMITER.limit({ key: ip });
       if (!success) return json(429, { error: 'rate_limited' }, okOrigin);
     }
-    if (url.pathname === '/v1/chat/completions') return chat(request, env, okOrigin, fetchImpl);
+    if (url.pathname === '/v1/chat/completions') return chat(request, env, okOrigin, fetchImpl, ctx);
     if (url.pathname === '/v1/tts') return voice('tts', request, env, okOrigin, fetchImpl);
     if (url.pathname === '/v1/stt') return voice('stt', request, env, okOrigin, fetchImpl);
     return json(404, { error: 'not found' }, okOrigin);
