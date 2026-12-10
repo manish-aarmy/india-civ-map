@@ -33,6 +33,6 @@
   let start = "en";
   try { const q = new URLSearchParams(location.search).get("lang") || new URLSearchParams(location.hash.slice(1)).get("lang") || localStorage.getItem("lang"); if (q && ok(q)) start = q; } catch (e) { }
   window.CIVI18N = { T, set, apply, langs: LANGS, get lang() { return lang; }, speechLang: () => (LANGS.find(l => l[0] === lang) || LANGS[0])[2] };
-  const go = () => { const s = document.getElementById("lang"); if (s) { s.innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join(""); s.value = start; s.onchange = () => set(s.value); } if (start !== "en") set(start, true); };
+  const go = () => { const s = document.getElementById("lang"); if (s) { s.innerHTML = LANGS.map(([c, n]) => `<option value="${c}" lang="${c}">${n}</option>`).join(""); s.value = start; s.onchange = () => set(s.value); } if (start !== "en") set(start, true); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();

@@ -415,16 +415,17 @@
       P.innerHTML = `<div class="intro"><h2>${tr("intro.h", "Find your district")}</h2><p class="hint">${tr("intro.p", "Search above or tap the map. Each district gets plain cards for water, electricity, jobs, farming and income, with the year and the government source of every number, and its rank in the State and in India.")}</p>
         <div class="dbox">${tr("notice.box", "<b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Check the source before relying on a number.")}</div>
         <div id="v4intro"></div>
-        <h4>${tr("intro.wh", "Or start with a World Heritage site")} <small>(ASI)</small></h4><div class="wlist">${W.filter(w => w.dt).slice(0, 44).map(w => `<button type="button" data-dc="${w.dt}">★ ${esc(w.name)} <small>· ${esc((DIST[w.dt] || {}).name || "")}</small></button>`).join("")}</div></div>`;
+        <p class="listcta"><button type="button" class="btn" data-open="list"><span aria-hidden="true">☰</span> ${tr("list.btn", "List of all districts")}</button> <small>${tr("list.why", "for keyboards and screen readers")}</small></p>
+        <h3 class="h4">${tr("intro.wh", "Or start with a World Heritage site")} <small>(ASI)</small></h3><div class="wlist">${W.filter(w => w.dt).slice(0, 44).map(w => `<button type="button" data-dc="${w.dt}">★ ${esc(w.name)} <small>· ${esc((DIST[w.dt] || {}).name || "")}</small></button>`).join("")}</div></div>`;
       $("#grab").setAttribute("aria-label", "Show or hide the district panel"); return; }
     const d = DIST[S.sel], np = NOP[S.sel];
     let html = `<div class="dhead"><div style="flex:1;min-width:0"><h2 id="dname">${esc(d.name)}</h2><div class="sub">${tr("panel.districtof", "District of")} ${sname(d.st)} · LGD ${tr("panel.code", "code")} ${d.code}</div></div>
-      <div class="acts"><button type="button" class="btn" id="copylink" aria-label="Copy a link to this district">🔗 <span class="lbl">${tr("panel.copy", "Copy link")}</span></button><button type="button" class="btn" id="closesel" aria-label="Close district">✕</button></div></div>`;
+      <div class="acts"><button type="button" class="btn" id="copylink" aria-label="${esc(tr("panel.copy", "Copy link") + ": " + d.name)}"><span aria-hidden="true">🔗</span> <span class="lbl">${tr("panel.copy", "Copy link")}</span></button><button type="button" class="btn" id="closesel" aria-label="${esc(tr("panel.close", "Close district") + ": " + d.name)}">✕</button></div></div>`;
     if (np) html += `<div class="dbox">No official boundary yet: built from the villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). The map shows, hatched, the polygon of <b>${esc((DIST[np.parent] || {}).name || "")}</b>, where most of its villages are.</div>`;
     html += `<div class="summary">${summary(d)}</div><div class="cards">${CARD_ORDER.map(id => card(id, d)).join("")}${rainCard(d, null, null).replace("Not in IMD's district rainfall table", "Loading…")}</div><div id="v4act"></div><div id="contactbox" aria-busy="true"><p class="hint">${tr("panel.loadingct", "Loading who to contact…")}</p></div>`;
-    html += `<details class="more"><summary>${tr("panel.more", "All figures and notes")}${S.mode === "civ" && S.tile ? " · this tile" : ""}</summary>${details(d)}</details>`;
+    html += `<details class="more"><summary>${tr("panel.more", "All figures and notes")}${S.mode === "civ" && S.tile ? " · this tile" : ""}</summary><div${curLang() === "en" ? "" : ' lang="en"'}>${details(d)}</div></details>`;
     P.innerHTML = html; $("#grab").setAttribute("aria-label", `Show more or less about ${d.name}`);
-    $("#copylink").onclick = async () => { const u = shareURL(d.code); try { await navigator.clipboard.writeText(u); toast("Link copied"); } catch (e) { window.prompt("Copy this link:", u); } };
+    $("#copylink").onclick = async () => { const u = shareURL(d.code); try { await navigator.clipboard.writeText(u); toast(tr("panel.copied", "Link copied")); } catch (e) { window.prompt("Copy this link:", u); } };
     $("#closesel").onclick = clearSel;
     if (S.mode === "civ" && S.tile) { const m = P.querySelector("details.more"); m.open = true; }
     fillContact(d);

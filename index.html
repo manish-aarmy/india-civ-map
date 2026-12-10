@@ -23,19 +23,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#search"><span data-i18n="skip.search">Skip to district search</span></a><a class="skip" href="#panel"><span data-i18n="skip.panel">Skip to district details</span></a>
 <header id="top">
-  <div class="brand"><span class="logo" aria-hidden="true">⬢</span> <span class="title">My District</span> <span class="ver">India map · v4.0</span></div>
+  <h1 class="brand"><span class="logo" aria-hidden="true">⬢</span> <span class="title">My District</span> <span class="ver">India map · v4.1</span></h1>
   <p class="notice" id="notice" role="note"><span class="long" data-i18n="notice.long"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Every number comes from a government source, <a href="#" data-open="sources">listed here</a>.</span><span class="short" data-i18n="notice.short"><b>AI-built, may have mistakes.</b> Not an official Govt of India product. <a href="#" data-open="sources">Sources</a></span></p>
-  <nav aria-label="Site"><button type="button" data-open="schemes" class="v4b"><span aria-hidden="true">🎯</span> <span data-i18n="nav.schemes">Schemes</span></button><button type="button" data-open="compare" class="v4b"><span aria-hidden="true">⚖</span> <span data-i18n="nav.compare">Compare</span></button><button type="button" data-open="about" data-i18n="nav.about">About</button><button type="button" data-open="sources" data-i18n="nav.sources">Sources</button><label class="langl"><span class="sr">Language</span><select id="lang" aria-label="Language / भाषा"><option value="en">English</option></select></label></nav>
+  <nav aria-label="Site"><button type="button" data-open="schemes" class="v4b" aria-label="Schemes" data-i18n-al="nav.schemes"><span aria-hidden="true">🎯</span> <span data-i18n="nav.schemes">Schemes</span></button><button type="button" data-open="compare" class="v4b" aria-label="Compare" data-i18n-al="nav.compare"><span aria-hidden="true">⚖</span> <span data-i18n="nav.compare">Compare</span></button><button type="button" data-open="about" data-i18n="nav.about">About</button><button type="button" data-open="sources" data-i18n="nav.sources">Sources</button><label class="langl"><span class="sr">Language / भाषा</span><select id="lang"><option value="en">English</option></select></label></nav>
 </header>
 <main id="app">
   <div id="searchbox" role="search">
-    <label for="search" class="sr">Find a district</label>
+    <label for="search" class="sr"><span data-i18n="search.label">Find a district</span></label>
     <input id="search" type="search" placeholder="Search a district, e.g. Pune" data-i18n-ph="search.ph" autocomplete="off" spellcheck="false" aria-controls="results" aria-autocomplete="list">
+    <button type="button" class="listbtn" data-open="list" aria-label="List of all districts" data-i18n-al="list.btn" title="List of all districts"><span aria-hidden="true">☰</span></button>
     <div id="results" role="listbox" aria-label="Search results"></div>
   </div>
   <div id="lensbox">
@@ -43,7 +46,7 @@
     <div id="lenses" role="toolbar" aria-labelledby="lenshead"></div>
   </div>
   <section id="mapwrap" aria-label="Map">
-    <div id="dmap" role="region" aria-label="District map of India. Use the search box to pick a district with the keyboard."></div>
+    <div id="dmap" role="region" aria-label="District map of India. With the keyboard: arrow keys move the map, plus and minus zoom. To pick a district, use the search box or the list of all districts."></div>
     <canvas id="hexmap" hidden tabindex="0" aria-label="Civ view: equal-area tiles of India. Use the search box to pick a district."></canvas>
     <div id="modebar" role="group" aria-label="Map type">
       <button type="button" data-mode="district" aria-pressed="true" data-i18n="mode.district">District map</button><button type="button" data-mode="civ" aria-pressed="false" data-i18n="mode.civ">Civ view</button><button type="button" id="basemapbtn" aria-pressed="true" title="Show or hide the street map under the districts">Streets</button>
@@ -61,7 +64,7 @@
 </main>
 <footer>
   <span class="nog" data-i18n="footer.nog"><b>Not an official Government of India product.</b> AI-built.</span>
-  <span class="flinks"><a href="api/">Open data API</a> · <a href="impact/">Impact</a> · <a href="privacy/">Privacy</a></span>
+  <span class="flinks"><a href="api/">Open data API</a> · <a href="roadmap/">Roadmap</a> · <a href="impact/">Impact</a> · <a href="privacy/">Privacy</a></span>
   <span>Boundaries: Survey of India (via GSI / NWIC). Districts: LGD. Data: Census 2011, PLFS 2025, NFHS-6, Jal Jeevan Mission, CPCB, DES / UPAg, State DES, MoSPI, ASI, RBI, IMD, NITI Aayog. <a href="#" data-open="sources">All sources</a> · <a href="#" data-open="about">About</a></span>
 </footer>
 <div id="err" role="alert" hidden></div>
@@ -72,5 +75,6 @@
 <script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
 <script src="v4.js" defer></script>
+<script src="v41.js" defer></script>
 </body>
 </html>

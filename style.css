@@ -212,3 +212,29 @@ footer .flinks{flex-shrink:0}
 :lang(ta){font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Tamil","Nirmala UI","Tamil Sangam MN","Hind Madurai",sans-serif}
 :lang(te){font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Telugu","Nirmala UI","Kohinoor Telugu","Hind Guntur",sans-serif}
 @media (max-width:800px){nav{flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav>*{flex-shrink:0}}
+/* v4.1: accessibility, district list, report links, offline */
+h1.brand{margin:0;line-height:1.2}
+#panel h3.h4{margin:14px 0 4px;font-size:14px;color:#dfe7f1}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--gold);color:#141a22;padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.maplibregl-canvas:focus-visible{outline:3px solid #ffd166;outline-offset:-3px}
+#search{padding-right:54px}
+.listbtn{position:absolute;right:14px;top:14px;min-width:40px;min-height:36px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:16px}
+.listbtn:hover{border-color:var(--gold)}
+.listcta{margin:10px 0}
+#dlist{columns:2 220px;column-gap:18px}
+.dlst{break-inside:avoid;margin-bottom:10px}.dlst h3{font-size:14px;margin:8px 0 4px;color:var(--gold)}
+.dlst ul{list-style:none;margin:0;padding:0}
+.dlb{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #222c39;color:var(--ink);padding:10px 6px;min-height:44px;cursor:pointer;font:inherit}
+.dlb:hover{background:#2a3444}
+.lbl1{display:block;margin:8px 0}.lbl1 input{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#10151c;color:var(--ink);font:inherit;box-sizing:border-box}
+.repwrap{margin-top:6px;text-align:right}
+.rep.repsm{font-size:12px;color:var(--muted);text-decoration:underline;display:inline-block;padding:6px 2px;min-height:24px}
+.rep.repsm:hover{color:var(--gold)}
+.repbar{margin:8px 0;font-size:12px;color:var(--muted)}.repbar .btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:13px;margin-right:6px}
+#offbar{position:fixed;left:8px;right:8px;bottom:40px;z-index:60;background:#3b1f1f;border:1px solid #a35a5a;color:#ffe3e3;padding:8px 12px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px #0009}
+@media (max-width:800px){#offbar{top:auto;bottom:calc(var(--sheet-min) + 8px)}.listbtn{right:12px;top:10px}}
+.cmpwrap:focus-visible{outline:3px solid #ffd166}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.btn,nav button,.lens,.dlb{border:1px solid ButtonText}}

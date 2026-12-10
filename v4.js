@@ -1,4 +1,4 @@
-/* My District v4.0: act on what you see. Complaint + RTI helper, scheme finder, compare districts, read aloud, languages.
+/* My District v4.0 (v4.1 adds report links): act on what you see. Complaint + RTI helper, scheme finder, compare districts, read aloud, languages.
    AI-built and AI-developed: mistakes are possible. Not an official Government of India product.
    PRIVACY: nothing typed into these tools is stored or sent anywhere. Everything runs in this page; the only network requests
    are for this site's own static files (data/schemes.json, data/scorecard.json, data/act.json, i18n/*.json). */
@@ -44,7 +44,7 @@
     const b = $("#v4intro"); if (!b) return;
     b.innerHTML = `<div class="actrow intro4"><button type="button" class="btn" data-v4="schemes"><span aria-hidden="true">🎯</span> ${tr("intro.schemes", "Find government schemes for you")}</button>
       <button type="button" class="btn" data-v4="compare"><span aria-hidden="true">⚖</span> ${tr("intro.compare", "Compare districts")}</button></div>
-      <p class="meta">${tr("intro.links", "Also:")} <a href="api/">${tr("intro.api", "Open data API")}</a> · <a href="impact/">${tr("intro.impact", "Impact")}</a> · <a href="privacy/">${tr("intro.privacy", "Privacy")}</a></p>`;
+      <p class="meta">${tr("intro.links", "Also:")} <a href="api/">${tr("intro.api", "Open data API")}</a> · <a href="roadmap/">${tr("intro.roadmap", "Roadmap")}</a> · <a href="impact/">${tr("intro.impact", "Impact")}</a> · <a href="privacy/">${tr("intro.privacy", "Privacy")}</a></p>`;
   }
   document.addEventListener("civ:panel", e => { stopSpeak(); fillAct(e.detail.code); });
   const obs = () => { if (!A.state().sel) fillIntro(); };
@@ -213,14 +213,16 @@
   function renderSchemes(f, j) {
     const q = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, v]));
     const hits = j.s.filter(s => matchScheme(s, q)), stateHits = hits.filter(s => s.lvl === "state"), cen = hits.filter(s => s.lvl !== "state");
-    const item = s => `<li class="sch"><b>${esc(s.n)}</b>${lang() === "hi" && s.hi ? ` <span class="hi" lang="hi">${esc(s.hi)}</span>` : ""}${s.note ? ` <span class="badge">${tr("sch.note." + s.id, esc(s.note))}</span>` : ""}<br><small>${esc(s.by)}</small>
-      <p>${esc(s.what)}</p><p><small><b>${tr("sch.who", "Who:")}</b> ${esc(s.who)}</small></p><p><small><b>${tr("sch.where", "Where to apply:")}</b> ${esc(s.apply)}</small></p>
-      <p class="links2">${ext(s.url, tr("sch.official", "Official page"))}${s.ms ? " · " + ext(s.ms, "myScheme") : ""}</p></li>`;
+    const EN = lang() === "en" ? "" : ' lang="en"';
+    const item = s => `<li class="sch"><b${EN}>${esc(s.n)}</b>${lang() === "hi" && s.hi ? ` <span class="hi" lang="hi">${esc(s.hi)}</span>` : ""}${s.note ? ` <span class="badge">${tr("sch.note." + s.id, esc(s.note))}</span>` : ""}<br><small${EN}>${esc(s.by)}</small>
+      <p${EN}>${esc(s.what)}</p><p><small><b>${tr("sch.who", "Who:")}</b> <span${EN}>${esc(s.who)}</span></small></p><p><small><b>${tr("sch.where", "Where to apply:")}</b> <span${EN}>${esc(s.apply)}</span></small></p>
+      <p class="links2">${ext(s.url, tr("sch.official", "Official page"))}${s.ms ? " · " + ext(s.ms, "myScheme") : ""}${window.CIVV41 ? ` · <a class="rep repsm" href="${esc(window.CIVV41.reportURL({ where: "Scheme finder", section: "Scheme: " + s.n, page: "https://map.voiceless.in/#schemes" }))}" target="_blank" rel="noopener" aria-label="${esc(tr("rep.card", "Report") + ": " + s.n + ". " + tr("rep.note", "Opens GitHub in a new tab. You need a free GitHub account, and your report is public: please don't include personal details."))}"><span aria-hidden="true">⚑</span> ${tr("rep.card", "Report")}</a>` : ""}</p></li>`;
     const none = !Object.values(q).some(Boolean);
     $("#schout").innerHTML = `<p><b>${hits.length}</b> ${tr("sch.found", "schemes match")}${none ? " " + tr("sch.all", "(answer the questions above to narrow the list)") : ""}.</p>
       ${stateHits.length ? `<h3>${tr("sch.statehead", "From your State")}</h3><ul class="schl">${stateHits.map(item).join("")}</ul>` : ""}
       ${q.st && !j.s.some(s => s.st && s.st.includes(+q.st)) ? `<p class="meta">${tr("sch.nostate", "No State schemes from this State are in our short list yet. Search myScheme for them:")} ${ext(j.meta.more, "myscheme.gov.in")}</p>` : ""}
       <h3>${tr("sch.cenhead", "Central Government schemes")}</h3><ul class="schl">${cen.map(item).join("") || `<li>${tr("sch.none", "None in our short list. Try myScheme.")}</li>`}</ul>
+      ${window.CIVV41 ? `<p class="repbar"><a class="rep btn" href="${esc(window.CIVV41.reportURL({ where: "Scheme finder", section: "Scheme finder (general)", page: "https://map.voiceless.in/#schemes" }))}" target="_blank" rel="noopener"><span aria-hidden="true">⚑</span> ${tr("rep.btn", "Report a mistake")}</a> <small>${tr("rep.note", "Opens GitHub in a new tab. You need a free GitHub account, and your report is public: please don't include personal details.")}</small></p>` : ""}
       <p class="meta">${tr("sch.more", "Many more schemes, with an eligibility checker:")} ${ext(j.meta.more, "myScheme (Government of India)")}. ${tr("sch.checked", "List checked")} ${esc(j.meta.checked.split("-").reverse().join("."))}. ${tr("sch.src", "Sources: each scheme's official website and myScheme.")}</p>`;
   }
 
@@ -262,7 +264,7 @@
     const sts = [...new Set(CMP.map(c => DIST[c].st))];
     Promise.all([getJSON("data/scorecard.json"), ...sts.map(s => A.loadContact(s).catch(() => null))]).then(([sc, ...cts]) => {
       const CT = {}; sts.forEach((s, i) => CT[s] = cts[i]);
-      const L = sc.meta.labels; let h = `<div class="cmpwrap"><table class="cmp"><thead><tr><th scope="col">${tr("cmp.ind", "Indicator")}</th>${CMP.map(c => `<th scope="col">${esc(DIST[c].name)}<br><small>${esc(sname(DIST[c].st))}</small></th>`).join("")}<th scope="col" class="s">${tr("cmp.src", "Source, year")}</th></tr></thead><tbody>`;
+      const L = sc.meta.labels; let h = `<div class="cmpwrap" tabindex="0" role="region" aria-label="${esc(tr("cmp.h", "Compare districts"))}"><table class="cmp"><thead><tr><th scope="col">${tr("cmp.ind", "Indicator")}</th>${CMP.map(c => `<th scope="col">${esc(DIST[c].name)}<br><small>${esc(sname(DIST[c].st))}</small></th>`).join("")}<th scope="col" class="s">${tr("cmp.src", "Source, year")}</th></tr></thead><tbody>`;
       ROWS.forEach(r => {
         if (r[0] === "g") { h += `<tr class="grp"><th colspan="${CMP.length + 2}">${tr("cmp.g." + r[1], r[1])}</th></tr>`; return; }
         let label, src, cells;
