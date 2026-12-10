@@ -1,0 +1,13 @@
+{"total": 10000000, "currency": "INR", "period": "about 12-18 months", "items": [
+ {"guid": "core-engineering", "name": "Core: engineering time (one or two engineers)", "amount": 4000000},
+ {"guid": "core-outreach", "name": "Core: outreach and partnerships with NGOs and Common Service Centres", "amount": 1200000},
+ {"guid": "core-hosting", "name": "Core: hosting and infrastructure", "amount": 300000},
+ {"guid": "m1-native-review", "name": "Milestone 1: native-speaker review of the interface languages", "amount": 600000},
+ {"guid": "m2-data-refresh", "name": "Milestone 2: data operations, refresh and link checks", "amount": 1500000},
+ {"guid": "m3-access-offline", "name": "Milestone 3: accessibility and offline mode (external audit and fixes)", "amount": 600000},
+ {"guid": "m4-legal-review", "name": "Milestone 4: legal and data-licence review", "amount": 400000},
+ {"guid": "m5-visitor-counter", "name": "Milestone 5: privacy-friendly visitor counter", "amount": 100000},
+ {"guid": "m6-zenodo-doi", "name": "Milestone 6: citable releases (Zenodo DOI)", "amount": 50000},
+ {"guid": "m7-bhashini-voice", "name": "Milestone 7: Indian-language voice (Bhashini)", "amount": 500000},
+ {"guid": "m8-whatsapp", "name": "Milestone 8: WhatsApp access", "amount": 750000}
+]}

@@ -1,6 +1,6 @@
 # Roadmap
 
-Public roadmap for My District (https://map.voiceless.in). Also at https://map.voiceless.in/roadmap/. The same plans and proposed amounts are in `funding.json`.
+Public roadmap for My District (https://map.voiceless.in). Also at https://map.voiceless.in/roadmap/. The same proposed ₹1 crore total is in `funding.json`, as one inactive plan "Full roadmap (₹1 crore)"; the line-item breakdown is below.
 
 The owner (Manish) is seeking an **initial ₹1 crore (₹1,00,00,000)** for about 12-18 months to work on social causes in this space. Contact: [manish@assistarmy.in](mailto:manish@assistarmy.in).
 
@@ -97,7 +97,7 @@ Spending will be reported publicly here, per milestone, quarterly (proposed). No
 
 ## FOSS United grant: ₹7 lakh milestone ask
 
-The owner is applying to the FOSS United grants with a first ask of **₹7 lakh**, split into six milestones below. These are **part of** the ₹1 crore roadmap above, not additional. They are listed as active plans in `funding.json`; the ₹1 crore plans stay proposed.
+The owner is applying to the FOSS United grants with a first ask of **₹7 lakh**, split into six milestones below. These are **part of** the ₹1 crore roadmap above, not additional. They are listed as active plans in `funding.json`; the ₹1 crore roadmap is listed there as one inactive (proposed) plan.
 
 | FOSS United milestone | Amount |
 |---|---|

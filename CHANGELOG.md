@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.3.1 (10 Dec 2026): funding.json fits the FOSS United form
+- **funding.json:** the FOSS United form (funding.json directory validator) rejected the file: `funding.plans` should be of length 1 - 10. The 11 ₹1 crore roadmap plans are now one inactive plan, "Full roadmap (₹1 crore)", which points to /roadmap/ for the line-item breakdown. The six active FOSS United plans (₹7 lakh) are kept. The file now has 7 plans and one channel (bank transfer). The validator also limits plan descriptions to 500 characters and allows 1-10 channels and tags; nothing else was flagged. Passes the validator at https://dir.fundingjson.org/validate.
+- **CI:** checks that there are at most 10 plans, that plan descriptions are at most 500 characters, that the full-roadmap plan is ₹1 crore and matches the budget line items (tests/roadmap-budget.json), and that those 11 line items and amounts appear in ROADMAP.md and /roadmap/. The fu-* plans must be listed in ROADMAP.md, and no fill-in channel is allowed.
+- **Roadmap wording** (ROADMAP.md and /roadmap/): only the sentences about funding.json changed. The detailed ₹1 crore table is unchanged.
+
 ## v4.3 (10 Dec 2026): FOSS United plans and MIT licence
 - **funding.json:** added the six FOSS United grant milestones as **active** plans (₹1.5 lakh + ₹2 lakh + ₹1 lakh + ₹1 lakh + ₹50,000 + ₹1 lakh = ₹7 lakh). They are part of the ₹1 crore roadmap, not additional; the ₹1 crore plans stay proposed. The unused "fill-in" payment channel placeholder is removed. The CI check now treats grant plans (guid `fu-*`) separately, so the ₹1 crore sum check still holds.
 - **Roadmap** (ROADMAP.md and /roadmap/): new "FOSS United grant: ₹7 lakh milestone ask" section with the same six milestones.

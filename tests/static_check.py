@@ -33,31 +33,49 @@ for d in js.get("api/v1/districts.json", {}).get("districts", []):
 print(n, "district API files valid")
 if js["api/v1/districts.json"]["count"] != len(js["api/v1/districts.json"]["districts"]): fail("districts.json count mismatch")
 # funding.json plans vs roadmap
-# Two kinds of plans: the roadmap plans (initial-ask = total, plus core-* and m1..m8 that add up to it) and
-# grant-application plans (guid "fu-*", e.g. the FOSS United ₹7 lakh ask), which are PART OF the ₹1 crore plan, not additional.
+# The FOSS United directory validator allows at most 10 plans (and plan descriptions of at most 500 chars), so funding.json lists
+# the 6 active grant plans (guid "fu-*", FOSS United ₹7 lakh ask) plus ONE inactive "full-roadmap" plan for the proposed
+# ₹1 crore roadmap. The 11 line items of the roadmap live in pipeline/v41/budget.json (mirror: tests/roadmap-budget.json),
+# ROADMAP.md and /roadmap/. The fu-* plans are PART OF the ₹1 crore plan, not additional.
 rm = (ROOT / "ROADMAP.md").read_text() if (ROOT / "ROADMAP.md").exists() else ""
+rp = ROOT / "roadmap" / "index.html"
+rmp = rp.read_text() if rp.exists() else ""
+B = json.loads((Path(__file__).parent / "roadmap-budget.json").read_text())
 plans = js["funding.json"]["funding"]["plans"]
+if len(plans) > 10: fail(f"funding.json has {len(plans)} plans; the funding.json directory validator allows 1-10")
+for pl in plans:
+    if len(pl.get("description", "")) > 500: fail(f"funding.json {pl['guid']}: plan description {len(pl['description'])} chars > 500")
 fu = [pl for pl in plans if pl["guid"].startswith("fu-")]
-tot = [pl for pl in plans if pl["guid"] == "initial-ask"]
-sub = [pl for pl in plans if pl["guid"] != "initial-ask" and not pl["guid"].startswith("fu-")]
+full = [pl for pl in plans if pl["guid"] == "full-roadmap"]
+other = [pl for pl in plans if not pl["guid"].startswith("fu-") and pl["guid"] != "full-roadmap"]
+if other: fail("funding.json: roadmap line-item plans should be collapsed into 'full-roadmap': " + ", ".join(pl["guid"] for pl in other))
+if len(full) != 1: fail("funding.json: expected exactly one 'full-roadmap' plan")
+else:
+    fr = full[0]
+    if fr["amount"] != B["total"] or fr["amount"] != 10000000: fail(f"funding.json full-roadmap amount {fr['amount']} != ₹1 crore budget total {B['total']}")
+    if fr["status"] != "inactive": fail("funding.json full-roadmap plan should be inactive (proposed)")
+    if "/roadmap/" not in fr.get("description", ""): fail("funding.json full-roadmap plan must point to /roadmap/ for the breakdown")
+items = B["items"]
+if sum(it["amount"] for it in items) != B["total"]: fail(f"roadmap budget items sum {sum(it['amount'] for it in items)} != total {B['total']}")
+for it in items:
+    for label, txt in (("ROADMAP.md", rm), ("/roadmap/", rmp)):
+        if it["name"].split(": ", 1)[-1] not in txt and it["name"] not in txt: fail(f"{label}: missing budget line item {it['name']}")
+        if str(it["amount"]) not in txt.replace(",", ""): fail(f"{label}: missing amount {it['amount']} for {it['guid']}")
 def in_rm(pl):
     t = pl["name"].split(": ", 1)[-1]
     return t in rm or re.sub(r" \(₹.*\)$", "", t) in rm
-for pl in sub:
-    if not in_rm(pl): fail(f"funding.json roadmap plan not in ROADMAP.md: {pl['name']}")
-    if str(pl["amount"]) not in rm.replace(",", ""): fail(f"ROADMAP.md missing amount for {pl['guid']}: {pl['amount']}")
 for pl in fu:
+    if pl["status"] != "active": fail(f"{pl['guid']}: grant plan should be active")
     if not in_rm(pl): fail(f"funding.json grant plan not in ROADMAP.md: {pl['name']}")
     if "part of" not in (pl["description"] + " " + pl["name"]).lower(): fail(f"{pl['guid']}: grant plan must say it is part of the roadmap plan")
     if str(pl["amount"]) not in rm.replace(",", ""): fail(f"ROADMAP.md missing amount for {pl['guid']}: {pl['amount']}")
-if tot and sum(pl["amount"] for pl in sub) != tot[0]["amount"]: fail(f"funding.json: roadmap plans sum {sum(pl['amount'] for pl in sub)} != total ask {tot[0]['amount']}")
-if fu and tot and sum(pl["amount"] for pl in fu) > tot[0]["amount"]: fail("funding.json: grant plans exceed the total ask")
+if fu and sum(pl["amount"] for pl in fu) > B["total"]: fail("funding.json: grant plans exceed the total ask")
 chans = {c["guid"] for c in js["funding.json"]["funding"]["channels"]}
 if any("fill" in c for c in chans): fail(f"placeholder channel present: {chans}")
 for pl in plans:
     for c in pl["channels"]:
         if c not in chans: fail(f"{pl['guid']}: unknown channel {c}")
-print(len(sub), "roadmap plans and", len(fu), f"grant plans ({sum(pl['amount'] for pl in fu)}) checked against ROADMAP.md")
+print(f"{len(plans)} plans ({len(fu)} active grant plans for {sum(pl['amount'] for pl in fu)}, 1 full-roadmap plan of {full[0]['amount'] if full else '?'}) checked; {len(items)} budget line items checked against ROADMAP.md and /roadmap/")
 # GitHub issue forms and workflows must be valid YAML with the fields the site prefills
 for p in sorted((ROOT / ".github").rglob("*.yml")):
     try: d = yaml.safe_load(p.read_text())
