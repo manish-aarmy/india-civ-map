@@ -3,7 +3,7 @@
 // the fallback when a free AI quota runs out, and the safety net when an AI answer fails the grounding check.
 
 import { METRICS, RANKABLE } from './tools.js';
-import { t, NOT_IN_DATA } from './i18n.js';
+import { t, NOT_IN_DATA, metricLabel } from './i18n.js';
 
 const fmt = (v, unit) => {
   if (typeof v === 'number') { const s = v.toLocaleString('en-IN', { maximumFractionDigits: 2 }); return unit === '%' ? `${s}%` : unit ? `${s} ${unit}` : s; }
@@ -164,7 +164,7 @@ export class OfflineBrain {
     if (r.status !== 'found') return this.districtProblem(r, lang);
     const d = r.district; remember(d);
     const res = await call('get_district', 'getDistrict', { code: d.code, metrics: ms.length ? ms : undefined });
-    const items = res.facts.map(f => `${f.label}: ${fmt(f.value, f.unit)}${f.detail ? ` (${f.detail})` : ''}${f.previous ? `; ${f.previous}` : ''}${f.caution ? ` [${f.caution}]` : ''} — ${f.source}, ${f.year}`);
+    const items = res.facts.map(f => `${metricLabel(lang, f.id, f.label)}: ${fmt(f.value, f.unit)}${f.detail ? ` (${f.detail})` : ''}${f.previous ? `; ${f.previous}` : ''}${f.caution ? ` [${f.caution}]` : ''} — ${f.source}, ${f.year}`);
     if (res.not_in_data.length) items.push(`${t(lang, 'noData')} (${res.not_in_data.join('; ')})`);
     if (!res.facts.length) return { kind: 'not_in_data', refused: true, district: d, text: `${d.name}, ${d.state}: ${t(lang, 'noData')} (${res.not_in_data.join('; ')})`, links: [{ label: t(lang, 'page'), url: res.page }], tools: used };
     return { kind: 'facts', district: d, text: t(lang, 'factsIntro', res.district, res.state), blocks: [{ type: 'list', items }], citations: dedupe(res.facts.map(cite)), links: [{ label: t(lang, 'page'), url: res.page }], tools: used };

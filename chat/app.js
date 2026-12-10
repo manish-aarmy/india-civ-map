@@ -132,4 +132,6 @@ $('#ask').onsubmit = e => { e.preventDefault(); ask($('#q').value); };
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask($('#q').value); } });
 
 applyLang(); configure();
+// ?d=<district code> (from the Voiceless home): start the chat with that district as context
+if (params.get('d')) { try { const d = (await agent.tools.data.districtIndex()).find(x => x.code === Number(params.get('d'))); if (d) agent.ctx = { code: d.code, name: d.name, state: d.state }; } catch { } }
 if (params.get('q')) ask(params.get('q'));
