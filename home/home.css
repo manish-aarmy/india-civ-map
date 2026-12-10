@@ -115,3 +115,28 @@ footer .small{font-size:15px;margin:6px 0}
 .fbthanks{color:var(--green);font-weight:700}
 @media (max-width:480px){.notice{font-size:14px;padding:6px 8px;letter-spacing:-.1px}.notice .more{font-size:14px}}
 .fb .fbq{flex-basis:100%}
+/* Laptops and desktops (also 1280px at 125% zoom): wider page, two columns (ask + answer | topics + emergency),
+   smaller mic, everything important above the fold at 768px height. Phones keep the one-column layout. */
+.primary,.side{display:contents}
+@media (min-width:960px){
+  .bar,.notice .nfull{max-width:1180px}
+  #main{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;align-items:start;padding:14px 24px 28px}
+  #main>.purpose{grid-column:1/-1}
+  #main>.history,#main>.settings{grid-column:1;min-width:0}
+  .primary{display:block;grid-column:1;grid-row:2;min-width:0}
+  .side{display:block;grid-column:2;grid-row:2;position:sticky;top:112px}
+  .purpose{font-size:22px;margin:4px 0 12px}
+  .voice{padding:12px 0 4px}
+  .mic{width:176px;height:176px}
+  .mic .micicon{font-size:58px}
+  .ask{max-width:640px;margin-left:auto;margin-right:auto}
+  .ask .btn{min-width:96px}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 12px}
+  .tile{flex-direction:row;justify-content:flex-start;gap:12px;min-height:72px;padding:8px 14px;text-align:left}
+  .tile .ti{font-size:34px}
+  .tile .tl{text-align:left;font-size:18px}
+  .sos{min-height:56px;font-size:20px}
+  .answer{scroll-margin-top:120px}
+  footer{max-width:1180px;padding:14px 24px 40px}
+}
+@media (min-width:960px) and (max-height:700px){.mic{width:150px;height:150px}.mic .micicon{font-size:48px}.voice{padding-top:6px}}

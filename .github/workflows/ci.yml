@@ -45,6 +45,8 @@ jobs:
         run: python tests/chat_check.py http://127.0.0.1:8000 test-shots/chat
       - name: Voiceless home (voice-first homepage; fake speech + mocked AI, phone 390 + desktop; no real API calls)
         run: python tests/home_check.py http://127.0.0.1:8000 test-shots/home
+      - name: Laptop layout (1366x768 at 100% and 125% zoom; phone 390 unchanged)
+        run: python tests/desktop_check.py http://127.0.0.1:8000 test-shots/desktop
       - name: Chat eval (22 questions, offline engine), home unit tests (languages, tiles, engine fallback, Worker) and civic-tools MCP server test
         run: |
           node chat/eval/run_eval.mjs

@@ -55,6 +55,8 @@
 
 <main id="main">
   <h1 class="purpose" id="t-purpose">Free help to find government offices, schemes and helplines for your district.</h1>
+  <!-- .primary / .side: two columns on laptops (>= 960px); display:contents on phones, so the phone order is unchanged. -->
+  <div class="primary">
   <button type="button" id="distBtn" class="dist" aria-haspopup="dialog"><span aria-hidden="true">📍</span> <span id="distLabel">Choose your district</span> <span class="chg" id="t-change" hidden>Change</span></button>
 
   <section class="voice" aria-labelledby="micLabel">
@@ -68,6 +70,8 @@
   </section>
 
   <section id="answer" class="answer" aria-live="polite" aria-atomic="false" hidden></section>
+  </div>
+  <div class="side">
 
   <nav class="tiles" aria-label="Topics">
     <button type="button" class="tile" data-tile="mp"><span class="ti" aria-hidden="true">🏛️</span><span class="tl" id="t-tile_mp">My MP / MLA</span></button>
@@ -83,6 +87,7 @@
   </nav>
 
   <a class="sos" id="sos" href="tel:112"><span aria-hidden="true">🚨</span> <span id="t-emergency">Emergency? Call 112</span></a>
+  </div>
 
   <details id="historyBox" class="history" hidden><summary id="t-prevAnswers">Earlier answers</summary><div id="history"></div></details>
 
