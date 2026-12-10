@@ -1,4 +1,4 @@
-# My District: India map from government data (v3)
+# My District: India map from government data (v4)
 
 Find your district and see water, electricity, jobs, farming and income in plain words, with the year and Government of India source of every number. Live at https://map.voiceless.in/
 
@@ -10,6 +10,15 @@ Find your district and see water, electricity, jobs, farming and income in plain
 - **Civ view:** the original Civilization-style map of equal-area tiles (1,770 km² each).
 - **Streets (optional):** a background street map (OpenFreeMap / © OpenStreetMap contributors) under the districts, picture only. Its own boundary lines and country/State labels are off, place labels in J&K and Ladakh are hidden, and the Survey of India outline is drawn on top.
 - Share a district with `https://map.voiceless.in/#district=<LGD code>` or the short `/d/<LGD code>/` link from "Copy link".
+
+## New in v4.0
+
+- **Get help:** CPGRAMS and verified State grievance portals, State RTI portals, and an **RTI application writer** (English or Hindi; print or copy; runs only in your browser).
+- **Scheme finder:** 38 central and State schemes with official links. No caste or religion questions. Check official eligibility; may be outdated.
+- **Languages:** English, Hindi, Bengali, Marathi, Tamil, Telugu (static files in `i18n/`; native-speaker review welcome) and **read aloud** with the browser's own voices.
+- **Compare** up to 3 districts (NFHS-6 with NFHS-5, NITI Aspirational Districts, bank branches, rain this season). Not a ranking.
+- **Open data API:** [`/api/`](https://map.voiceless.in/api/) with `/api/v1/districts.json` and `/api/v1/district/<code>.json`.
+- [Impact](https://map.voiceless.in/impact/) and [Privacy](https://map.voiceless.in/privacy/) pages. No analytics, cookies or trackers.
 
 ## Sources (summary)
 
@@ -24,6 +33,8 @@ Full citations in [SOURCES.md](SOURCES.md); what changed in [CHANGELOG.md](CHANG
 - **GDP per person:** State DES district GDP where published; otherwise MoSPI State GSDP per capita
 - **Air-quality stations:** CPCB station list (readings link to CPCB's live page)
 - **Monuments and World Heritage:** Archaeological Survey of India
+- **Health, schooling and women's access (Compare):** NFHS-6 2023-24 and NFHS-5 2019-21 (MoHFW / IIPS). **Aspirational Districts:** NITI Aayog
+- **Bank branches:** RBI DBIE. **Rain:** IMD. **MPs:** sansad.in. **Schemes:** official scheme sites and myScheme (MeitY). **Grievance and RTI:** DARPG (CPGRAMS), DoPT (RTI Online), State portals
 
 ## Run locally
 
@@ -32,3 +43,7 @@ python3 -m http.server 8765   # then open http://127.0.0.1:8765/
 ```
 
 Static files only. Map drawing uses MapLibre GL JS (BSD-3-Clause, `vendor/`).
+
+## Licence and contributing
+
+Code: [MIT](LICENSE). Data: each government source's own terms; see [DATA-LICENSE.md](DATA-LICENSE.md). How to help (corrections, translations): [CONTRIBUTING.md](CONTRIBUTING.md). Privacy: [PRIVACY.md](PRIVACY.md).

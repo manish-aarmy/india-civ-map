@@ -1,4 +1,4 @@
-# SOURCES: India Civ Map v3.2
+# SOURCES: India Civ Map v4.0
 
 AI-built and AI-developed. Data has been checked against government sources, but mistakes are possible.
 
@@ -238,8 +238,50 @@ Only Government of India sources are used for data and boundaries. Cached copies
 - **Cached files:**
   - `pipeline/cache/browser/bank/rbi_banking_outlets_branches_all_banks_all_india_2026-12-09.csv` from https://data.rbi.org.in/#/banking-outlet (downloaded 2026-12-09 21:55 IST, sha256 `28e51d8da3b8e69a…`)
 
+## Compare view (v4.0): 11 NFHS-6 district indicators with the NFHS-5 value beside them
+- **Dataset:** From the same NFHS-6 State and District Fact Sheet Compendium PDFs: population in households with electricity, with an improved drinking-water source; households with health insurance, with a bank/post office account; females 6+ who ever attended school; women 15-49 with 10+ years of schooling, who ever used the internet, with a bank account they use; institutional births; children 12-23 months fully vaccinated; children under 5 who are stunted. Total column only; NFHS-5 (2019-21) as printed on the same sheet. Values in brackets on the sheet (25-49 unweighted cases) are flagged. 740 districts matched (Chandigarh, Lakshadweep and the Sikkim districts are not in the compendia used). Indicators on child marriage and family planning were deliberately not used.
+- **Publisher:** Ministry of Health and Family Welfare / International Institute for Population Sciences (IIPS)
+- **URL:** https://www.nfhsiips.in/nfhsuser/nfhs6.php
+- **Year:** NFHS-6 2023-24 (provisional); NFHS-5 2019-21
+- **Licence / attribution:** No licence text on the page; credited to MoHFW / IIPS and marked provisional (doubt flagged in DATA-LICENSE.md).
+- **Cached files:**
+  - 35 files under `pipeline/cache/nfhs/` (downloaded 2026-12-07 19:43 IST; per-file URL and sha256 in MANIFEST.json)
+
+## Compare view (v4.0): NITI Aayog Aspirational District (yes/no)
+- **Dataset:** List of 112 Aspirational Districts. All 112 matched to LGD districts by name with a short alias list; where a listed district was later split, only the district that keeps the name is marked.
+- **Publisher:** NITI Aayog
+- **URL:** https://www.niti.gov.in/aspirational-districts-programme ; https://niti.gov.in/sites/default/files/2022-09/List-of-Aspirational-Districts.pdf
+- **Year:** Programme launched 2018; list PDF dated 2022
+- **Licence / attribution:** NITI Aayog website content policy; reproduced with acknowledgement.
+- **Cached files:**
+  - `pipeline/cache/v4/niti_list_ad.pdf` from https://www.niti.gov.in/aspirational-districts-programme ; https://niti.gov.in/sites/default/files/2022-09/List-of-Aspirational-Districts.pdf (downloaded 2026-12-10 04:40 IST, sha256 `a8822089e9765f7e…`)
+
+## Scheme finder (v4.0): 38 schemes (33 central, 5 State) with plain-language eligibility hints
+- **Dataset:** Each scheme's official website (ministry or State portal) and, where a page was confirmed, its myScheme page. Short summaries written for this site; questions asked: State, age band, gender, work, family income band, rural/urban. Never caste, tribe or religion; schemes whose eligibility depends on them are not listed. Links checked 10 Dec 2026 (record cached). Every result says 'Check official eligibility; may be outdated.'
+- **Publisher:** Ministries and departments of the Government of India; State Governments (Maharashtra, Madhya Pradesh, Odisha, Jharkhand, Uttar Pradesh); myScheme (NeGD, MeitY)
+- **URL:** https://www.myscheme.gov.in/
+- **Year:** Checked 10 Dec 2026
+- **Licence / attribution:** Links and short summaries only; official pages remain the authority.
+- **Cached files:**
+  - `pipeline/cache/v4/link_check_2026-12-10.json` from https://www.myscheme.gov.in/ (downloaded 2026-12-10 05:06 IST, sha256 `e84f4792df9bde7f…`)
+
+## Complain and RTI helper (v4.0): CPGRAMS, 20 State grievance portals, RTI Online and 7 State RTI portals; RTI application generator
+- **Dataset:** Portal URLs opened and checked on 10 Dec 2026 (record cached). RTI letter format and guidance from the Right to Information Act, 2005 (sections 6(1), 6(2), 7(1), 7(5), 19(1), 19(3)) and the RTI Rules, 2012 (₹10 fee for central public authorities). The generator runs only in the browser; nothing is sent or stored.
+- **Publisher:** DARPG (CPGRAMS); DoPT (RTI Online, RTI Rules 2012); State Governments' grievance and RTI portals
+- **URL:** https://pgportal.gov.in/ ; https://rtionline.gov.in/ ; https://rti.gov.in/
+- **Year:** Checked 10 Dec 2026
+- **Licence / attribution:** Links only; Act text paraphrased (not legal advice).
+- **Cached files:**
+  - `pipeline/cache/v4/link_check_2026-12-10.json` from https://pgportal.gov.in/ ; https://rtionline.gov.in/ ; https://rti.gov.in/ (downloaded 2026-12-10 05:06 IST, sha256 `e84f4792df9bde7f…`)
+
 ## Looked at but not used in this version (and why)
 
+- **National Rural Livelihoods Mission (DAY-NRLM) in the scheme finder** (MoRD): Its official page (aajeevika.gov.in) returned 404 when checked on 10 Dec 2026; left out rather than linked to a dead page.
+- **Kalaignar Magalir Urimai Thogai (Tamil Nadu) in the scheme finder** (Government of Tamil Nadu): Its official site had an expired TLS certificate when checked on 10 Dec 2026; left out until it is fixed.
+- **Schemes with caste, tribe or religion based eligibility** (Various): By design: the finder never asks about caste or religion. myScheme lists these schemes.
+- **NFHS-6 child marriage and family planning indicators** (MoHFW / IIPS): Sensitive; not shown in the compare view.
+- **State RTI portals for other States** (State Governments): Only 7 State online RTI portals were found and opened successfully; elsewhere the helper explains how to post an application.
+- **Bhashini machine translation / speech APIs** (MeitY (Bhashini)): Needs an account and API key; not signed up. Translations are static files and read-aloud uses the browser's own voices.
 - **Cooperative bank branches** (RBI / NABARD): Not in RBI's Banking Outlet Locator export used for the bank card; the card says cooperative banks are not included.
 - **Block officers, tehsildars, zila parishad heads, ward councillors (names)** (District administrations / State governments): Rarely listed on district Who's Who pages and no national source has them. Not shown.
 - **IAS / IPS civil lists (DoPT, MHA) as a source of current postings** (DoPT / MHA): Yearly snapshots (as on 1 Jan 2026); in a check only 2 of 7 senior police postings were still right. Used only by eye as a cross-check, never as a feed.

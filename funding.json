@@ -1,0 +1,43 @@
+{
+ "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+ "version": "v1.1.1",
+ "entity": {
+  "type": "individual",
+  "role": "owner",
+  "name": "Manish (manish-aarmy) [DRAFT: Manish to confirm legal name, or an organisation]",
+  "email": "fill-in@example.com",
+  "description": "DRAFT, to be completed by the owner. Maintainer of My District (map.voiceless.in), an unofficial, AI-built, open-source map that explains Government of India data for every district in plain language. [Manish: add who you are, where you are based, and any organisation behind the project. Replace the placeholder email above with a real contact address.]",
+  "webpageUrl": {"url": "https://map.voiceless.in/"}
+ },
+ "projects": [{
+  "guid": "my-district-map",
+  "name": "My District: India map from government data",
+  "description": "A free, static website and open data API covering all 790 districts of India: tap water, electricity, health, schooling, work, farming, income, rain and bank branches, each with its year and government source. v4.0 adds a complaint and RTI letter helper, a scheme finder that never asks caste or religion, six Indian languages with read-aloud, a district compare view and a static JSON API. No accounts, cookies or trackers. AI-built and may have mistakes; not an official Government of India product.",
+  "webpageUrl": {"url": "https://map.voiceless.in/"},
+  "repositoryUrl": {"url": "https://github.com/manish-aarmy/india-civ-map"},
+  "licenses": ["spdx:MIT", "spdx:CC0-1.0"],
+  "tags": ["open-data", "civic-tech", "government", "maps", "india", "accessibility", "localization", "transparency"]
+ }],
+ "funding": {
+  "channels": [{
+   "guid": "fill-in-channel",
+   "type": "other",
+   "address": "",
+   "description": "DRAFT: Manish to add a real payment channel (bank transfer details on request, a payment link, or the grant programme's own channel). Nothing here accepts money yet."
+  }],
+  "plans": [
+   {"guid": "m1-native-review", "status": "inactive", "name": "Milestone 1 (placeholder): native-speaker review of 5 languages and 3 more languages",
+    "description": "DRAFT: paid review of the Hindi, Bengali, Marathi, Tamil and Telugu interface by native speakers, then add Gujarati, Kannada and Malayalam. Amount to be set by Manish.",
+    "amount": 0, "currency": "INR", "frequency": "one-time", "channels": ["fill-in-channel"]},
+   {"guid": "m2-data-refresh", "status": "inactive", "name": "Milestone 2 (placeholder): one year of data refresh and link checks",
+    "description": "DRAFT: keep sources current (weekly officer-page and link checks, NFHS, PLFS, JJM, IMD, RBI updates) and fix reported errors. Amount to be set by Manish.",
+    "amount": 0, "currency": "INR", "frequency": "yearly", "channels": ["fill-in-channel"]},
+   {"guid": "m3-access", "status": "inactive", "name": "Milestone 3 (placeholder): accessibility audit, offline mode and Indian-language speech",
+    "description": "DRAFT: a WCAG audit, an offline-capable version for low connectivity, and better read-aloud via an Indian-language speech service (needs an account). Amount to be set by Manish.",
+    "amount": 0, "currency": "INR", "frequency": "one-time", "channels": ["fill-in-channel"]},
+   {"guid": "m4-legal-review", "status": "inactive", "name": "Milestone 4 (placeholder): legal and data-licence review",
+    "description": "DRAFT: a lawyer's review of the RTI guide, the data-licence note and source terms. Amount to be set by Manish.",
+    "amount": 0, "currency": "INR", "frequency": "one-time", "channels": ["fill-in-channel"]}
+  ]
+ }
+}

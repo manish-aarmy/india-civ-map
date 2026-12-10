@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.0 (10 Dec 2026): Act on it, in your language
+- **Get help card on every district:** file a complaint on CPGRAMS (central) or the State grievance portal (now 20 States/UTs, each opened and checked on 10 Dec 2026), and the State's online RTI portal where one exists (7 States).
+- **Write an RTI application:** pick the office (Collector, Tehsildar, Block, Zila Parishad, municipality, police, health, education, district court, or a central office), write your questions, and get a ready letter in English or Hindi to print or copy. It explains the fee (₹10 for central offices; States set their own; no fee with a BPL card), the 30-day reply time and how to appeal. It works only in your browser: nothing is sent or saved. Not legal advice.
+- **Scheme finder:** answer six questions (State, age, gender, work, family income, village or town) and see which of 38 schemes (33 central, 5 State) may fit, each with who it is for, where to apply and a link to the official page and myScheme. We never ask about caste or religion. Every list says "Check official eligibility; may be outdated."
+- **Six languages:** English, हिन्दी, বাংলা, मराठी, தமிழ், తెలుగు for the menus, headings, cards, help and new tools (data notes stay in English). Translations need review by native speakers. **Read aloud** speaks the district summary with your device's own voices.
+- **Compare up to 3 districts** side by side: people, basic services, health, women and schooling, work and income, rain this season, bank branches, and whether NITI Aayog lists it as an Aspirational District. 11 indicators from NFHS-6 (2023-24, provisional) with the NFHS-5 figure beside each. It is not a ranking. Shareable link (#compare=…).
+- **Open data API** at /api/: free static JSON for all 790 districts (/api/v1/districts.json and /api/v1/district/<code>.json), with the source of every block. No officer names or personal data.
+- **Impact page** (/impact/): what the site covers, counted at build time. No visitor counts: still no analytics, cookies or trackers. **Privacy page** (/privacy/).
+- **Open project:** MIT licence for the code, a data licence note (GODL-India and each source's terms, with doubts flagged), contributing guide and privacy statement.
+
 ## v3.2 (9 Dec 2026): Officer names, only while freshly checked
 - **Who to contact card now names the officers** where the official page lists them clearly: the Collector / District Magistrate / Deputy Commissioner (533 districts), the Superintendent of Police (317) or Commissioner of Police (15), and the Principal District & Sessions Judge (461, in the Services card, read from the district court's own List of Judges page). Each name shows the date we checked it and a link to the page it was read from.
 - **Names hide themselves after 30 days.** The browser compares the check date with today's date on your device; once a check is more than 30 days old, the card shows only the post and the official link (as in v3.1). A weekly refresh re-reads every page.
