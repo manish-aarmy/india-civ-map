@@ -1,0 +1,107 @@
+{
+  "format": "voiceless-scheme-rules/v0",
+  "id": "pilot-bengaluru-urban",
+  "region": { "state": "Karnataka", "district": "Bengaluru Urban", "district_code": 525 },
+  "checked": "2026-12-10",
+  "status": "draft: written from the official pages listed under each scheme; Hindi and Kannada machine-drafted, need native-speaker and field review",
+  "schemes": [
+    {
+      "id": "ration_card",
+      "names": { "en": "Ration card (Karnataka)", "hi": "राशन कार्ड (कर्नाटक)", "kn": "ಪಡಿತರ ಚೀಟಿ (ರೇಷನ್ ಕಾರ್ಡ್)" },
+      "keywords": ["ration", "ration card", "bpl card", "apl card", "phh", "nfsa", "anna bhagya", "राशन", "बीपीएल", "ಪಡಿತರ", "ರೇಷನ್", "ಬಿಪಿಎಲ್", "ಅನ್ನಭಾಗ್ಯ"],
+      "level": "state",
+      "department": { "en": "Food, Civil Supplies and Consumer Affairs Department, Government of Karnataka", "hi": "खाद्य, नागरिक आपूर्ति और उपभोक्ता मामले विभाग, कर्नाटक सरकार", "kn": "ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆ, ಕರ್ನಾಟಕ ಸರ್ಕಾರ" },
+      "eligibility": {
+        "en": ["Any family living in Karnataka can apply. Families that do not qualify for a priority (BPL) card get a non-priority (APL) card.", "Priority (BPL) card: family income up to ₹1.2 lakh a year, and none of the exclusions below."],
+        "hi": ["कर्नाटक में रहने वाला कोई भी परिवार आवेदन कर सकता है। जो परिवार प्राथमिकता (BPL) कार्ड के योग्य नहीं हैं, उन्हें गैर-प्राथमिकता (APL) कार्ड मिलता है।", "प्राथमिकता (BPL) कार्ड: परिवार की सालाना आय ₹1.2 लाख तक हो, और नीचे दी गई कोई शर्त लागू न हो।"],
+        "kn": ["ಕರ್ನಾಟಕದಲ್ಲಿ ವಾಸಿಸುವ ಯಾವುದೇ ಕುಟುಂಬ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು. ಆದ್ಯತಾ (ಬಿಪಿಎಲ್) ಕಾರ್ಡ್‌ಗೆ ಅರ್ಹರಲ್ಲದ ಕುಟುಂಬಗಳಿಗೆ ಆದ್ಯತೇತರ (ಎಪಿಎಲ್) ಕಾರ್ಡ್ ಸಿಗುತ್ತದೆ.", "ಆದ್ಯತಾ (ಬಿಪಿಎಲ್) ಕಾರ್ಡ್: ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ₹1.2 ಲಕ್ಷದವರೆಗೆ ಇರಬೇಕು, ಮತ್ತು ಕೆಳಗಿನ ಯಾವುದೂ ಅನ್ವಯಿಸಬಾರದು."]
+      },
+      "not_eligible": {
+        "en": ["A family member is a permanent government employee, or pays income tax or professional tax.", "The family owns a four-wheeler (a taxi, tractor or maxicab you drive for a living is allowed).", "The family owns more than 3 hectares of dry land, or an RCC house above 1,000 sq ft in a town."],
+        "hi": ["परिवार का कोई सदस्य स्थायी सरकारी कर्मचारी है, या आयकर या व्यवसाय कर देता है।", "परिवार के पास चार-पहिया वाहन है (रोज़ी के लिए ख़ुद चलाई जाने वाली टैक्सी, ट्रैक्टर या मैक्सीकैब की छूट है)।", "परिवार के पास 3 हेक्टेयर से ज़्यादा सूखी ज़मीन है, या शहर में 1,000 वर्ग फुट से बड़ा पक्का (RCC) घर है।"],
+        "kn": ["ಕುಟುಂಬದ ಸದಸ್ಯರು ಕಾಯಂ ಸರ್ಕಾರಿ ನೌಕರರಾಗಿದ್ದರೆ, ಅಥವಾ ಆದಾಯ ತೆರಿಗೆ ಅಥವಾ ವೃತ್ತಿ ತೆರಿಗೆ ಪಾವತಿಸುತ್ತಿದ್ದರೆ.", "ಕುಟುಂಬದಲ್ಲಿ ನಾಲ್ಕು ಚಕ್ರದ ವಾಹನ ಇದ್ದರೆ (ಜೀವನೋಪಾಯಕ್ಕಾಗಿ ತಾವೇ ಓಡಿಸುವ ಟ್ಯಾಕ್ಸಿ, ಟ್ರ್ಯಾಕ್ಟರ್ ಅಥವಾ ಮ್ಯಾಕ್ಸಿಕ್ಯಾಬ್‌ಗೆ ವಿನಾಯಿತಿ ಇದೆ).", "ಕುಟುಂಬಕ್ಕೆ 3 ಹೆಕ್ಟೇರ್‌ಗಿಂತ ಹೆಚ್ಚು ಒಣ ಭೂಮಿ, ಅಥವಾ ನಗರದಲ್ಲಿ 1,000 ಚದರ ಅಡಿಗಿಂತ ದೊಡ್ಡ ಆರ್‌ಸಿಸಿ ಮನೆ ಇದ್ದರೆ."]
+      },
+      "documents": {
+        "en": ["Aadhaar of every family member.", "A mobile number linked to Aadhaar (for the OTP).", "Your current address in at least one member's Aadhaar.", "For a BPL card: income certificate of the head of the family."],
+        "hi": ["परिवार के हर सदस्य का आधार।", "आधार से जुड़ा मोबाइल नंबर (OTP के लिए)।", "कम से कम एक सदस्य के आधार में मौजूदा पता।", "BPL कार्ड के लिए: परिवार के मुखिया का आय प्रमाण पत्र।"],
+        "kn": ["ಕುಟುಂಬದ ಪ್ರತಿ ಸದಸ್ಯರ ಆಧಾರ್.", "ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (OTP ಗಾಗಿ).", "ಕನಿಷ್ಠ ಒಬ್ಬ ಸದಸ್ಯರ ಆಧಾರ್‌ನಲ್ಲಿ ಈಗಿನ ವಿಳಾಸ.", "ಬಿಪಿಎಲ್ ಕಾರ್ಡ್‌ಗೆ: ಕುಟುಂಬದ ಮುಖ್ಯಸ್ಥರ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ."]
+      },
+      "apply": {
+        "en": ["Online: ahara.kar.nic.in, then e-Services, then e-Ration Card (Aadhaar OTP).", "In person: a Bangalore One / Karnataka One or Grama One centre, or your area's food office.", "New BPL applications are sometimes paused. Check the website or the food office first."],
+        "hi": ["ऑनलाइन: ahara.kar.nic.in, फिर e-Services, फिर e-Ration Card (आधार OTP)।", "ख़ुद जाकर: बेंगलुरु वन / कर्नाटक वन या ग्राम वन केंद्र, या अपने इलाक़े का खाद्य कार्यालय।", "नए BPL आवेदन कभी-कभी बंद रहते हैं। पहले वेबसाइट या खाद्य कार्यालय से पता करें।"],
+        "kn": ["ಆನ್‌ಲೈನ್: ahara.kar.nic.in, ನಂತರ e-Services, ನಂತರ e-Ration Card (ಆಧಾರ್ OTP).", "ನೇರವಾಗಿ: ಬೆಂಗಳೂರು ಒನ್ / ಕರ್ನಾಟಕ ಒನ್ ಅಥವಾ ಗ್ರಾಮ ಒನ್ ಕೇಂದ್ರ, ಅಥವಾ ನಿಮ್ಮ ಪ್ರದೇಶದ ಆಹಾರ ಇಲಾಖೆ ಕಚೇರಿ.", "ಹೊಸ ಬಿಪಿಎಲ್ ಅರ್ಜಿಗಳನ್ನು ಕೆಲವೊಮ್ಮೆ ನಿಲ್ಲಿಸಲಾಗುತ್ತದೆ. ಮೊದಲು ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಆಹಾರ ಕಚೇರಿಯಲ್ಲಿ ವಿಚಾರಿಸಿ."]
+      },
+      "spoken_source": { "en": "Karnataka Food and Civil Supplies Department", "hi": "कर्नाटक खाद्य और नागरिक आपूर्ति विभाग", "kn": "ಕರ್ನಾಟಕ ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು ಇಲಾಖೆ" },
+      "sources": [
+        { "name": "Food & Civil Supplies Dept, Karnataka: PHH exclusion criteria (G.O. ANASA/116/DRA/2015, 25.03.2017)", "url": "https://bangalorerural.nic.in/en/food-and-civil-supplies/" },
+        { "name": "Ahara: New online application for ration card", "url": "https://ahara.karnataka.gov.in/Aharadept/Doc/newaplrc.pdf" }
+      ]
+    },
+    {
+      "id": "pm_kisan",
+      "names": { "en": "PM-Kisan (₹6,000 a year for farmer families)", "hi": "पीएम-किसान (किसान परिवारों को ₹6,000 सालाना)", "kn": "ಪಿಎಂ-ಕಿಸಾನ್ (ರೈತ ಕುಟುಂಬಗಳಿಗೆ ವರ್ಷಕ್ಕೆ ₹6,000)" },
+      "keywords": ["pm kisan", "pm-kisan", "pmkisan", "kisan samman", "kisan", "farmer", "farmers", "fruits", "किसान", "पीएम किसान", "ಕಿಸಾನ್", "ರೈತ", "ರೈತರು", "ಫ್ರೂಟ್ಸ್"],
+      "level": "central",
+      "department": { "en": "Ministry of Agriculture & Farmers Welfare (with Karnataka's Agriculture Department)", "hi": "कृषि एवं किसान कल्याण मंत्रालय (कर्नाटक कृषि विभाग के साथ)", "kn": "ಕೃಷಿ ಮತ್ತು ರೈತರ ಕಲ್ಯಾಣ ಸಚಿವಾಲಯ (ಕರ್ನಾಟಕ ಕೃಷಿ ಇಲಾಖೆಯೊಂದಿಗೆ)" },
+      "eligibility": {
+        "en": ["Farmer families (husband, wife and minor children) who own cultivable land in their name.", "₹6,000 a year, paid in three instalments to an Aadhaar-linked bank account."],
+        "hi": ["वे किसान परिवार (पति, पत्नी और नाबालिग बच्चे) जिनके नाम पर खेती की ज़मीन है।", "₹6,000 सालाना, तीन किस्तों में, आधार से जुड़े बैंक खाते में।"],
+        "kn": ["ತಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಕೃಷಿ ಭೂಮಿ ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಗಳು (ಗಂಡ, ಹೆಂಡತಿ ಮತ್ತು ಅಪ್ರಾಪ್ತ ಮಕ್ಕಳು).", "ವರ್ಷಕ್ಕೆ ₹6,000, ಮೂರು ಕಂತುಗಳಲ್ಲಿ, ಆಧಾರ್ ಜೋಡಿಸಿದ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ."]
+      },
+      "not_eligible": {
+        "en": ["Income-tax payers, and serving or retired government employees (Group D / MTS staff are allowed).", "Pensioners getting ₹10,000 or more a month; present or former ministers, MPs and MLAs.", "Registered doctors, engineers, lawyers, chartered accountants and architects; institutional landholders."],
+        "hi": ["आयकर देने वाले, और कार्यरत या सेवानिवृत्त सरकारी कर्मचारी (ग्रुप D / MTS कर्मचारी ले सकते हैं)।", "₹10,000 या उससे ज़्यादा मासिक पेंशन पाने वाले; वर्तमान या पूर्व मंत्री, सांसद और विधायक।", "पंजीकृत डॉक्टर, इंजीनियर, वकील, चार्टर्ड अकाउंटेंट और आर्किटेक्ट; संस्थागत भूमिधारक।"],
+        "kn": ["ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿದಾರರು, ಮತ್ತು ಸೇವೆಯಲ್ಲಿರುವ ಅಥವಾ ನಿವೃತ್ತ ಸರ್ಕಾರಿ ನೌಕರರು (ಗ್ರೂಪ್ ಡಿ / ಎಂಟಿಎಸ್ ನೌಕರರು ಪಡೆಯಬಹುದು).", "ತಿಂಗಳಿಗೆ ₹10,000 ಅಥವಾ ಹೆಚ್ಚು ಪಿಂಚಣಿ ಪಡೆಯುವವರು; ಹಾಲಿ ಅಥವಾ ಮಾಜಿ ಸಚಿವರು, ಸಂಸದರು ಮತ್ತು ಶಾಸಕರು.", "ನೋಂದಾಯಿತ ವೈದ್ಯರು, ಎಂಜಿನಿಯರ್‌ಗಳು, ವಕೀಲರು, ಚಾರ್ಟರ್ಡ್ ಅಕೌಂಟೆಂಟ್‌ಗಳು ಮತ್ತು ವಾಸ್ತುಶಿಲ್ಪಿಗಳು; ಸಾಂಸ್ಥಿಕ ಭೂಮಾಲೀಕರು."]
+      },
+      "documents": {
+        "en": ["Aadhaar, and the mobile number linked to it.", "Land record: RTC (Pahani) for each survey number.", "Bank passbook (account in your own name, linked to Aadhaar).", "e-KYC is required before instalments are paid."],
+        "hi": ["आधार, और उससे जुड़ा मोबाइल नंबर।", "ज़मीन का रिकॉर्ड: हर सर्वे नंबर का RTC (पहणी)।", "बैंक पासबुक (आपके अपने नाम का खाता, आधार से जुड़ा)।", "किस्त मिलने से पहले e-KYC ज़रूरी है।"],
+        "kn": ["ಆಧಾರ್, ಮತ್ತು ಅದಕ್ಕೆ ಜೋಡಿಸಿದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ.", "ಭೂ ದಾಖಲೆ: ಪ್ರತಿ ಸರ್ವೆ ನಂಬರ್‌ನ ಆರ್‌ಟಿಸಿ (ಪಹಣಿ).", "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ (ನಿಮ್ಮ ಹೆಸರಿನ ಖಾತೆ, ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ್ದು).", "ಕಂತು ಬರುವ ಮೊದಲು ಇ-ಕೆವೈಸಿ ಕಡ್ಡಾಯ."]
+      },
+      "apply": {
+        "en": ["In Karnataka, first register in FRUITS at your hobli's Raitha Samparka Kendra (free), or online at fruits.karnataka.gov.in.", "PM-Kisan status and e-KYC: fruitspmk.karnataka.gov.in or pmkisan.gov.in, or a Grama One / CSC centre.", "Avoid private agents who charge for registration."],
+        "hi": ["कर्नाटक में पहले अपने होबली के रैता संपर्क केंद्र पर FRUITS में पंजीकरण कराएँ (मुफ़्त), या ऑनलाइन fruits.karnataka.gov.in पर।", "पीएम-किसान स्थिति और e-KYC: fruitspmk.karnataka.gov.in या pmkisan.gov.in, या ग्राम वन / CSC केंद्र।", "पंजीकरण के लिए पैसे माँगने वाले निजी एजेंटों से बचें।"],
+        "kn": ["ಕರ್ನಾಟಕದಲ್ಲಿ ಮೊದಲು ನಿಮ್ಮ ಹೋಬಳಿಯ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ FRUITS ನೋಂದಣಿ ಮಾಡಿಸಿ (ಉಚಿತ), ಅಥವಾ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ fruits.karnataka.gov.in.", "ಪಿಎಂ-ಕಿಸಾನ್ ಸ್ಥಿತಿ ಮತ್ತು ಇ-ಕೆವೈಸಿ: fruitspmk.karnataka.gov.in ಅಥವಾ pmkisan.gov.in, ಅಥವಾ ಗ್ರಾಮ ಒನ್ / ಸಿಎಸ್‌ಸಿ ಕೇಂದ್ರ.", "ನೋಂದಣಿಗೆ ಹಣ ಕೇಳುವ ಖಾಸಗಿ ಏಜೆಂಟರಿಂದ ದೂರವಿರಿ."]
+      },
+      "spoken_source": { "en": "PM-Kisan portal and Karnataka FRUITS", "hi": "पीएम-किसान पोर्टल और कर्नाटक FRUITS", "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಪೋರ್ಟಲ್ ಮತ್ತು ಕರ್ನಾಟಕ FRUITS" },
+      "sources": [
+        { "name": "PM-KISAN, Ministry of Agriculture & Farmers Welfare", "url": "https://pmkisan.gov.in/" },
+        { "name": "FRUITS (Karnataka) FAQ: registration at Raitha Samparka Kendra", "url": "https://fruits.karnataka.gov.in/FAQ.aspx" },
+        { "name": "FRUITS-PMKISAN (Karnataka): e-KYC and Aadhaar-bank seeding", "url": "https://fruitspmk.karnataka.gov.in/" }
+      ]
+    },
+    {
+      "id": "old_age_pension",
+      "names": { "en": "Old-age pension (IGNOAPS, Karnataka)", "hi": "वृद्धावस्था पेंशन (IGNOAPS, कर्नाटक)", "kn": "ವೃದ್ಧಾಪ್ಯ ವೇತನ (IGNOAPS, ಕರ್ನಾಟಕ)" },
+      "keywords": ["old age pension", "old-age pension", "pension", "ignoaps", "senior citizen", "elderly", "vruddhapya", "sandhya suraksha", "वृद्धावस्था", "बुढ़ापा पेंशन", "पेंशन", "ವೃದ್ಧಾಪ್ಯ", "ಪಿಂಚಣಿ", "ವೇತನ", "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ", "ಹಿರಿಯ ನಾಗರಿಕ"],
+      "level": "central+state",
+      "department": { "en": "Directorate of Social Security and Pensions, Revenue Department, Karnataka (central scheme IGNOAPS)", "hi": "सामाजिक सुरक्षा और पेंशन निदेशालय, राजस्व विभाग, कर्नाटक (केंद्रीय योजना IGNOAPS)", "kn": "ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ಪಿಂಚಣಿ ನಿರ್ದೇಶನಾಲಯ, ಕಂದಾಯ ಇಲಾಖೆ, ಕರ್ನಾಟಕ (ಕೇಂದ್ರ ಯೋಜನೆ IGNOAPS)" },
+      "eligibility": {
+        "en": ["Age 60 or above.", "From a below-poverty-line (BPL) family, with little or no regular income of your own or support from family.", "Age 65+ with a small income may also fit Karnataka's Sandhya Suraksha pension. Ask at the Nadakacheri."],
+        "hi": ["उम्र 60 साल या उससे ज़्यादा।", "गरीबी रेखा से नीचे (BPL) का परिवार, और अपनी या परिवार से नियमित आमदनी बहुत कम या न हो।", "65+ उम्र और कम आय वाले लोग कर्नाटक की संध्या सुरक्षा पेंशन के भी योग्य हो सकते हैं। नाडकचेरी में पूछें।"],
+        "kn": ["ವಯಸ್ಸು 60 ಅಥವಾ ಹೆಚ್ಚು.", "ಬಡತನ ರೇಖೆಗಿಂತ ಕೆಳಗಿನ (ಬಿಪಿಎಲ್) ಕುಟುಂಬ, ಸ್ವಂತ ಅಥವಾ ಕುಟುಂಬದಿಂದ ನಿಯಮಿತ ಆದಾಯ ಕಡಿಮೆ ಅಥವಾ ಇಲ್ಲದಿರುವುದು.", "65 ವರ್ಷ ಮೇಲ್ಪಟ್ಟ ಕಡಿಮೆ ಆದಾಯದವರು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಯೋಜನೆಗೂ ಅರ್ಹರಾಗಬಹುದು. ನಾಡಕಚೇರಿಯಲ್ಲಿ ವಿಚಾರಿಸಿ."]
+      },
+      "not_eligible": {
+        "en": ["Under 60, or not from a BPL family.", "In Karnataka, elders with a working son are usually not sanctioned this pension."],
+        "hi": ["60 साल से कम उम्र, या BPL परिवार से नहीं।", "कर्नाटक में जिन बुज़ुर्गों का बेटा कमाता है, उन्हें आमतौर पर यह पेंशन नहीं मिलती।"],
+        "kn": ["60 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ, ಅಥವಾ ಬಿಪಿಎಲ್ ಕುಟುಂಬವಲ್ಲದವರು.", "ಕರ್ನಾಟಕದಲ್ಲಿ ದುಡಿಯುವ ಮಗನಿರುವ ಹಿರಿಯರಿಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಈ ಪಿಂಚಣಿ ಮಂಜೂರಾಗುವುದಿಲ್ಲ."]
+      },
+      "documents": {
+        "en": ["Photo, and ID and address proof.", "Ration card (BPL) and voter ID (EPIC).", "Age proof and income certificate (residence certificate if asked).", "Bank or post office passbook (first page)."],
+        "hi": ["फ़ोटो, और पहचान व पते का प्रमाण।", "राशन कार्ड (BPL) और वोटर आईडी (EPIC)।", "उम्र का प्रमाण और आय प्रमाण पत्र (माँगने पर निवास प्रमाण पत्र)।", "बैंक या डाकघर पासबुक (पहला पन्ना)।"],
+        "kn": ["ಭಾವಚಿತ್ರ, ಮತ್ತು ಗುರುತು ಹಾಗೂ ವಿಳಾಸದ ಪುರಾವೆ.", "ಪಡಿತರ ಚೀಟಿ (ಬಿಪಿಎಲ್) ಮತ್ತು ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ (EPIC).", "ವಯಸ್ಸಿನ ಪುರಾವೆ ಮತ್ತು ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (ಕೇಳಿದರೆ ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ).", "ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಂಚೆ ಕಚೇರಿ ಪಾಸ್‌ಬುಕ್ (ಮೊದಲ ಪುಟ)."]
+      },
+      "apply": {
+        "en": ["Go to your nearest Nadakacheri (Atalji Janasnehi Kendra). There is no online application for pensions. Applying there is free.", "Bangalore One, Karnataka One, Grama One and CSC centres also take applications (small service charge).", "An official visits your home to verify; the Tahsildar sanctions it. It takes about 45 days."],
+        "hi": ["अपने नज़दीकी नाडकचेरी (अटलजी जनस्नेही केंद्र) जाएँ। पेंशन के लिए ऑनलाइन आवेदन नहीं है। वहाँ आवेदन मुफ़्त है।", "बेंगलुरु वन, कर्नाटक वन, ग्राम वन और CSC केंद्र भी आवेदन लेते हैं (थोड़ा सेवा शुल्क)।", "एक अधिकारी घर आकर जाँच करता है; तहसीलदार मंज़ूरी देते हैं। लगभग 45 दिन लगते हैं।"],
+        "kn": ["ನಿಮ್ಮ ಹತ್ತಿರದ ನಾಡಕಚೇರಿಗೆ (ಅಟಲ್‌ಜೀ ಜನಸ್ನೇಹಿ ಕೇಂದ್ರ) ಹೋಗಿ. ಪಿಂಚಣಿಗೆ ಆನ್‌ಲೈನ್ ಅರ್ಜಿ ಇಲ್ಲ. ಅಲ್ಲಿ ಅರ್ಜಿ ಉಚಿತ.", "ಬೆಂಗಳೂರು ಒನ್, ಕರ್ನಾಟಕ ಒನ್, ಗ್ರಾಮ ಒನ್ ಮತ್ತು ಸಿಎಸ್‌ಸಿ ಕೇಂದ್ರಗಳಲ್ಲೂ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು (ಸಣ್ಣ ಸೇವಾ ಶುಲ್ಕ).", "ಅಧಿಕಾರಿ ಮನೆಗೆ ಬಂದು ಪರಿಶೀಲಿಸುತ್ತಾರೆ; ತಹಶೀಲ್ದಾರ್ ಮಂಜೂರು ಮಾಡುತ್ತಾರೆ. ಸುಮಾರು 45 ದಿನ ಬೇಕು."]
+      },
+      "spoken_source": { "en": "Seva Sindhu and Nadakacheri, Government of Karnataka", "hi": "सेवा सिंधु और नाडकचेरी, कर्नाटक सरकार", "kn": "ಸೇವಾ ಸಿಂಧು ಮತ್ತು ನಾಡಕಚೇರಿ, ಕರ್ನಾಟಕ ಸರ್ಕಾರ" },
+      "sources": [
+        { "name": "Seva Sindhu: Indira Gandhi National Old Age Pension (eligibility, documents, 45 days)", "url": "https://sevasindhu.karnataka.gov.in/category/Indira%20Gandhi%20National%20Old%20Age%20Pension.html" },
+        { "name": "Nadakacheri (AJSK) FAQ: pensions only at the Nadakacheri office", "url": "https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/AJSKFAQs.pdf" },
+        { "name": "Karnataka Evaluation Authority, Status of Senior Citizens (2020): IGNOAPS and Sandhya Suraksha criteria", "url": "https://kmea.karnataka.gov.in/storage/pdf-files/Reports%20and%20other%20docs/Sr%20Citizen%20English%20Final%20Report.pdf" }
+      ]
+    }
+  ]
+}

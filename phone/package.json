@@ -1,0 +1,14 @@
+{
+  "name": "voiceless-phone",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Twilio voice (ConversationRelay) and WhatsApp/SMS channel for voiceless.in on Cloudflare Workers Free. AI-built; not an official government service.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "deploy": "npx wrangler@latest deploy",
+    "smoke": "node bin/smoke.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

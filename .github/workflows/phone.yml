@@ -1,0 +1,25 @@
+name: Phone and WhatsApp channel
+# Unit tests for phone/ (Twilio webhooks, ConversationRelay flow, schemes, safety). No network, no Twilio account.
+on:
+  push:
+    paths: ['phone/**', 'civic-tools/src/**', 'api/v1/**', 'data/**', '.github/workflows/phone.yml']
+  pull_request:
+    paths: ['phone/**', 'civic-tools/src/**', 'api/v1/**', 'data/**', '.github/workflows/phone.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Tests (40, offline)
+        working-directory: phone
+        run: npm test
+      - name: Worker bundles (dry run, no deploy)
+        working-directory: phone
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/phone-dist

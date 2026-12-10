@@ -1,0 +1,9 @@
+{
+  "_note": "Expected signatures computed with the official twilio Node SDK (getExpectedTwilioSignature). The token is a dummy test value.",
+  "token": "test_auth_token_not_real",
+  "url": "https://voiceless-phone.example.workers.dev/msg/incoming",
+  "params": { "Body": "hi", "From": "whatsapp:+919900000001", "To": "whatsapp:+14155238886", "NumMedia": "0", "MessageSid": "SM00000000000000000000000000000000", "AccountSid": "AC00000000000000000000000000000000" },
+  "signature": "+puXbD1jJ2FPEoFp4Uq+wrp86ks=",
+  "wsUrl": "wss://voiceless-phone.example.workers.dev/voice/ws",
+  "wsSignature": "ZKCYL+CcrgUH3IHASXoRDTk8jbA="
+}
