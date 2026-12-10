@@ -39,11 +39,19 @@ const cors = origin => ({
 const json = (status, body, origin) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...(origin ? cors(origin) : {}) } });
 
 /** The provider chain for this deployment: OpenRouter free models first, then Groq. */
+export const isFreeOpenRouterModel = m => typeof m === 'string' && m.endsWith(':free') && OPENROUTER_FREE.includes(m);
+/** Server-side model rule: a request may name only 'auto', an allow-listed OpenRouter ":free" model or an
+ *  allow-listed Groq model. Anything else (any paid or unknown id) is rejected, so our key can never reach a paid model. */
+export function modelAllowed(requested) {
+  if (requested === undefined || requested === null || requested === '' || requested === 'auto') return true;
+  return isFreeOpenRouterModel(requested) || GROQ_MODELS.includes(requested);
+}
+
 export function providerChain(env, requested) {
   const chain = [];
   if (env.OPENROUTER_API_KEY) {
     const models = OPENROUTER_FREE.includes(requested) ? [requested, ...OPENROUTER_FREE.filter(m => m !== requested)] : OPENROUTER_FREE;
-    for (const model of models) chain.push({ name: 'openrouter', url: OPENROUTER, key: env.OPENROUTER_API_KEY, model, extra: { 'HTTP-Referer': 'https://voiceless.in', 'X-Title': 'Voiceless (Ask My District)' } });
+    for (const model of models) if (isFreeOpenRouterModel(model)) chain.push({ name: 'openrouter', url: OPENROUTER, key: env.OPENROUTER_API_KEY, model, extra: { 'HTTP-Referer': 'https://voiceless.in', 'X-Title': 'Voiceless (Ask My District)' } });
   }
   if (env.GROQ_API_KEY) chain.push({ name: 'groq', url: GROQ, key: env.GROQ_API_KEY, model: GROQ_MODELS.includes(requested) ? requested : GROQ_MODELS[0], extra: {} });
   return chain;
@@ -59,6 +67,7 @@ async function chat(request, env, origin, fetchImpl) {
   const { body, err } = await readJson(request, MAX_BODY);
   if (err) return json(err, { error: err === 413 ? 'too large' : 'bad json' }, origin);
   if (!Array.isArray(body.messages) || body.messages.length > 24) return json(400, { error: 'bad messages' }, origin);
+  if (!modelAllowed(body.model)) return json(400, { error: 'model_not_allowed', detail: 'Only free models are allowed.' }, origin);
   const chain = providerChain(env, body.model);
   if (!chain.length) return json(429, { error: 'no_provider', detail: 'No AI key is configured; the page answers offline.' }, origin);
   for (const p of chain) {
@@ -68,6 +77,7 @@ async function chat(request, env, origin, fetchImpl) {
       tool_choice: body.tools ? 'auto' : undefined,
       temperature: 0.1, max_tokens: Math.min(Number(body.max_tokens) || 700, 700),
     };
+    if (p.name === 'openrouter' && !isFreeOpenRouterModel(p.model)) continue; // belt and braces: never call OpenRouter with a non-free id
     let r;
     try { r = await fetchImpl(p.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${p.key}`, ...p.extra }, body: JSON.stringify(upstream) }); }
     catch { continue; }

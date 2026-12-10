@@ -9,7 +9,7 @@ import { tileAnswer, tilePlain, ALLOWED_NUMBERS } from '../home/tiles.js';
 import { ChainLLM, buildEngine, FREE_OPENROUTER_MODELS } from '../home/engine.js';
 import { chunks, pickVoice } from '../home/voice.js';
 import { districtAt } from '../home/geo.js';
-import worker, { providerChain } from '../chat/worker/worker.js';
+import worker, { providerChain, modelAllowed } from '../chat/worker/worker.js';
 import { DataSource } from '../civic-tools/src/data.js';
 import { ChatAgent } from '../civic-tools/src/agent.js';
 import { OpenAICompatibleLLM } from '../civic-tools/src/llm.js';
@@ -171,6 +171,22 @@ test('worker: no key -> 429 (page answers offline); OpenRouter :free first, Groq
   r = await worker.fetch(req('/v1/health', null, ORIGIN, 'GET'), env, {}, okBody);
   assert.deepEqual(await r.json(), { chat: true, openrouter: true, groq: true, voice: false });
   assert.equal(providerChain({}).length, 0);
+});
+
+test('worker: our OpenRouter key only ever reaches :free models; paid or unknown model ids are rejected', async () => {
+  const env = { OPENROUTER_API_KEY: 'or' };
+  for (const bad of ['openai/gpt-4o', 'anthropic/claude-sonnet-4', 'google/gemma-4-31b-it', 'openrouter/auto', 'x/paid:free', 'google/gemma-4-31b-it:free:extended']) {
+    assert.equal(modelAllowed(bad), false, bad);
+    const r = await worker.fetch(req('/v1/chat/completions', { messages: [{ role: 'user', content: 'hi' }], model: bad }), env, {}, async () => { throw new Error('must not call upstream'); });
+    assert.equal(r.status, 400); assert.equal((await r.json()).error, 'model_not_allowed');
+  }
+  for (const ok of [undefined, 'auto', ...FREE_OPENROUTER_MODELS]) assert.equal(modelAllowed(ok), true, String(ok));
+  const sent = [];
+  const r = await worker.fetch(req('/v1/chat/completions', { messages: [{ role: 'user', content: 'hi' }], model: FREE_OPENROUTER_MODELS[1], models: ['openai/gpt-4o'], route: 'fallback' }), env, {}, async (url, init) => { sent.push(JSON.parse(init.body)); return okBody(); });
+  assert.equal(r.status, 200);
+  assert.equal(sent.length, 1); assert.equal(sent[0].model, FREE_OPENROUTER_MODELS[1]);
+  assert.equal(sent[0].models, undefined); assert.equal(sent[0].route, undefined); // client cannot smuggle a paid fallback list
+  for (const p of providerChain(env, 'openai/gpt-4o')) assert.ok(p.model.endsWith(':free'));
 });
 
 // ---------- voice + geolocation helpers ----------
