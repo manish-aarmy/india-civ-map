@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scheme eligibility checker: Bengaluru Urban pilot (AI-built, not official)</title>
+<meta name="description" content="Check in a few questions whether you are likely eligible for the ration card, PM-Kisan or old-age pension in Karnataka. Kannada, Hindi and English. Government sources only. AI-built; mistakes are possible. Not an official Government of India product.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14532d">
+<!-- Where schemes.json and eligibility.js live. "../../data/eligibility/" inside the repo; "./" in the stand-alone voiceless.in build (home/tools/export_standalone.py copies them next to this page). -->
+<meta name="eligibility-base" content="../../data/eligibility/">
+<meta name="report-repo" content="https://github.com/manish-aarmy/india-civ-map">
+<meta name="page-url" content="https://voiceless.in/check/">
+<link rel="icon" href="../icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="check.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" id="brand" href="../">Voiceless</a>
+    <div class="langpick">
+      <label for="lang" class="sr" id="t-language">Language</label>
+      <span aria-hidden="true">🗣️</span>
+      <select id="lang" class="pill" aria-describedby="langNote"></select>
+    </div>
+  </div>
+  <p class="notice" id="notice" role="note"><b id="t-disclaimerTop">Built with AI, not an official government service; rules can change, confirm at the office</b><span class="en-notice"> (AI-built. Not an official Government of India product.)</span></p>
+</header>
+
+<main id="main">
+  <h1 id="t-title">Check your scheme eligibility</h1>
+  <p class="sub" id="t-subtitle">My District pilot: Bengaluru Urban, Karnataka</p>
+  <p class="hint" id="langNote"></p>
+
+  <section id="screenPick" aria-labelledby="t-choose">
+    <h2 id="t-choose">Which scheme do you want to check?</h2>
+    <div id="schemeList" class="schemes"></div>
+    <p class="hint" id="t-privacy">Your answers stay on this phone. Nothing is sent or saved anywhere.</p>
+  </section>
+
+  <section id="screenQ" hidden aria-live="polite">
+    <p class="progress" id="progress"></p>
+    <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barFill"></div></div>
+    <h2 id="qText" class="qtext" tabindex="-1"></h2>
+    <p class="hint" id="qHelp"></p>
+    <div id="qBody"></div>
+    <p class="err" id="qErr" role="alert"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="btnBack">Back</button>
+      <button type="button" class="btn primary" id="btnNext" hidden>Next</button>
+    </div>
+  </section>
+
+  <section id="screenR" hidden>
+    <div id="result" class="answer"></div>
+    <div class="acts noprint">
+      <a class="act primary" id="btnShare" href="https://wa.me/" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;<span id="t-share">Share on WhatsApp</span></a>
+      <button type="button" class="act" id="btnPrint"><span aria-hidden="true">🖨️</span>&nbsp;<span id="t-print">Print</span></button>
+      <button type="button" class="act" id="btnAgain"><span id="t-again">Check another scheme</span></button>
+    </div>
+  </section>
+
+  <p class="rep noprint"><a id="reportLink" href="https://github.com/manish-aarmy/india-civ-map/issues/new?template=data-error.yml" target="_blank" rel="noopener"><span aria-hidden="true">⚑</span> <span id="t-report">Report a mistake</span></a> <small id="t-reportNote"></small></p>
+</main>
+
+<footer>
+  <p class="nog"><b>Not an official Government of India product.</b> AI-built and AI-developed: mistakes are possible.</p>
+  <p class="small" id="t-machine">Machine-drafted translation, awaiting native review.</p>
+  <p class="small links"><a href="../">Voiceless home</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/manish-aarmy/india-civ-map">Source code</a></p>
+</footer>
+<noscript><div class="noscript">This page needs JavaScript. <b>Built with AI, not an official government service; rules can change, confirm at the office. AI-built. Not an official Government of India product.</b></div></noscript>
+<script type="module" src="check.js"></script>
+</body>
+</html>
