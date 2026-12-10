@@ -1,0 +1,30 @@
+# Governance (DRAFT for the owner to confirm)
+
+> **Draft.** Written for the owner (Manish) to review and change. Items marked **[OWNER]** need a decision.
+
+## Who decides
+- **Owner and lead maintainer:** Manish (GitHub `manish-aarmy`) **[OWNER: confirm legal name or organisation, and a contact email]**. The owner has final say on what is published.
+- **Maintainers:** none yet besides the owner. Regular contributors can be invited as maintainers by the owner. **[OWNER: decide the bar, e.g. 5 merged pull requests]**
+- **AI assistance:** much of the code and text is AI-built. Every change is published under the owner's account and the owner is responsible for it.
+
+## Rules every change must follow
+1. Government data only, with source, year and link (SOURCES.md).
+2. Nothing sensitive: no caste, religion or crime data, no candidate affidavits, no personal phone numbers, addresses, dates of birth or family details; office-level contacts only.
+3. No ads, cookies or trackers. Any visitor counter must be cookieless and announced on /privacy/ first.
+4. The notices "AI-built and AI-developed: mistakes are possible" and "Not an official Government of India product" stay visible on every page.
+5. Automated checks (GitHub Actions) must pass before a change is published.
+
+## How decisions are made
+- Small fixes (data corrections with an official source, broken links, translations): any maintainer may merge after the checks pass.
+- New data sources, new features and anything touching personal names: an issue first, open for at least 7 days for comment, then the owner decides. **[OWNER: confirm]**
+- Disagreements are settled by the official source; if sources disagree, the map shows no value and says so.
+
+## Corrections and takedowns
+- Data errors reported with an official source are fixed in the next release; the changelog says what changed.
+- A request from a named person to remove their name is acted on promptly, even if the name is on an official page. **[OWNER: add the contact route and target time, e.g. 72 hours]**
+
+## Money
+- Any grants or donations are listed publicly in `funding.json` (history) and the changelog. **[OWNER: decide who holds funds and how spending is reported]**
+
+## Changes to this document
+By the owner, announced in the changelog.

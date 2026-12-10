@@ -1,0 +1,19 @@
+name: Feature idea
+description: Suggest something new. See the roadmap first: https://map.voiceless.in/roadmap/
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: "**This is public.** We only add government data, with sources, and nothing on caste, religion or crime, no personal data, no ads or trackers."
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help, and who would it help?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official data source (if the idea needs data)
+      placeholder: "https://..."

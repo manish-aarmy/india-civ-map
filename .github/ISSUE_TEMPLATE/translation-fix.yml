@@ -1,0 +1,38 @@
+name: Translation fix
+description: A word or sentence in Hindi, Bengali, Marathi, Tamil, Telugu (or another language) is wrong or unclear.
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you: native-speaker review is our top need. **This report is public.** The strings are in `i18n/<code>.json`; you can also open a pull request directly."
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options: ["हिन्दी (hi)", "বাংলা (bn)", "मराठी (mr)", "தமிழ் (ta)", "తెలుగు (te)", "Other / new language"]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the site?
+      placeholder: "RTI writer, 'How to send it'"
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: Better text
+    validations:
+      required: true
+  - type: checkboxes
+    id: native
+    attributes:
+      label: About you (optional)
+      options:
+        - label: I am a native or fluent speaker of this language.

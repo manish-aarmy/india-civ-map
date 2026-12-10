@@ -1,0 +1,36 @@
+name: Broken link
+description: A link on the map or in the scheme finder doesn't open, or opens the wrong page.
+title: "[Link] "
+labels: ["broken-link"]
+body:
+  - type: markdown
+    attributes:
+      value: "**This report is public.** Please don't include personal details. Government sites are sometimes down for a few hours; if you can, try again later before reporting."
+  - type: input
+    id: where
+    attributes:
+      label: Where is the link?
+      placeholder: "Nashik district card, Get help: Aaple Sarkar grievances"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: The link that fails
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: Error message, wrong page, or the correct official link if you know it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Before you submit
+      options:
+        - label: I understand this report is public and I have not included personal details.
+          required: true

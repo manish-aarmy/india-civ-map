@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Complaint to the government (not to this project)
+    url: https://pgportal.gov.in/
+    about: This site is unofficial. To complain to a central ministry, use CPGRAMS; the district card links your State's portal.
+  - name: Questions and discussion
+    url: https://github.com/manish-aarmy/india-civ-map/discussions
+    about: Ask questions or discuss ideas in public.
