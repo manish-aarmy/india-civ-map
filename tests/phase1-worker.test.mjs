@@ -104,3 +104,10 @@ test('worker never references NVIDIA NIM and keeps exactly three :free OpenRoute
   assert.equal(ids.length, 3);
   for (const id of ids) assert.ok(id.includes(':free'));
 });
+
+test('OPENROUTER_DISABLED=1 removes the OpenRouter rung even when a key exists', async () => {
+  const { openRouterOn } = await import('../chat/worker/worker.js');
+  assert.equal(openRouterOn({ OPENROUTER_API_KEY: 'x' }), true);
+  assert.equal(openRouterOn({ OPENROUTER_API_KEY: 'x', OPENROUTER_DISABLED: '1' }), false);
+  assert.equal(openRouterOn({}), false);
+});
