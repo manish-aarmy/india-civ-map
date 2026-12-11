@@ -13,6 +13,9 @@ enabled = false
 [vars]
 # Cloudflare Pages preview deployments of the Phase 1 build (one DNS label before the project domain).
 EXTRA_ORIGINS = "https://voiceless-preview.pages.dev, https://*.voiceless-preview.pages.dev, http://127.0.0.1:8000, http://localhost:8000"
+# Preview never draws on production's OpenRouter free quota. The key is deleted; this flag also blocks the rung.
+# To re-enable for a short test: set "0" here AND `wrangler secret put OPENROUTER_API_KEY -c wrangler.preview.toml`, then revert.
+OPENROUTER_DISABLED = "1"
 
 [[ratelimits]]
 name = "RATE_LIMITER"

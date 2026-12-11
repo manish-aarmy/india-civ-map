@@ -63,6 +63,9 @@ const cors = origin => ({
 // <one DNS label of [a-z0-9-]{1,63}>.<rest> — no extra dot in the label, no path, no port, no other wildcard
 // shape. Returns the origin string when allowed, else null. The production Worker sets no EXTRA_ORIGINS, so
 // production behaviour is unchanged.
+// OPENROUTER_DISABLED="1" (a plain var, set on the preview Worker) turns the OpenRouter rung off even if a key exists.
+export function openRouterOn(env) { return !!env.OPENROUTER_API_KEY && String(env.OPENROUTER_DISABLED || '') !== '1'; }
+
 export function originAllowed(origin, env) {
   if (!origin || typeof origin !== 'string') return null;
   if (ALLOWED_ORIGINS.includes(origin)) return origin;
@@ -91,7 +94,7 @@ export function modelAllowed(requested) {
 
 export function providerChain(env, requested) {
   const chain = [];
-  if (env.OPENROUTER_API_KEY) {
+  if (openRouterOn(env)) {
     const models = OPENROUTER_FREE.includes(requested) ? [requested, ...OPENROUTER_FREE.filter(m => m !== requested)] : OPENROUTER_FREE;
     for (const model of models) if (isFreeOpenRouterModel(model)) chain.push({ name: 'openrouter', url: OPENROUTER, key: env.OPENROUTER_API_KEY, model, extra: { 'HTTP-Referer': 'https://voiceless.in', 'X-Title': 'Voiceless (Ask My District)' } });
   }
@@ -328,7 +331,7 @@ export default {
     }
     if (request.method === 'OPTIONS') return okOrigin ? new Response(null, { status: 204, headers: cors(okOrigin) }) : new Response(null, { status: 403 });
     if (!okOrigin) return json(403, { error: 'origin not allowed' });
-    if (request.method === 'GET' && url.pathname === '/v1/health') return json(200, { chat: providerChain(env).length > 0 || !!env.AI, workers_ai: !!env.AI, cache: !!env.CACHE, stats: !!env.STATS, openrouter: !!env.OPENROUTER_API_KEY, groq: !!env.GROQ_API_KEY, voice: !!(env.BHASHINI_USER_ID && env.BHASHINI_API_KEY), ladder: [env.OPENROUTER_API_KEY ? 'openrouter' : null, env.AI ? 'workers-ai' : null, env.GROQ_API_KEY ? 'groq' : null].filter(Boolean) }, okOrigin);
+    if (request.method === 'GET' && url.pathname === '/v1/health') return json(200, { chat: providerChain(env).length > 0 || !!env.AI, workers_ai: !!env.AI, cache: !!env.CACHE, stats: !!env.STATS, openrouter: openRouterOn(env), groq: !!env.GROQ_API_KEY, voice: !!(env.BHASHINI_USER_ID && env.BHASHINI_API_KEY), ladder: [openRouterOn(env) ? 'openrouter' : null, env.AI ? 'workers-ai' : null, env.GROQ_API_KEY ? 'groq' : null].filter(Boolean) }, okOrigin);
     if (request.method !== 'POST') return json(404, { error: 'not found' }, okOrigin);
     if (url.pathname === '/v1/event') return event(request, env, okOrigin, ctx); // own small limit; not counted against chat
 

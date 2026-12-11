@@ -28,3 +28,10 @@ Nothing here is live on voiceless.in. Preview only.
 
 ## Who wrote / reviewed
 - Worker ladder + tests drafted by the Rakazo Bridge Coder (MiniMax M3.1 Flash, free NIM, internal dev only); reviewed, adjusted and run on the box.
+
+## Update (12 Dec, 01:50 IST)
+- Preview Worker: OpenRouter key deleted from `ask-my-district-preview`; `OPENROUTER_DISABLED="1"` var also blocks the rung. Health now reports `ladder: ["workers-ai"]`. Re-enable for a short test: set the var to "0" and `wrangler secret put OPENROUTER_API_KEY -c wrangler.preview.toml`, then revert.
+- Privacy page v2 (first pass): chats on this phone, encrypted backup ("cannot be recovered" if passphrase forgotten), under-18 guardian notice (no age collected), Cloudflare retention list with doc links; network/Pages request-log retention = "to be confirmed" (TODO Manish, Rule 8(3)).
+- Defaults pending Manish: hands-free voice OFF (one-line constant in the UI milestone).
+- Machine-drafted strings in the 10 language files will carry a `// NEEDS HUMAN REVIEW (machine-drafted)` marker and be listed here.
+- Known test issue: `tests/home_check.py` line 138 waits for navigation to `#district=487`; in the standalone preview export the map lives on another origin, so it times out. Fix planned in M2.
