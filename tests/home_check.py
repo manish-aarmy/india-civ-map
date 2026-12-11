@@ -134,10 +134,16 @@ async def main():
         a = await answer(pg, a["text"])
         ok("map tile: opens this district on the map", any(l and l.endswith("/d/487/") for l in a["links"]), a["links"])
         await pg.screenshot(path=f"{OUT}/map-entry-en.png")
-        await pg.click("#answer a.act.primary")
-        await pg.wait_for_url(re.compile(r"#district=487"), timeout=20000); await pg.wait_for_load_state("load"); await pg.wait_for_timeout(2500)
-        ok("map entry opens the map on Nashik (/d/487/ -> /#district=487)", "Nashik" in await pg.inner_text("body"))
-        await pg.screenshot(path=f"{OUT}/map-opened-nashik.png")
+        href = await pg.evaluate("() => document.querySelector('#answer a.act.primary').href")
+        same_origin = href.startswith(BASE.split("/home")[0].rstrip("/") + "/")
+        if same_origin:
+            await pg.click("#answer a.act.primary")
+            await pg.wait_for_url(re.compile(r"#district=487"), timeout=20000); await pg.wait_for_load_state("load"); await pg.wait_for_timeout(2500)
+            ok("map entry opens the map on Nashik (/d/487/ -> /#district=487)", "Nashik" in await pg.inner_text("body"))
+            await pg.screenshot(path=f"{OUT}/map-opened-nashik.png")
+        else:
+            # Standalone/preview export: the map lives on another site (--base), so do not follow it; check the target instead.
+            ok("map entry links to this district on the map site (cross-origin, not followed)", href.endswith("/d/487/"), href)
         await ctx.close()
 
         # ---- 3. geolocation (consented) finds the district on the device ----
