@@ -1,0 +1,30 @@
+# PREVIEW Worker for Phase 1 (local-first chat). Not used by voiceless.in.
+# Deploy: npx wrangler@latest deploy -c wrangler.preview.toml
+# Secret: OPENROUTER_API_KEY (same free key; the code only ever calls the three ":free" models). No Groq, no Bhashini, no stats.
+name = "ask-my-district-preview"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No request logs: questions are never stored.
+[observability]
+enabled = false
+
+[vars]
+# Cloudflare Pages preview deployments of the Phase 1 build (one DNS label before the project domain).
+EXTRA_ORIGINS = "https://voiceless-preview.pages.dev, https://*.voiceless-preview.pages.dev, http://127.0.0.1:8000, http://localhost:8000"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# Separate answer cache, so preview traffic never mixes with production.
+[[kv_namespaces]]
+binding = "CACHE"
+id = "ae4cf33704174501be231c21129f16bd"
+
+[ai]
+binding = "AI"
