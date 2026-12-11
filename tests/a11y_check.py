@@ -17,7 +17,9 @@ VIEWS = [
  ("compare", "/#compare=487,520", "document.querySelector('#cmpout table')"),
  ("hindi-district", "/?lang=hi#district=487", "document.querySelector('#v4act [data-v4=rti]') && document.documentElement.lang=='hi'"),
  ("district-list", "/", None, "CIVV41.openList('pune')"),
- ("api", "/api/", None), ("impact", "/impact/", None), ("privacy", "/privacy/", None), ("roadmap", "/roadmap/", None),
+ ("api", "/api/", None), ("chat", "/chat/?q=Compare%20Pune%20and%20Patna", "document.querySelector('#log table')"), ("impact", "/impact/", None), ("privacy", "/privacy/", None), ("roadmap", "/roadmap/", None),
+ ("home-hi", "/home/?lang=hi", "window.VH && VH.state().ready"),
+ ("home-answer", "/home/?lang=en&d=487&tile=office", "document.querySelector('#answer') && !document.querySelector('#answer').hidden"),
 ]
 async def scan(pg, name, path, ready, action=None):
     await pg.goto(BASE + path, wait_until="load")

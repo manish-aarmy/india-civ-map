@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voiceless: ask the civic bot or open your district map (homepage mockup)</title>
+<meta name="description" content="Voiceless helps Indian citizens find government information: ask the civic bot or open the My District map. AI-built; mistakes are possible. Not an official Government of India product.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f141b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#141a22;--panel:#1c2430;--ink:#ece6d6;--muted:#a9b3c0;--gold:#e8bd55;--teal:#6fb3a0;--line:#2d3848;--warn:#3a2f14;--warnb:#6b5520;--warnt:#f6e6b6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 18px;background:#0f141b;border-bottom:1px solid var(--line)}
+.brand{margin:0;font-size:22px;color:var(--gold)}.brand span{color:var(--teal)}
+.notice{flex:1 1 360px;margin:0;font-size:14px;background:var(--warn);border:1px solid var(--warnb);color:var(--warnt);padding:6px 12px;border-radius:8px}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 40px}
+h2.hero{font-size:clamp(26px,4.4vw,40px);line-height:1.2;margin:8px 0 10px}
+.lede{color:var(--muted);max-width:720px;margin:0 0 26px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.door{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);min-height:250px}
+.door:hover{border-color:var(--gold)}
+.door .icon{font-size:38px}
+.door h3{margin:0;font-size:24px;color:var(--gold)}
+.door p{margin:0;color:var(--muted)}
+.door ul{margin:0;padding-left:20px;color:var(--ink);font-size:15px}
+.door .go{margin-top:auto;align-self:flex-start;background:#2c3a2a;border:1px solid #7fb069;border-radius:10px;padding:10px 16px;font-weight:600}
+.door.map .go{background:#1f3340;border-color:var(--teal)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
+.trust li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--muted)}
+.trust b{color:var(--ink);display:block}
+footer{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:14px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:#0f141b}
+footer b{color:var(--warnt)}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="brand">Voiceless<span>.in</span></h1>
+  <p class="notice" role="note"><b>AI-built and AI-developed: mistakes are possible.</b> Not an official Government of India product. Every answer and every number names its government source and year: check it there before relying on it.</p>
+</header>
+<main>
+  <h2 class="hero">Know your district. Reach the right office.</h2>
+  <p class="lede">Free, open tools for every Indian citizen, built only on government data: water, health, jobs and rainfall for all 790 districts, which office to contact, where to complain, how to file an RTI, and which schemes may fit you.</p>
+  <div class="doors">
+    <a class="door bot" href="../chat/">
+      <span class="icon" aria-hidden="true">💬</span>
+      <h3>Ask the civic bot</h3>
+      <p>Type or speak a question in English, हिन्दी, मराठी, தமிழ், తెలుగు or বাংলা.</p>
+      <ul><li>"Tap water and literacy in Nashik"</li><li>"How do I complain about a ration shop?"</li><li>"Write an RTI about road repair"</li></ul>
+      <span class="go">Ask the civic bot →</span>
+    </a>
+    <a class="door map" href="https://map.voiceless.in/">
+      <span class="icon" aria-hidden="true">🗺️</span>
+      <h3>Open My District map</h3>
+      <p>Tap any of India's 790 districts to see sourced indicators, then act on them.</p>
+      <ul><li>Compare districts side by side</li><li>Official Who's Who, grievance and RTI links</li><li>Works offline; open data API</li></ul>
+      <span class="go">Open My District map →</span>
+    </a>
+  </div>
+  <ul class="trust">
+    <li><b>Government data only</b>Census 2011, NFHS-6, PLFS 2025, Jal Jeevan Mission, IMD, RBI, NITI Aayog and more, each with source and year.</li>
+    <li><b>Nothing sensitive</b>No caste, religion, crime or affidavit data. Office-level contacts only.</li>
+    <li><b>No tracking</b>No ads, no cookies, no analytics. Open source (MIT).</li>
+    <li><b>Says when it doesn't know</b>If the data doesn't hold the answer, it points you to the official portal instead of guessing.</li>
+  </ul>
+</main>
+<footer>
+  <span><b>Not an official Government of India product.</b> AI-built; may have mistakes.</span>
+  <span><a href="https://map.voiceless.in/api/">Open data API</a> · <a href="https://map.voiceless.in/privacy/">Privacy</a> · <a href="https://github.com/manish-aarmy/india-civ-map">Source code</a></span>
+</footer>
+</body>
+</html>
