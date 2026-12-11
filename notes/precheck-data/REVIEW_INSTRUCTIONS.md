@@ -1,0 +1,8 @@
+# Task: review another model's translation findings, then add what it missed
+Background: see INSTRUCTIONS.md (the original brief; read it first). A page tells ordinary people in Bengaluru whether they may qualify for
+Indian government schemes. English (en) is the original; Kannada (kn) and Hindi (hi) were machine-drafted and not yet seen by a native speaker.
+Files here: `batch_N.json` (strings: id, path, en, kn, hi) and `out_N.json` (findings by another model: id, lang, type, severity, issue, current, suggestion, confidence).
+Step 1. For EVERY finding in out_N.json decide: "accept", "reject" (the existing wording is fine or the suggestion is worse; common standard spellings of loanwords such as WhatsApp or accepted official terms must not be "fixed"), or "modify" (real issue, but give a better suggestion). Give a one-sentence reason.
+Step 2. Do your own independent pass over every string of the batch in both languages and list real issues the first model missed (same types and schema as in INSTRUCTIONS.md). Be strict about meaning drift: compare numbers, conditions (and/or, not), amounts and scheme names with the English. Prefer few correct findings over many doubtful ones.
+Write ONE file `review_N.json` (valid JSON, UTF-8): {"verdicts":[{"id":"S012","lang":"kn","verdict":"accept|reject|modify","reason":"...","suggestion":"only for modify: better replacement words"}], "added":[{"id":"S020","lang":"hi","type":"...","severity":"high|medium|low","issue":"...","current":"...","suggestion":"...","confidence":"high|medium|low"}]}
+Work only from the files in this directory. Do NOT use web search, do not ask questions, do not edit other files. When finished reply with the counts.

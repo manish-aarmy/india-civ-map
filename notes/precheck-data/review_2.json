@@ -1,0 +1,59 @@
+{
+  "verdicts": [
+    {
+      "id": "S068",
+      "lang": "kn",
+      "verdict": "accept",
+      "reason": "The opening phrase \"ಇವುಗಳಲ್ಲಿ ಒಂದೇ:\" is an incomplete question fragment; the suggested \"ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿ ಇದೆಯೇ?\" forms a proper question.",
+      "suggestion": "ನಿಮ್ಮ ಕುಟುಂಬ ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿ ಇದೆಯೇ?"
+    },
+    {
+      "id": "S074",
+      "lang": "kn",
+      "verdict": "reject",
+      "reason": "The term \"ಆದ್ಯತೇತರ (APL) ಚೀಟಿ\" is the standard official name for the Non-priority/APL card in Karnataka; the proposed \"ಪ್ರಾಥಮಿಕತೆ ಇಲ್ಲದ\" is merely descriptive and not the official term."
+    }
+  ],
+  "added": [
+    {
+      "id": "S068",
+      "lang": "kn",
+      "type": "meaning_drift",
+      "severity": "high",
+      "issue": "The first category \"ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರು\" means \"landless farm workers\" (people), but the English asks whether the household is one of these categories; a household cannot be plural workers.",
+      "current": "ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರು",
+      "suggestion": "ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರ ಕುಟುಂಬ",
+      "confidence": "high"
+    },
+    {
+      "id": "S068",
+      "lang": "hi",
+      "type": "meaning_drift",
+      "severity": "high",
+      "issue": "The first category \"भूमिहीन खेतिहर मज़दूर\" means \"landless farm workers\" (people), but the English asks whether the household is one of these categories; a household cannot be plural workers.",
+      "current": "भूमिहीन खेतिहर मज़दूर",
+      "suggestion": "भूमिहीन खेतिहर मज़दूर परिवार",
+      "confidence": "high"
+    },
+    {
+      "id": "S076",
+      "lang": "kn",
+      "type": "terminology",
+      "severity": "low",
+      "issue": "Inconsistent term for \"salary\": S048 uses \"ಸಂಬಳ\" but S076 uses \"ದೊರಕುವ ರಕ್ಕಮ\"; should be consistent across the flow.",
+      "current": "ದೊರಕುವ ರಕ್ಕಮ",
+      "suggestion": "ಸಂಬಳ",
+      "confidence": "medium"
+    },
+    {
+      "id": "S074",
+      "lang": "kn",
+      "type": "register_too_formal",
+      "severity": "low",
+      "issue": "Phrasing \"ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು\" is overly formal/bureaucratic for ordinary readers.",
+      "current": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು",
+      "suggestion": "ಅರ್ಹತೆ ಇಲ್ಲದಿರಲು ಸಾಧ್ಯತೆ ಹೆಚ್ಚು",
+      "confidence": "medium"
+    }
+  ]
+}

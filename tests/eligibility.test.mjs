@@ -92,7 +92,7 @@ test('setData lets callers omit the data argument', () => { setData(data); asser
 const KOK = { k_land: 'yes', k_how: 'before', k_inst: 'no', k_post: 'no', k_govt: 'no', k_tax: 'no', k_prof: 'no', k_nri: 'no', k_dup: 'no' };
 test('PM-Kisan: landholder with no exclusion is likely eligible', () => {
   const r = ev('pm_kisan', KOK); assert.equal(r.verdict, 'likely_eligible'); assert.equal(r.outcome, 'eligible');
-  assert.ok(r.benefit.items[0].en.includes('₹6,000')); assert.equal(r.benefit.as_of, '2026-12-10');
+  assert.ok(r.benefit.items[0].en.includes('₹6,000')); assert.equal(r.benefit.as_of, '2026-12-12');
 });
 test('PM-Kisan: no land in own name is likely not eligible', () => { assert.equal(ev('pm_kisan', { k_land: 'no' }).verdict, 'likely_not'); });
 test('PM-Kisan: land bought after 1 Feb 2019 is likely not eligible; inherited is fine', () => {
@@ -139,7 +139,11 @@ test('Pension: under 60 is likely not eligible; exactly 60 is fine', () => {
   assert.equal(ev('old_age_pension', { p_karnataka: 'yes', p_age: 59 }).verdict, 'likely_not');
   assert.equal(ev('old_age_pension', { ...PK, p_age: 60 }).verdict, 'likely_eligible');
 });
-test('Pension: another pension means likely not eligible', () => { assert.equal(ev('old_age_pension', { p_karnataka: 'yes', p_age: 70, p_other: 'yes' }).verdict, 'likely_not'); });
+test('Pension: another pension goes to the office (the only source is an older, machine-translated page), not a flat "no"', () => {
+  const r = ev('old_age_pension', { p_karnataka: 'yes', p_age: 70, p_other: 'yes' });
+  assert.equal(r.verdict, 'check_at_office'); assert.equal(r.outcome, 'other_pension'); assert.equal(r.reasons[0].source.status, 'changed');
+  assert.match(r.reasons[0].text.en, /older official page/);
+});
 test('Pension: Sandhya Suraksha needs age above 65, a listed group and income within ₹20,000', () => {
   const base = { p_karnataka: 'yes', p_age: 70, p_other: 'no', p_bpl: 'no', p_work: 'weaver', p_income: 15000 };
   assert.equal(ev('old_age_pension', base).outcome, 'sandhya'); assert.equal(ev('old_age_pension', base).verdict, 'likely_eligible');
@@ -153,6 +157,74 @@ test('Pension: Sandhya Suraksha needs age above 65, a listed group and income wi
 test('Pension: BPL status unknown means check at office; no BPL card and no Sandhya match is likely not', () => {
   assert.equal(ev('old_age_pension', { p_karnataka: 'yes', p_age: 62, p_other: 'no', p_bpl: 'unsure' }).verdict, 'check_at_office');
   assert.equal(ev('old_age_pension', { p_karnataka: 'yes', p_age: 62, p_other: 'no', p_bpl: 'no' }).verdict, 'likely_not');
+});
+
+// ---- source audit (12 Dec 2026) ----
+const allRules = () => {
+  const out = [];
+  for (const sc of data.schemes) {
+    const add = (o, what) => out.push([`${sc.id}.${what}`, o]);
+    sc.questions.forEach(q => add(q, `q.${q.id}`));
+    sc.outcomes.forEach(o => { add(o, `o.${o.id}`); o.reasons.forEach((r, i) => add(r, `o.${o.id}.r${i}`)); });
+    (sc.notices || []).forEach((n, i) => add(n, `n${i}`)); sc.documents.forEach((d, i) => add(d, `doc${i}`));
+    add(sc.benefit, 'benefit'); add(sc.apply, 'apply'); sc.apply.helplines.forEach((h, i) => add(h, `hl${i}`));
+  }
+  return out;
+};
+test('source audit: every question, outcome, reason, notice, document, benefit, apply block and helpline has a `source` record (refs, section, checked date, status)', () => {
+  const rules = allRules(); assert.ok(rules.length >= 100, `only ${rules.length} rules`);
+  for (const [where, o] of rules) {
+    assert.ok(o.source, `${where}: no source`);
+    assert.ok(o.source.refs.length > 0 && o.source.refs.every(r => data.sources[r]), `${where}: refs`);
+    assert.ok(o.source.section.length > 10, `${where}: section`);
+    assert.match(o.source.checked, /^2026-12-1[0-9]$/, `${where}: checked`);
+    assert.ok(['verified', 'changed', 'unverifiable'].includes(o.source.status), `${where}: status`);
+    if (o.source.status !== 'verified') assert.ok(o.source.note && o.source.note.length > 20, `${where}: a note is required when the status is not verified`);
+  }
+});
+test('source audit: validateRules rejects a rule with no source, an unknown ref, or a changed/unverifiable status without a note', () => {
+  const bad = JSON.parse(JSON.stringify(data));
+  delete bad.schemes[0].questions[0].source;
+  bad.schemes[0].outcomes[0].source.refs = ['nope'];
+  bad.schemes[1].questions[0].source.status = 'unverifiable'; delete bad.schemes[1].questions[0].source.note;
+  const msgs = validateRules(bad).join(' | ');
+  assert.match(msgs, /no source field/); assert.match(msgs, /unknown source nope/); assert.match(msgs, /note required/);
+});
+test('source audit: anything marked unverifiable only ever leads to "check at the office"', () => {
+  for (const sc of data.schemes) for (const o of sc.outcomes) if (o.source.status === 'unverifiable') assert.equal(o.verdict, 'check_at_office', `${sc.id}.${o.id}`);
+  const un = allRules().filter(([, o]) => o.source.status === 'unverifiable').map(([w]) => w);
+  assert.ok(un.includes('old_age_pension.q.p_income'), 'the Sandhya Suraksha income band is flagged unverifiable');
+});
+test('source audit: the BPL limit stays ₹1.20 lakh (₹3 lakh is only proposed); a family above it is told the limit can be revised', () => {
+  const incomeLimits = JSON.stringify(data.schemes[0].outcomes.map(o => o.when)).match(/"r_income","op":"(?:gt|lte|gte|lt)","value":(\d+)/g).map(x => +x.split(':').pop());
+  assert.ok(incomeLimits.length >= 1 && incomeLimits.every(v => v === 120000), `ration income limits: ${incomeLimits}`);
+  assert.ok(data.schemes[0].questions.find(q => q.id === 'r_income').source.note.includes('no order has been issued'));
+  const r = ev('ration_card', { ...RK, r_income: 150000 });
+  assert.equal(r.verdict, 'likely_not'); assert.ok(r.notices.some(n => /can be revised/.test(n.text.en)));
+  assert.ok(!ev('ration_card', RK).notices.some(n => /can be revised/.test(n.text.en)), 'not shown to a family within the limit');
+});
+test('source audit: ration card warning carries the portal dates and the home-page "March 2023" banner', () => {
+  const w = ev('ration_card', RK).notices.find(n => n.severity === 'warning');
+  assert.match(w.text.en, /12 Dec 2026/); assert.match(w.text.en, /31 March 2027/); assert.match(w.text.en, /March 2023/);
+  assert.deepEqual(w.sources, ['ahara_nrc', 'ahara_home']); assert.equal(w.source.status, 'changed');
+});
+test('source audit: Karnataka pension amounts come from the 2025 Karnataka publication (₹600 / ₹1,200), not the 2021 senior-citizen PDF (₹600 / ₹1,000)', () => {
+  const b = ev('old_age_pension', PK).benefit;
+  assert.ok(b.items.some(i => /₹600/.test(i.en) && /₹1,200/.test(i.en) && /20 May 2025/.test(i.en)));
+  assert.ok(!b.items.some(i => /₹1,000/.test(i.en)));
+  assert.ok(b.sources.includes('gok_pension_table') && !b.sources.includes('dwdsc_senior')); assert.ok(!data.sources.dwdsc_senior);
+  for (const l of ['kn', 'hi']) assert.ok(b.items.some(i => /1,200/.test(i[l])), l);
+});
+test('source audit: the unreachable NSAP portal is not linked or cited; PM-Kisan helpline cites only the release that contains it', () => {
+  assert.ok(!data.sources.nsap_portal); assert.ok(!data.schemes.some(sc => (sc.apply.also || []).some(a => /nsap\.nic\.in/.test(a.url)) || /nsap\.nic\.in/.test(sc.apply.online.url)));
+  assert.deepEqual(data.schemes[1].apply.helplines.map(h => h.sources), [['pib_pmk_helpline'], ['pib_pmk_helpline']]);
+  const bank = data.schemes[1].documents.find(d => /Bank account/.test(d.text.en));
+  assert.ok(!/own name/.test(bank.text.en) && bank.source.status === 'changed');
+});
+test('source audit: every cited URL is https on a government domain and was checked on or after 10 Dec 2026', () => {
+  for (const [id, s] of Object.entries(data.sources)) {
+    assert.match(s.url, /^https:\/\/[a-z0-9.-]*\.(gov\.in|nic\.in)\//, id); assert.ok(s.checked >= '2026-12-10', id);
+  }
 });
 
 // ---- output ----

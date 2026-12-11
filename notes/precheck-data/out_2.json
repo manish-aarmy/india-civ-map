@@ -1,0 +1,22 @@
+[
+  {
+    "id": "S068",
+    "lang": "kn",
+    "type": "grammar",
+    "severity": "medium",
+    "issue": "The opening phrase is broken and does not clearly ask whether the family belongs to any of the listed categories.",
+    "current": "ನಿಮ್ಮ ಕುಟುಂಬ ಇವುಗಳಲ್ಲಿ ಒಂದೇ:",
+    "suggestion": "ನಿಮ್ಮ ಕುಟುಂಬ ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿ ಇದೆಯೇ?",
+    "confidence": "high"
+  },
+  {
+    "id": "S074",
+    "lang": "kn",
+    "type": "wrong_scheme_name",
+    "severity": "high",
+    "issue": "The Kannada term used for the Non-priority (APL) card is not the usual card name and is misleading.",
+    "current": "ಆದ್ಯತೇತರ (APL) ಚೀಟಿ",
+    "suggestion": "ಪ್ರಾಥಮಿಕತೆ ಇಲ್ಲದ (APL) ಚೀಟಿ",
+    "confidence": "medium"
+  }
+]

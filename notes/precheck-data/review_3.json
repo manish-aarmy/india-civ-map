@@ -1,0 +1,100 @@
+{
+  "verdicts": [
+    {
+      "id": "S083",
+      "lang": "hi",
+      "verdict": "reject",
+      "reason": "The current term 'प्राथमिकता परिवार' is the standard official wording for Priority Household; 'प्राथमिकता वाला परिवार' is not more official and adds an unnecessary particle."
+    },
+    {
+      "id": "S085",
+      "lang": "hi",
+      "verdict": "accept",
+      "reason": "The phrase 'बिना निश्चित आय वाली विधवा या बुज़ुर्ग के नेतृत्व वाले परिवार' has a real meaning drift: the feminine 'वाली' makes 'without fixed income' modify only 'widow', not both household types."
+    },
+    {
+      "id": "S086",
+      "lang": "hi",
+      "verdict": "reject",
+      "reason": "Same as S083: 'प्राथमिकता परिवार' is the correct official term; the suggested 'प्राथमिकता वाला परिवार' is not an improvement."
+    },
+    {
+      "id": "S088",
+      "lang": "kn",
+      "verdict": "accept",
+      "reason": "'ವಿಶೇಷ ಅವಕಾಶಗಳು' (special opportunities) mistranslates 'special windows' which means limited application periods; 'ವಿಶೇಷ ಅರ್ಜಿ ಅವಧಿಗಳು' is accurate."
+    },
+    {
+      "id": "S088",
+      "lang": "hi",
+      "verdict": "accept",
+      "reason": "'विशेष खिड़की' literally means a physical window; 'विशेष आवेदन अवधि' correctly conveys 'special application window/period'."
+    },
+    {
+      "id": "S090",
+      "lang": "hi",
+      "verdict": "reject",
+      "reason": "Same as S083: 'प्राथमिकता परिवार' is the standard official term; the suggestion adds an unnecessary 'वाला'."
+    },
+    {
+      "id": "S091",
+      "lang": "hi",
+      "verdict": "reject",
+      "reason": "Same as S083: 'प्राथमिकता परिवार (PHH)' is the correct official wording."
+    },
+    {
+      "id": "S091",
+      "lang": "hi",
+      "verdict": "accept",
+      "reason": "The preposition 'से' is missing before 'केंद्र' in the parallel construction '5 किलो केंद्र और 5 किलो राज्य से'; the suggestion fixes the grammar."
+    },
+    {
+      "id": "S095",
+      "lang": "hi",
+      "verdict": "reject",
+      "reason": "Same as S083: 'प्राथमिकता परिवार कार्ड' uses the standard official term; 'प्राथमिकता वाला परिवार कार्ड' is not an improvement."
+    }
+  ],
+  "added": [
+    {
+      "id": "S085",
+      "lang": "kn",
+      "type": "meaning_drift",
+      "severity": "medium",
+      "issue": "The phrase 'ನಿಶ್ಚಿತ ಆದಾಯವಿಲ್ಲದ ವಿಧವೆ ಅಥವಾ ಹಿರಿಯರ ನೇತೃತ್ವದ ಕುಟುಂಬಗಳು' makes 'without fixed income' modify only 'widow' (due to adjective agreement), not both widow-headed and elderly-headed households.",
+      "current": "ನಿಶ್ಚಿತ ಆದಾಯವಿಲ್ಲದ ವಿಧವೆ ಅಥವಾ ಹಿರಿಯರ ನೇತೃತ್ವದ ಕುಟುಂಬಗಳು",
+      "suggestion": "ನಿಶ್ಚಿತ ಆದಾಯವಿಲ್ಲದ ವಿಧವೆ-ನೇತೃತ್ವದ ಮತ್ತು ಹಿರಿಯರ-ನೇತೃತ್ವದ ಕುಟುಂಬಗಳು",
+      "confidence": "medium"
+    },
+    {
+      "id": "S088",
+      "lang": "kn",
+      "type": "typo",
+      "severity": "high",
+      "issue": "'ಬಜಾರದು' is not a valid Kannada word; it appears to be a typo for 'ಬಲ್ಲದು' or similar, making the sentence 'you can apply today' nonsensical.",
+      "current": "ಅರ್ಜಿ ಸಲ್ಲಿಸ ಬಜಾರದು ಎಂದಲ್ಲ",
+      "suggestion": "ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು ಎಂದಲ್ಲ",
+      "confidence": "high"
+    },
+    {
+      "id": "S095",
+      "lang": "kn",
+      "type": "typo",
+      "severity": "medium",
+      "issue": "The sentence ends with 'ಬೇಡ' which is incomplete/truncated; it should be 'ಬೇಕು' (needed) or 'ಅವಶ್ಯಕ' (required).",
+      "current": "ಆದ್ಯತೇತರ ಚೀಟಿಗೆ ಬೇರೆ ದಾಖಲೆ ಬೇಡ",
+      "suggestion": "ಆದ್ಯತೇತರ ಚೀಟಿಗೆ ಬೇರೆ ದಾಖಲೆ ಬೇಕು",
+      "confidence": "high"
+    },
+    {
+      "id": "S096",
+      "lang": "kn",
+      "type": "terminology",
+      "severity": "high",
+      "issue": "'ದೂರು' means 'distance' or 'far', not 'grievance'; the correct term for grievance/complaint is 'ಶಿಕಾಯತು' or 'ಫರವಾಯಿತು'.",
+      "current": "ದೂರು",
+      "suggestion": "ಶಿಕಾಯತು",
+      "confidence": "high"
+    }
+  ]
+}

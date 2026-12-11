@@ -13,6 +13,7 @@ export function setData(d) { DATA = d; }
 const need = (d) => { const x = d || DATA; if (!x) throw new Error('eligibility: no rules loaded (pass data or call setData)'); return x; };
 
 export const VERDICTS = ['likely_eligible', 'likely_not', 'check_at_office'];
+export const RULE_STATUSES = ['verified', 'changed', 'unverifiable'];
 
 /** Pick the text for a language. Falls back to the data's fallback language (en), then to any language present. */
 export function t(obj, lang, data) {
@@ -115,8 +116,8 @@ export function evaluate(schemeId, answers, data) {
   const o = s.outcomes.find(x => test(x.when, a));
   if (!o) throw new Error(`eligibility: no outcome matched for "${schemeId}" (rules file must end with a catch-all outcome)`);
   const keep = (x) => test(x.when, a);
-  const reasons = (o.reasons || []).filter(keep).map(r => ({ text: r.text, sources: r.sources || [] }));
-  const notices = (s.notices || []).filter(keep).map(n => ({ severity: n.severity || 'info', text: n.text, sources: n.sources || [] }));
+  const reasons = (o.reasons || []).filter(keep).map(r => ({ text: r.text, sources: r.sources || [], source: r.source || null }));
+  const notices = (s.notices || []).filter(keep).map(n => ({ severity: n.severity || 'info', text: n.text, sources: n.sources || [], source: n.source || null }));
   const documents = (s.documents || []).filter(keep);
   const used = new Set();
   const add = (ids) => (ids || []).forEach(i => used.add(i));
@@ -124,7 +125,7 @@ export function evaluate(schemeId, answers, data) {
   add(s.benefit && s.benefit.sources); add(s.apply && s.apply.steps_sources);
   ((s.apply && s.apply.helplines) || []).forEach(h => add(h.sources));
   const sources = [...used].filter(id => d.sources[id]).map(id => ({ id, ...d.sources[id] }));
-  return { ...base, status: 'ok', verdict: o.verdict, outcome: o.id, label: o.label, reasons, notices, benefit: s.benefit || null, documents, apply: s.apply || null, sources };
+  return { ...base, status: 'ok', verdict: o.verdict, outcome: o.id, label: o.label, rule_source: o.source || null, reasons, notices, benefit: s.benefit || null, documents, apply: s.apply || null, sources };
 }
 
 const fill = (str, vars) => String(str).replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? vars[k] : `{${k}}`));
@@ -175,6 +176,17 @@ export function validateRules(data) {
   };
   const chkSrc = (ids, where) => { if (!ids || !ids.length) bad.push(`${where}: no source`); (ids || []).forEach(i => { if (!data.sources[i]) bad.push(`${where}: unknown source ${i}`); }); };
   const walk = (c, qids, where) => { if (!c) return; if (c.all) c.all.forEach(x => walk(x, qids, where)); else if (c.any) c.any.forEach(x => walk(x, qids, where)); else if (c.not) walk(c.not, qids, where); else if (!qids.has(c.q)) bad.push(`${where}: condition uses unknown question ${c.q}`); };
+  // every rule carries a `source` audit record: { refs[], section, checked "YYYY-MM-DD", status verified|changed|unverifiable, note? (required unless verified) }
+  const chkRule = (o, where) => {
+    const r = o && o.source;
+    if (!r || typeof r !== 'object') return bad.push(`${where}: no source field`);
+    if (!Array.isArray(r.refs) || !r.refs.length) bad.push(`${where}: source.refs empty`);
+    (r.refs || []).forEach(i => { if (!data.sources[i]) bad.push(`${where}: source.refs unknown source ${i}`); });
+    if (!(typeof r.section === 'string' && r.section.trim())) bad.push(`${where}: source.section missing`);
+    if (!/^\d{4}-\d\d-\d\d$/.test(r.checked || '')) bad.push(`${where}: source.checked`);
+    if (!RULE_STATUSES.includes(r.status)) bad.push(`${where}: source.status`);
+    else if (r.status !== 'verified' && !(typeof r.note === 'string' && r.note.trim())) bad.push(`${where}: source.note required when status is ${r.status}`);
+  };
   chkText(data.disclaimer, 'disclaimer');
   for (const [k, v] of Object.entries(data.ui)) { if (k === 'verdicts') for (const [vk, vv] of Object.entries(v)) chkText(vv, `ui.verdicts.${vk}`); else chkText(v, `ui.${k}`); }
   for (const [id, s] of Object.entries(data.sources)) if (!/^https:\/\//.test(s.url)) bad.push(`source ${id}: url must be https`);
@@ -182,7 +194,7 @@ export function validateRules(data) {
     const qids = new Set(s.questions.map(q => q.id));
     chkText(s.name, `${s.id}.name`); chkText(s.summary, `${s.id}.summary`);
     for (const q of s.questions) {
-      chkText(q.text, `${s.id}.${q.id}.text`);
+      chkText(q.text, `${s.id}.${q.id}.text`); chkRule(q, `${s.id}.${q.id}`);
       if (q.help) chkText(q.help, `${s.id}.${q.id}.help`);
       (q.options || []).forEach(o => chkText(o.label, `${s.id}.${q.id}.option.${o.value}`));
       if (q.type === 'number') chkText(q.unit, `${s.id}.${q.id}.unit`);
@@ -192,18 +204,18 @@ export function validateRules(data) {
     if (last.when) bad.push(`${s.id}: last outcome must be a catch-all (no "when")`);
     for (const o of s.outcomes) {
       if (!VERDICTS.includes(o.verdict)) bad.push(`${s.id}.${o.id}: bad verdict`);
-      chkText(o.label, `${s.id}.${o.id}.label`); walk(o.when, qids, `${s.id}.${o.id}.when`);
+      chkText(o.label, `${s.id}.${o.id}.label`); chkRule(o, `${s.id}.${o.id}`); walk(o.when, qids, `${s.id}.${o.id}.when`);
       if (!o.reasons || !o.reasons.length) bad.push(`${s.id}.${o.id}: no reasons`);
-      (o.reasons || []).forEach((r, i) => { chkText(r.text, `${s.id}.${o.id}.reason${i}`); chkSrc(r.sources, `${s.id}.${o.id}.reason${i}`); walk(r.when, qids, `${s.id}.${o.id}.reason${i}`); });
+      (o.reasons || []).forEach((r, i) => { chkText(r.text, `${s.id}.${o.id}.reason${i}`); chkSrc(r.sources, `${s.id}.${o.id}.reason${i}`); chkRule(r, `${s.id}.${o.id}.reason${i}`); walk(r.when, qids, `${s.id}.${o.id}.reason${i}`); });
     }
-    (s.notices || []).forEach((n, i) => { chkText(n.text, `${s.id}.notice${i}`); chkSrc(n.sources, `${s.id}.notice${i}`); walk(n.when, qids, `${s.id}.notice${i}`); });
-    (s.documents || []).forEach((x, i) => { chkText(x.text, `${s.id}.doc${i}`); chkSrc(x.sources, `${s.id}.doc${i}`); });
-    s.benefit.items.forEach((x, i) => chkText(x, `${s.id}.benefit${i}`)); chkSrc(s.benefit.sources, `${s.id}.benefit`);
+    (s.notices || []).forEach((n, i) => { chkText(n.text, `${s.id}.notice${i}`); chkSrc(n.sources, `${s.id}.notice${i}`); chkRule(n, `${s.id}.notice${i}`); walk(n.when, qids, `${s.id}.notice${i}`); });
+    (s.documents || []).forEach((x, i) => { chkText(x.text, `${s.id}.doc${i}`); chkSrc(x.sources, `${s.id}.doc${i}`); chkRule(x, `${s.id}.doc${i}`); });
+    s.benefit.items.forEach((x, i) => chkText(x, `${s.id}.benefit${i}`)); chkSrc(s.benefit.sources, `${s.id}.benefit`); chkRule(s.benefit, `${s.id}.benefit`);
     if (!/^\d{4}-\d\d-\d\d$/.test(s.benefit.as_of)) bad.push(`${s.id}.benefit.as_of`);
     chkText(s.apply.online.label, `${s.id}.apply.online`);
-    s.apply.steps.forEach((x, i) => chkText(x, `${s.id}.apply.step${i}`)); chkSrc(s.apply.steps_sources, `${s.id}.apply.steps`);
+    s.apply.steps.forEach((x, i) => chkText(x, `${s.id}.apply.step${i}`)); chkSrc(s.apply.steps_sources, `${s.id}.apply.steps`); chkRule(s.apply, `${s.id}.apply`);
     s.apply.offices.forEach((o, i) => { chkText(o.type, `${s.id}.apply.office${i}`); if (o.note) chkText(o.note, `${s.id}.apply.office${i}.note`); });
-    s.apply.helplines.forEach((h, i) => { chkText(h.label, `${s.id}.helpline${i}`); chkSrc(h.sources, `${s.id}.helpline${i}`); });
+    s.apply.helplines.forEach((h, i) => { chkText(h.label, `${s.id}.helpline${i}`); chkSrc(h.sources, `${s.id}.helpline${i}`); chkRule(h, `${s.id}.helpline${i}`); });
   }
   return bad;
 }

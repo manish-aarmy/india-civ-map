@@ -1,0 +1,42 @@
+[
+  {
+    "id": "S016",
+    "lang": "hi",
+    "type": "grammar",
+    "severity": "medium",
+    "issue": "The phrase lacks the postposition needed to mean documents to keep ready.",
+    "current": "तैयार रखने के दस्तावेज़",
+    "suggestion": "तैयार रखने के लिए दस्तावेज़",
+    "confidence": "high"
+  },
+  {
+    "id": "S022",
+    "lang": "kn",
+    "type": "typo",
+    "severity": "low",
+    "issue": "The Kannada spelling of WhatsApp contains an extra syllable.",
+    "current": "ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ",
+    "suggestion": "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
+    "confidence": "high"
+  },
+  {
+    "id": "S033",
+    "lang": "hi",
+    "type": "meaning_drift",
+    "severity": "medium",
+    "issue": "The phrase says review of the native language rather than a review by native speakers.",
+    "current": "मूल भाषी की समीक्षा बाकी",
+    "suggestion": "मूल भाषा के बोलने वालों की समीक्षा बाकी है",
+    "confidence": "high"
+  },
+  {
+    "id": "S038",
+    "lang": "hi",
+    "type": "wrong_scheme_name",
+    "severity": "medium",
+    "issue": "The official Priority Household category name is missing the required word 'वाला'.",
+    "current": "प्राथमिकता परिवार (BPL)",
+    "suggestion": "प्राथमिकता वाला परिवार (BPL)",
+    "confidence": "high"
+  }
+]
