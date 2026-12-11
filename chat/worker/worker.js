@@ -53,9 +53,31 @@ const cors = origin => ({
   'access-control-allow-origin': origin,
   'access-control-allow-methods': 'GET, POST, OPTIONS',
   'access-control-allow-headers': 'content-type',
+  'access-control-expose-headers': 'x-provider',
   'access-control-max-age': '86400',
   vary: 'Origin',
 });
+
+// Preview-origin allow-list: ALLOWED_ORIGINS, plus env.EXTRA_ORIGINS (comma-separated, trimmed). An entry may
+// be the exact wildcard form 'https://*.<rest>': the origin must start with 'https://' and be
+// <one DNS label of [a-z0-9-]{1,63}>.<rest> — no extra dot in the label, no path, no port, no other wildcard
+// shape. Returns the origin string when allowed, else null. The production Worker sets no EXTRA_ORIGINS, so
+// production behaviour is unchanged.
+export function originAllowed(origin, env) {
+  if (!origin || typeof origin !== 'string') return null;
+  if (ALLOWED_ORIGINS.includes(origin)) return origin;
+  const extra = typeof env?.EXTRA_ORIGINS === 'string' ? env.EXTRA_ORIGINS : '';
+  for (const raw of extra.split(',')) {
+    const entry = raw.trim();
+    if (!entry) continue;
+    if (entry === origin) return origin;
+    if (entry.startsWith('https://*.') && entry.length > 10 && !entry.slice(10).includes('*')) {
+      const rest = entry.slice(10).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp('^https://[a-z0-9-]{1,63}\\.' + rest + '$').test(origin)) return origin;
+    }
+  }
+  return null;
+}
 const json = (status, body, origin) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...(origin ? cors(origin) : {}) } });
 
 /** The provider chain for this deployment: OpenRouter free models first, then Groq. */
@@ -174,28 +196,34 @@ async function chat(request, env, origin, fetchImpl, ctx) {
     // so free reasoning models get extra room (still free; ignored by models that do not reason).
     ...(p.name === 'openrouter' ? { reasoning: { effort: 'low', exclude: true }, max_tokens: 1600 } : {}),
   });
-  for (const p of chain) {
+  // One provider attempt: returns the 200 Response, or null to fall through to the next rung.
+  const tryProvider = async p => {
     const upstream = upstreamFor(p);
-    if (p.name === 'openrouter' && !isFreeOpenRouterModel(p.model)) continue; // belt and braces: never call OpenRouter with a non-free id
+    if (p.name === 'openrouter' && !isFreeOpenRouterModel(p.model)) return null; // belt and braces: never call OpenRouter with a non-free id
     let r;
     try { r = await fetchImpl(p.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${p.key}`, ...p.extra }, body: JSON.stringify(upstream) }); }
-    catch { continue; }
-    if (r.status === 429 || r.status >= 500 || r.status === 402 || r.status === 404) continue; // quota, outage, paid-only or retired model: try the next one
-    if (!r.ok) continue; // any other upstream error: try the next free provider, then Workers AI
+    catch { return null; }
+    if (r.status === 429 || r.status >= 500 || r.status === 402 || r.status === 404) return null; // quota, outage, paid-only or retired model: try the next one
+    if (!r.ok) return null; // any other upstream error: fall through to the next rung
     let text, j;
-    try { text = await r.text(); j = JSON.parse(text); } catch { continue; }
-    if (j && j.error) continue; // OpenRouter sometimes answers 200 with an error body
-    if (cutOff(j) || !okMessage(j)) continue; // cut off or empty: try the next free model
+    try { text = await r.text(); j = JSON.parse(text); } catch { return null; }
+    if (j && j.error) return null; // OpenRouter sometimes answers 200 with an error body
+    if (cutOff(j) || !okMessage(j)) return null; // cut off or empty: try the next free model
     save(text);
     return new Response(text, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': `${p.name}:${p.model}`, ...cors(origin) } });
-  }
-  // Last resort before the page's offline engine: Cloudflare Workers AI (free daily allocation; errors once used up).
+  };
+  // Ladder (fixed order, independent of providerChain's order): OpenRouter :free models, then Workers AI, then Groq.
+  const orChain = chain.filter(p => p.name === 'openrouter');
+  for (const p of orChain) { const r = await tryProvider(p); if (r) return r; }
+  // Rung 2: Cloudflare Workers AI (free daily allocation; errors once used up) — before Groq, so the Groq key is spent only when Workers AI is out.
   if (env.AI) {
     try {
       const j = await workersAI(env, upstreamFor({ model: WORKERS_AI_MODEL }));
       if (okMessage(j) && !cutOff(j)) { const text = JSON.stringify(j); save(text); return new Response(text, { status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-provider': 'workers-ai:' + WORKERS_AI_MODEL, ...cors(origin) } }); }
     } catch { }
   }
+  const groqChain = chain.filter(p => p.name === 'groq');
+  for (const p of groqChain) { const r = await tryProvider(p); if (r) return r; }
   return json(429, { error: 'rate_limited' }, origin);
 }
 
@@ -290,7 +318,7 @@ async function voice(kind, request, env, origin, fetchImpl) {
 export default {
   async fetch(request, env, ctx, fetchImpl = (...a) => fetch(...a)) {
     const origin = request.headers.get('origin') || '';
-    const okOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : null;
+    const okOrigin = originAllowed(origin, env);
     const url = new URL(request.url);
     // Public totals (any origin, read-only, cached 5 minutes at the edge/browser).
     if (request.method === 'GET' && url.pathname === '/v1/stats') {
@@ -300,7 +328,7 @@ export default {
     }
     if (request.method === 'OPTIONS') return okOrigin ? new Response(null, { status: 204, headers: cors(okOrigin) }) : new Response(null, { status: 403 });
     if (!okOrigin) return json(403, { error: 'origin not allowed' });
-    if (request.method === 'GET' && url.pathname === '/v1/health') return json(200, { chat: providerChain(env).length > 0 || !!env.AI, workers_ai: !!env.AI, cache: !!env.CACHE, stats: !!env.STATS, openrouter: !!env.OPENROUTER_API_KEY, groq: !!env.GROQ_API_KEY, voice: !!(env.BHASHINI_USER_ID && env.BHASHINI_API_KEY) }, okOrigin);
+    if (request.method === 'GET' && url.pathname === '/v1/health') return json(200, { chat: providerChain(env).length > 0 || !!env.AI, workers_ai: !!env.AI, cache: !!env.CACHE, stats: !!env.STATS, openrouter: !!env.OPENROUTER_API_KEY, groq: !!env.GROQ_API_KEY, voice: !!(env.BHASHINI_USER_ID && env.BHASHINI_API_KEY), ladder: [env.OPENROUTER_API_KEY ? 'openrouter' : null, env.AI ? 'workers-ai' : null, env.GROQ_API_KEY ? 'groq' : null].filter(Boolean) }, okOrigin);
     if (request.method !== 'POST') return json(404, { error: 'not found' }, okOrigin);
     if (url.pathname === '/v1/event') return event(request, env, okOrigin, ctx); // own small limit; not counted against chat
 
