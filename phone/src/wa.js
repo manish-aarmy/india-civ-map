@@ -170,14 +170,12 @@ export async function graph(env, path, body, options = {}) {
     let fallbackTimer;
 
     try {
-      let signal;
-      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
-        signal = AbortSignal.timeout(timeoutMs);
-      } else {
-        const controller = new AbortController();
-        fallbackTimer = setTimeout(() => controller.abort(), timeoutMs);
-        signal = controller.signal;
-      }
+      // Use a referenced timer rather than AbortSignal.timeout(): Node 22 does not
+      // keep the event loop alive for AbortSignal.timeout(), so a request that only
+      // ends by timing out could stall forever once nothing else is pending.
+      const controller = new AbortController();
+      fallbackTimer = setTimeout(() => controller.abort(), timeoutMs);
+      const signal = controller.signal;
 
       response = await fetchImpl(url, {
         method: 'POST',
