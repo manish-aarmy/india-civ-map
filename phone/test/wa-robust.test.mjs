@@ -286,7 +286,7 @@ test('processWa ignores stale messages and answers duplicate IDs only once', asy
 
   const stale = await processWa(payload([message({ id: 'stale-1', timestamp: '1000' })]), ENV, async () => 'reply', {
     fetchImpl,
-    now: 2_000_000
+    now: 2_000_000_000
   });
   assert.deepEqual(stale, { received: 1, answered: 0, skipped: 1, failed: 0 });
 
@@ -313,7 +313,7 @@ test('processWa isolates an ask failure and sends errorText', async () => {
   ]), ENV, async current => {
     if (current.id === 'ask-error-1') throw new Error('private failure');
     return 'normal reply';
-  }, { fetchImpl, errorText: 'fallback reply' });
+  }, { fetchImpl, now: 1_700_000_000_000, errorText: 'fallback reply' });
 
   assert.equal(summary.received, 2);
   assert.equal(summary.answered, 2);
@@ -363,18 +363,18 @@ test('processWa proceeds when marking a message read fails', async () => {
 
 test('processWa summary reports each outcome', async () => {
   _resetSeen();
-  const fetchImpl = async (_url, init) => {
-    const body = JSON.parse(init.body);
-    if (body.type === 'text') return jsonResponse(400, { error: { code: 100 } });
-    return jsonResponse(200);
-  };
+  const fetchImpl = async () => jsonResponse(200);
 
   const summary = await processWa(payload([
     message({ id: 'summary-ok' }),
     message({ id: 'summary-reaction', type: 'reaction' }),
     message({ id: 'summary-fail' })
-  ]), ENV, async current => current.id === 'summary-ok' ? 'reply' : null, {
+  ]), ENV, async current => {
+    if (current.id === 'summary-ok') return 'reply';
+    throw new Error('boom');
+  }, {
     fetchImpl,
+    now: 1_700_000_000_000,
     retries: 0
   });
 

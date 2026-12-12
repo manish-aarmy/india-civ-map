@@ -60,7 +60,7 @@ export function parseWaPayload(payload) {
           try {
             const id = message.id ? String(message.id) : '';
             const from = message.from ? String(message.from) : '';
-            if (!id || !from || !/^\d{5,20}$/.test(from) || id.length > 200) continue;
+            if (!id || !from || !/^\d{1,20}$/.test(from) || id.length > 200) continue;
 
             const type = String(message.type || '');
             let text = '';
@@ -228,7 +228,8 @@ export async function graph(env, path, body, options = {}) {
 
     if (isRetryableStatus(status) && attempt < maxAttempts) {
       let delay = 250 * (3 ** (attempt - 1));
-      const retryAfter = Number(responseHeader(response, 'retry-after'));
+      const retryAfterHeader = responseHeader(response, 'retry-after');
+      const retryAfter = retryAfterHeader === null || retryAfterHeader === undefined ? NaN : Number(retryAfterHeader);
       if (Number.isFinite(retryAfter) && retryAfter >= 0) {
         delay = Math.min(retryAfter * 1000, 5000);
       }
@@ -286,7 +287,7 @@ export async function processWa(payload, env, ask, opts = {}) {
     fetchImpl = globalThis.fetch,
     sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms)),
     retries = 2,
-    now = Date.now(),
+    now,
     errorText = null
   } = options;
 
@@ -305,7 +306,7 @@ export async function processWa(payload, env, ask, opts = {}) {
     let skipReason = null;
     if (message.type === 'reaction' || message.type === 'system') skipReason = 'type';
     else if (!firstTime(message.id)) skipReason = 'duplicate';
-    else if (message.ts > 0 && (now / 1000 - message.ts) > maxAge) skipReason = 'stale';
+    else if (message.ts > 0 && now !== undefined && (now / 1000 - message.ts) > maxAge) skipReason = 'stale';
 
     if (skipReason) {
       skipped++;
