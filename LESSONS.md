@@ -1,0 +1,22 @@
+# Lessons: india-civ-map (voiceless-phone channel)
+
+## 2026-12-12 — WhatsApp hardening (wip/wa-hardening)
+
+Result: all 88 tests green (previously 76 pass / 12 fail), branch pushed to origin/wip/wa-hardening at e19dd40, ready for a draft PR into chatbot-prototype (not merged).
+
+### Lesson 1 — `graph()` retry-after guard (code bug)
+When the Meta Graph response has no `retry-after` header, `headers.get('retry-after')` returns `null`, and `Number(null)` is `0`, which passes `Number.isFinite` and `>= 0`. Every retry then slept 0 ms instead of 250/750 ms backoff (test "graph retries 500, 500, then 200" recorded sleeps `[0, 0]`).
+Fix: treat a null/absent header as not-present (`NaN`) before computing `Math.min(retryAfter * 1000, 5000)`; only a present numeric header applies.
+
+### Lesson 2 — `processWa` staleness needs an explicit clock (code change)
+`now` previously defaulted to `Date.now()` inside the destructuring. The untouchable old tests in `test/wa.test.mjs` send messages with `timestamp: '1'` and never pass `now`, so every message was stale and no reply was ever sent (tests 80-84 failed). New tests pass `now` explicitly. Fix: `now` defaults to `undefined`; the stale check `now/1000 - ts > maxAge` only runs when `now !== undefined`. Staleness is therefore enforced only when the caller supplies a clock (the Worker passes `env.NOW_MS`, tests pass an explicit `now`).
+
+### Lesson 3 — `parseWaPayload` from regex (code bug)
+Spec requires `/^\d{1,20}$/`; the code used `/^\d{5,20}$/`, wrongly rejecting short senders such as `from: '9'` (old test 85). Fixed.
+
+### Lesson 4 — new-test expectations (test fixes, per HANDOFF)
+6 of the new `test/wa-robust.test.mjs` tests had wrong expectations vs the specs (backoff sleeps, stale/duplicate boundary, summary counts). Fixed the tests: stale case now uses `now: 2_000_000_000` so `ts=1000` is stale per the spec formula; tests 16-19 pass `now: 1_700_000_000_000` so the default timestamp `1700000000` is fresh; test 19's `summary-fail` case now throws from `ask` (so it counts as `failed`) and its `fetchImpl` returns 200 for text (so `summary-ok` counts as `answered`), giving `{received: 3, answered: 1, skipped: 1, failed: 1}`.
+
+### Still open
+- Draft PR into `chatbot-prototype` not yet opened (no GitHub token available in this run; branch `e19dd40` is on `origin/wip/wa-hardening`).
+- A different-model review (Nemotron 3 Ultra) and Agentis final check remain before Manish reviews/merges.
