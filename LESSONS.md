@@ -20,3 +20,15 @@ Spec requires `/^\d{1,20}$/`; the code used `/^\d{5,20}$/`, wrongly rejecting sh
 ### Still open
 - Draft PR into `chatbot-prototype` not yet opened (no GitHub token available in this run; branch `e19dd40` is on `origin/wip/wa-hardening`).
 - A different-model review (Nemotron 3 Ultra) and Agentis final check remain before Manish reviews/merges.
+
+### 2026-12-12 — Chief hourly wake: SPEC-2 worker wiring
+- Implemented SlidingLimit snapshot()/restore() and MessageSession snapshot()/restore() in src/messaging.js
+- Added unsupported/quietAfterLimit handling to MessageSession.handle()
+- Updated /wa/webhook: quietAfterLimit, processWa options object, wa_pipeline_error log
+- Updated /msg/incoming: null reply returns empty TwiML
+- Rewrote SenderSession Durable Object: lazy load, dedupe (max 200, 24h), deadline (REPLY_DEADLINE_MS or 25000ms), persist rl/seen
+- /health: added wa_ready, limits, graph_version, dedupe
+- Wrote phone/test/hardening.test.mjs (10 tests) and phone/docs/RUNBOOK.md
+- All 98 tests pass (88 existing + 10 new)
+- Branch pushed to origin/wip/wa-hardening at 16e69b8
+- Draft PR into chatbot-prototype NOT opened: gh auth requires manual browser interaction (code 87FD-1C1F expired). Needs Manish to run `gh pr create --base chatbot-prototype --head wip/wa-hardening` or complete gh auth login.
