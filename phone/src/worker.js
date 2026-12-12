@@ -14,7 +14,7 @@ import { makeLLM } from './brain.js';
 import { VoiceCall } from './voice.js';
 import { MessageSession } from './messaging.js';
 import { s } from './i18n.js';
-import { verifyHandshake, validWaSignature, processWa, WA_MAX, MAX_BODY } from './wa.js';
+import { verifyHandshake, validWaSignature, processWa, WA_MAX, MAX_BODY, log } from './wa.js';
 
 const text = (status, body, type = 'text/plain; charset=utf-8') => new Response(body, { status, headers: { 'content-type': type, 'cache-control': 'no-store' } });
 const xml = body => text(200, body, 'text/xml; charset=utf-8');
@@ -60,7 +60,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     if (request.method === 'GET' && (path === '/' || path === '/health')) {
-      return json(200, { service: 'voiceless-phone', note: 'AI-built, not an official government service.', signature_check: 'enforced', auth_token_set: !!env.TWILIO_AUTH_TOKEN, voice_notes: !!env.AI, ai_answers: !!(env.ASK || env.ASK_URL) && env.USE_LLM !== '0', wa_signature_check: env.WA_APP_SECRET ? 'enforced' : 'not_configured', wa_token_set: !!env.WA_TOKEN, wa_verify_token_set: !!env.WA_VERIFY_TOKEN, wa_app_secret_set: !!env.WA_APP_SECRET, wa_phone_number_id_set: !!env.WA_PHONE_NUMBER_ID, routes: ['/voice/incoming', '/voice/ws', '/msg/incoming', '/wa/webhook'] });
+      return json(200, { service: 'voiceless-phone', note: 'AI-built, not an official government service.', signature_check: 'enforced', auth_token_set: !!env.TWILIO_AUTH_TOKEN, voice_notes: !!env.AI, ai_answers: !!(env.ASK || env.ASK_URL) && env.USE_LLM !== '0', wa_signature_check: env.WA_APP_SECRET ? 'enforced' : 'not_configured', wa_token_set: !!env.WA_TOKEN, wa_verify_token_set: !!env.WA_VERIFY_TOKEN, wa_app_secret_set: !!env.WA_APP_SECRET, wa_phone_number_id_set: !!env.WA_PHONE_NUMBER_ID, wa_ready: !!(env.WA_TOKEN && env.WA_PHONE_NUMBER_ID && env.WA_VERIFY_TOKEN && env.WA_APP_SECRET), limits: { per_10_min: 15, per_day: 80 }, graph_version: 'v21.0', dedupe: 'durable-object', routes: ['/voice/incoming', '/voice/ws', '/msg/incoming', '/wa/webhook'] });
     }
     if (path === '/wa/webhook') {
       if (request.method === 'GET') {
@@ -76,10 +76,14 @@ export default {
       let payload; try { payload = JSON.parse(raw); } catch { return text(400, 'bad json'); }
       const work = processWa(payload, env, async m => {
         const sender = env.SENDER.get(env.SENDER.idFromName(await senderKey(env, m.from)));
-        const msg = m.type === 'text' || m.text ? { body: m.text, maxReply: WA_MAX, defaultLang: 'kn' } : { body: '', numMedia: 1, mediaType: 'unsupported', textOnly: true, maxReply: WA_MAX, defaultLang: 'kn' };
+        const msg = m.type === 'text' || m.text
+          ? { id: m.id, body: m.text, maxReply: WA_MAX, defaultLang: 'kn', quietAfterLimit: true }
+          : { id: m.id, body: '', unsupported: m.type, maxReply: WA_MAX, defaultLang: 'kn', quietAfterLimit: true };
         const r = await sender.fetch('https://do/msg', { method: 'POST', body: JSON.stringify(msg) });
         return (await r.json()).reply;
-      }, env.FETCH_IMPL).catch(() => {});
+      }, { fetchImpl: env.FETCH_IMPL, sleep: env.SLEEP_IMPL, errorText: s('kn', 'fallback'), now: env.NOW_MS ? Number(env.NOW_MS) : undefined }).catch(err => {
+        log('wa_pipeline_error', { error: err.name }, 'error');
+      });
       if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
       return text(200, 'ok');
     }
@@ -109,25 +113,126 @@ export default {
     const m = { body: params.Body || '', numMedia: Number(params.NumMedia || 0), mediaUrl: params.MediaUrl0 || '', mediaType: params.MediaContentType0 || '' };
     const r = await sender.fetch('https://do/msg', { method: 'POST', body: JSON.stringify(m) });
     const { reply } = await r.json();
+    if (reply === null) return xml('<Response/>');
     return xml(messageTwiml(reply));
   },
 };
 
-/** Per-sender memory (language, last scheme, district, short history) and rate limits. In memory only. */
+/** Per-sender Durable Object: memory (language, district, history) + rate limits + dedupe. Only ids/timestamps stored. */
 export class SenderSession {
-  constructor(state, env) { this.env = env; this.session = null; this.seen = 0; }
+  constructor(state, env) {
+    this.env = env;
+    this.storage = state?.storage;
+    this.session = null;
+    this.seen = 0;
+    this._loaded = false;
+    this._seenMap = new Map();
+    this._deadlineTimer = null;
+  }
+
+  async load() {
+    if (this._loaded) return;
+    this._loaded = true;
+    if (!this.storage) return;
+    try {
+      const rl = await this.storage.get('rl');
+      const seen = await this.storage.get('seen');
+      const now = Date.now();
+      const cutoff = now - 24 * 3600 * 1000;
+      if (Array.isArray(seen)) {
+        for (const [id, ts] of seen) {
+          if (typeof id === 'string' && typeof ts === 'number' && ts > cutoff) {
+            this._seenMap.set(id, ts);
+            if (this._seenMap.size > 200) break;
+          }
+        }
+      }
+      // Restore limiter state via MessageSession when created
+      this._rlSnapshot = Array.isArray(rl) ? rl : null;
+    } catch {
+      // Fail open: ignore storage errors
+    }
+  }
+
   get() {
-    if (!this.session || Date.now() - this.seen > 2 * 3600 * 1000) this.session = new MessageSession({ data: dataSource(this.env), llm: makeLLM(this.env) });
+    if (!this.session || Date.now() - this.seen > 2 * 3600 * 1000) {
+      this.session = new MessageSession({ data: dataSource(this.env), llm: makeLLM(this.env) });
+      if (this._rlSnapshot) {
+        this.session.short.restore(this._rlSnapshot.short);
+        this.session.day.restore(this._rlSnapshot.day);
+        this._rlSnapshot = null;
+      }
+    }
     this.seen = Date.now();
     return this.session;
   }
+
   async fetch(request) {
     const path = new URL(request.url).pathname;
-    const sess = this.get();
-    if (path === '/allow-call') return json(200, { allowed: sess.allowCall() });
+    if (path === '/allow-call') {
+      const sess = this.get();
+      return json(200, { allowed: sess.allowCall() });
+    }
     if (path === '/msg') {
-      const m = await request.json();
-      try { return json(200, { reply: await sess.handle(m, this.env) }); } catch { return json(200, { reply: s(sess.conv.lang || 'en', 'fallback') }); }
+      await this.load();
+      const m = await request.json().catch(() => ({}));
+      const sess = this.get();
+
+      // (1) Dedupe by message id: if already seen, answer null WITHOUT consuming rate-limit budget
+      const id = m.id;
+      const now = Date.now();
+      const cutoff = now - 24 * 3600 * 1000;
+      if (id && typeof id === 'string') {
+        if (this._seenMap.has(id)) {
+          return json(200, { reply: null, duplicate: true });
+        }
+        this._seenMap.set(id, now);
+        // Prune old entries
+        for (const [k, t] of this._seenMap) {
+          if (t < cutoff) this._seenMap.delete(k);
+        }
+        if (this._seenMap.size > 200) {
+          const first = this._seenMap.keys().next().value;
+          this._seenMap.delete(first);
+        }
+      }
+
+      // (2) Run handle() raced against deadline
+      const deadlineMs = Number(this.env.REPLY_DEADLINE_MS) || 25000;
+      let settled = false;
+      let result;
+      const timeoutPromise = new Promise(resolve => {
+        this._deadlineTimer = setTimeout(() => resolve('deadline'), deadlineMs);
+      });
+      const handlePromise = (async () => {
+        try {
+          return { reply: await sess.handle(m, this.env) };
+        } catch {
+          return { reply: s(sess.conv.lang || 'en', 'fallback') };
+        }
+      })();
+
+      result = await Promise.race([handlePromise, timeoutPromise]);
+      settled = true;
+      if (this._deadlineTimer) { clearTimeout(this._deadlineTimer); this._deadlineTimer = null; }
+
+      if (result === 'deadline') {
+        const lang = sess.conv.lang || 'kn';
+        log('wa_reply_deadline', {}, 'warn');
+        return json(200, { reply: s(lang, 'slowReply') });
+      }
+
+      // (3) Persist state
+      try {
+        if (this.storage) {
+          const seenArr = [...this._seenMap.entries()];
+          await this.storage.put({ rl: this.session.snapshot(), seen: seenArr });
+        }
+      } catch {
+        // Swallow storage errors
+      }
+
+      return json(200, result);
     }
     return text(404, 'not found');
   }

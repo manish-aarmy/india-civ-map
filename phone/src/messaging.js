@@ -10,6 +10,8 @@ const MAX_REPLY = 1500; // Twilio's limit for one WhatsApp/SMS body is 1,600 cha
 export class SlidingLimit {
   constructor(max, ms, now = () => Date.now()) { Object.assign(this, { max, ms, now, hits: [] }); }
   take() { const t = this.now(); this.hits = this.hits.filter(x => t - x < this.ms); if (this.hits.length >= this.max) return false; this.hits.push(t); return true; }
+  snapshot() { return [...this.hits]; }
+  restore(arr) { this.hits = (Array.isArray(arr) ? arr : []).filter(x => typeof x === 'number' && Number.isFinite(x)); }
 }
 
 export class MessageSession {
@@ -20,6 +22,14 @@ export class MessageSession {
     this.calls = new SlidingLimit(3, 3600 * 1000, now);
     this.callsDay = new SlidingLimit(10, 24 * 3600 * 1000, now);
     this.disclaimed = false;
+    this._notified = false;
+  }
+
+  snapshot() { return { short: this.short.snapshot(), day: this.day.snapshot() }; }
+  restore(snap) {
+    if (!snap) return;
+    this.short.restore(snap.short);
+    this.day.restore(snap.day);
   }
 
   allowCall() { return this.calls.take() && this.callsDay.take(); }
@@ -30,8 +40,21 @@ export class MessageSession {
     const max = Math.min(Number(m.maxReply) || MAX_REPLY, 4000);
     if (m.defaultLang && !this.conv.lang && !detectLang(m.body)) this.conv.lang = m.defaultLang; // WhatsApp (Meta): Kannada until the user's script says otherwise
     const lang0 = detectLang(m.body) || this.conv.lang || 'en';
-    if (!this.short.take() || !this.day.take()) return s(lang0, 'rateLimited');
+    const limited = !this.short.take() || !this.day.take();
+    if (limited) {
+      if (m.quietAfterLimit && this._notified) return null;
+      this._notified = true;
+      return s(lang0, 'rateLimited');
+    }
+    this._notified = false;
     let body = String(m.body || '').trim(), heard = '';
+    if (m.unsupported && !body) {
+      const lang = this.conv.lang || m.defaultLang || 'kn';
+      let key = 'unsupportedMedia';
+      if (m.unsupported === 'audio' || m.unsupported === 'voice') key = 'unsupportedAudio';
+      else if (m.unsupported === 'location') key = 'unsupportedLocation';
+      return this.wrap(s(lang, key) + '\n\n' + s(lang, 'menu'), lang, '', max);
+    }
     if (!body && Number(m.numMedia) > 0) {
       if (m.textOnly) return this.wrap(s(lang0, 'textOnly'), lang0, '', max);
       if (!/^audio\//i.test(m.mediaType || '')) return this.wrap(s(lang0, 'mediaOnly'), lang0, '', max);

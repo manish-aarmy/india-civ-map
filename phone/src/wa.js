@@ -335,20 +335,25 @@ export async function processWa(payload, env, ask, opts = {}) {
       }
 
       const parts = replyParts(reply);
+
       if (askFailed && parts.length === 0) {
         failed++;
         continue;
       }
 
+      let messageAnswered = false;
+      let messageFailed = false;
       for (const part of parts) {
         const result = await sendText(env, message.from, part, graphOpts);
         if (result.ok) {
-          answered++;
+          messageAnswered = true;
         } else {
-          failed++;
+          messageFailed = true;
           if (result.permanent === true) break;
         }
       }
+      if (messageAnswered) answered++;
+      if (messageFailed) failed++;
     } catch {
       // Isolate failures so later messages in the same payload are still handled.
       failed++;
