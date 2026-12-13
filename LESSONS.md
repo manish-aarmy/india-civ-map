@@ -32,3 +32,10 @@ Spec requires `/^\d{1,20}$/`; the code used `/^\d{5,20}$/`, wrongly rejecting sh
 - All 98 tests pass (88 existing + 10 new)
 - Branch pushed to origin/wip/wa-hardening at 16e69b8
 - Draft PR into chatbot-prototype NOT opened: gh auth requires manual browser interaction (code 87FD-1C1F expired). Needs Manish to run `gh pr create --base chatbot-prototype --head wip/wa-hardening` or complete gh auth login.
+
+### 2026-12-14 — Civi hourly wake: independent re-verification of SPEC-2 tests
+- Checked out `wa`/`wip/wa-hardening` (now at 31a51f5, fast-forwarded to origin after Chief's SPEC-2 commits 16e69b8 + 31a51f5).
+- Re-ran `node --test test/*.test.mjs` from `phone/`: **98/98 pass, 0 fail** (independently confirms the 88 existing + 10 new hardening tests on this box).
+- Deploy key ($GIT_DEPLOY_KEY_INDIA_CIV_MAP) loaded via mktemp (umask 077, trap rm); `git fetch origin` confirmed operability and surfaced the two new origin commits.
+- `gh` still not authenticated → draft PR into `chatbot-prototype` remains unopened.
+- Still open: draft PR into `chatbot-prototype` (needs `gh auth login` device flow or Manish running `gh pr create --base chatbot-prototype --head wip/wa-hardening`), Nemotron 3 Ultra different-model review, Agentis final check, then Manish's merge yes.
