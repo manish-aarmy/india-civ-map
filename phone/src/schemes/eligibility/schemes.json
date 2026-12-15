@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "as_of": "2026-12-10",
+ "as_of": "2026-12-12",
  "district": {
   "name": "Bengaluru Urban",
   "state": "Karnataka"
@@ -216,115 +216,109 @@
    "title": "PM-KISAN portal home page: scheme details, exclusion categories, notice on suspected exclusions, 24th instalment (30 Oct 2026)",
    "url": "https://pmkisan.gov.in/",
    "publisher": "Dept of Agriculture & Farmers Welfare, Government of India",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "pmk_guidelines": {
    "title": "PM-KISAN Revised Operational Guidelines (as on 29.03.2020): family definition, exclusions, 1 Feb 2019 cut-off, land transfers",
    "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
    "publisher": "Dept of Agriculture & Farmers Welfare, Government of India",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "pmk_faq": {
    "title": "PM-KISAN Revised FAQ: land must be in own name, information needed, how to register and check status",
    "url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf",
    "publisher": "Dept of Agriculture & Farmers Welfare, Government of India",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "pib_pmk_helpline": {
-   "title": "PIB: PM-KISAN 24x7 helpline 155261 / 1800-11-5526 (22 Feb 2020)",
+   "title": "PIB: PM-KISAN 24x7 helpline 155261 / 1800-11-5526 (22 Feb 2020; not repeated on the portal's current Contacts page)",
    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1604017&lang=2&reg=48",
    "publisher": "Press Information Bureau, Government of India",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "pib_pmk_grievance": {
-   "title": "PIB: PM-KISAN grievance route (nodal officers, Help Desk, helpline 155261) (14 Mar 2023)",
+   "title": "PIB: PM-KISAN grievance route (nodal officers, Help Desk on the portal) (14 Mar 2023)",
    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1906870&lang=2&reg=48",
    "publisher": "Press Information Bureau, Government of India",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "fruits_faq": {
    "title": "FRUITS (Karnataka farmer registration) FAQ: register at Raitha Samparka Kendra or taluk Horticulture office, or online; Aadhaar and RTC needed",
    "url": "https://fruits.karnataka.gov.in/FAQ.aspx",
    "publisher": "e-Governance Dept, Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "fruits_pmk": {
    "title": "FRUITS-PMKISAN (Karnataka) portal",
    "url": "https://fruitspmk.karnataka.gov.in/",
    "publisher": "Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "ahara_home": {
-   "title": "Dept of Food, Civil Supplies and Consumer Affairs, Karnataka: home page (notice on new ration cards, e-services, toll-free 1967)",
+   "title": "Dept of Food, Civil Supplies and Consumer Affairs, Karnataka: home page (undated notice that only applications received before March 2023 are being processed; e-services; toll-free 1967)",
    "url": "https://ahara.karnataka.gov.in/",
    "publisher": "Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "ahara_nrc": {
    "title": "Karnataka new ration card application portal: 'Applications for new ration card are suspended temporarily' and special windows",
    "url": "https://ahara.karnataka.gov.in/nrc/",
    "publisher": "Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "ahara_apply_pdf": {
    "title": "Karnataka 'Application for Ration Card' user guide (Aadhaar needed; income certificate for PHH; Aadhaar only for NPHH)",
    "url": "https://ahara.karnataka.gov.in/Aharadept/Doc/newaplrc.pdf",
    "publisher": "NIC for Dept of Food, Civil Supplies and Consumer Affairs, Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "blr_rural_food": {
-   "title": "Food and Civil Supplies, Bangalore Rural District (NIC): Government Order ANASA/116/DRA/2015 dated 25.03.2017 exclusion criteria; AAY groups; grain entitlements",
+   "title": "Food and Civil Supplies, Bangalore Rural District (NIC): quotes State Government Order ANASA/116/DRA/2015 dated 25.03.2017 (exclusion criteria for Priority Household cards, which apply across Karnataka); AAY groups; grain entitlements. Read from the Internet Archive copy of 17 Jun 2026 because the live page does not load from our server",
    "url": "https://bangalorerural.nic.in/en/food-and-civil-supplies/",
    "publisher": "District administration, Government of Karnataka (NIC)",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "sevasindhu_ignoaps": {
    "title": "Seva Sindhu: Indira Gandhi National Old Age Pension (eligibility, documents, fee, service time)",
    "url": "https://sevasindhu.karnataka.gov.in/category/Indira%20Gandhi%20National%20Old%20Age%20Pension.html",
    "publisher": "e-Governance Dept, Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "sevasindhu_sandhya": {
    "title": "Seva Sindhu: Sandhya Suraksha Yojane (eligibility, documents, fee, service time)",
    "url": "https://sevasindhu.karnataka.gov.in/category/Sandhya%20Suraksha%20Yojane.html",
    "publisher": "e-Governance Dept, Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "sevasindhu_sandhya_pdf": {
    "title": "Seva Sindhu / Directorate of Social Security and Pensions: how to apply for Sandhya Suraksha Yojane online",
    "url": "https://sevasindhu.karnataka.gov.in/Updated/Directorate%20of%20social%20security%20and%20pensions-DSSP/Sandhya%20Suraksha%20Yojane.pdf",
    "publisher": "Directorate of Social Security and Pensions, Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "rcb_social_security": {
-   "title": "Regional Commissioner Bengaluru Division: Social Security Schemes (Sandhya Suraksha groups and conditions; page text is an older machine-translated version)",
+   "title": "Regional Commissioner Bengaluru Division: Social Security Schemes (older, undated, machine-translated page: Sandhya Suraksha groups and conditions, no other pension)",
    "url": "https://rcb.karnataka.gov.in/28/Social%20Security%20Schemes/en",
    "publisher": "Government of Karnataka",
-   "checked": "2026-12-10"
-  },
-  "dwdsc_senior": {
-   "title": "Dept for Welfare of Disabled and Senior Citizens, Karnataka: Schemes for senior citizens (old-age pension Rs 600 / Rs 1,000; undated PDF)",
-   "url": "https://dwdsc.karnataka.gov.in/storage/pdf-files/SCENIOR%20CITIZEN%20SCHEME.pdf",
-   "publisher": "Government of Karnataka",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "pib_nsap": {
    "title": "PIB: National Social Assistance Programme (IGNOAPS: age 60+, BPL family, Rs 200 / Rs 500 central assistance; state top-ups) (7 Nov 2025)",
    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2187327&lang=1&reg=36",
    "publisher": "Press Information Bureau, Government of India",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
   "pmindia_nsap": {
    "title": "Union Cabinet, 14 Oct 2026: NSAP continues for 2026-27 to 2030-31; old-age pension continues in its existing form; IGNOAPS renamed Pradhan Mantri Vridhavastha Pension Yojana",
    "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-continuation-of-the-national-social-assistance-programme-for-five-years-from-2026-27-to-2030-31/",
    "publisher": "Prime Minister's Office, Government of India",
-   "checked": "2026-12-10"
+   "checked": "2026-12-12"
   },
-  "nsap_portal": {
-   "title": "NSAP portal (Ministry of Rural Development), for pension status. The site did not load from our server on 10 Dec 2026, so no rule is taken from it.",
-   "url": "https://nsap.nic.in/",
-   "publisher": "Ministry of Rural Development, Government of India",
-   "checked": "2026-12-10"
+  "gok_pension_table": {
+   "title": "Government of Karnataka, 'Two Years of Governance' (20 May 2025), Social Security Pensions table on PDF page 20 (printed page 19): old-age pension ₹600 (60–64) and ₹1,200 (65–79)",
+   "url": "https://kpwd.karnataka.gov.in/storage/pdf-files/Web_English.pdf",
+   "publisher": "Government of Karnataka (document hosted on the Karnataka PWD site)",
+   "checked": "2026-12-12"
   }
  },
  "schemes": [
@@ -372,7 +366,15 @@
         "hi": "नहीं"
        }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_home"
+      ],
+      "section": "Department of Food, Civil Supplies and Consumer Affairs, Government of Karnataka (the checker covers Karnataka cards only)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "r_has_card",
@@ -404,6 +406,14 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "ahara_home"
+      ],
+      "section": "e-Services: 'Apply for new ration card', 'Apply for ration card corrections', 'Ration Card Status'",
+      "checked": "2026-12-12",
+      "status": "verified"
      }
     },
     {
@@ -426,6 +436,15 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': family income above ₹1.20 lakh a year is an exclusion",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server). Karnataka has said it is considering a higher limit (₹3 lakh) but no order has been issued; ₹1.20 lakh is kept."
      }
     },
     {
@@ -466,6 +485,15 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': all permanent government / government-funded institution employees, irrespective of salary",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
      }
     },
     {
@@ -506,6 +534,15 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': families paying income tax, service tax, VAT or professional tax",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
      }
     },
     {
@@ -546,6 +583,15 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': four-wheeler owners, except a commercial vehicle (tractor, maxicab, taxi) driven for livelihood",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
      }
     },
     {
@@ -586,6 +632,15 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': RCC house above 1,000 sq ft in urban areas",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
      }
     },
     {
@@ -626,6 +681,15 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': 3 hectares of dry land or equivalent irrigated land in rural areas",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
      }
     },
     {
@@ -666,6 +730,15 @@
       "q": "r_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "'Antyodaya Anna Yojana (AAY)': landless agricultural labourers, widow-headed households, households headed by an elderly person with no fixed income",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The page also lists households headed by HIV/AIDS patients. That group is left out on purpose (health status is not asked); the office decides AAY. The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
      }
     }
    ],
@@ -692,9 +765,25 @@
        },
        "sources": [
         "ahara_home"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "ahara_home"
+        ],
+        "section": "Karnataka department site: the service covers Karnataka cards",
+        "checked": "2026-12-12",
+        "status": "verified"
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_home"
+      ],
+      "section": "Karnataka department site: the service covers Karnataka cards",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "excluded",
@@ -752,6 +841,15 @@
         "q": "r_income",
         "op": "gt",
         "value": 120000
+       },
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': income above ₹1.20 lakh",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
        }
       },
       {
@@ -767,6 +865,15 @@
         "q": "r_employee",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': permanent government / institution employee",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
        }
       },
       {
@@ -782,6 +889,15 @@
         "q": "r_tax",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': income tax / service tax / VAT / professional tax payer",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
        }
       },
       {
@@ -797,6 +913,15 @@
         "q": "r_vehicle",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': four-wheeler owner",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
        }
       },
       {
@@ -812,6 +937,15 @@
         "q": "r_house",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': RCC house above 1,000 sq ft in a town",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
        }
       },
       {
@@ -827,9 +961,27 @@
         "q": "r_land",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': 3 hectares or more of dry land in a village",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
        }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': the five exclusion criteria (the checker lists each one that applies)",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+     }
     },
     {
      "id": "unsure",
@@ -882,9 +1034,27 @@
        },
        "sources": [
         "blr_rural_food"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "Any \"I don't know\" on an exclusion question is sent to the Food office instead of guessing (checker design; exclusion list from the 2017 order)",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "Any \"I don't know\" on an exclusion question is sent to the Food office instead of guessing (checker design; exclusion list from the 2017 order)",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+     }
     },
     {
      "id": "aay",
@@ -908,7 +1078,16 @@
        },
        "sources": [
         "blr_rural_food"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "'Antyodaya Anna Yojana (AAY)' groups and the 2017 order's exclusion criteria",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "Wording says Antyodaya \"may apply; the department decides\". The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+       }
       },
       {
        "text": {
@@ -918,9 +1097,27 @@
        },
        "sources": [
         "blr_rural_food"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "'Antyodaya Anna Yojana (AAY)' groups and the 2017 order's exclusion criteria",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "Wording says Antyodaya \"may apply; the department decides\". The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "'Antyodaya Anna Yojana (AAY)' groups and the 2017 order's exclusion criteria",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Wording says Antyodaya \"may apply; the department decides\". The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+     }
     },
     {
      "id": "phh",
@@ -939,23 +1136,51 @@
        },
        "sources": [
         "blr_rural_food"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "blr_rural_food"
+        ],
+        "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': families outside the exclusion criteria qualify as Priority Household",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': families outside the exclusion criteria qualify as Priority Household",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+     }
     }
    ],
    "notices": [
     {
      "severity": "warning",
      "text": {
-      "en": "Important: the department's portal says applications for new ration cards are temporarily suspended (checked 10 Dec 2026). Meeting the conditions does not mean you can apply today. The portal lists only special windows for some cases (for example e-Shram registered workers and medical emergencies). Ask at the Food office.",
-      "kn": "ಮುಖ್ಯ: ಹೊಸ ಪಡಿತರ ಚೀಟಿ ಅರ್ಜಿಗಳನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ಸ್ಥಗಿತಗೊಳಿಸಲಾಗಿದೆ ಎಂದು ಇಲಾಖೆಯ ಪೋರ್ಟಲ್ ಹೇಳುತ್ತದೆ (10 ಡಿಸೆಂಬರ್ 2026 ರಂದು ಪರಿಶೀಲಿಸಲಾಗಿದೆ). ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸಿದರೂ ಇಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು ಎಂದಲ್ಲ. ಕೆಲವು ಪ್ರಕರಣಗಳಿಗೆ (ಉದಾಹರಣೆಗೆ ಇ-ಶ್ರಮ್ ನೋಂದಾಯಿತ ಕಾರ್ಮಿಕರು, ವೈದ್ಯಕೀಯ ತುರ್ತು) ಮಾತ್ರ ವಿಶೇಷ ಅವಕಾಶಗಳನ್ನು ಪೋರ್ಟಲ್ ತೋರಿಸುತ್ತದೆ. ಆಹಾರ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
-      "hi": "ज़रूरी: विभाग का पोर्टल कहता है कि नए राशन कार्ड के आवेदन अस्थायी रूप से बंद हैं (10 दिसंबर 2026 को देखा गया)। शर्तें पूरी करने का मतलब यह नहीं कि आज आवेदन हो सकता है। पोर्टल केवल कुछ मामलों (जैसे ई-श्रम पंजीकृत श्रमिक, चिकित्सा आपात) के लिए विशेष खिड़की दिखाता है। खाद्य कार्यालय में पूछें।"
+      "en": "Important: the department's portal says applications for new ration cards are temporarily suspended (checked 12 Dec 2026). It lists special windows only for some cases (for example e-Shram registered workers and medical emergencies), open until 31 March 2027. The department's home page also says it is only processing applications received before March 2023. Meeting the conditions does not mean you can apply today. Ask at the Food office.",
+      "kn": "ಮುಖ್ಯ: ಇಲಾಖೆಯ ಪೋರ್ಟಲ್ ಹೊಸ ಪಡಿತರ ಚೀಟಿಗಳ ಅರ್ಜಿಗಳು ತಾತ್ಕಾಲಿಕವಾಗಿ ಸ್ಥಗಿತಗೊಳಿಸಲಾಗಿದೆ ಎಂದು ಹೇಳುತ್ತದೆ (ಪರೀಕ್ಷಿಸಿದ ದಿನಾಂಕ: 12 ಡಿಸೆಂಬರ್ 2026). ಕೆಲವು ಸಂದರ್ಭಗಳಿಗಾಗಿ ಮಾತ್ರ ವಿಶೇಷ ವಿಂಡೋಗಳಿವೆ (ಉದಾಹರಣೆಗೆ ಇ-ಶ್ರಮ್ ನೋಂದಿತ ಕಾರ್ಮಿಕರು ಮತ್ತು ವೈದ್ಯಕೀಯ ತುರ್ತುಪರಿಸ್ಥಿತಿಗಳು), ಇವು 31 ಮಾರ್ಚ್ 2027 ರವರೆಗೆ ತೆರೆದಿರುತ್ತವೆ. ಇಲಾಖೆಯ ಮುಖಪುಟವು ಮಾರ್ಚ್ 2023ಕ್ಕೆ ಮುಂಚೆ ಬಂದ ಅರ್ಜಿಗಳನ್ನು ಮಾತ್ರ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಿದೆ ಎಂದು ಹೇಳುತ್ತದೆ. ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸಿದರೂ, ನೀವು ಇಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು ಅಲ್ಲ. ಆಹಾರ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+      "hi": "महत्वपूर्ण: विभाग के पोर्टल ने कहा है कि नए राशन कार्ड के आवेदन अस्थायी रूप से स्थगित हैं (जाँच की गई तिथि: 12 दिसंबर 2026)। इसमें केवल कुछ मामलों के लिए विशेष विंडो सूचीबद्ध हैं (उदाहरण के लिए ई-श्रम पंजीकृत श्रमिक और चिकित्सा आपात स्थिति), जो 31 मार्च 2027 तक खुले रहेंगे। विभाग के होम पेज पर यह भी कहा गया है कि यह केवल मार्च 2023 से पहले प्राप्त आवेदनों को ही संसाधित कर रहा है। शर्तों को पूरा करने का मतलब यह नहीं है कि आप आज आवेदन कर सकते हैं। खाद्य कार्यालय में पूछें।"
      },
      "sources": [
       "ahara_nrc",
       "ahara_home"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_nrc",
+       "ahara_home"
+      ],
+      "section": "ahara.karnataka.gov.in/nrc/: 'Applications for new ration card are suspended temporarily'; special e-Shram and Medical Emergency windows 08/05/2026 to 31/03/2027. Home page banner: only applications received before March 2023 are being disposed of.",
+      "checked": "2026-12-12",
+      "status": "changed",
+      "note": "Text updated 12 Dec 2026: window end date and the home-page banner added. The banner is undated and may be old; the portal notice is the live one. The PVTG special window is not mentioned (tribal category, held back)."
+     }
     },
     {
      "severity": "info",
@@ -971,7 +1196,15 @@
      },
      "sources": [
       "ahara_home"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_home"
+      ],
+      "section": "Home page: 'Aadhaar Authenticated Ration Distribution' (ration given at the fair price shop after Aadhaar OTP or fingerprint); e-Services: ration card status and corrections",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "severity": "info",
@@ -987,11 +1220,44 @@
      },
      "sources": [
       "ahara_apply_pdf"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_apply_pdf"
+      ],
+      "section": "'Application for Ration Card' user guide, page 23: for PHH cards Aadhaar and the income certificate of the head of the family; for NPHH only Aadhaar",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
+    },
+    {
+     "severity": "info",
+     "when": {
+      "q": "r_income",
+      "op": "gt",
+      "value": 120000
+     },
+     "text": {
+      "en": "The ₹1.20 lakh income limit comes from the State's 2017 order. State limits can be revised, so ask the Food office for the current limit.",
+      "kn": "₹1.20 ಲಕ್ಷ ಆದಾಯ ಮಿತಿ ರಾಜ್ಯದ 2017ರ ಆದೇಶದಿಂದ ಬಂದಿದೆ. ರಾಜ್ಯ ಮಿತಿಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು, ಆದ್ದರಿಂದ ಪ್ರಸ್ತುತ ಮಿತಿ ಬಗ್ಗೆ ಆಹಾರ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+      "hi": "₹1.20 लाख आय सीमा राज्य के 2017 के आदेश से आई है। राज्य की सीमाओं को संशोधित किया जा सकता है, इसलिए वर्तमान सीमा के लिए खाद्य कार्यालय में पूछें।"
+     },
+     "sources": [
+      "blr_rural_food"
+     ],
+     "source": {
+      "refs": [
+       "blr_rural_food"
+      ],
+      "section": "State Government Order ANASA/116/DRA/2015 of 25.03.2017, as quoted under 'Distribution of food grains to priority family (BPL)': the ₹1.20 lakh limit",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Added 12 Dec 2026. Karnataka has said it is considering ₹3 lakh, but no order has been issued, so the limit used stays ₹1.20 lakh."
+     }
     }
    ],
    "benefit": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-12",
     "retrieved_from_page": true,
     "items": [
      {
@@ -1007,7 +1273,16 @@
     ],
     "sources": [
      "blr_rural_food"
-    ]
+    ],
+    "source": {
+     "refs": [
+      "blr_rural_food"
+     ],
+     "section": "'Distribution of food grains to priority family (BPL)': 5 kg per member; from February 2025 each beneficiary gets 10 kg rice free (5 kg Centre + 5 kg State). 'Antyodaya Anna Yojana': 35 kg per family per month",
+     "checked": "2026-12-12",
+     "status": "verified",
+     "note": "The order itself is not online; the district page quotes it. Page read from the Internet Archive copy of 17 Jun 2026 (live page does not load from our server)."
+    }
    },
    "documents": [
     {
@@ -1018,7 +1293,15 @@
      },
      "sources": [
       "ahara_apply_pdf"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_apply_pdf"
+      ],
+      "section": "'Application for Ration Card' user guide: Aadhaar mandatory (page 1); PHH needs Aadhaar and the head of family's income certificate, NPHH needs only Aadhaar; mobile number registered with Aadhaar for the OTP (pages 2-3)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -1028,7 +1311,15 @@
      },
      "sources": [
       "ahara_apply_pdf"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_apply_pdf"
+      ],
+      "section": "'Application for Ration Card' user guide: Aadhaar mandatory (page 1); PHH needs Aadhaar and the head of family's income certificate, NPHH needs only Aadhaar; mobile number registered with Aadhaar for the OTP (pages 2-3)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -1038,7 +1329,15 @@
      },
      "sources": [
       "ahara_apply_pdf"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "ahara_apply_pdf"
+      ],
+      "section": "'Application for Ration Card' user guide: Aadhaar mandatory (page 1); PHH needs Aadhaar and the head of family's income certificate, NPHH needs only Aadhaar; mobile number registered with Aadhaar for the OTP (pages 2-3)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     }
    ],
    "apply": {
@@ -1103,9 +1402,28 @@
       "tel": "1967",
       "sources": [
        "ahara_home"
-      ]
+      ],
+      "source": {
+       "refs": [
+        "ahara_home"
+       ],
+       "section": "Home page footer: 'Toll Free No.: 1967'",
+       "checked": "2026-12-12",
+       "status": "verified"
+      }
      }
-    ]
+    ],
+    "source": {
+     "refs": [
+      "ahara_apply_pdf",
+      "ahara_home",
+      "ahara_nrc"
+     ],
+     "section": "User guide steps (Aadhaar OTP / fingerprint, Speed Post delivery); portal https://ahara.karnataka.gov.in/nrc/. Offices: the guide says applications can be filed at Bangalore One, Karnataka One, Janasnehi Kendra, Grama Panchayat or POS shops.",
+     "checked": "2026-12-12",
+     "status": "verified",
+     "note": "Application is currently suspended (see the warning notice)."
+    }
    }
   },
   {
@@ -1157,6 +1475,15 @@
       "en": "Farming land that belongs to your parents or relatives, or land you only cultivate on rent, does not count.",
       "kn": "ನಿಮ್ಮ ಪೋಷಕರು ಅಥವಾ ಸಂಬಂಧಿಕರ ಹೆಸರಿನ ಭೂಮಿ, ಅಥವಾ ನೀವು ಬಾಡಿಗೆಗೆ ಮಾತ್ರ ಉಳುಮೆ ಮಾಡುವ ಭೂಮಿ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ.",
       "hi": "माता-पिता या रिश्तेदारों के नाम की ज़मीन, या जिस ज़मीन पर आप सिर्फ़ किराए पर खेती करते हैं, वह नहीं गिनी जाती।"
+     },
+     "source": {
+      "refs": [
+       "pmk_faq",
+       "pmk_guidelines"
+      ],
+      "section": "Guidelines para 3 (family = husband, wife and minor children who own cultivable land per land records); Revised FAQ Q16-Q18 (land must be in own name; tenant farmers and cultivators of parents' land not eligible)",
+      "checked": "2026-12-12",
+      "status": "verified"
      }
     },
     {
@@ -1205,6 +1532,16 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_guidelines",
+       "pmk_home"
+      ],
+      "section": "PM-KISAN Revised Operational Guidelines (as on 29.03.2020) para 5.2 and 5.3.3: cut-off 01.02.2019; inheritance after death can qualify; sale, gift or partition deed transferees do not. Portal 'Important Note' (12 Dec 2026) still lists land acquired after 01-02-2019 as an exclusion.",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Para 5.2 says the cut-off applies 'for the next 5 years', which would have ended in 2024, but the current portal still applies it, so it is kept."
      }
     },
     {
@@ -1245,6 +1582,15 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_home",
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN portal home page, 'Scheme Exclusion' item 1 / guidelines para 4.1(a): all institutional land holders",
+      "checked": "2026-12-12",
+      "status": "verified"
      }
     },
     {
@@ -1285,6 +1631,15 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_home",
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(i)-(ii): former and present holders of constitutional posts, Ministers, MPs, MLAs, MLCs, Mayors, District Panchayat chairpersons",
+      "checked": "2026-12-12",
+      "status": "verified"
      }
     },
     {
@@ -1325,6 +1680,16 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_home",
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(iii)-(iv): serving or retired officers and employees of Central/State government, PSEs and local bodies (excluding MTS / Class IV / Group D); pensioners with pension of ₹10,000 or more a month",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "The question asks about \"serving or retired\" employees, a wider net than the ₹10,000 pension line; the office decides borderline cases."
      }
     },
     {
@@ -1365,6 +1730,15 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_home",
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(v): persons who paid income tax in the last assessment year",
+      "checked": "2026-12-12",
+      "status": "verified"
      }
     },
     {
@@ -1405,6 +1779,15 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_home",
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(vi): registered, practising doctors, engineers, lawyers, chartered accountants, architects",
+      "checked": "2026-12-12",
+      "status": "verified"
      }
     },
     {
@@ -1445,6 +1828,15 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN Revised Operational Guidelines (as on 29.03.2020) para 4.1(c): NRI landholding families are excluded for new beneficiaries",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Not repeated in the portal home page text; guidelines are the 2020 revision."
      }
     },
     {
@@ -1477,6 +1869,15 @@
       "q": "k_land",
       "op": "eq",
       "value": "yes"
+     },
+     "source": {
+      "refs": [
+       "pmk_home",
+       "pmk_guidelines"
+      ],
+      "section": "Portal 'Important Note': benefits withheld where more than one family member (husband and wife, adult and minor) receives it; guidelines para 3 (one benefit per family)",
+      "checked": "2026-12-12",
+      "status": "verified"
      }
     }
    ],
@@ -1504,9 +1905,27 @@
        "sources": [
         "pmk_faq",
         "pmk_guidelines"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "pmk_faq",
+         "pmk_guidelines"
+        ],
+        "section": "Revised FAQ Q17-Q18; guidelines para 3 and 5.1: benefit goes only to families whose names are in the land records",
+        "checked": "2026-12-12",
+        "status": "verified"
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_faq",
+       "pmk_guidelines"
+      ],
+      "section": "Revised FAQ Q17-Q18; guidelines para 3 and 5.1: benefit goes only to families whose names are in the land records",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "excluded",
@@ -1574,6 +1993,16 @@
         "q": "k_how",
         "op": "eq",
         "value": "after"
+       },
+       "source": {
+        "refs": [
+         "pmk_guidelines",
+         "pmk_home"
+        ],
+        "section": "PM-KISAN Revised Operational Guidelines (as on 29.03.2020) para 5.2 and 5.3.3: cut-off 01.02.2019; inheritance after death can qualify; sale, gift or partition deed transferees do not. Portal 'Important Note' (12 Dec 2026) still lists land acquired after 01-02-2019 as an exclusion.",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "Para 5.2 says the cut-off applies 'for the next 5 years', which would have ended in 2024, but the current portal still applies it, so it is kept."
        }
       },
       {
@@ -1590,6 +2019,15 @@
         "q": "k_inst",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "pmk_home",
+         "pmk_guidelines"
+        ],
+        "section": "PM-KISAN portal home page, 'Scheme Exclusion' item 1 / guidelines para 4.1(a): all institutional land holders",
+        "checked": "2026-12-12",
+        "status": "verified"
        }
       },
       {
@@ -1606,6 +2044,15 @@
         "q": "k_post",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "pmk_home",
+         "pmk_guidelines"
+        ],
+        "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(i)-(ii): former and present holders of constitutional posts, Ministers, MPs, MLAs, MLCs, Mayors, District Panchayat chairpersons",
+        "checked": "2026-12-12",
+        "status": "verified"
        }
       },
       {
@@ -1622,6 +2069,16 @@
         "q": "k_govt",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "pmk_home",
+         "pmk_guidelines"
+        ],
+        "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(iii)-(iv): serving or retired officers and employees of Central/State government, PSEs and local bodies (excluding MTS / Class IV / Group D); pensioners with pension of ₹10,000 or more a month",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "The question asks about \"serving or retired\" employees, a wider net than the ₹10,000 pension line; the office decides borderline cases."
        }
       },
       {
@@ -1638,6 +2095,15 @@
         "q": "k_tax",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "pmk_home",
+         "pmk_guidelines"
+        ],
+        "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(v): persons who paid income tax in the last assessment year",
+        "checked": "2026-12-12",
+        "status": "verified"
        }
       },
       {
@@ -1654,6 +2120,15 @@
         "q": "k_prof",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "pmk_home",
+         "pmk_guidelines"
+        ],
+        "section": "PM-KISAN portal home page, 'Scheme Exclusion' / guidelines para 4.1(b)(vi): registered, practising doctors, engineers, lawyers, chartered accountants, architects",
+        "checked": "2026-12-12",
+        "status": "verified"
        }
       },
       {
@@ -1669,6 +2144,15 @@
         "q": "k_nri",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "pmk_guidelines"
+        ],
+        "section": "PM-KISAN Revised Operational Guidelines (as on 29.03.2020) para 4.1(c): NRI landholding families are excluded for new beneficiaries",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "Not repeated in the portal home page text; guidelines are the 2020 revision."
        }
       },
       {
@@ -1685,9 +2169,27 @@
         "q": "k_dup",
         "op": "eq",
         "value": "yes"
+       },
+       "source": {
+        "refs": [
+         "pmk_home",
+         "pmk_guidelines"
+        ],
+        "section": "Portal 'Important Note': benefits withheld where more than one family member (husband and wife, adult and minor) receives it; guidelines para 3 (one benefit per family)",
+        "checked": "2026-12-12",
+        "status": "verified"
        }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_home",
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN portal home page, 'Scheme Exclusion' and guidelines paras 4.1, 5.2, 5.3.3 (each reason below carries its own section)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "unsure",
@@ -1745,9 +2247,25 @@
        },
        "sources": [
         "pmk_guidelines"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "pmk_guidelines"
+        ],
+        "section": "Any \"I don't know\" on an exclusion question is sent to the Raitha Samparka Kendra / taluk office (checker design; exclusion list from guidelines para 4.1)",
+        "checked": "2026-12-12",
+        "status": "verified"
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_guidelines"
+      ],
+      "section": "Any \"I don't know\" on an exclusion question is sent to the Raitha Samparka Kendra / taluk office (checker design; exclusion list from guidelines para 4.1)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "eligible",
@@ -1768,9 +2286,29 @@
         "pmk_guidelines",
         "pmk_faq",
         "pmk_home"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "pmk_guidelines",
+         "pmk_faq",
+         "pmk_home"
+        ],
+        "section": "Guidelines para 3-5; Revised FAQ Q10 (all landholding families, no limit on holding size); portal Scheme Exclusion list",
+        "checked": "2026-12-12",
+        "status": "verified"
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_guidelines",
+       "pmk_faq",
+       "pmk_home"
+      ],
+      "section": "Guidelines para 3-5; Revised FAQ Q10 (all landholding families, no limit on holding size); portal Scheme Exclusion list",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     }
    ],
    "notices": [
@@ -1783,7 +2321,15 @@
      },
      "sources": [
       "pmk_home"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_home"
+      ],
+      "section": "Portal home page 'Important Note' and the banner 'eKYC is MANDATORY for PMKISAN Registered Farmers' (read 12 Dec 2026)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "severity": "info",
@@ -1799,11 +2345,19 @@
      },
      "sources": [
       "pmk_guidelines"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_guidelines"
+      ],
+      "section": "PM-KISAN Revised Operational Guidelines (as on 29.03.2020) para 5.3.3(i) and 5.3.4: inheritance after the owner's death qualifies if otherwise eligible; land records should be updated",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     }
    ],
    "benefit": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-12",
     "retrieved_from_page": true,
     "items": [
      {
@@ -1814,7 +2368,15 @@
     ],
     "sources": [
      "pmk_home"
-    ]
+    ],
+    "source": {
+     "refs": [
+      "pmk_home"
+     ],
+     "section": "Portal home page: ₹6,000 a year in three equal instalments by DBT; 'The Hon'ble Prime Minister has released the 24th installment ... on 30th October 2026'",
+     "checked": "2026-12-12",
+     "status": "verified"
+    }
    },
    "documents": [
     {
@@ -1826,7 +2388,16 @@
      "sources": [
       "pmk_faq",
       "fruits_faq"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_faq",
+       "fruits_faq"
+      ],
+      "section": "Revised FAQ Q20(ii) (Aadhaar number is part of the mandatory information); FRUITS FAQ: Aadhaar number needed to register",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -1837,17 +2408,35 @@
      "sources": [
       "pmk_faq",
       "fruits_faq"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_faq",
+       "fruits_faq"
+      ],
+      "section": "Revised FAQ Q16-Q19 (benefit follows the State land records); FRUITS FAQ: RTC (land details) needed to register as a landowner",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
-      "en": "Bank account number and IFSC (Aadhaar-seeded account, in the farmer's own name)",
-      "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು IFSC (ಆಧಾರ್ ಜೋಡಣೆಯಾದ, ರೈತರ ಸ್ವಂತ ಹೆಸರಿನ ಖಾತೆ)",
-      "hi": "बैंक खाता नंबर और IFSC (आधार से जुड़ा, किसान के अपने नाम का खाता)"
+      "en": "Bank account number and IFSC (Aadhaar-seeded account)",
+      "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು IFSC (ಆಧಾರ್ ಜೋಡಣೆಯಾದ ಖಾತೆ)",
+      "hi": "बैंक खाता नंबर और IFSC (आधार से जुड़ा खाता)"
      },
      "sources": [
       "pmk_faq"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_faq"
+      ],
+      "section": "Revised FAQ Q20(iii) and Q26 (bank account number and IFSC are compulsory); guidelines: payment on the Aadhaar-seeded database",
+      "checked": "2026-12-12",
+      "status": "changed",
+      "note": "Removed 'in the farmer's own name': the FAQ and guidelines we read do not say that."
+     }
     },
     {
      "text": {
@@ -1858,7 +2447,16 @@
      "sources": [
       "pmk_home",
       "fruits_faq"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmk_home",
+       "fruits_faq"
+      ],
+      "section": "Portal home page (eKYC mandatory); Revised FAQ Q20(iv) (mobile number advised); FRUITS FAQ: OTP goes to the Aadhaar-linked mobile",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -1868,7 +2466,15 @@
      },
      "sources": [
       "fruits_faq"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "fruits_faq"
+      ],
+      "section": "FRUITS FAQ: registration at the Raitha Samparka Kendra or taluk Horticulture office, or online by Citizen Login",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     }
    ],
    "apply": {
@@ -1945,9 +2551,17 @@
       },
       "tel": "155261",
       "sources": [
-       "pib_pmk_helpline",
-       "pib_pmk_grievance"
-      ]
+       "pib_pmk_helpline"
+      ],
+      "source": {
+       "refs": [
+        "pib_pmk_helpline"
+       ],
+       "section": "PIB release of 22 Feb 2020: 'Farmers can dial 1800-11-5526 or 155261'",
+       "checked": "2026-12-12",
+       "status": "verified",
+       "note": "Only a 2020 government release lists these numbers; the portal Contacts page (12 Dec 2026) does not. Kept because they are official office-level numbers; confirm before relying on them."
+      }
      },
      {
       "number": "1800-11-5526",
@@ -1959,9 +2573,29 @@
       "tel": "1800115526",
       "sources": [
        "pib_pmk_helpline"
-      ]
+      ],
+      "source": {
+       "refs": [
+        "pib_pmk_helpline"
+       ],
+       "section": "PIB release of 22 Feb 2020: 'Farmers can dial 1800-11-5526 or 155261'",
+       "checked": "2026-12-12",
+       "status": "verified",
+       "note": "Only a 2020 government release lists these numbers; the portal Contacts page (12 Dec 2026) does not. Kept because they are official office-level numbers; confirm before relying on them."
+      }
      }
-    ]
+    ],
+    "source": {
+     "refs": [
+      "pmk_faq",
+      "pmk_guidelines",
+      "fruits_faq",
+      "pmk_home"
+     ],
+     "section": "FRUITS FAQ (register at RSK / taluk Horticulture office or Citizen Login); guidelines para 4.2 (self-declaration on exclusions, State verifies); portal: eKYC mandatory, Know Your Status",
+     "checked": "2026-12-12",
+     "status": "verified"
+    }
    }
   },
   {
@@ -2008,7 +2642,16 @@
         "hi": "नहीं"
        }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu is the Karnataka Government service portal for both pensions",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "p_age",
@@ -2030,6 +2673,17 @@
       "q": "p_karnataka",
       "op": "ne",
       "value": "no"
+     },
+     "source": {
+      "refs": [
+       "pib_nsap",
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Seva Sindhu says 'above 60' / 'above 65'; PIB says '60 years and above' and the Karnataka pension table starts a band at 65. The checker treats 60 and 65 as eligible; the office decides edge cases."
      }
     },
     {
@@ -2071,6 +2725,15 @@
         "value": 60
        }
       ]
+     },
+     "source": {
+      "refs": [
+       "rcb_social_security"
+      ],
+      "section": "Social Security Schemes page, Sandhya Suraksha provisions: 'Not receiving any kind of pension from a public / private source'; same for Indira Gandhi National Old Age Pension",
+      "checked": "2026-12-12",
+      "status": "changed",
+      "note": "Source is an older, undated, machine-translated page. Outcome changed from \"probably not eligible\" to \"check at the office\"."
      }
     },
     {
@@ -2125,6 +2788,16 @@
         "value": "yes"
        }
       ]
+     },
+     "source": {
+      "refs": [
+       "pib_nsap",
+       "sevasindhu_ignoaps"
+      ],
+      "section": "PIB 7 Nov 2025: IGNOAPS is for families below the poverty line; Seva Sindhu lists the Ration Card among the documents",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Using a BPL (Priority Household / Antyodaya) ration card as the test for 'BPL family' is the checker's reading, not a sentence in the official text; the notice sends non-BPL answers to the Nadakacheri."
      }
     },
     {
@@ -2213,6 +2886,15 @@
         "value": "yes"
        }
       ]
+     },
+     "source": {
+      "refs": [
+       "rcb_social_security"
+      ],
+      "section": "Social Security Schemes page, 'Sandhya Suraksha Scheme': small farmers, very small farmers, agricultural labourers, weavers, fishermen, unorganised sector workers (not those under the Building and Other Construction Workers Act)",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Older, undated, machine-translated page. The current Seva Sindhu page does not list the groups."
      }
     },
     {
@@ -2254,6 +2936,16 @@
         "value": "yes"
        }
       ]
+     },
+     "source": {
+      "refs": [
+       "sevasindhu_sandhya",
+       "rcb_social_security"
+      ],
+      "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; Social Security Schemes page: combined income of husband and wife not above Rs 20,000",
+      "checked": "2026-12-12",
+      "status": "unverifiable",
+      "note": "Both official pages show ₹20,000, but newspapers (19 to 23 Aug 2026) report a Revenue Department order of 19 Aug 2026 raising the social-security pension income ceiling from ₹32,000 to ₹1.20 lakh. We could not find the order or an updated official page, so ₹20,000 to ₹1.20 lakh is sent to the office."
      }
     }
    ],
@@ -2281,9 +2973,27 @@
        "sources": [
         "sevasindhu_ignoaps",
         "sevasindhu_sandhya"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "sevasindhu_ignoaps",
+         "sevasindhu_sandhya"
+        ],
+        "section": "Seva Sindhu is the Karnataka Government service portal for both pensions",
+        "checked": "2026-12-12",
+        "status": "verified"
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu is the Karnataka Government service portal for both pensions",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "too_young",
@@ -2309,36 +3019,75 @@
         "pib_nsap",
         "sevasindhu_ignoaps",
         "sevasindhu_sandhya"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "pib_nsap",
+         "sevasindhu_ignoaps",
+         "sevasindhu_sandhya"
+        ],
+        "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "Seva Sindhu says 'above 60' / 'above 65'; PIB says '60 years and above' and the Karnataka pension table starts a band at 65. The checker treats 60 and 65 as eligible; the office decides edge cases."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pib_nsap",
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Seva Sindhu says 'above 60' / 'above 65'; PIB says '60 years and above' and the Karnataka pension table starts a band at 65. The checker treats 60 and 65 as eligible; the office decides edge cases."
+     }
     },
     {
      "id": "other_pension",
-     "verdict": "likely_not",
+     "verdict": "check_at_office",
      "when": {
       "q": "p_other",
       "op": "eq",
       "value": "yes"
      },
      "label": {
-      "en": "Probably not eligible: you already receive another pension",
-      "kn": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು: ನೀವು ಈಗಾಗಲೇ ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿದ್ದೀರಿ",
-      "hi": "पात्र न होने की संभावना अधिक: आप पहले से दूसरी पेंशन ले रहे हैं"
+      "en": "Check at the Nadakacheri / taluk office: you said you already receive another pension",
+      "kn": "ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ: ನೀವು ಈಗಾಗಲೇ ಮತ್ತೊಂದು ಪಿಂಚಣಿ ಪಡೆದುಕೊಳ್ಳುತ್ತಿದ್ದೀರಿ ಎಂದು ನೀವು ಹೇಳಿದ್ದೀರಿ.",
+      "hi": "नाडकचेरी / तालुक कार्यालय में जाँच करें: आपने कहा कि आपको पहले से कोई दूसरी पेंशन मिल रही है।"
      },
      "reasons": [
       {
        "text": {
-        "en": "People who receive another pension from a public or private source are not eligible for these schemes.",
-        "kn": "ಸಾರ್ವಜನಿಕ ಅಥವಾ ಖಾಸಗಿ ಮೂಲದಿಂದ ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುವವರು ಈ ಯೋಜನೆಗಳಿಗೆ ಅರ್ಹರಲ್ಲ.",
-        "hi": "सार्वजनिक या निजी स्रोत से दूसरी पेंशन पाने वाले लोग इन योजनाओं के लिए पात्र नहीं हैं।"
+        "en": "An older official page says people who receive another pension, public or private, are not eligible. The pages we could check today do not say how this applies to each kind of pension, so the office should decide.",
+        "kn": "ಹಳೆಯ ಅಧಿಕೃತ ಪುಟವು ಬೇರೆ ಪಿಂಚಣಿ (ಸಾರ್ವಜನಿಕ ಅಥವಾ ಖಾಸಗಿ) ಪಡೆಯವರು ಯೋಗ್ಯರಲ್ಲ ಎಂದು ಹೇಳುತ್ತದೆ. ಇಂದು ನಾವು ಪರೀಕ್ಷಿಸಬಹುದಾದ ಪುಟಗಳು ಇದನ್ನು ಪ್ರತಿ ವಿಧದ ಪಿಂಚಣಿಗೆ ಹೇಗೆ ಅನ್ವಯಿಸುತ್ತದೆ ಎಂದು ಹೇಳುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಕಚೇರಿಯಲ್ಲಿ ತೀರ್ಮಾನಿಸಬೇಕು.",
+        "hi": "एक पुराने आधिकारिक पेज में कहा गया है कि जो लोग दूसरी पेंशन (सार्वजनिक या निजी) प्राप्त करते हैं, वे पात्र नहीं हैं। हम आज जिन पेजों को जाँच सके, उनमें यह नहीं बताया गया है कि यह हर तरह की पेंशन पर कैसे लागू होता है, इसलिए कार्यालय को फैसला करना चाहिए।"
        },
        "sources": [
-        "rcb_social_security",
-        "pib_nsap"
-       ]
+        "rcb_social_security"
+       ],
+       "source": {
+        "refs": [
+         "rcb_social_security"
+        ],
+        "section": "Social Security Schemes page, Sandhya Suraksha provisions: 'Not receiving any kind of pension from a public / private source'; same for Indira Gandhi National Old Age Pension",
+        "checked": "2026-12-12",
+        "status": "changed",
+        "note": "Source is an older, undated, machine-translated page. Outcome changed from \"probably not eligible\" to \"check at the office\"."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "rcb_social_security"
+      ],
+      "section": "Social Security Schemes page, Sandhya Suraksha provisions: 'Not receiving any kind of pension from a public / private source'; same for Indira Gandhi National Old Age Pension",
+      "checked": "2026-12-12",
+      "status": "changed",
+      "note": "Source is an older, undated, machine-translated page. Outcome changed from \"probably not eligible\" to \"check at the office\"."
+     }
     },
     {
      "id": "ignoaps",
@@ -2372,9 +3121,29 @@
        "sources": [
         "pib_nsap",
         "sevasindhu_ignoaps"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "pib_nsap",
+         "sevasindhu_ignoaps"
+        ],
+        "section": "PIB 7 Nov 2025 (IGNOAPS: 60 and above, BPL family); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "IGNOAPS is renamed Pradhan Mantri Vridhavastha Pension Yojana (Cabinet, 14 Oct 2026); eligibility continues 'in its existing form'."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pib_nsap",
+       "sevasindhu_ignoaps"
+      ],
+      "section": "PIB 7 Nov 2025 (IGNOAPS: 60 and above, BPL family); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "IGNOAPS is renamed Pradhan Mantri Vridhavastha Pension Yojana (Cabinet, 14 Oct 2026); eligibility continues 'in its existing form'."
+     }
     },
     {
      "id": "sandhya",
@@ -2419,9 +3188,27 @@
        "sources": [
         "sevasindhu_sandhya",
         "rcb_social_security"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "sevasindhu_sandhya",
+         "rcb_social_security"
+        ],
+        "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; groups and combined income of Rs 20,000 from the Social Security Schemes page",
+        "checked": "2026-12-12",
+        "status": "verified"
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_sandhya",
+       "rcb_social_security"
+      ],
+      "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; groups and combined income of Rs 20,000 from the Social Security Schemes page",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "income_mid",
@@ -2471,9 +3258,29 @@
        "sources": [
         "sevasindhu_sandhya",
         "rcb_social_security"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "sevasindhu_sandhya",
+         "rcb_social_security"
+        ],
+        "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; Social Security Schemes page: combined income of husband and wife not above Rs 20,000",
+        "checked": "2026-12-12",
+        "status": "unverifiable",
+        "note": "Both official pages show ₹20,000, but newspapers (19 to 23 Aug 2026) report a Revenue Department order of 19 Aug 2026 raising the social-security pension income ceiling from ₹32,000 to ₹1.20 lakh. We could not find the order or an updated official page, so ₹20,000 to ₹1.20 lakh is sent to the office."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_sandhya",
+       "rcb_social_security"
+      ],
+      "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; Social Security Schemes page: combined income of husband and wife not above Rs 20,000",
+      "checked": "2026-12-12",
+      "status": "unverifiable",
+      "note": "Both official pages show ₹20,000, but newspapers (19 to 23 Aug 2026) report a Revenue Department order of 19 Aug 2026 raising the social-security pension income ceiling from ₹32,000 to ₹1.20 lakh. We could not find the order or an updated official page, so ₹20,000 to ₹1.20 lakh is sent to the office."
+     }
     },
     {
      "id": "bpl_unsure",
@@ -2507,9 +3314,29 @@
        "sources": [
         "sevasindhu_ignoaps",
         "pib_nsap"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "pib_nsap",
+         "sevasindhu_ignoaps"
+        ],
+        "section": "PIB 7 Nov 2025: IGNOAPS is for families below the poverty line; Seva Sindhu lists the Ration Card among the documents",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "Using a BPL (Priority Household / Antyodaya) ration card as the test for 'BPL family' is the checker's reading, not a sentence in the official text; the notice sends non-BPL answers to the Nadakacheri."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pib_nsap",
+       "sevasindhu_ignoaps"
+      ],
+      "section": "PIB 7 Nov 2025: IGNOAPS is for families below the poverty line; Seva Sindhu lists the Ration Card among the documents",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Using a BPL (Priority Household / Antyodaya) ration card as the test for 'BPL family' is the checker's reading, not a sentence in the official text; the notice sends non-BPL answers to the Nadakacheri."
+     }
     },
     {
      "id": "income_unsure",
@@ -2553,9 +3380,25 @@
        },
        "sources": [
         "sevasindhu_sandhya"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "sevasindhu_sandhya"
+        ],
+        "section": "Seva Sindhu lists the Income Certificate among the documents; income is decided from it",
+        "checked": "2026-12-12",
+        "status": "verified"
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu lists the Income Certificate among the documents; income is decided from it",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "id": "default_not",
@@ -2575,9 +3418,29 @@
        "sources": [
         "sevasindhu_ignoaps",
         "sevasindhu_sandhya"
-       ]
+       ],
+       "source": {
+        "refs": [
+         "sevasindhu_ignoaps",
+         "sevasindhu_sandhya"
+        ],
+        "section": "Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+        "checked": "2026-12-12",
+        "status": "verified",
+        "note": "Catch-all: not BPL and not within the Sandhya Suraksha conditions as written on the pages we read."
+       }
       }
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+      "checked": "2026-12-12",
+      "status": "verified",
+      "note": "Catch-all: not BPL and not within the Sandhya Suraksha conditions as written on the pages we read."
+     }
     }
    ],
    "notices": [
@@ -2595,7 +3458,15 @@
      },
      "sources": [
       "sevasindhu_ignoaps"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps"
+      ],
+      "section": "Seva Sindhu IGNOAPS page lists the Ration Card among documents; BPL status is decided by the department (checker note)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "severity": "info",
@@ -2606,11 +3477,19 @@
      },
      "sources": [
       "pmindia_nsap"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "pmindia_nsap"
+      ],
+      "section": "PMO news update 14 Oct 2026: NSAP continues 2026-27 to 2030-31; IGNOAPS renamed 'Pradhan Mantri Vridhavastha Pension Yojana'; old-age pension continues 'in its existing form'",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     }
    ],
    "benefit": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-12",
     "retrieved_from_page": true,
     "items": [
      {
@@ -2619,9 +3498,9 @@
       "hi": "IGNOAPS के तहत केंद्र की सहायता: 60 से 79 वर्ष के लिए ₹200 प्रति माह और 80 वर्ष से ₹500 प्रति माह। राज्य अपनी ओर से अतिरिक्त राशि जोड़ते हैं।"
      },
      {
-      "en": "Karnataka department page: ₹600 a month for ages 60 to 65 and ₹1,000 a month above 65 (the page is undated; confirm the current amount at the office).",
-      "kn": "ಕರ್ನಾಟಕ ಇಲಾಖೆ ಪುಟ: 60 ರಿಂದ 65 ವಯಸ್ಸಿಗೆ ತಿಂಗಳಿಗೆ ₹600 ಮತ್ತು 65 ಕ್ಕಿಂತ ಹೆಚ್ಚಿಗೆ ತಿಂಗಳಿಗೆ ₹1,000 (ಪುಟಕ್ಕೆ ದಿನಾಂಕ ಇಲ್ಲ; ಈಗಿನ ಮೊತ್ತವನ್ನು ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿ).",
-      "hi": "कर्नाटक विभाग का पृष्ठ: 60 से 65 वर्ष के लिए ₹600 प्रति माह और 65 से ऊपर के लिए ₹1,000 प्रति माह (पृष्ठ पर तारीख नहीं है; मौजूदा राशि कार्यालय में पक्की करें)।"
+      "en": "Karnataka Government publication (20 May 2025): the total monthly old-age pension is ₹600 for ages 60 to 64 and ₹1,200 for ages 65 to 79 (₹200 from the Centre plus the State's share). It gives no figure for age 80 and above; confirm the current amount at the office.",
+      "kn": "ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಪ್ರಕಟಣೆ (20 ಮೇ 2025): ಒಟ್ಟು ಮಾಸಿಕ ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ 60 ರಿಂದ 64 ವಯಸ್ಸಿಗೆ ₹600 ಮತ್ತು 65 ರಿಂದ 79 ವಯಸ್ಸಿಗೆ ₹1,200 ಇದೆ (ಕೇಂದ್ರದ ₹200 ಜೊತೆ ರಾಜ್ಯದ ಪಾಲು). 80 ವರ್ಷ ಮತ್ತು ಅದಕ್ಕಿಂತ ಮೇಲಕ್ಕೆ ಯಾವ ಮೊತ್ತವನ್ನೂ ನೀಡುವುದಿಲ್ಲ; ಪ್ರಸ್ತುತ ಮೊತ್ತ ಬಗ್ಗೆ ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+      "hi": "कर्नाटक सरकार का प्रकाशन (20 मई 2025): कुल मासिक वृद्धावस्था पेंशन 60 से 64 वर्ष के लिए ₹600 और 65 से 79 वर्ष के लिए ₹1,200 है (केंद्र से ₹200 और राज्य का हिस्सा)। 80 वर्ष और उससे अधिक के लिए कोई आंकड़ा नहीं दिया गया है; कार्यालय में वर्तमान राशि पक्की करें।"
      },
      {
       "en": "Sandhya Suraksha: the official service pages we checked do not state the monthly amount. Ask at the office.",
@@ -2631,9 +3510,20 @@
     ],
     "sources": [
      "pib_nsap",
-     "dwdsc_senior",
+     "gok_pension_table",
      "sevasindhu_sandhya"
-    ]
+    ],
+    "source": {
+     "refs": [
+      "pib_nsap",
+      "gok_pension_table",
+      "sevasindhu_sandhya"
+     ],
+     "section": "PIB 7 Nov 2025 (Rs 200 / Rs 500 central assistance); Government of Karnataka 'Two Years of Governance' pension table (60-64: ₹600, 65-79: ₹1,200); Seva Sindhu Sandhya page gives no amount",
+     "checked": "2026-12-12",
+     "status": "changed",
+     "note": "The ₹600 / ₹1,000 figures came from an undated Department for the Welfare of Disabled and Senior Citizens PDF (created Feb 2021) and are replaced. Sandhya Suraksha's own amount is not on any official page we could read."
+    }
    },
    "documents": [
     {
@@ -2645,7 +3535,16 @@
      "sources": [
       "sevasindhu_ignoaps",
       "sevasindhu_sandhya"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Document to be submitted with Application' list (the husband's death certificate item is for widows and is not shown)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -2656,7 +3555,16 @@
      "sources": [
       "sevasindhu_ignoaps",
       "sevasindhu_sandhya"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Document to be submitted with Application' list (the husband's death certificate item is for widows and is not shown)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -2667,7 +3575,16 @@
      "sources": [
       "sevasindhu_ignoaps",
       "sevasindhu_sandhya"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Document to be submitted with Application' list (the husband's death certificate item is for widows and is not shown)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -2678,7 +3595,16 @@
      "sources": [
       "sevasindhu_ignoaps",
       "sevasindhu_sandhya"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Document to be submitted with Application' list (the husband's death certificate item is for widows and is not shown)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -2689,7 +3615,16 @@
      "sources": [
       "sevasindhu_ignoaps",
       "sevasindhu_sandhya"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Document to be submitted with Application' list (the husband's death certificate item is for widows and is not shown)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -2700,7 +3635,16 @@
      "sources": [
       "sevasindhu_ignoaps",
       "sevasindhu_sandhya"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Document to be submitted with Application' list (the husband's death certificate item is for widows and is not shown)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     },
     {
      "text": {
@@ -2711,7 +3655,16 @@
      "sources": [
       "sevasindhu_ignoaps",
       "sevasindhu_sandhya"
-     ]
+     ],
+     "source": {
+      "refs": [
+       "sevasindhu_ignoaps",
+       "sevasindhu_sandhya"
+      ],
+      "section": "Seva Sindhu 'Document to be submitted with Application' list (the husband's death certificate item is for widows and is not shown)",
+      "checked": "2026-12-12",
+      "status": "verified"
+     }
     }
    ],
    "apply": {
@@ -2723,16 +3676,7 @@
      },
      "url": "https://sevasindhu.karnataka.gov.in/"
     },
-    "also": [
-     {
-      "label": {
-       "en": "NSAP portal (central scheme)",
-       "kn": "NSAP ಪೋರ್ಟಲ್ (ಕೇಂದ್ರ ಯೋಜನೆ)",
-       "hi": "NSAP पोर्टल (केंद्रीय योजना)"
-      },
-      "url": "https://nsap.nic.in/"
-     }
-    ],
+    "also": [],
     "offices": [
      {
       "type": {
@@ -2777,7 +3721,18 @@
      "sevasindhu_ignoaps",
      "sevasindhu_sandhya"
     ],
-    "helplines": []
+    "helplines": [],
+    "source": {
+     "refs": [
+      "sevasindhu_sandhya_pdf",
+      "sevasindhu_ignoaps",
+      "sevasindhu_sandhya"
+     ],
+     "section": "Directorate of Social Security and Pensions guide, steps 1-20 (apply online on Seva Sindhu, Aadhaar OTP e-sign, track with the Application Reference Number); Seva Sindhu: fee nil, service charge Rs 32 at Grama One / Bangalore One / Karnataka One, service time 45 days",
+     "checked": "2026-12-12",
+     "status": "changed",
+     "note": "The NSAP portal (nsap.nic.in) link was removed: it did not load on 10 or 12 Dec 2026 (connection error / HTTP 500), so it cannot be verified. The words 'Nadakacheri / Atalji Janasnehi Kendra' do not appear on the official pages we read; they are the usual local names for the taluk service counter."
+    }
    }
   }
  ]
