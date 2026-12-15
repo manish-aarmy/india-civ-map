@@ -14,8 +14,10 @@ language code in `src/i18n.js`, so more languages can be added).
 - **Emergencies first, deterministic**: 112, 181, 1098, 108, 14416, 14567, 1930 (`src/safety.js`), before any data or AI.
 - **Everything else** goes to the website's engine (`civic-tools` ChatAgent: same guards, data and free-model Worker
   `ask-my-district`), or gets a polite out-of-scope reply.
-- **Privacy**: no call recording, no logs (observability off), no storage. Per-sender memory (language, last scheme,
-  district) lives in a Durable Object's memory, named by a keyed hash of the number, never the number itself.
+- **Privacy**: no call recording, no logs (observability off). Per-sender memory (language, last scheme, district) lives in a
+  Durable Object's memory, named by a keyed hash of the number, never the number itself. The WhatsApp sender Durable Object also
+  keeps the recent message ids (up to 200, 24 hours) and the rate-limit timestamps, so dedupe and the send limits survive a
+  restart. No message text and no phone number are stored.
 - **Signatures**: `X-Twilio-Signature` checked on every webhook and on the WebSocket handshake. No token, no service (503).
 
 ```
