@@ -1,29 +1,40 @@
-# WhatsApp bot hardening: HANDOFF (work in progress, NOT deployed, NOT ready to merge)
+# WhatsApp bot hardening: HANDOFF
 
-Branch: `wip/wa-hardening` (base: origin/chatbot-prototype @ 4ef1f34). Worker `voiceless-phone` is unchanged in production: nothing deployed from this branch.
+Branch: `wip/wa-hardening` (base for the PR: `main` @ 625c17b; `main` already contains `chatbot-prototype`).
+Worker `voiceless-phone` is unchanged in production: **nothing has been deployed from this branch**.
 Do not change the WA_TOKEN secret (permanent token is handled separately). Never print secrets. Free tiers only. Public chat must never call NVIDIA NIM.
 
-## Test status (cd phone && npm test)
-88 tests, 76 pass, **12 fail**. All 12 are caused by the unfinished src/wa.js rewrite (before: 59/59 green on meta-whatsapp):
-- the new `processWa(payload, env, ask, opts)` / `graph()` differ from the old behaviour the old tests rely on (old tests call `processWa(..., env.FETCH_IMPL)` and expect `from:'9'` to parse);
-- `parseWaPayload` wrongly rejects senders that are not `/^\d{5,20}$/` (must be `/^\d{1,20}$/`);
-- `now` default in processWa is evaluated once; `answered` counts parts, not messages;
-- 6 new tests in test/wa-robust.test.mjs (written by the model) have wrong expectations (backoff sleeps list, stale/duplicate, summary counts). Fix code or test, whichever is wrong per the specs.
+## Acceptance criteria for the wa-hardening → main PR
+
+1. `cd phone && node --test test/*.test.mjs` → **98/98 pass, 0 fail** on Node 20, Node 22.24.0 and Node 24.10.0.
+2. The branch contains only the WhatsApp-hardening scope: log masking, Graph retry/backoff, parse hardening, i18n hints, SPEC-2 worker wiring (Durable Object dedupe by message id, persisted rate-limit state, reply deadline, null replies), `/health` `wa_*` flags, tests, and docs.
+3. Docs are truthful: `phone/README.md`, `phone/docs/RUNBOOK.md`, `phone/docs/META-WHATSAPP-SETUP.md`, `phone/docs/handoff/SPEC-1-wa-log.md`, `phone/docs/handoff/SPEC-2-worker-wiring.md`. The Durable Object stores **message ids + rate-limit timestamps only** — never message text, never phone numbers.
+4. `LESSONS.md` records the fixes and the verification, next to the repo work.
+5. A different strong model has reviewed every change, then Agentis does the final check.
+6. The PR is opened for Manish's approval. **Nothing is merged by an agent**, and nothing is deployed without Manish's explicit yes.
+
+## Test status (re-verified 2026-12-15 on the merge commit e03afe9)
+
+- Node v20.19.2 → 98/98 pass
+- Node v22.24.0 → 98/98 pass
+- Node v24.10.0 → 98/98 pass
+
+Earlier state (2026-12-12, before the fixes): 88 tests, 76 pass, 12 fail — all 12 were the unfinished `src/wa.js` rewrite and wrong expectations in the new tests; all fixed, see LESSONS.md.
 
 ## Done
 - src/i18n.js: new keys (en/hi/kn) unsupportedMedia, unsupportedAudio, unsupportedLocation, slowReply. Hand-written; Kannada/Hindi need native review like the rest.
-- src/log.js (new): maskPhone, scrub, log, setLogSink, memorySink. test/log.test.mjs passes.
-- src/wa.js: parse hardening, Graph retry/backoff (250/750 ms, Retry-After, 8 s timeout, no retry on 4xx), token-invalid detection, stale/duplicate/reaction skips, summary. Written by NIM MiniMax via opencode-job.py (job j121201225f560, stalled on 429s, killed); NOT yet reviewed by a second model.
-- test/wa-robust.test.mjs (new): partly failing, see above.
-- .gitignore now excludes .wa_verify_token, .dev.vars, .env*, .wrangler/.
+- src/log.js (new): maskPhone, scrub, log, setLogSink, memorySink.
+- src/wa.js: parse hardening, Graph retry/backoff (250/750 ms, Retry-After, 8 s timeout, no retry on 4xx), token-invalid detection, stale/duplicate/reaction skips, summary.
+- src/messaging.js: SlidingLimit snapshot()/restore(), MessageSession snapshot()/restore(), `unsupported` and `quietAfterLimit` handling.
+- src/worker.js: message mapping, SenderSession Durable Object (lazy load, dedupe by message id max 200 / 24 h, reply deadline, persisted rate-limit state), null replies → empty TwiML, `/health` additions (wa_ready, limits, graph_version, dedupe).
+- Tests: test/log.test.mjs, test/wa-robust.test.mjs, test/hardening.test.mjs (98 total).
+- Docs: phone/docs/RUNBOOK.md (deploy, rotate token, swap test number for a real number, incident steps, Meta free-tier limits), phone/docs/META-WHATSAPP-SETUP.md, phone/README.md (storage statement corrected), phone/docs/handoff/SPEC-1-wa-log.md, phone/docs/handoff/SPEC-2-worker-wiring.md.
+- `.gitignore` excludes `.wa_verify_token`, `.dev.vars`, `.env*`, `.wrangler/`.
 
-## Remaining (specs are in phone/docs/handoff/)
-1. Fix the 12 failing tests (section above). Spec: SPEC-1-wa-log.md plus the "0. Two small fixes" in SPEC-2.
-2. Run SPEC-2-worker-wiring.md: messaging.js (snapshot/restore, `unsupported`, `quietAfterLimit`), worker.js (message mapping, Durable Object dedupe by message id + persisted rate-limit state, reply deadline, null replies, /health additions), test/hardening.test.mjs.
-3. Docs: phone/docs/RUNBOOK.md (deploy, rotate token, swap test number for a real number, incident steps, Meta free-tier limits) and update docs/META-WHATSAPP-SETUP.md + README (storage now holds message ids and rate-limit timestamps only).
-4. A different strong model reviews every change (writer MiniMax -> reviewer Nemotron 3 Ultra, or vice versa), then Agentis final check.
-5. Verify 59 old tests + new tests green, then `cd phone && npx wrangler@latest deploy` (existing Worker; if a folder permission error, run from another folder with `--name voiceless-phone`), then GET https://<worker>/health and check wa_* flags true, wa_signature_check "enforced".
-6. Open the PR into `chatbot-prototype` (not main), do not merge.
+## Remaining before merge
+1. Different strong model review of every change (writer MiniMax → reviewer Nemotron 3 Ultra, or vice versa), then Agentis final check. **Open.**
+2. Deploy: `cd phone && npx wrangler@latest deploy` (existing Worker; if a folder permission error, run from another folder with `--name voiceless-phone`), then GET https://<worker>/health and check `wa_*` flags true and `wa_signature_check "enforced"`. **Requires Manish's explicit approval — not done.**
+3. Manish reviews and merges the PR. Agents do not merge.
 
 ## How to run a job (sandbox has no repo data, so run tests on the box)
     cd /workspace/rakazo-fallback/opencode

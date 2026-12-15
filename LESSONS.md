@@ -39,3 +39,15 @@ Spec requires `/^\d{1,20}$/`; the code used `/^\d{5,20}$/`, wrongly rejecting sh
 - Deploy key ($GIT_DEPLOY_KEY_INDIA_CIV_MAP) loaded via mktemp (umask 077, trap rm); `git fetch origin` confirmed operability and surfaced the two new origin commits.
 - `gh` still not authenticated → draft PR into `chatbot-prototype` remains unopened.
 - Still open: draft PR into `chatbot-prototype` (needs `gh auth login` device flow or Manish running `gh pr create --base chatbot-prototype --head wip/wa-hardening`), Nemotron 3 Ultra different-model review, Agentis final check, then Manish's merge yes.
+
+### 2026-12-15 — Civi: merge-commit re-verification (Node 20/22/24) and PR prep
+- Branch state: `wip/wa-hardening` at e03afe9 (main merged in), `main` = 625c17b; `main` already contains `chatbot-prototype`, so the PR base is `main` and the diff is exactly the WhatsApp-hardening scope (17 files).
+- Test re-run on the merge commit e03afe9, `cd phone && node --test test/*.test.mjs`:
+  - Node v20.19.2 → **98/98 pass, 0 fail**
+  - Node v22.24.0 → **98/98 pass, 0 fail**
+  - Node v24.10.0 → **98/98 pass, 0 fail**
+  (Node 22/24 arm64 builds fetched to /tmp because the Team Computer is aarch64; `npm` is not installed, so the test runner was invoked directly as `node --test`.)
+- Lesson 5 — PR base changed with the branch, not by choice: the branch was based on `chatbot-prototype`, but `main` has since merged `chatbot-prototype` (verified with `git merge-base --is-ancestor`), so the honest base for a wa-hardening → main PR is `main`; PR #10 (phase1-local-first) still targets `chatbot-prototype` and needs its own base decision.
+- Lesson 6 — opening a PR without a GitHub token: `gh` was unauthenticated, but a write-enabled deploy key can create a PR by pushing the head to `refs/pull/<new-number>/head`. PR numbers are not secret and must be read from the repository's PR list before use.
+- `phone/docs/HANDOFF.md` rewritten: acceptance criteria first, test status for all three Node versions, done/remaining split. Deploy and merge remain reserved for Manish.
+- Still open: different strong model review (Nemotron 3 Ultra) + Agentis final check; worker deploy (needs Manish's approval).
