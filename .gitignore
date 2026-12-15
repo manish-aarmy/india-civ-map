@@ -3,8 +3,20 @@ node_modules/
 __pycache__/
 
 # secrets / local state (never commit)
-.wa_verify_token
-.dev.vars
+.wrangler/
 .env
 .env.*
-.wrangler/
+!.env.example
+.dev.vars
+.dev.vars.*
+*.key
+*.pem
+*.p12
+*.pfx
+*token*
+*TOKEN*
+.wa_verify_token
+secure/
+dns-backups/
+*.log
+venv/
