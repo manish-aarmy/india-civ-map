@@ -1,0 +1,44 @@
+# voiceless-phone: Twilio voice + WhatsApp/SMS for voiceless.in. Cloudflare Workers FREE plan only.
+# Deploy from this folder:  npx wrangler@latest deploy
+# Then (person with the Twilio console open pastes it; never commit it):  npx wrangler@latest secret put TWILIO_AUTH_TOKEN
+name = "voiceless-phone"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No request logs: keep Workers Logs off so messages and numbers are never stored.
+[observability]
+enabled = false
+
+[vars]
+DATA_BASE = "https://map.voiceless.in"
+ASK_URL = "https://ask-my-district.voiceless-in.workers.dev/v1"
+USE_LLM = "1"
+
+# Free-model chat goes through the existing ask-my-district Worker (OpenRouter ":free" models only; the key stays there).
+[[services]]
+binding = "ASK"
+service = "ask-my-district"
+
+# Workers AI (free 10,000 neurons/day) for WhatsApp voice notes (Whisper).
+[ai]
+binding = "AI"
+
+# Durable Objects: SQLite-backed classes are the ones allowed on the Free plan. Nothing is written to storage.
+[[durable_objects.bindings]]
+name = "SENDER"
+class_name = "SenderSession"
+
+[[durable_objects.bindings]]
+name = "CALL"
+class_name = "CallSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SenderSession", "CallSession"]
+
+# Meta WhatsApp Cloud API (free test number) at /wa/webhook. Secrets, never committed. See docs/META-WHATSAPP-SETUP.md:
+#   npx wrangler@latest secret put WA_VERIFY_TOKEN     (any random string; the same one goes into Meta's webhook form)
+#   npx wrangler@latest secret put WA_APP_SECRET       (Meta app > App settings > Basic > App secret)
+#   npx wrangler@latest secret put WA_TOKEN            (access token; the test one lasts 24 hours)
+#   npx wrangler@latest secret put WA_PHONE_NUMBER_ID  (the test "Phone number ID", not the phone number)

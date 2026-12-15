@@ -3,7 +3,8 @@
 
 // Letters/marks so "word boundary" also works in Indian scripts (JS \b only knows ASCII).
 const B = '(?<![\\p{L}\\p{M}\\p{N}])', E = '(?![\\p{L}\\p{M}])';
-const w = list => new RegExp(list.map(x => B + x + E).join('|'), 'iu');
+// One boundary pair around the whole group (not one per word): same matches, far cheaper to compile on slow phones.
+const w = list => new RegExp(B + '(?:' + list.map(x => '(?:' + x + ')').join('|') + ')' + E, 'iu');
 
 // Caste, religion, crime, affidavits: never answered, in any of the six site languages (plus common romanised Hindi).
 export const BLOCKED = w([
@@ -53,7 +54,7 @@ export function scrubOutput(text) {
 }
 
 // Numbers an answer may use without a tool result (helplines, the RTI Act's fixed rules, list markers).
-const ALWAYS_OK = new Set(['112', '14416', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '2005', '2012', '30', '48', '90', '0']);
+const ALWAYS_OK = new Set(['112', '181', '1098', '108', '14416', '14567', '1930', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '2005', '2012', '30', '48', '90', '0']);
 
 function numbersIn(s) {
   const out = [];

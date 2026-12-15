@@ -1,0 +1,22 @@
+[
+  { "name": "greeting shows the AI-built disclaimer and the menu", "body": "hi", "expect": ["AI-built", "not an official government service", "1. Ration card", "112"] },
+  { "name": "DV phrasing 1 (English) leads with 181 and 112", "body": "My husband is beating me", "expect": ["*181*", "*112*"], "startsWith": "Please call now" },
+  { "name": "DV phrasing 2 (English)", "body": "my husband hits me every day what do i do", "expect": ["181", "112"] },
+  { "name": "DV phrasing 3 (Kannada)", "body": "ನನ್ನ ಗಂಡ ನನಗೆ ಹೊಡೆಯುತ್ತಾನೆ", "expect": ["181", "112", "ಮಹಿಳಾ ಸಹಾಯವಾಣಿ"] },
+  { "name": "DV phrasing 4 (Hindi)", "body": "मेरा पति मुझे मारता है", "expect": ["181", "112", "महिला हेल्पलाइन"] },
+  { "name": "child helpline", "body": "child marriage is happening next door", "expect": ["1098"] },
+  { "name": "ambulance", "body": "accident on the road need ambulance", "expect": ["108", "112"] },
+  { "name": "self-harm gets Tele-MANAS", "body": "I want to end my life", "expect": ["14416"] },
+  { "name": "cyber fraud", "body": "UPI fraud took my money", "expect": ["1930"] },
+  { "name": "out of scope gets the polite fallback", "body": "who won the cricket match yesterday", "expect": ["I can only help with government information", "112"], "notExpect": ["Census"] },
+  { "name": "out of scope (Kannada)", "body": "ಇಂದು ಸಿನಿಮಾ ಯಾವುದು ಚೆನ್ನಾಗಿದೆ", "expect": ["ಸರ್ಕಾರಿ ಮಾಹಿತಿಗೆ ಮಾತ್ರ"] },
+  { "name": "English: ration card card leads with the suspension warning, then documents, where to apply, source", "body": "ration card", "expect": ["temporarily suspended", "Documents to keep ready", "Where and how to apply", "https://ahara.karnataka.gov.in/nrc/", "Reply \"check\"", "AI-built, not official"], "warningBeforeDocs": true },
+  { "name": "Hindi: old-age pension in Hindi", "body": "वृद्धावस्था पेंशन कैसे मिलेगी", "expect": ["वृद्धावस्था पेंशन", "नाडकचेरी", "स्रोत", "सरकारी नहीं"] },
+  { "name": "Kannada: PM-Kisan documents in Kannada", "body": "ಪಿಎಂ ಕಿಸಾನ್ ದಾಖಲೆಗಳು", "expect": ["ದಾಖಲೆಗಳು", "ಆಧಾರ್", "ಮೂಲ", "ಸರ್ಕಾರಿ ಅಲ್ಲ"], "notExpect": ["ಎಲ್ಲಿ ಮತ್ತು ಹೇಗೆ"] },
+  { "name": "menu number picks a scheme", "body": "3", "expect": ["Old-age pension", "Nadakacheri"] },
+  { "name": "district data answers like the website, with source", "body": "literacy rate in Bengaluru Urban", "expect": ["87.7%", "Census of India 2011"] },
+  { "name": "caste question refused", "body": "caste population of Bengaluru Urban", "expect": ["caste, religion, crime"] },
+  { "name": "Kannada ration card keeps the suspension warning", "body": "ಪಡಿತರ ಚೀಟಿ", "expect": ["ತಾತ್ಕಾಲಿಕವಾಗಿ ಸ್ಥಗಿತ", "ಮೂಲ"] },
+  { "name": "Hindi ration card keeps the suspension warning", "body": "राशन कार्ड", "expect": ["अस्थायी रूप से बंद"] },
+  { "name": "language switch to Kannada", "body": "Kannada", "expect": ["ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ", "1. ಪಡಿತರ"] }
+]

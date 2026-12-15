@@ -4,6 +4,7 @@
 
 import { METRICS, RANKABLE } from './tools.js';
 import { t, NOT_IN_DATA, metricLabel } from './i18n.js';
+import { detectScope, scopeAnswer } from './safety.js';
 
 const fmt = (v, unit) => {
   if (typeof v === 'number') { const s = v.toLocaleString('en-IN', { maximumFractionDigits: 2 }); return unit === '%' ? `${s}%` : unit ? `${s} ${unit}` : s; }
@@ -39,7 +40,9 @@ const NOISE = new RegExp('\\b(' + [
 ].map(x => x.replace(/[.?]/g, '')).join('|') + ')\\b', 'giu');
 const NOISE_IN = /(में|का|की|के|है|क्या|कितना|कितनी|सबसे|कम|ज़्यादा|अधिक|ज़िला|ज़िले|जिला|जिले|तुलना|और|पानी|नल|साक्षरता|बिजली|बारिश|योजना|योजनाएँ|शिकायत|किसान|के लिए|कैसे|करें|लिखें|मध्ये|आणि|जिल्हा|பற்றி|மாவட்டம்|జిల్లా|জেলা)/gu;
 
-function clean(text) { return String(text).replace(NOISE_IN, ' ').replace(/[?!.,;:()"'“”]/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim(); }
+// Whole words only (so 'दर' = rate is dropped but Darbhanga 'दरभंगा' is kept): "my", "rate", "how much" and similar in Hindi and Kannada.
+const NOISE_WORDS = /(?<![\p{L}\p{M}])(?:दर|मेरे|मेरा|मेरी|हमारे|हमारा|हमारी|यहाँ|यहां|प्रतिशत|ನನ್ನ|ನಮ್ಮ|ಜಿಲ್ಲೆಯ|ಜಿಲ್ಲೆಯಲ್ಲಿ|ಜಿಲ್ಲೆ|ಪ್ರಮಾಣ|ಎಷ್ಟು|ಏನು)(?![\p{L}\p{M}])/gu;
+function clean(text) { return String(text).replace(NOISE_WORDS, ' ').replace(NOISE_IN, ' ').replace(/[?!.,;:()"'“”]/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim(); }
 
 function metricsIn(text) {
   const out = [];
@@ -77,6 +80,7 @@ export class OfflineBrain {
     const remember = d => { if (d) Object.assign(ctx, { code: d.code, name: d.name, state: d.state }); };
 
     if (HELP.test(text)) return { kind: 'help', text: t(lang, 'help') };
+    { const sc = detectScope(text); if (sc && sc !== 'out_of_scope') return scopeAnswer(sc, lang); }
     if (SOURCES.test(text) && !/\b(rti|scheme)\b/i.test(text)) {
       const s = await call('list_sources', 'listSources');
       return { kind: 'sources', text: t(lang, 'sourcesIntro'), blocks: [{ type: 'list', items: s.datasets.map(x => x.dataset) }], citations: s.datasets.map(x => ({ source: x.dataset, url: x.url })), tools: used };
@@ -160,6 +164,8 @@ export class OfflineBrain {
     }
 
     // Facts about a district
+    const fb = await this.boundedFallback(text, ctx, lang);
+    if (fb) return fb;
     const r = await this.resolveOne(text, ctx);
     if (r.status !== 'found') return this.districtProblem(r, lang);
     const d = r.district; remember(d);
@@ -168,6 +174,23 @@ export class OfflineBrain {
     if (res.not_in_data.length) items.push(`${t(lang, 'noData')} (${res.not_in_data.join('; ')})`);
     if (!res.facts.length) return { kind: 'not_in_data', refused: true, district: d, text: `${d.name}, ${d.state}: ${t(lang, 'noData')} (${res.not_in_data.join('; ')})`, links: [{ label: t(lang, 'page'), url: res.page }], tools: used };
     return { kind: 'facts', district: d, text: t(lang, 'factsIntro', res.district, res.state), blocks: [{ type: 'list', items }], citations: dedupe(res.facts.map(cite)), links: [{ label: t(lang, 'page'), url: res.page }], tools: used };
+  }
+
+  /** Bounded fallback for questions with no metric, no known topic and no district named in them. */
+  async boundedFallback(text, ctx = {}, lang = 'en') {
+    // Topics the data does not have but that have an official pointer (election results, schools, ...) keep that answer.
+    for (const n of NOT_IN_DATA) if (n.re.test(text) && !(n.skipIf && n.skipIf.test(text))) return null;
+    const ms = metricsIn(text);
+    if (ms.length) return null;
+    const r = await this.resolveOne(text, ctx);
+    // no district statistics for questions like "beat the heat in Nashik" or "who is the best actor?"
+    {
+        let named = false;
+        if (r.status === 'found' && !r.fromContext) named = true;
+        else { try { const q = clean(text); const x = q ? await this.tools.findDistrict({ query: q }) : null; named = !!(x && !x.suggestions_only && (x.status === 'found' || x.status === 'ambiguous' || x.status === 'need_district')); } catch { } }
+        if (detectScope(text, { districtNamed: named }) === 'out_of_scope') return scopeAnswer('out_of_scope', lang);
+      }
+    return null;
   }
 
   officesAnswer(res, d, lang, used) {
