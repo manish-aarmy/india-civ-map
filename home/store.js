@@ -68,7 +68,10 @@ function summary(chat) {
  * createStore({ storage }) -> { list, get, save, remove, clear, exportAll }
  * `storage` defaults to globalThis.localStorage and may be any localStorage-shaped object.
  */
-export function createStore({ storage } = {}) {
+export function createStore(options = {}) {
+  let storage;
+  if (Object.prototype.hasOwnProperty.call(options, 'storage')) storage = options.storage;
+  else { try { storage = globalThis.localStorage; } catch { storage = null; } }
   const backing = safeStorage(storage);
   // In-memory mirror: used when writes to storage fail, so the session still works.
   let fallback = null;

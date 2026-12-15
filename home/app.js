@@ -9,6 +9,10 @@ import { buildEngine } from './engine.js';
 import { Voice, hasRecognition } from './voice.js';
 import { districtAt, getPosition } from './geo.js';
 import { topicOf, isUnanswered } from './topics.js';
+import { createStore } from './store.js';
+import { createChatSessions, HANDS_FREE_DEFAULT } from './chats.js';
+import { parseVoiceCommand } from './commands.js';
+import { encryptBackup, decryptBackup, backupFileName } from './backup.js';
 
 const $ = s => document.querySelector(s);
 const meta = n => (document.querySelector(`meta[name="${n}"]`)?.content || '').trim();
@@ -31,6 +35,9 @@ const [{ DataSource }, { ChatAgent }, { OpenAICompatibleLLM }, { toPlain }] = aw
 ]);
 const data = new DataSource({ base: absBase });
 const agent = new ChatAgent({ data });
+const chats = createChatSessions({ persistentStore: createStore() });
+let currentChat = chats.restoreLatest();
+const handsFree = HANDS_FREE_DEFAULT;
 
 // ---------------- state ----------------
 const firstVisit = !ls.get('vh-lang') && !params.get('lang');
@@ -40,15 +47,15 @@ let S = await loadStrings(lang);
 let district = null; try { district = JSON.parse(ls.get('vh-district') || 'null'); } catch { }
 let mode = ls.get('vh-mode') || 'auto';
 let autoSpeak = ls.get('vh-autospeak') !== '0';
-let busy = false, pendingTile = null, lastSpoken = null, voiceNote = '', booted = false;
+let busy = false, pendingTile = null, pendingQuestion = '', lastSpoken = null, voiceNote = '', booted = false;
 const voice = new Voice({ proxy: VOICE_PROXY, onState: s => { document.body.dataset.speaking = s === 'speaking' ? '1' : ''; } });
 
-window.VH = { agent, voice, state: () => ({ lang, district, mode, ready: booted, engine: agent.llm ? agent.llm.provider : 'offline', lastSpoken, voiceNote }) }; // for tests
+window.VH = { agent, voice, chats, state: () => ({ lang, district, mode, ready: booted, engine: agent.llm ? agent.llm.provider : 'offline', lastSpoken, voiceNote, chatId: currentChat.id, privateMode: chats.isPrivate(), handsFree }) }; // for tests
 
 // ---------------- anonymous counts (no cookies, no IDs, no question text) ----------------
 const counted = [];
 function count(t, extra = {}) {
-  if (!PROXY || mode === 'offline' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  if (!PROXY || mode === 'offline' || chats.isPrivate() || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
   const ev = { t, lang, ...extra }; counted.push(ev);
   try { fetch(PROXY.replace(/\/$/, '') + '/event', { method: 'POST', body: JSON.stringify(ev), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(() => { }); } catch { }
 }
@@ -74,6 +81,7 @@ function applyLang() {
   $('#mapLink').href = MAP_BASE + '/';
   renderDistrict();
   renderLangList();
+  renderChatList();
 }
 function renderLangList() {
   const box = $('#langList'); box.textContent = '';
@@ -155,7 +163,7 @@ $('#useLoc').onclick = async () => {
     speak(S.f('locConfirm', d.name), { force: true });
   } catch { msg.textContent = S.f('locFail'); await loadStates(); }
 };
-function afterDistrict() { $('#micStatus').textContent = ''; if (pendingTile) { const t = pendingTile; pendingTile = null; runTile(t); } }
+function afterDistrict() { $('#micStatus').textContent = ''; if (pendingTile) { const t = pendingTile; pendingTile = null; runTile(t); } else if (pendingQuestion) { const key = pendingQuestion; pendingQuestion = ''; ask(S.f(key)); } }
 
 // ---------------- engine ----------------
 function ownCfg() { const p = $('#provider').value; return { provider: p, key: ss.get('vh-key-' + p) || '', model: $('#model').value.trim() }; }
@@ -218,7 +226,7 @@ function feedbackRow(topic) {
   return w;
 }
 
-function showCard(card, sayText, sayLocale, topic = 'other', shareText = sayText) {
+function showCard(card, sayText, sayLocale, topic = 'other', shareText = sayText, { announce = true, scroll = true } = {}) {
   const box = $('#answer'), hist = $('#history');
   if (!box.hidden && box.firstChild) { const old = box.cloneNode(true); old.removeAttribute('id'); old.removeAttribute('aria-live'); old.hidden = false; old.querySelector('.controls')?.remove(); hist.prepend(old); $('#historyBox').hidden = false; while (hist.children.length > 5) hist.lastChild.remove(); }
   box.textContent = ''; box.className = card.className; box.dataset.kind = card.dataset.kind || ''; box.dataset.engine = card.dataset.engine || '';
@@ -235,8 +243,9 @@ function showCard(card, sayText, sayLocale, topic = 'other', shareText = sayText
   if (box.dataset.kind !== 'error') { const rep = el('p', 'report'); const rl = link(S.f('reportMistake'), reportMailto(box)); rep.append(rl); box.append(rep); }
   box.append(el('p', 'disc', S.f('noticeShort')));
   box.hidden = false;
-  box.scrollIntoView({ block: 'start' }); // no smooth scroll: it stutters on low-end phones
-  speak(sayText, { locale: sayLocale });
+  if (scroll) box.scrollIntoView({ block: 'start' }); // no smooth scroll: it stutters on low-end phones
+  if (announce) speak(sayText, { locale: sayLocale });
+  else if (sayText) lastSpoken = { text: sayText.slice(0, 200), locale: sayLocale || speechLocale() };
 }
 async function speak(text, { force = false, locale } = {}) {
   if (!text || (!autoSpeak && !force)) return;
@@ -285,6 +294,89 @@ function renderChat(q, a) {
   return { card, englishOut };
 }
 
+// ---------------- local chats, backup and restore ----------------
+function clearVisibleChat() {
+  voice.stop(); $('#answer').hidden = true; $('#answer').textContent = '';
+  $('#history').textContent = ''; $('#historyBox').hidden = true;
+  $('#q').value = ''; $('#micStatus').textContent = '';
+}
+function restoreVisibleChat(chat) {
+  clearVisibleChat();
+  const messages = chat?.messages || [];
+  for (let i = 0; i < messages.length - 1; i += 2) {
+    const user = messages[i], assistant = messages[i + 1];
+    if (user.role !== 'user' || assistant.role !== 'assistant') continue;
+    const answer = assistant.answer || { kind: 'chat', text: assistant.content };
+    const { card, englishOut } = renderChat(user.content, answer);
+    showCard(card, assistant.content, englishOut ? 'en-IN' : undefined, topicOf(user.content, answer.kind), assistant.content, { announce: false, scroll: false });
+  }
+}
+function renderChatList() {
+  const box = $('#chatList'); if (!box) return;
+  box.textContent = '';
+  const list = chats.list();
+  $('#noChats').hidden = list.length > 0;
+  for (const summary of list) {
+    const b = el('button', 'chat-item'); b.type = 'button'; b.dataset.chatId = summary.id;
+    b.append(el('span', 'chat-title', summary.title || S.f('newChat')));
+    const date = summary.updatedAt ? new Date(summary.updatedAt).toLocaleDateString(lang) : '';
+    b.append(el('small', null, `${date} · ${summary.messageCount}`));
+    b.onclick = () => {
+      const chat = chats.open(summary.id); if (!chat) return;
+      currentChat = chat; chats.restoreAgent(agent, chat); restoreVisibleChat(chat);
+      $('#chatsSheet').close();
+    };
+    box.append(b);
+  }
+  $('#privateMode').checked = chats.isPrivate();
+}
+function startNewChat() {
+  currentChat = chats.newChat(); agent.reset(); clearVisibleChat(); renderChatList();
+  if ($('#chatsSheet').open) $('#chatsSheet').close();
+}
+function openChats() { voice.stop(); renderChatList(); $('#chatsSheet').showModal(); }
+function backupStatus(key) { $('#backupStatus').textContent = S.f(key); }
+async function saveBackup() {
+  const passphrase = $('#backupPass').value;
+  try {
+    backupStatus('backupWorking');
+    const text = await encryptBackup(chats.exportAll(), passphrase);
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = el('a'); a.href = url; a.download = backupFileName(); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('#backupPass').value = ''; backupStatus('backupSaved');
+  } catch { backupStatus('backupFailed'); }
+}
+async function restoreBackupFile(file) {
+  const passphrase = $('#backupPass').value;
+  try {
+    backupStatus('backupWorking');
+    const payload = await decryptBackup(await file.text(), passphrase);
+    currentChat = chats.importAll(payload); chats.restoreAgent(agent, currentChat);
+    restoreVisibleChat(currentChat); renderChatList();
+    $('#backupPass').value = ''; backupStatus('backupRestored');
+  } catch (e) { backupStatus(e.message === 'wrong_passphrase' ? 'backupWrongPass' : 'backupFailed'); }
+  $('#backupFile').value = '';
+}
+
+$('#chatsBtn').onclick = openChats;
+$('#newChat').onclick = startNewChat;
+$('#privateMode').onchange = () => {
+  currentChat = chats.setPrivate($('#privateMode').checked); agent.reset(); clearVisibleChat(); renderChatList();
+};
+$('#deleteAll').onclick = () => {
+  if (!globalThis.confirm(S.f('deleteAllConfirm'))) return;
+  currentChat = chats.deleteAll(); agent.reset(); clearVisibleChat(); renderChatList(); backupStatus('chatsDeleted');
+};
+$('#backupSave').onclick = saveBackup;
+$('#backupRestore').onclick = () => $('#backupFile').click();
+$('#backupFile').onchange = () => { const file = $('#backupFile').files[0]; if (file) restoreBackupFile(file); };
+for (const b of document.querySelectorAll('[data-chip]')) b.onclick = () => {
+  if (b.dataset.chip !== 'chipPension' && !district) { pendingQuestion = b.dataset.chip; speak(S.f('needDistrict')); return openDistrict(); }
+  ask(S.f(b.dataset.chip));
+};
+$('#handsFree').checked = handsFree;
+
 // ---------------- actions ----------------
 function setMic(state) {
   const mic = $('#mic');
@@ -331,6 +423,7 @@ async function ask(q) {
     const topic = topicOf(q, a.kind);
     let shareText = toPlain({ ...a, citations: [], links: [] }).replace(/https?:\/\/\S+/g, '').replace(/\*\*|__/g, '').trim();
     if (a.kind === 'safety' && a.actions?.length) shareText += '\n' + a.actions.map(x => x.label.replace('📞 ', '')).join('\n');
+    currentChat = chats.recordTurn(q, a, shareText); renderChatList();
     showCard(card, say, englishOut ? 'en-IN' : undefined, topic, shareText);
     count('question', { topic, u: isUnanswered(a) ? 1 : 0 });
   } catch (e) {
@@ -352,6 +445,17 @@ $('#mic').onclick = async () => {
     setMic('idle');
     if (!text) { st.textContent = S.f('micNoHear'); return; }
     st.textContent = '“' + text + '”';
+    const command = parseVoiceCommand(text, S);
+    if (command) {
+      if (command === 'new') startNewChat();
+      else if (command === 'chats') openChats();
+      else if (command === 'stop') voice.stop();
+      else if (command === 'replay') {
+        if (lastSpoken) await speak(lastSpoken.text, { force: true, locale: lastSpoken.locale });
+        else await voice.replay();
+      }
+      return;
+    }
     await ask(text);
   } catch (e) {
     setMic('idle');
@@ -361,7 +465,7 @@ $('#mic').onclick = async () => {
 
 // ---------------- start ----------------
 if (params.get('d')) { const code = Number(params.get('d')); const d = (await data.districtIndex()).find(x => x.code === code); if (d) setDistrict(d); }
-applyLang(); configure(); booted = true;
+applyLang(); configure(); chats.restoreAgent(agent, currentChat); restoreVisibleChat(currentChat); booted = true;
 try { if (!sessionStorage.getItem('vh-counted')) { sessionStorage.setItem('vh-counted', '1'); count('visit'); } } catch { }
 if (!hasRecognition() && voice.sttMode() === 'none') $('#mic').classList.add('nostt');
 if (firstVisit) { renderLangList(); try { $('#langSheet').showModal(); } catch { } }

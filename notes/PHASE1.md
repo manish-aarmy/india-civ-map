@@ -66,3 +66,35 @@ Nemotron 3 Ultra review of: worker.js changes, wrangler.preview.toml, tests/phas
 
 ### Open questions for Manish
 Rule 8(3) retention line (network/Pages logs); under-18 wording; passphrase wording; hands-free default (currently OFF); human review of machine-drafted translations.
+
+## M2 — local-first UI (Chief, 15 Dec 2026; branch `chief/phase1-m2`)
+Acceptance criteria were written before implementation in `notes/PHASE1-M2-AC.md`. Implementation is validated locally but **pending a different-model review and native-speaker translation review**; it is not yet counted as fully done under the worker rules.
+
+Implemented:
+- `home/chats.js`: chat-session orchestration on top of the M1b store. Normal chats persist locally; private mode uses a separate in-memory store and is never exported. Import validates the entire payload before clearing any existing chat. New/open/reload restores both visible turns and `ChatAgent.history`.
+- Chats drawer: New chat, saved-chat list, explicit private mode, encrypted save/restore with a passphrase, confirmed Delete all. Backup text states that the passphrase cannot be recovered.
+- Three suggestion chips; district-dependent chips ask for a district first. The pension chip uses the supported offline query “Old age pension” in English and marked draft translations elsewhere.
+- Local voice commands: New chat, open chats, stop speaking, hear again. Unknown speech remains a question. `HANDS_FREE_DEFAULT === false`; the future hands-free control is disabled and unchecked.
+- `sw.js` bumped to `vh-6` and now precaches `chats.js`, `commands.js`, `store.js`, `backup.js` and `memory.js`.
+- Restored answers can be spoken again even though replaying does not automatically speak every restored turn.
+
+Root-cause fixes found by validation:
+1. M1b `createStore()` and `createMemory()` without options used an in-memory fallback instead of defaulting to `localStorage`. They now use global `localStorage` when no `storage` option is supplied; explicit `{storage:null}` still creates private/in-memory storage. Regression coverage added.
+2. Command punctuation was stripped before trailing spaces, causing `"New chat! "` not to match. Normalization now trims before and after punctuation removal.
+3. The initial sample question “Tell me about pensions” was interpreted as a district lookup. The supported query “Old age pension” is now used.
+
+Validation:
+- `node --test tests/*.test.mjs`: 74/74 PASS (existing 66 + 8 new M2 tests).
+- `tests/home_m2_check.py`: 16/16 PASS in the final isolated rerun (including hear-again after reload).
+- `tests/home_check.py`: 42/42 PASS.
+- `tests/static_check.py` with `uv run --with html5lib --with pyyaml --with jsonschema`: PASS, 0 problems.
+- `tests/home_m2_a11y.py`: axe 4/4 views clean (phone/desktop home + open chats drawer).
+- Full existing `tests/a11y_check.py`: PASS — 30/30 phone/desktop views clean; 0 violations (0 nodes); serious/critical: 0.
+
+New UI strings in **all ten** `home/strings/*.js`: `chats`, `chatsTitle`, `newChat`, `privateMode`, `privateNote`, `noChats`, `backupTitle`, `passphrase`, `backupPassNote`, `backupSave`, `backupRestore`, `backupWorking`, `backupSaved`, `backupRestored`, `backupFailed`, `backupWrongPass`, `deleteAll`, `deleteAllConfirm`, `chipLiteracy`, `chipRain`, `chipPension`, `handsFree`, `cmdNew`, `cmdChats`, `cmdStop`, `cmdReplay`.
+Every non-English addition is marked `// NEEDS HUMAN REVIEW (machine-drafted) — Phase 1 M2 UI strings.` and **must not be self-approved**. English itself still needs a product/native-English wording check.
+
+Still open before merge/deploy:
+- Independent different-model code review, native-speaker review of all new non-English strings, and final PR review/approval.
+- Existing `OPENROUTER_DISABLED` and privacy-text review are unchanged.
+- No production worker/site deploy; no WA_TOKEN change; no merge to `main` or `chatbot-prototype`.

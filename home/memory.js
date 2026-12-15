@@ -62,7 +62,11 @@ function writeAll(storage, items) {
  * createMemory({ storage, limit }) -> { remember, recall, forget, all, clear }
  * `limit` is the maximum number of remembered items (oldest insertion is dropped first).
  */
-export function createMemory({ storage, limit = MEMORY_LIMIT } = {}) {
+export function createMemory(options = {}) {
+  let storage;
+  if (Object.prototype.hasOwnProperty.call(options, 'storage')) storage = options.storage;
+  else { try { storage = globalThis.localStorage; } catch { storage = null; } }
+  const limit = options.limit === undefined ? MEMORY_LIMIT : options.limit;
   const backing = safeStorage(storage);
   let fallback = null;
 
