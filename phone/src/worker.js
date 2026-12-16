@@ -68,20 +68,40 @@ export default {
         return challenge === null ? text(403, 'forbidden') : text(200, challenge);
       }
       if (request.method !== 'POST') return text(405, 'GET or POST only');
+      if (!env?.WA_APP_SECRET) return text(500, 'WhatsApp signature secret not configured');
       if (Number(request.headers.get('content-length') || 0) > MAX_BODY) return text(413, 'too large');
       const raw = await request.text();
       if (raw.length > MAX_BODY) return text(413, 'too large');
-      // Until WA_APP_SECRET is set the check is skipped (reported as not_configured in /health); once set it is enforced.
-      if (env.WA_APP_SECRET && !(await validWaSignature(env.WA_APP_SECRET, request.headers.get('x-hub-signature-256'), raw))) return text(403, 'bad signature');
+      // A signed webhook is mandatory. The signature is checked against the
+      // exact raw body before any payload is parsed or sent to Graph.
+      if (!(await validWaSignature(env.WA_APP_SECRET, request.headers.get('x-hub-signature-256'), raw))) return text(403, 'bad signature');
       let payload; try { payload = JSON.parse(raw); } catch { return text(400, 'bad json'); }
+      const senderFor = async message => env.SENDER.get(env.SENDER.idFromName(await senderKey(env, message.from)));
       const work = processWa(payload, env, async m => {
-        const sender = env.SENDER.get(env.SENDER.idFromName(await senderKey(env, m.from)));
+        const sender = await senderFor(m);
         const msg = m.type === 'text' || m.text
           ? { id: m.id, body: m.text, maxReply: WA_MAX, defaultLang: 'kn', quietAfterLimit: true }
           : { id: m.id, body: '', unsupported: m.type, maxReply: WA_MAX, defaultLang: 'kn', quietAfterLimit: true };
         const r = await sender.fetch('https://do/msg', { method: 'POST', body: JSON.stringify(msg) });
-        return (await r.json()).reply;
-      }, { fetchImpl: env.FETCH_IMPL, sleep: env.SLEEP_IMPL, errorText: s('kn', 'fallback'), now: env.NOW_MS ? Number(env.NOW_MS) : undefined }).catch(err => {
+        return r.json();
+      }, {
+        fetchImpl: env.FETCH_IMPL,
+        sleep: env.SLEEP_IMPL,
+        errorText: s('kn', 'fallback'),
+        now: env.NOW_MS ? Number(env.NOW_MS) : undefined,
+        onResult: async (message, ok) => {
+          try {
+            const sender = await senderFor(message);
+            const ack = await sender.fetch('https://do/ack', {
+              method: 'POST',
+              body: JSON.stringify({ id: message.id, ok })
+            });
+            if (!ack.ok) throw new Error('acknowledgement rejected');
+          } catch (error) {
+            log('wa_ack_failed', { id: message.id, error: error?.name }, 'error');
+          }
+        }
+      }).catch(err => {
         log('wa_pipeline_error', { error: err.name }, 'error');
       });
       if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
@@ -119,6 +139,8 @@ export default {
 };
 
 /** Per-sender Durable Object: memory (language, district, history) + rate limits + dedupe. Only ids/timestamps stored. */
+const RETENTION_MS = 30 * 24 * 3600 * 1000;
+
 export class SenderSession {
   constructor(state, env) {
     this.env = env;
@@ -127,6 +149,8 @@ export class SenderSession {
     this.seen = 0;
     this._loaded = false;
     this._seenMap = new Map();
+    this._inFlight = new Set();
+    this._inFlightRefs = new Map();
     this._deadlineTimer = null;
   }
 
@@ -154,6 +178,47 @@ export class SenderSession {
     }
   }
 
+  _pruneSeen(now = Date.now()) {
+    const cutoff = now - 24 * 3600 * 1000;
+    for (const [id, timestamp] of this._seenMap) {
+      if (timestamp < cutoff) this._seenMap.delete(id);
+    }
+    while (this._seenMap.size > 200) {
+      const oldest = this._seenMap.keys().next().value;
+      this._seenMap.delete(oldest);
+    }
+  }
+
+  async _persistState() {
+    if (!this.storage || typeof this.storage.put !== 'function') return;
+    const seen = [...this._seenMap.entries()];
+    const rl = this.session?.snapshot ? this.session.snapshot() : (this._rlSnapshot ?? { short: [], day: [] });
+    await this.storage.put({ rl, seen });
+    if (typeof this.storage.setAlarm === 'function') {
+      await this.storage.setAlarm(Date.now() + RETENTION_MS);
+    }
+  }
+
+  async alarm() {
+    try {
+      if (this.storage && typeof this.storage.deleteAll === 'function') {
+        await this.storage.deleteAll();
+      }
+    } finally {
+      if (this._deadlineTimer) {
+        clearTimeout(this._deadlineTimer);
+        this._deadlineTimer = null;
+      }
+      this.session = null;
+      this.seen = 0;
+      this._loaded = false;
+      this._seenMap.clear();
+      this._inFlight.clear();
+      this._inFlightRefs.clear();
+      this._rlSnapshot = null;
+    }
+  }
+
   get() {
     if (!this.session || Date.now() - this.seen > 2 * 3600 * 1000) {
       this.session = new MessageSession({ data: dataSource(this.env), llm: makeLLM(this.env) });
@@ -178,28 +243,26 @@ export class SenderSession {
       const m = await request.json().catch(() => ({}));
       const sess = this.get();
 
-      // (1) Dedupe by message id: if already seen, answer null WITHOUT consuming rate-limit budget
-      const id = m.id;
+      // (1) Dedupe by message id. An id is only persisted as seen after the
+      // caller acknowledges a successful send. Concurrent deliveries share an
+      // in-flight slot so only one of them can produce a reply.
+      const id = typeof m.id === 'string' && m.id ? m.id : '';
       const now = Date.now();
-      const cutoff = now - 24 * 3600 * 1000;
-      if (id && typeof id === 'string') {
+      if (id) {
         if (this._seenMap.has(id)) {
           return json(200, { reply: null, duplicate: true });
         }
-        this._seenMap.set(id, now);
-        // Prune old entries
-        for (const [k, t] of this._seenMap) {
-          if (t < cutoff) this._seenMap.delete(k);
+        if (this._inFlight.has(id)) {
+          const references = this._inFlightRefs.get(id) || 1;
+          this._inFlightRefs.set(id, references + 1);
+          return json(200, { reply: null, inFlight: true });
         }
-        if (this._seenMap.size > 200) {
-          const first = this._seenMap.keys().next().value;
-          this._seenMap.delete(first);
-        }
+        this._inFlight.add(id);
+        this._inFlightRefs.set(id, 1);
       }
 
       // (2) Run handle() raced against deadline
       const deadlineMs = Number(this.env.REPLY_DEADLINE_MS) || 25000;
-      let settled = false;
       let result;
       const timeoutPromise = new Promise(resolve => {
         this._deadlineTimer = setTimeout(() => resolve('deadline'), deadlineMs);
@@ -213,26 +276,51 @@ export class SenderSession {
       })();
 
       result = await Promise.race([handlePromise, timeoutPromise]);
-      settled = true;
       if (this._deadlineTimer) { clearTimeout(this._deadlineTimer); this._deadlineTimer = null; }
 
       if (result === 'deadline') {
         const lang = sess.conv.lang || 'kn';
-        log('wa_reply_deadline', {}, 'warn');
+        log('wa_reply_deadline', { id }, 'warn');
+        try {
+          await this._persistState();
+        } catch {
+          // Swallow storage errors
+        }
         return json(200, { reply: s(lang, 'slowReply') });
       }
 
-      // (3) Persist state
+      // (3) Persist rate-limit state, but do not persist the new id as seen.
       try {
-        if (this.storage) {
-          const seenArr = [...this._seenMap.entries()];
-          await this.storage.put({ rl: this.session.snapshot(), seen: seenArr });
-        }
+        await this._persistState();
       } catch {
         // Swallow storage errors
       }
 
       return json(200, result);
+    }
+    if (path === '/ack') {
+      await this.load();
+      const ack = await request.json().catch(() => ({}));
+      const id = typeof ack.id === 'string' && ack.id ? ack.id : '';
+      if (!id) return json(400, { ok: false });
+
+      if (ack.ok === true) {
+        this._seenMap.set(id, Date.now());
+        this._pruneSeen();
+        this._inFlight.delete(id);
+        this._inFlightRefs.delete(id);
+        try {
+          await this._persistState();
+        } catch {
+          // Swallow storage errors
+        }
+        return json(200, { ok: true });
+      }
+
+      // Send failed: release the in-flight slot so a redelivery is answered.
+      this._inFlight.delete(id);
+      this._inFlightRefs.delete(id);
+      return json(200, { ok: false });
     }
     return text(404, 'not found');
   }

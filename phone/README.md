@@ -9,9 +9,9 @@ WhatsApp (main channel) and a Twilio ConversationRelay voice line that give the 
 - **Emergencies first, deterministic**: 112, 181, 1098, 108, 14416, 14567, 1930 (`src/safety.js`), before any data or AI.
 - **Everything else** goes to the website's engine (`civic-tools` ChatAgent: same guards, data and free-model Worker `ask-my-district`), or gets a polite out-of-scope reply.
 - **Privacy**: no call recording, no logs (observability off). Per-sender memory (language, last scheme, district) lives in a
-  Durable Object's memory, named by a keyed hash of the number, never the number itself. The WhatsApp sender Durable Object also
-  keeps the recent message ids (up to 200, for 24 hours) and the rate-limit timestamps, so dedupe and the send limits survive
-  a restart. No message text and no phone number are stored.
+  Durable Object's memory, named by a keyed hash of the number, never the number itself. The WhatsApp sender Durable Object
+  keeps only message ids and rate-limit timestamps, deleted 30 days after the sender's last message (alarm). Dedupe window
+  is 24 hours (max 200 ids). No message text and no phone number are stored.
 - **Signatures**: `X-Twilio-Signature` checked on every webhook and on the WebSocket handshake. No token, no service (503).
 
 ## Setup
@@ -57,7 +57,7 @@ Env vars (`[vars]` in `wrangler.toml`): `DATA_BASE`, `ASK_URL`, `USE_LLM`.
 Service bindings: `ASK` → service `ask-my-district` (free-model chat; OpenRouter `:free` models only, key stays there); `AI` — Workers AI for WhatsApp voice notes (Whisper).
 
 Durable Object bindings (SQLite-backed, Free plan): `SENDER` → `SenderSession` (the WhatsApp sender session: message ids and
-rate-limit timestamps only — no text, no numbers); `CALL` → `CallSession`.
+rate-limit timestamps only — deleted 30 days after last message; no text, no numbers); `CALL` → `CallSession`.
 
 Worker secrets (set only with `npx wrangler@latest secret put <NAME>`; never committed): `TWILIO_AUTH_TOKEN`, `WA_VERIFY_TOKEN`, `WA_APP_SECRET`, `WA_TOKEN`, `WA_PHONE_NUMBER_ID` (Meta WhatsApp Cloud API at `/wa/webhook`), and `HASH_KEY` (keys the hash that names per-sender memory).
 

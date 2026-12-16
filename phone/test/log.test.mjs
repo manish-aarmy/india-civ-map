@@ -26,11 +26,19 @@ test('scrub redacts bearer credentials, signatures, and Meta tokens', () => {
   assert.equal(scrub('EAAG12345678901234567890'), '[redacted]');
 });
 
-test('log masks phone fields and redacts sensitive fields', () => {
+test('log uses an allow-list and drops phone and unknown fields', () => {
   const { lines, sink } = memorySink();
   setLogSink(sink);
 
   log('test', {
+    id: 'wamid.test',
+    status: 200,
+    code: 190,
+    attempt: 1,
+    attempts: 2,
+    reason: 'retry',
+    type: 'text',
+    error: new TypeError('private error message'),
     from: '919900752200',
     to: '919900752201',
     wa_id: '919900752202',
@@ -48,22 +56,23 @@ test('log masks phone fields and redacts sensitive fields', () => {
   setLogSink(null);
   assert.equal(lines.length, 1);
   const entry = JSON.parse(lines[0]);
-  assert.equal(entry.from, '91********00');
-  assert.equal(entry.to, '91********01');
-  assert.equal(entry.wa_id, '91********02');
-  assert.equal(entry.phone, '91********03');
-  assert.equal(entry.number, '91********04');
-  for (const key of ['body', 'text', 'token', 'secret', 'authorization', 'message', 'caption']) {
-    assert.equal(entry[key], '[redacted]');
+  assert.deepEqual(Object.keys(entry), ['t', 'level', 'event', 'id', 'status', 'code', 'attempt', 'attempts', 'reason', 'type', 'error']);
+  assert.equal(entry.error, 'TypeError');
+  assert.ok(!lines[0].includes('91990075220'));
+  assert.ok(!lines[0].includes('91*'));
+  for (const key of ['from', 'to', 'wa_id', 'phone', 'number', 'body', 'text', 'token', 'secret', 'authorization', 'message', 'caption']) {
+    assert.ok(!(key in entry));
   }
 });
 
-test('log scrubs, truncates, and keeps primitive fields', () => {
+test('log scrubs allowed strings, truncates them, and keeps allowed primitives', () => {
   const { lines, sink } = memorySink();
   setLogSink(sink);
 
   log('test', {
-    detail: `919900752200 ${'x'.repeat(300)}`,
+    reason: `Bearer secret-value ${'x'.repeat(300)}`,
+    status: 503,
+    attempts: 3,
     count: 42,
     enabled: true,
     missing: null,
@@ -74,14 +83,13 @@ test('log scrubs, truncates, and keeps primitive fields', () => {
 
   setLogSink(null);
   const entry = JSON.parse(lines[0]);
-  assert.equal(entry.detail.length, 200);
-  assert.match(entry.detail, /^91\*+00 /);
-  assert.equal(entry.count, 42);
-  assert.equal(entry.enabled, true);
-  assert.ok(!('missing' in entry));
-  assert.ok(!('absent' in entry));
-  assert.match(entry.object, /91\*+00/);
-  assert.match(entry.array, /91\*+01/);
+  assert.equal(entry.reason.length, 200);
+  assert.match(entry.reason, /^Bearer \[redacted\]/);
+  assert.equal(entry.status, 503);
+  assert.equal(entry.attempts, 3);
+  for (const key of ['count', 'enabled', 'missing', 'absent', 'object', 'array']) {
+    assert.ok(!(key in entry));
+  }
 });
 
 test('log never throws on circular objects', () => {
@@ -117,10 +125,10 @@ test('setLogSink swaps sinks and null restores the default', () => {
   assert.equal(JSON.parse(defaults[0]).event, 'default');
 });
 
-test('log emits one line of valid JSON', () => {
+test('log emits one line of valid JSON with only allowed fields', () => {
   const { lines, sink } = memorySink();
   setLogSink(sink);
-  log('json', { detail: 'first\nsecond' });
+  log('json', { reason: 'first\nsecond', detail: 'dropped' });
   setLogSink(null);
 
   assert.equal(lines.length, 1);
@@ -129,5 +137,16 @@ test('log emits one line of valid JSON', () => {
   assert.match(entry.t, /^\d{4}-\d{2}-\d{2}T/);
   assert.equal(entry.level, 'info');
   assert.equal(entry.event, 'json');
-  assert.equal(entry.detail, 'first\nsecond');
+  assert.equal(entry.reason, 'first\nsecond');
+  assert.ok(!('detail' in entry));
+});
+
+test('log accepts only an error name for the error field', () => {
+  const { lines, sink } = memorySink();
+  setLogSink(sink);
+  log('errors', { error: 'private error message' });
+  setLogSink(null);
+
+  const entry = JSON.parse(lines[0]);
+  assert.ok(!('error' in entry));
 });

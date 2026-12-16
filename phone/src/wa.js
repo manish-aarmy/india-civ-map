@@ -97,10 +97,32 @@ export function parseWaPayload(payload) {
 
 /** Best-effort guard against Meta redelivering the same message to the same isolate. */
 const SEEN = new Map();
+
+function pruneSeen(now) {
+  for (const [key, timestamp] of SEEN) {
+    if (now - timestamp > 3600e3 || SEEN.size > 2000) SEEN.delete(key);
+    else break;
+  }
+}
+
+export function hasSeen(id, now = Date.now()) {
+  pruneSeen(now);
+  return SEEN.has(id);
+}
+
+/** Record a message only after it has been answered or intentionally needs no reply. */
+export function markSeen(id, now = Date.now()) {
+  pruneSeen(now);
+  SEEN.set(id, now);
+  return true;
+}
+
+/** Backwards-compatible atomic prefilter for callers outside processWa. */
 export function firstTime(id, now = Date.now()) {
-  for (const [k, t] of SEEN) if (now - t > 3600e3 || SEEN.size > 2000) SEEN.delete(k); else break;
+  pruneSeen(now);
   if (SEEN.has(id)) return false;
-  SEEN.set(id, now); return true;
+  SEEN.set(id, now);
+  return true;
 }
 export const _resetSeen = () => SEEN.clear();
 
@@ -152,6 +174,8 @@ export async function graph(env, path, body, options = {}) {
   const timeoutMs = Number.isFinite(Number(opts.timeoutMs)) && Number(opts.timeoutMs) > 0
     ? Number(opts.timeoutMs)
     : 8000;
+  const logId = typeof opts.logId === 'string' && opts.logId ? opts.logId : undefined;
+  const logFields = fields => logId ? { id: logId, ...fields } : fields;
 
   if (!env?.WA_TOKEN || !env?.WA_PHONE_NUMBER_ID) {
     return { ok: false, skipped: true, attempts: 0 };
@@ -188,12 +212,12 @@ export async function graph(env, path, body, options = {}) {
 
       if (attempt < maxAttempts) {
         const delay = 250 * (3 ** (attempt - 1));
-        log('wa_send_retry', { status: 0, attempt }, 'warn');
+        log('wa_send_retry', logFields({ status: 0, attempt }), 'warn');
         await sleep(delay);
         continue;
       }
 
-      log('wa_send_failed', { status: 0, attempts: attempt }, 'error');
+      log('wa_send_failed', logFields({ status: 0, attempts: attempt }), 'error');
       return { ok: false, status: 0, attempts: attempt, permanent: false };
     } finally {
       if (fallbackTimer !== undefined) clearTimeout(fallbackTimer);
@@ -205,7 +229,7 @@ export async function graph(env, path, body, options = {}) {
     if (succeeded) {
       // A read receipt is not a sent message, so it does not produce wa_send_ok.
       if (body?.type === 'text' && body?.to !== undefined) {
-        log('wa_send_ok', { to: body.to, attempts: attempt }, 'info');
+        log('wa_send_ok', logFields({ attempts: attempt }), 'info');
       }
       return { ok: true, status, attempts: attempt, permanent: false };
     }
@@ -215,12 +239,12 @@ export async function graph(env, path, body, options = {}) {
     if (code !== undefined) base.code = code;
 
     if (status === 401 || code === 190) {
-      log('wa_token_invalid', { status, code, attempts: attempt }, 'error');
+      log('wa_token_invalid', logFields({ status, code, attempts: attempt }), 'error');
       return { ...base, permanent: true, tokenInvalid: true };
     }
 
     if (code === 131030) {
-      log('wa_recipient_not_allowed', { status, code, attempts: attempt }, 'error');
+      log('wa_recipient_not_allowed', logFields({ status, code, attempts: attempt }), 'error');
       return { ...base, permanent: true };
     }
 
@@ -232,12 +256,12 @@ export async function graph(env, path, body, options = {}) {
         delay = Math.min(retryAfter * 1000, 5000);
       }
 
-      log('wa_send_retry', { status, attempt }, 'warn');
+      log('wa_send_retry', logFields({ status, attempt }), 'warn');
       await sleep(delay);
       continue;
     }
 
-    log('wa_send_failed', { status, code, attempts: attempt }, 'error');
+    log('wa_send_failed', logFields({ status, code, attempts: attempt }), 'error');
     if (status >= 400 && status < 500 && !isRetryableStatus(status)) return { ...base, permanent: true };
     return { ...base, permanent: false };
   }
@@ -278,6 +302,17 @@ function replyParts(reply) {
   return [String(reply)];
 }
 
+function normalizeAskReply(reply) {
+  if (reply && typeof reply === 'object' && !Array.isArray(reply) && Object.prototype.hasOwnProperty.call(reply, 'reply')) {
+    return {
+      reply: reply.reply,
+      duplicate: reply.duplicate === true,
+      inFlight: reply.inFlight === true
+    };
+  }
+  return { reply, duplicate: false, inFlight: false };
+}
+
 /** Answer every new message in a verified payload. `ask(msg)` returns a string or an array of strings. */
 export async function processWa(payload, env, ask, opts = {}) {
   const options = typeof opts === 'function' ? { fetchImpl: opts } : (opts && typeof opts === 'object' ? opts : {});
@@ -286,10 +321,10 @@ export async function processWa(payload, env, ask, opts = {}) {
     sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms)),
     retries = 2,
     now,
-    errorText = null
+    errorText = null,
+    onResult
   } = options;
 
-  const graphOpts = { fetchImpl, sleep, retries };
   const maxAge = Number(env?.WA_MAX_AGE_SEC) || 3600;
   const messages = parseWaPayload(payload);
 
@@ -303,18 +338,21 @@ export async function processWa(payload, env, ask, opts = {}) {
 
     let skipReason = null;
     if (message.type === 'reaction' || message.type === 'system') skipReason = 'type';
-    else if (!firstTime(message.id)) skipReason = 'duplicate';
+    else if (hasSeen(message.id, now ?? Date.now())) skipReason = 'duplicate';
     else if (message.ts > 0 && now !== undefined && (now / 1000 - message.ts) > maxAge) skipReason = 'stale';
 
     if (skipReason) {
       skipped++;
-      log('wa_skip', { from: message.from, reason: skipReason, type: message.type }, 'info');
+      log('wa_skip', { id: message.id, reason: skipReason, type: message.type }, 'info');
       continue;
     }
 
-    log('wa_in', { from: message.from, type: message.type }, 'info');
+    log('wa_in', { id: message.id, type: message.type }, 'info');
 
+    let acknowledged = false;
     try {
+      const graphOpts = { fetchImpl, sleep, retries, logId: message.id };
+
       // Read receipts are best-effort and must never prevent a reply.
       try {
         await markRead(env, message.id, graphOpts);
@@ -326,13 +364,21 @@ export async function processWa(payload, env, ask, opts = {}) {
       let askFailed = false;
       try {
         reply = await ask(message);
-      } catch {
+      } catch (error) {
         askFailed = true;
-        log('wa_ask_failed', { from: message.from, type: message.type }, 'error');
+        log('wa_ask_failed', { id: message.id, type: message.type, error: error?.name }, 'error');
         reply = errorText;
       }
 
-      const parts = replyParts(reply);
+      const normalized = normalizeAskReply(reply);
+      if (normalized.inFlight) {
+        // Another delivery owns this id. Do not acknowledge it as seen and
+        // do not release that delivery's in-flight slot.
+        skipped++;
+        continue;
+      }
+
+      const parts = replyParts(normalized.reply);
 
       if (askFailed && parts.length === 0) {
         failed++;
@@ -350,11 +396,32 @@ export async function processWa(payload, env, ask, opts = {}) {
           if (result.permanent === true) break;
         }
       }
-      if (messageAnswered) answered++;
+
       if (messageFailed) failed++;
+      if (messageAnswered) {
+        answered++;
+        acknowledged = true;
+        markSeen(message.id, now ?? Date.now());
+      } else if (!askFailed && parts.length === 0) {
+        // A null/empty reply is intentional (for example a quiet rate limit),
+        // so there is nothing left to resend.
+        skipped++;
+        acknowledged = true;
+        markSeen(message.id, now ?? Date.now());
+      } else if (!messageFailed) {
+        failed++;
+      }
     } catch {
       // Isolate failures so later messages in the same payload are still handled.
       failed++;
+    } finally {
+      if (typeof onResult === 'function') {
+        try {
+          await onResult(message, acknowledged);
+        } catch {
+          // Acknowledgement bookkeeping must never break the message loop.
+        }
+      }
     }
   }
 

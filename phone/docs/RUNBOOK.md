@@ -62,9 +62,10 @@ After deploy, GET `https://<worker>/.health` and check:
 - Public chat uses OpenRouter :free only (not NIM) — see separate chat service
 
 ## Data retention
-- Durable Object stores only message IDs and timestamps (max 200 IDs, 24h TTL)
-- Rate-limit state stores only timestamps (no message text, no phone numbers)
-- Logs mask phone numbers and redact bodies/tokens — never store full numbers or message content
+- Durable Object keeps only message ids and rate-limit timestamps, deleted 30 days after the last message (alarm overwrites on each write)
+- Dedupe window: 24 hours (max 200 ids per sender)
+- Logs contain only event, timestamp, and message id (+ status codes); no phone numbers, no message bodies, no tokens
+- Workers Logs stay off; if ever turned on, retention must be 30 days or less
 
 ## Files changed
 - `phone/src/wa.js` — parseWaPayload sender regex `/^\d{1,20}$/`, processWa answered/failed per-message counting, graph() retry/backoff

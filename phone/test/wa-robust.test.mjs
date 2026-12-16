@@ -397,7 +397,126 @@ test('processWa logs contain no full phone number, token, or message body', asyn
   assert.ok(!output.includes('test_wa_token_not_real'));
   assert.ok(!output.includes('private incoming body'));
   assert.ok(!output.includes('private outgoing body'));
-  assert.match(output, /91\*+00/);
+  assert.ok(!output.includes('91*'));
+  const allowed = new Set(['t', 'level', 'event', 'id', 'status', 'code', 'attempt', 'attempts', 'reason', 'type', 'error']);
+  for (const line of lines) {
+    const entry = JSON.parse(line);
+    assert.ok(Object.keys(entry).every(key => allowed.has(key)));
+    assert.ok(!('from' in entry));
+    assert.ok(!('to' in entry));
+  }
+});
+
+test('processWa leaves a failed message unseen so redelivery is answered', async () => {
+  _resetSeen();
+  let textCalls = 0;
+  let asks = 0;
+  const acknowledgements = [];
+  const fetchImpl = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    if (body.status === 'read') return jsonResponse(200);
+    textCalls++;
+    return textCalls === 1 ? jsonResponse(500) : jsonResponse(200);
+  };
+
+  const first = await processWa(payload([message({ id: 'retry-after-failure' })]), ENV, async () => {
+    asks++;
+    return 'reply';
+  }, {
+    fetchImpl,
+    retries: 0,
+    onResult: async (_message, ok) => { acknowledgements.push(ok); }
+  });
+  assert.equal(first.answered, 0);
+  assert.equal(first.failed, 1);
+  assert.deepEqual(acknowledgements, [false]);
+
+  const redelivery = await processWa(payload([message({ id: 'retry-after-failure' })]), ENV, async () => {
+    asks++;
+    return 'reply';
+  }, {
+    fetchImpl,
+    retries: 0,
+    onResult: async (_message, ok) => { acknowledgements.push(ok); }
+  });
+  assert.equal(redelivery.answered, 1);
+  assert.equal(redelivery.skipped, 0);
+  assert.equal(textCalls, 2);
+  assert.equal(asks, 2);
+  assert.deepEqual(acknowledgements, [false, true]);
+});
+
+test('processWa marks a successful message seen so redelivery is skipped', async () => {
+  _resetSeen();
+  let textCalls = 0;
+  let asks = 0;
+  const acknowledgements = [];
+  const fetchImpl = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    if (body.status === 'read') return jsonResponse(200);
+    textCalls++;
+    return jsonResponse(200);
+  };
+  const options = {
+    fetchImpl,
+    retries: 0,
+    onResult: async (_message, ok) => { acknowledgements.push(ok); }
+  };
+  const body = payload([message({ id: 'skip-after-success' })]);
+
+  const first = await processWa(body, ENV, async () => {
+    asks++;
+    return 'reply';
+  }, options);
+  const redelivery = await processWa(body, ENV, async () => {
+    asks++;
+    return 'reply';
+  }, options);
+
+  assert.equal(first.answered, 1);
+  assert.deepEqual(redelivery, { received: 1, answered: 0, skipped: 1, failed: 0 });
+  assert.equal(textCalls, 1);
+  assert.equal(asks, 1);
+  assert.deepEqual(acknowledgements, [true]);
+});
+
+test('processWa answers a concurrent duplicate only once', async () => {
+  _resetSeen();
+  let inFlight = false;
+  let textCalls = 0;
+  let releaseSend;
+  let sendStarted;
+  const started = new Promise(resolve => { sendStarted = resolve; });
+  const gate = new Promise(resolve => { releaseSend = resolve; });
+  const fetchImpl = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    if (body.status === 'read') return jsonResponse(200);
+    textCalls++;
+    sendStarted();
+    await gate;
+    return jsonResponse(200);
+  };
+  const ask = async () => {
+    if (inFlight) return { reply: null, inFlight: true };
+    inFlight = true;
+    return 'reply';
+  };
+  const options = {
+    fetchImpl,
+    retries: 0,
+    onResult: async (_message, ok) => { if (ok) inFlight = false; }
+  };
+  const body = payload([message({ id: 'concurrent-duplicate' })]);
+
+  const first = processWa(body, ENV, ask, options);
+  await started;
+  const duplicate = await processWa(body, ENV, ask, options);
+  releaseSend();
+  const original = await first;
+
+  assert.equal(textCalls, 1);
+  assert.equal(original.answered, 1);
+  assert.deepEqual(duplicate, { received: 1, answered: 0, skipped: 1, failed: 0 });
 });
 
 test('firstTime remains a cheap duplicate prefilter', () => {

@@ -1,8 +1,16 @@
 // Privacy-safe structured logging for the WhatsApp helpers.
 // Plain ES module with no dependencies, suitable for Cloudflare Workers and Node.
 
-const PHONE_KEYS = new Set(['from', 'to', 'wa_id', 'phone', 'number']);
-const REDACT_KEYS = new Set(['body', 'text', 'token', 'secret', 'authorization', 'message', 'caption']);
+const ALLOWED_FIELDS = new Set([
+  'id',
+  'status',
+  'code',
+  'attempt',
+  'attempts',
+  'reason',
+  'type',
+  'error'
+]);
 
 const BEARER_RE = /Bearer\s+\S+/g;
 const SHA256_RE = /sha256=[0-9a-fA-F]+/g;
@@ -60,49 +68,58 @@ export function scrub(value) {
   return text;
 }
 
-function stringifyObject(value) {
+function scrubString(value) {
   try {
-    const json = JSON.stringify(value);
-    return typeof json === 'string' ? json : '[unserializable]';
+    return scrub(value).slice(0, 200);
   } catch {
-    return '[unserializable]';
+    return '';
   }
 }
 
-function processValue(value) {
+function processAllowedValue(key, value) {
   if (value === null || value === undefined) return undefined;
-  if (typeof value === 'string') return scrub(value).slice(0, 200);
-  if (typeof value === 'number' || typeof value === 'boolean') return value;
-  if (typeof value === 'object') return scrub(stringifyObject(value)).slice(0, 200);
+
+  if (key === 'error') {
+    if (typeof value === 'string') {
+      return /^[A-Za-z][A-Za-z0-9_]*$/.test(value) ? scrubString(value) : undefined;
+    }
+    try {
+      if (value && typeof value.name === 'string' && /^[A-Za-z][A-Za-z0-9_]*$/.test(value.name)) {
+        return scrubString(value.name);
+      }
+    } catch {
+      return undefined;
+    }
+    return undefined;
+  }
+
+  if (typeof value === 'string') return scrubString(value);
+  if (typeof value === 'number') return Number.isFinite(value) ? value : undefined;
+  if (typeof value === 'boolean') return value;
   return undefined;
 }
 
 /**
- * Write one JSON line. Field names and values are sanitized so that common
- * mistakes cannot accidentally place a phone number, token, or message body in
- * application logs. This function intentionally never throws.
+ * Write one JSON line. Only the fixed event metadata and a small allow-list
+ * of identifiers and diagnostic values are emitted. Unknown fields are
+ * dropped rather than masked, so phone numbers and message content cannot be
+ * retained accidentally. This function intentionally never throws.
  */
 export function log(event, fields = {}, level = 'info') {
   try {
     const safeFields = Object.create(null);
     const source = fields !== null && typeof fields === 'object' ? fields : {};
-    const entries = Object.entries(source);
 
-    for (const [key, value] of entries) {
-      if (value === null || value === undefined) continue;
-
-      if (PHONE_KEYS.has(key)) {
-        safeFields[key] = maskPhone(value);
-      } else if (REDACT_KEYS.has(key)) {
-        safeFields[key] = '[redacted]';
-      } else {
-        const processed = processValue(value);
-        if (processed !== undefined) safeFields[key] = processed;
-      }
+    for (const [key, value] of Object.entries(source)) {
+      if (!ALLOWED_FIELDS.has(key)) continue;
+      const processed = processAllowedValue(key, value);
+      if (processed !== undefined) safeFields[key] = processed;
     }
 
-    const line = JSON.stringify({ t: new Date().toISOString(), level, event, ...safeFields });
-    (customSink ?? defaultSink)(level, line);
+    const safeEvent = typeof event === 'string' ? scrubString(event) : '';
+    const safeLevel = typeof level === 'string' ? scrubString(level) : 'info';
+    const line = JSON.stringify({ t: new Date().toISOString(), level: safeLevel, event: safeEvent, ...safeFields });
+    (customSink ?? defaultSink)(safeLevel, line);
   } catch {
     // Logging must never interfere with request handling.
   }
