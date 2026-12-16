@@ -126,3 +126,11 @@ The preview worker tries OpenRouter first, then falls back to a local rule engin
 - 2026-12-15 (Chief M2): Test product command strings against the real offline engine before using them in chips. A plausible “Tell me about pensions” question was parsed as a district name; “Old age pension” follows the supported offline scheme path.
 - 2026-12-15 (Chief M2): Normalize voice commands with a leading/trailing trim before punctuation cleanup, then test whitespace + punctuation together. Unit tests alone did not catch browser persistence; browser tests alone did not catch punctuation—both layers are needed.
 - 2026-12-15 (Chief M2): Keep independent-model review as a hard done gate even when implementation and test results are strong; self-review is recorded but never substitutes for a different model or native speaker.
+
+### 2026-12-17 — Civi: remove banned ₹20,000 pension-income figure (fix/pension-income-no-figure, base chatbot-prototype)
+- REVIEW-FIXES item A (remove the ₹20,000 pension income figure everywhere, route to "check at the office", no figure, all 3 languages) was only partly done on chatbot-prototype: data/eligibility/schemes.json and phone/src/schemes/eligibility/schemes.json were clean, but notes/precheck-data/strings_all.json still carried the figure in S210 and S212 (en/kn/hi).
+- Fixed S210 and S212: replaced the ₹20,000 income-limit condition with office-routed guidance ("check at the Nadakacheri / taluk office for the current limit"), kn/hi marked [NEEDS HUMAN REVIEW: machine-drafted].
+- Added tests/pension-income-figure.test.mjs (4 tests): scans strings_all.json plus both eligibility rules files (defence in depth) and fails on any banned figure; asserts S210/S212 route to office with no figure.
+- Tests: root suite 140/140 pass (was 136, +4 new), phone suite 116/116 pass, 0 fail. JSON valid, diff is 6 lines only (no reformatting).
+- Lesson — surgical text replacement on raw files beats json.load/json.dump round-trip, which reformatted the entire JSON (3334-line diff) even with matching indent.
+- Still open: native kn/hi reviewer for the 2 translated strings; Nemotron 3 Ultra different-model review; Manish review/merge (no merge without Manish's yes).
