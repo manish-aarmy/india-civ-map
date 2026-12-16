@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const data = new DataSource({ loader: async rel => JSON.parse(await readFile(path.join(ROOT, rel), 'utf8')) });
 const schemes = JSON.parse(await readFile(path.join(ROOT, 'data/schemes.json'), 'utf8'));
 // Official government or statutory-body sites (PFRDA, SIDBI's Stand-Up Mitra, MUDRA, CSC's maandhan.in).
-const OFFICIAL = /(\.gov\.in|\.nic\.in|^pfrda\.org\.in|^www\.pfrda\.org\.in|^maandhan\.in|^www\.mudra\.org\.in|^www\.standupmitra\.in)$/;
+const OFFICIAL = /(?:^|\.)(?:gov\.in|nic\.in|pfrda\.org\.in|maandhan\.in|mudra\.org\.in|standupmitra\.in)$/;
 
 test('every scheme (and so every eligibility figure in it) cites an official source page and the issuing body', () => {
   assert.ok(schemes.meta.src && schemes.meta.checked, 'list-level source and checked date');

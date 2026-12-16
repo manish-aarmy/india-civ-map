@@ -61,7 +61,7 @@ async function chat(model, prompt, max = 2500) {
   for (let i = 0; i < 4; i++) {
     try {
       const r = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { method: 'POST', headers: { authorization: 'Bearer ' + process.env.NVIDIA_API_KEY, 'content-type': 'application/json' },
-        body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: max }), signal: AbortSignal.timeout(300000) });
+        body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: max }), signal: AbortSignal.timeout(120000) });
       if (r.status === 401 || r.status === 403) throw Object.assign(new Error('NIM key rejected (' + r.status + ')'), { fatal: true });
       if (!r.ok) throw new Error('NIM ' + r.status);
       const j = await r.json(); return (j.choices?.[0]?.message?.content || '').trim();
