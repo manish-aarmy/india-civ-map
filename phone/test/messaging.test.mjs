@@ -105,6 +105,22 @@ test('WhatsApp eligibility check: question by question with the shared rules, re
   t = await say('1'); assert.match(t, /Ration card/);
 });
 
+test('WhatsApp pension check: a Sandhya work-group case asks the office to confirm the income limit', async () => {
+  const env = makeEnv();
+  const from = 'whatsapp:+919900001010';
+  const say = async b => unxml(await (await call(env, await signedPost('/msg/incoming', waParams(b, from)))).text());
+  let t = await say('old age pension check');
+  t = await say('1'); // Karnataka
+  t = await say('67');
+  t = await say('no'); // no other pension
+  t = await say('2'); // no BPL card
+  assert.match(t, /main work/i);
+  t = await say('1'); // small or marginal farmer
+  assert.match(t, /Check at the office/i);
+  assert.match(t, /confirm the current income limit at the office/i);
+  assert.doesNotMatch(t, /₹\s*20,?000/i);
+});
+
 test('WhatsApp eligibility check: an emergency mid-check still gets helplines; "stop" ends it', async () => {
   const env = makeEnv();
   const from = 'whatsapp:+919900009999';
