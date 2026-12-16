@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ration-office",
+  "en": "Which office handles ration cards?",
+  "hi": "राशन कार्ड का काम कौन सा कार्यालय करता है?",
+  "kn": "ಪಡಿತರ ಚೀಟಿಗೆ ಯಾವ ಕಚೇರಿ?"
+ },
+ {
+  "id": "ration-apply",
+  "en": "How do I apply for a new ration card?",
+  "hi": "नया राशन कार्ड कैसे बनवाएँ?",
+  "kn": "ಹೊಸ ರೇಷನ್ ಕಾರ್ಡ್ ಹೇಗೆ ಪಡೆಯುವುದು?"
+ },
+ {
+  "id": "old-age-pension",
+  "en": "Am I eligible for old age pension?",
+  "hi": "क्या मैं वृद्धावस्था पेंशन के लिए पात्र हूँ?",
+  "kn": "ವೃದ್ಧಾಪ್ಯ ವೇತನಕ್ಕೆ ನಾನು ಅರ್ಹನೇ?"
+ },
+ {
+  "id": "widow-pension",
+  "en": "Who can get widow pension?",
+  "hi": "विधवा पेंशन किसे मिल सकती है?",
+  "kn": "ವಿಧವಾ ವೇತನ ಯಾರಿಗೆ ಸಿಗುತ್ತದೆ?"
+ },
+ {
+  "id": "complaint",
+  "en": "How do I file a complaint about a government service?",
+  "hi": "सरकारी सेवा की शिकायत कैसे करें?",
+  "kn": "ಸರ್ಕಾರಿ ಸೇವೆಯ ಬಗ್ಗೆ ದೂರು ಹೇಗೆ ನೀಡುವುದು?"
+ },
+ {
+  "id": "rti",
+  "en": "How do I file an RTI?",
+  "hi": "RTI कैसे लगाएँ?",
+  "kn": "ಮಾಹಿತಿ ಹಕ್ಕು (RTI) ಅರ್ಜಿ ಹೇಗೆ ಸಲ್ಲಿಸುವುದು?"
+ },
+ {
+  "id": "district-office",
+  "en": "Which district office should I contact?",
+  "hi": "मुझे किस ज़िला कार्यालय से संपर्क करना चाहिए?",
+  "kn": "ನಾನು ಯಾವ ಜಿಲ್ಲಾ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಬೇಕು?"
+ },
+ {
+  "id": "farmer-schemes",
+  "en": "Schemes for farmers",
+  "hi": "किसानों के लिए योजनाएँ",
+  "kn": "ರೈತರಿಗೆ ಯೋಜನೆಗಳು"
+ },
+ {
+  "id": "tap-water",
+  "en": "How many homes have tap water?",
+  "hi": "कितने घरों में नल का पानी है?",
+  "kn": "ಎಷ್ಟು ಮನೆಗಳಿಗೆ ನಲ್ಲಿ ನೀರು ಇದೆ?"
+ }
+]
