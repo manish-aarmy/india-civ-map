@@ -100,7 +100,7 @@ export default {
     ['ignoaps', 'Old age pension (NSAP): age 60+, from a BPL family. Apply at the Gram Panchayat, block office or municipality.'],
     ['ignwps', 'Widow pension (NSAP): widows aged 40–79 from a BPL family. Apply at the same offices.'],
     ['apy', 'Atal Pension Yojana: join at age 18–40 at your bank or post office; pension from age 60.'],
-    ['pmsym', 'PM Shram Yogi Maandhan: for workers aged 18–40 earning up to ₹15,000 a month; at a Common Service Centre.'],
+    ['pmsym', 'PM Shram Yogi Maandhan: for workers aged 18–40; the income limit is checked at the Common Service Centre.'],
   ],
   ans_pension_check: 'Check the rules on the official site or at a Common Service Centre (CSC). States often add more money.',
   ans_pension_say: 'Old age pension is for people above 60 from poor families. Widow pension is for widows aged 40 to 79. Apply at the Gram Panchayat or block office. Young workers can join Atal Pension Yojana at a bank or post office.',
