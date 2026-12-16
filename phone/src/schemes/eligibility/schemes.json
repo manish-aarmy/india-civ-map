@@ -2680,7 +2680,7 @@
        "sevasindhu_ignoaps",
        "sevasindhu_sandhya"
       ],
-      "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+      "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': age above 65 years",
       "checked": "2026-12-12",
       "status": "verified",
       "note": "Seva Sindhu says 'above 60' / 'above 65'; PIB says '60 years and above' and the Karnataka pension table starts a band at 65. The checker treats 60 and 65 as eligible; the office decides edge cases."
@@ -2896,57 +2896,6 @@
       "status": "verified",
       "note": "Older, undated, machine-translated page. The current Seva Sindhu page does not list the groups."
      }
-    },
-    {
-     "id": "p_income",
-     "type": "number",
-     "text": {
-      "en": "About how much do you and your husband or wife earn together in a year (in rupees)?",
-      "kn": "ನೀವು ಮತ್ತು ನಿಮ್ಮ ಪತಿ/ಪತ್ನಿ ಸೇರಿ ವರ್ಷಕ್ಕೆ ಸುಮಾರು ಎಷ್ಟು ಸಂಪಾದಿಸುತ್ತೀರಿ (ರೂಪಾಯಿಗಳಲ್ಲಿ)?",
-      "hi": "आप और आपके पति/पत्नी मिलकर साल में लगभग कितना कमाते हैं (रुपये में)?"
-     },
-     "unit": {
-      "en": "₹ per year",
-      "kn": "₹ ವರ್ಷಕ್ಕೆ",
-      "hi": "₹ प्रति वर्ष"
-     },
-     "min": 0,
-     "max": 100000000,
-     "allow_unsure": true,
-     "show_if": {
-      "all": [
-       {
-        "q": "p_karnataka",
-        "op": "ne",
-        "value": "no"
-       },
-       {
-        "q": "p_age",
-        "op": "gte",
-        "value": 65
-       },
-       {
-        "q": "p_other",
-        "op": "ne",
-        "value": "yes"
-       },
-       {
-        "q": "p_bpl",
-        "op": "ne",
-        "value": "yes"
-       }
-      ]
-     },
-     "source": {
-      "refs": [
-       "sevasindhu_sandhya",
-       "rcb_social_security"
-      ],
-      "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; Social Security Schemes page: combined income of husband and wife not above Rs 20,000",
-      "checked": "2026-12-12",
-      "status": "unverifiable",
-      "note": "Both official pages show ₹20,000, but newspapers (19 to 23 Aug 2026) report a Revenue Department order of 19 Aug 2026 raising the social-security pension income ceiling from ₹32,000 to ₹1.20 lakh. We could not find the order or an updated official page, so ₹20,000 to ₹1.20 lakh is sent to the office."
-     }
     }
    ],
    "outcomes": [
@@ -3026,7 +2975,7 @@
          "sevasindhu_ignoaps",
          "sevasindhu_sandhya"
         ],
-        "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+        "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': age above 65 years",
         "checked": "2026-12-12",
         "status": "verified",
         "note": "Seva Sindhu says 'above 60' / 'above 65'; PIB says '60 years and above' and the Karnataka pension table starts a band at 65. The checker treats 60 and 65 as eligible; the office decides edge cases."
@@ -3039,7 +2988,7 @@
        "sevasindhu_ignoaps",
        "sevasindhu_sandhya"
       ],
-      "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+      "section": "PIB 7 Nov 2025 (IGNOAPS: aged 60 and above); Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': age above 65 years",
       "checked": "2026-12-12",
       "status": "verified",
       "note": "Seva Sindhu says 'above 60' / 'above 65'; PIB says '60 years and above' and the Karnataka pension table starts a band at 65. The checker treats 60 and 65 as eligible; the office decides edge cases."
@@ -3146,72 +3095,7 @@
      }
     },
     {
-     "id": "sandhya",
-     "verdict": "likely_eligible",
-     "when": {
-      "all": [
-       {
-        "q": "p_age",
-        "op": "gte",
-        "value": 65
-       },
-       {
-        "q": "p_work",
-        "op": "in",
-        "value": [
-         "farmer",
-         "labour",
-         "weaver",
-         "fisher",
-         "unorg"
-        ]
-       },
-       {
-        "q": "p_income",
-        "op": "lte",
-        "value": 20000
-       }
-      ]
-     },
-     "label": {
-      "en": "You seem to meet the conditions for Sandhya Suraksha",
-      "kn": "ನೀವು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾದ ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸುವಂತೆ ಕಾಣುತ್ತದೆ",
-      "hi": "आप संध्या सुरक्षा की शर्तें पूरी करते दिखते हैं"
-     },
-     "reasons": [
-      {
-       "text": {
-        "en": "You are above 65, you work in one of the listed groups, your combined income with your spouse is within ₹20,000 a year (the figure on the official service page), and you receive no other pension.",
-        "kn": "ನೀವು 65 ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರು, ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಒಂದರಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ, ಪತಿ/ಪತ್ನಿಯ ಜೊತೆ ಒಟ್ಟು ಆದಾಯ ವರ್ಷಕ್ಕೆ ₹20,000 ರ ಒಳಗಿದೆ (ಅಧಿಕೃತ ಸೇವಾ ಪುಟದ ಮೊತ್ತ), ಮತ್ತು ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿಲ್ಲ.",
-        "hi": "आप 65 से अधिक उम्र के हैं, सूचीबद्ध समूहों में से एक में काम करते हैं, पति/पत्नी के साथ कुल आय सालाना ₹20,000 के भीतर है (आधिकारिक सेवा पृष्ठ की राशि), और कोई दूसरी पेंशन नहीं लेते।"
-       },
-       "sources": [
-        "sevasindhu_sandhya",
-        "rcb_social_security"
-       ],
-       "source": {
-        "refs": [
-         "sevasindhu_sandhya",
-         "rcb_social_security"
-        ],
-        "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; groups and combined income of Rs 20,000 from the Social Security Schemes page",
-        "checked": "2026-12-12",
-        "status": "verified"
-       }
-      }
-     ],
-     "source": {
-      "refs": [
-       "sevasindhu_sandhya",
-       "rcb_social_security"
-      ],
-      "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; groups and combined income of Rs 20,000 from the Social Security Schemes page",
-      "checked": "2026-12-12",
-      "status": "verified"
-     }
-    },
-    {
-     "id": "income_mid",
+     "id": "sandhya_office",
      "verdict": "check_at_office",
      "when": {
       "all": [
@@ -3230,30 +3114,20 @@
          "fisher",
          "unorg"
         ]
-       },
-       {
-        "q": "p_income",
-        "op": "gt",
-        "value": 20000
-       },
-       {
-        "q": "p_income",
-        "op": "lte",
-        "value": 120000
        }
       ]
      },
      "label": {
-      "en": "Check at the Nadakacheri / taluk office: the income limit may have changed",
-      "kn": "ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ: ಆದಾಯ ಮಿತಿ ಬದಲಾಗಿರಬಹುದು",
-      "hi": "नाडकचेरी / तालुक कार्यालय में जाँच करें: आय सीमा बदल सकती है"
+      "en": "Check at the Nadakacheri / taluk office: you may qualify for Sandhya Suraksha",
+      "kn": "ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ: ನೀವು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾಗೆ ಅರ್ಹರಾಗಬಹುದು",
+      "hi": "नाडकचेरी / तालुक कार्यालय में जाँच करें: आप संध्या सुरक्षा के लिए पात्र हो सकते हैं"
      },
      "reasons": [
       {
        "text": {
-        "en": "The official Seva Sindhu page shows an income limit of ₹20,000 a year, but income limits for social security pensions in Karnataka may have been revised and the page may be out of date. The office can tell you the current limit.",
-        "kn": "ಅಧಿಕೃತ ಸೇವಾ ಸಿಂಧು ಪುಟ ವರ್ಷಕ್ಕೆ ₹20,000 ಆದಾಯ ಮಿತಿ ತೋರಿಸುತ್ತದೆ, ಆದರೆ ಕರ್ನಾಟಕದ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿಗಳ ಆದಾಯ ಮಿತಿಗಳು ಪರಿಷ್ಕೃತವಾಗಿರಬಹುದು ಮತ್ತು ಪುಟ ಹಳೆಯದಾಗಿರಬಹುದು. ಈಗಿನ ಮಿತಿಯನ್ನು ಕಚೇರಿ ತಿಳಿಸುತ್ತದೆ.",
-        "hi": "आधिकारिक सेवा सिंधु पृष्ठ पर सालाना ₹20,000 की आय सीमा दिखती है, पर कर्नाटक में सामाजिक सुरक्षा पेंशन की आय सीमाएँ संशोधित हुई हो सकती हैं और पृष्ठ पुराना हो सकता है। मौजूदा सीमा कार्यालय बताएगा।"
+        "en": "You are above 65 and work in one of the listed groups. Sandhya Suraksha also has a family income limit. It is being re-checked against the latest official order, so confirm the current income limit at the office.",
+        "kn": "ನೀವು 65 ವರ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರು ಮತ್ತು ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಒಂದರಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ. ಸಂಧ್ಯಾ ಸುರಕ್ಷಾಕ್ಕೂ ಕುಟುಂಬದ ಆದಾಯ ಮಿತಿ ಇದೆ. ಇದನ್ನು ಇತ್ತೀಚಿನ ಅಧಿಕೃತ ಆದೇಶದ ಪ್ರಕಾರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಪ್ರಸ್ತುತ ಆದಾಯ ಮಿತಿಯನ್ನು ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+        "hi": "आप 65 वर्ष से अधिक आयु के हैं और सूचीबद्ध समूहों में से एक में काम करते हैं। संध्या सुरक्षा में पारिवारिक आय सीमा भी है। इसे नवीनतम आधिकारिक आदेश के अनुसार दोबारा जाँचा जा रहा है, इसलिए वर्तमान आय सीमा की पुष्टि कार्यालय में करें।"
        },
        "sources": [
         "sevasindhu_sandhya",
@@ -3264,10 +3138,9 @@
          "sevasindhu_sandhya",
          "rcb_social_security"
         ],
-        "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; Social Security Schemes page: combined income of husband and wife not above Rs 20,000",
+        "section": "Seva Sindhu 'Sandhya Suraksha Yojane' and the Social Security Schemes page: age above 65 years and listed occupation groups; the family income limit is withheld pending the official 19 Aug 2026 order",
         "checked": "2026-12-12",
-        "status": "unverifiable",
-        "note": "Both official pages show ₹20,000, but newspapers (19 to 23 Aug 2026) report a Revenue Department order of 19 Aug 2026 raising the social-security pension income ceiling from ₹32,000 to ₹1.20 lakh. We could not find the order or an updated official page, so ₹20,000 to ₹1.20 lakh is sent to the office."
+        "status": "verified"
        }
       }
      ],
@@ -3276,10 +3149,9 @@
        "sevasindhu_sandhya",
        "rcb_social_security"
       ],
-      "section": "Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'; Social Security Schemes page: combined income of husband and wife not above Rs 20,000",
+      "section": "Seva Sindhu 'Sandhya Suraksha Yojane' and the Social Security Schemes page: age above 65 years and listed occupation groups; the family income limit is withheld pending the official 19 Aug 2026 order",
       "checked": "2026-12-12",
-      "status": "unverifiable",
-      "note": "Both official pages show ₹20,000, but newspapers (19 to 23 Aug 2026) report a Revenue Department order of 19 Aug 2026 raising the social-security pension income ceiling from ₹32,000 to ₹1.20 lakh. We could not find the order or an updated official page, so ₹20,000 to ₹1.20 lakh is sent to the office."
+      "status": "verified"
      }
     },
     {
@@ -3339,68 +3211,6 @@
      }
     },
     {
-     "id": "income_unsure",
-     "verdict": "check_at_office",
-     "when": {
-      "all": [
-       {
-        "q": "p_age",
-        "op": "gte",
-        "value": 65
-       },
-       {
-        "q": "p_work",
-        "op": "in",
-        "value": [
-         "farmer",
-         "labour",
-         "weaver",
-         "fisher",
-         "unorg"
-        ]
-       },
-       {
-        "q": "p_income",
-        "op": "eq",
-        "value": "unsure"
-       }
-      ]
-     },
-     "label": {
-      "en": "Check at the Nadakacheri / taluk office: your income needs a certificate",
-      "kn": "ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ: ನಿಮ್ಮ ಆದಾಯಕ್ಕೆ ಪ್ರಮಾಣಪತ್ರ ಬೇಕು",
-      "hi": "नाडकचेरी / तालुक कार्यालय में जाँच करें: आपकी आय के लिए प्रमाणपत्र चाहिए"
-     },
-     "reasons": [
-      {
-       "text": {
-        "en": "Sandhya Suraksha depends on family income, which is shown by an income certificate.",
-        "kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಕುಟುಂಬದ ಆದಾಯವನ್ನು ಅವಲಂಬಿಸಿದೆ; ಅದನ್ನು ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ತೋರಿಸುತ್ತದೆ.",
-        "hi": "संध्या सुरक्षा परिवार की आय पर निर्भर है, जो आय प्रमाणपत्र से पता चलती है।"
-       },
-       "sources": [
-        "sevasindhu_sandhya"
-       ],
-       "source": {
-        "refs": [
-         "sevasindhu_sandhya"
-        ],
-        "section": "Seva Sindhu lists the Income Certificate among the documents; income is decided from it",
-        "checked": "2026-12-12",
-        "status": "verified"
-       }
-      }
-     ],
-     "source": {
-      "refs": [
-       "sevasindhu_sandhya"
-      ],
-      "section": "Seva Sindhu lists the Income Certificate among the documents; income is decided from it",
-      "checked": "2026-12-12",
-      "status": "verified"
-     }
-    },
-    {
      "id": "default_not",
      "verdict": "likely_not",
      "label": {
@@ -3411,9 +3221,9 @@
      "reasons": [
       {
        "text": {
-        "en": "Your family does not have a BPL ration card, and you do not meet all the Sandhya Suraksha conditions (above 65, one of the listed groups, income within the limit).",
-        "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ BPL ಪಡಿತರ ಚೀಟಿ ಇಲ್ಲ, ಮತ್ತು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾದ ಎಲ್ಲ ಷರತ್ತುಗಳನ್ನು (65 ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸು, ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಒಂದು, ಆದಾಯ ಮಿತಿಯ ಒಳಗೆ) ಪೂರೈಸುವುದಿಲ್ಲ.",
-        "hi": "आपके परिवार के पास BPL राशन कार्ड नहीं है, और आप संध्या सुरक्षा की सभी शर्तें (65 से अधिक आयु, सूचीबद्ध समूहों में से एक, आय सीमा के भीतर) पूरी नहीं करते।"
+        "en": "Your family does not have a BPL ration card, and you do not meet the other Sandhya Suraksha conditions checked here (age above 65 and work in one of the listed groups).",
+        "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ BPL ಪಡಿತರ ಚೀಟಿ ಇಲ್ಲ, ಮತ್ತು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾದ ಇಲ್ಲಿ ಪರಿಶೀಲಿಸಿದ ಇತರ ಷರತ್ತುಗಳನ್ನು (65 ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸು ಮತ್ತು ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಒಂದರಲ್ಲಿ ಕೆಲಸ) ಪೂರೈಸುವುದಿಲ್ಲ.",
+        "hi": "आपके परिवार के पास BPL राशन कार्ड नहीं है, और आप संध्या सुरक्षा की यहाँ जाँची गई अन्य शर्तें (65 से अधिक आयु और सूचीबद्ध समूहों में से एक में काम) पूरी नहीं करते।"
        },
        "sources": [
         "sevasindhu_ignoaps",
@@ -3424,10 +3234,10 @@
          "sevasindhu_ignoaps",
          "sevasindhu_sandhya"
         ],
-        "section": "Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+        "section": "Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': age above 65 years and listed occupation groups",
         "checked": "2026-12-12",
         "status": "verified",
-        "note": "Catch-all: not BPL and not within the Sandhya Suraksha conditions as written on the pages we read."
+        "note": "Catch-all: not BPL and not within the Sandhya Suraksha age and occupation-group conditions checked here."
        }
       }
      ],
@@ -3436,10 +3246,10 @@
        "sevasindhu_ignoaps",
        "sevasindhu_sandhya"
       ],
-      "section": "Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': Eligibility 'People Below Poverty line / family income below Rs 20,000 per annum, age above 65 years'",
+      "section": "Seva Sindhu 'Indira Gandhi National Old Age Pension': Eligibility 'Below Poverty line, aged above 60 years'; Seva Sindhu 'Sandhya Suraksha Yojane': age above 65 years and listed occupation groups",
       "checked": "2026-12-12",
       "status": "verified",
-      "note": "Catch-all: not BPL and not within the Sandhya Suraksha conditions as written on the pages we read."
+      "note": "Catch-all: not BPL and not within the Sandhya Suraksha age and occupation-group conditions checked here."
      }
     }
    ],

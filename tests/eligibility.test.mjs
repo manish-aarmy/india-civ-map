@@ -75,8 +75,9 @@ test('nextQuestion walks the flow and hides questions that do not apply', () => 
   assert.equal(nextQuestion('pm_kisan', {}, data).id, 'k_land');
   assert.equal(nextQuestion('pm_kisan', { k_land: 'no' }, data), null); // nothing else to ask
   assert.equal(nextQuestion('pm_kisan', { k_land: 'yes' }, data).id, 'k_how');
-  assert.equal(nextQuestion('old_age_pension', { p_karnataka: 'yes', p_age: 70, p_other: 'no', p_bpl: 'yes' }, data), null); // BPL card is enough: work and income are not asked
+  assert.equal(nextQuestion('old_age_pension', { p_karnataka: 'yes', p_age: 70, p_other: 'no', p_bpl: 'yes' }, data), null); // BPL card is enough: work is not asked
   assert.equal(nextQuestion('old_age_pension', { p_karnataka: 'yes', p_age: 70, p_other: 'no', p_bpl: 'no' }, data).id, 'p_work');
+  assert.equal(nextQuestion('old_age_pension', { p_karnataka: 'yes', p_age: 70, p_other: 'no', p_bpl: 'no', p_work: 'weaver' }, data), null);
   assert.equal(visibleQuestions('old_age_pension', { p_karnataka: 'yes', p_age: 55 }, data).map(q => q.id).join(), 'p_karnataka,p_age');
 });
 test('progress counts questions that still may apply, and shrinks when some are ruled out', () => {
@@ -144,15 +145,16 @@ test('Pension: another pension goes to the office (the only source is an older, 
   assert.equal(r.verdict, 'check_at_office'); assert.equal(r.outcome, 'other_pension'); assert.equal(r.reasons[0].source.status, 'changed');
   assert.match(r.reasons[0].text.en, /older official page/);
 });
-test('Pension: Sandhya Suraksha needs age above 65, a listed group and income within ₹20,000', () => {
-  const base = { p_karnataka: 'yes', p_age: 70, p_other: 'no', p_bpl: 'no', p_work: 'weaver', p_income: 15000 };
-  assert.equal(ev('old_age_pension', base).outcome, 'sandhya'); assert.equal(ev('old_age_pension', base).verdict, 'likely_eligible');
-  assert.equal(ev('old_age_pension', { ...base, p_income: 20000 }).verdict, 'likely_eligible');
-  assert.equal(ev('old_age_pension', { ...base, p_income: 20001 }).verdict, 'check_at_office'); // official page says 20,000, may be outdated
-  assert.equal(ev('old_age_pension', { ...base, p_income: 120001 }).verdict, 'likely_not');
+test('Pension: Sandhya Suraksha age-and-group matches are sent to the office to confirm the income limit', () => {
+  const base = { p_karnataka: 'yes', p_age: 70, p_other: 'no', p_bpl: 'no', p_work: 'weaver' };
+  const r = ev('old_age_pension', base);
+  assert.equal(r.outcome, 'sandhya_office'); assert.equal(r.verdict, 'check_at_office');
+  assert.match(r.reasons[0].text.en, /confirm the current income limit at the office/);
   assert.equal(ev('old_age_pension', { ...base, p_work: 'none' }).verdict, 'likely_not');
-  assert.equal(ev('old_age_pension', { ...base, p_income: 'unsure' }).verdict, 'check_at_office');
   assert.equal(ev('old_age_pension', { ...base, p_age: 62 }).verdict, 'likely_not'); // Sandhya Suraksha starts above 65; no BPL card
+  for (const p_income of ['10000', '50000', '200000', 'unsure']) {
+    assert.equal(ev('old_age_pension', { ...base, p_income }).outcome, 'sandhya_office');
+  }
 });
 test('Pension: BPL status unknown means check at office; no BPL card and no Sandhya match is likely not', () => {
   assert.equal(ev('old_age_pension', { p_karnataka: 'yes', p_age: 62, p_other: 'no', p_bpl: 'unsure' }).verdict, 'check_at_office');
@@ -193,7 +195,8 @@ test('source audit: validateRules rejects a rule with no source, an unknown ref,
 test('source audit: anything marked unverifiable only ever leads to "check at the office"', () => {
   for (const sc of data.schemes) for (const o of sc.outcomes) if (o.source.status === 'unverifiable') assert.equal(o.verdict, 'check_at_office', `${sc.id}.${o.id}`);
   const un = allRules().filter(([, o]) => o.source.status === 'unverifiable').map(([w]) => w);
-  assert.ok(un.includes('old_age_pension.q.p_income'), 'the Sandhya Suraksha income band is flagged unverifiable');
+  assert.ok(!un.some(w => w.startsWith('old_age_pension.')), 'pension rules use check-at-office instead of an unverifiable income band');
+  assert.ok(!data.schemes.find(s => s.id === 'old_age_pension').questions.some(q => q.id === 'p_income'), 'the pension income question was removed');
 });
 test('source audit: the BPL limit stays ₹1.20 lakh (₹3 lakh is only proposed); a family above it is told the limit can be revised', () => {
   const incomeLimits = JSON.stringify(data.schemes[0].outcomes.map(o => o.when)).match(/"r_income","op":"(?:gt|lte|gte|lt)","value":(\d+)/g).map(x => +x.split(':').pop());
