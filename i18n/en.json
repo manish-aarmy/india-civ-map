@@ -264,5 +264,6 @@
  "map.show": "Show the map",
  "map.show2": "about 1.5 MB; the district details work without it",
  "map.loading": "Loading the map…",
- "map.label": "District map of India"
+ "map.label": "District map of India",
+ "map.failed": "The map could not load. Check your connection and tap Show the map again."
 }

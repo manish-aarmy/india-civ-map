@@ -275,11 +275,11 @@
   function startMap() {
     if (mapStarted) return; mapStarted = true;
     const b = $("#loadmap"); if (b) b.hidden = true; $("#loading").textContent = tr("map.loading", "Loading the map…");
-    loadMapLib().then(initDistrictMap).catch(() => { mapStarted = false; fail("The map library did not load."); });
+    loadMapLib().then(initDistrictMap).catch(() => { mapStarted = false; $("#loading").textContent = ""; if (b) { b.hidden = false; b.onclick = startMap; } toast(tr("map.failed", "The map could not load. Check your connection and tap Show the map again.")); });
   }
   function deferMap() {
     $("#loading").textContent = ""; const b = $("#loadmap"); b.hidden = false; b.onclick = startMap;
-    $("#mapwrap").addEventListener("pointerdown", e => { if (!e.target.closest("#modebar")) startMap(); }, { once: true });
+    $("#mapwrap").addEventListener("pointerdown", e => { if (!e.target.closest("#modebar,#loadmap,#legend")) startMap(); });
   }
   function initDistrictMap() {
     if (typeof maplibregl === "undefined") { fail("The map library did not load."); return; }
