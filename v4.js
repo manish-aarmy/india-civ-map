@@ -55,7 +55,8 @@
     const b = e.target.closest("[data-v4]"); const o = e.target.closest("[data-open]");
     if (o && (o.dataset.open === "schemes" || o.dataset.open === "compare")) { e.preventDefault(); o.dataset.open === "schemes" ? openSchemes() : openCompare(); return; }
     if (!b) return; const k = b.dataset.v4, sel = A.state().sel;
-    if (k === "speak") toggleSpeak(b);
+    if (k === "gethelp") { const t = $("#v4act") && $("#v4act").querySelector("h3"); if (t) { t.setAttribute("tabindex", "-1"); t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); t.focus({ preventScroll: true }); } }
+    else if (k === "speak") toggleSpeak(b);
     else if (k === "rti") openRTI(sel);
     else if (k === "schemes") openSchemes(sel ? DIST[sel].st : null);
     else if (k === "compare") openCompare(sel ? [sel] : []);
@@ -245,12 +246,13 @@
     A.showModal(`<h2 id="modal-title">⚖ ${tr("cmp.h", "Compare districts")}</h2>${NOTICE()}
       <p class="hint">${tr("cmp.intro", "Pick up to 3 districts. Each row shows the official figure, its year and source. This is not a ranking: districts differ in size, terrain and history.")}</p>
       <div class="cmpchips" id="cmpchips"></div>
-      <div class="cmpadd"><label for="cmpq" class="sr">${tr("cmp.add", "Add a district")}</label><input id="cmpq" type="search" autocomplete="off" placeholder="${tr("cmp.add.ph", "Add a district, e.g. Nagpur")}"><div id="cmpres" role="listbox"></div></div>
+      <div class="cmpadd"><label for="cmpq" class="sr">${tr("cmp.add", "Add a district")}</label><input id="cmpq" type="search" autocomplete="off" placeholder="${tr("cmp.add.ph", "Add a district, e.g. Nagpur")}"><div id="cmpres"></div></div>
       <div id="cmpout" aria-live="polite"></div>
       <div class="actrow"><button type="button" class="btn" id="cmplink">🔗 ${tr("cmp.link", "Copy link to this comparison")}</button></div>`);
     const q = $("#cmpq"), R = $("#cmpres");
     q.addEventListener("input", () => { const l = A.search(q.value).filter(e => !CMP.includes(e.code)).slice(0, 8);
       R.innerHTML = l.map(e => `<button type="button" data-add="${e.code}">${e.label} <small>· ${esc(sname(e.st))}</small></button>`).join(""); R.classList.toggle("open", l.length > 0); });
+    q.addEventListener("keydown", e => { if (e.key !== "Enter") return; e.preventDefault(); const b = R.querySelector("[data-add]"); if (b) b.click(); });
     R.addEventListener("click", e => { const b = e.target.closest("[data-add]"); if (!b) return; if (CMP.length >= 3) CMP.shift(); CMP.push(+b.dataset.add); q.value = ""; R.innerHTML = ""; R.classList.remove("open"); drawCompare(); });
     $("#cmpchips").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; CMP = CMP.filter(c => c !== +b.dataset.rm); drawCompare(); });
     $("#cmplink").onclick = async () => { const u = location.origin + location.pathname + "#compare=" + CMP.join(","); try { await navigator.clipboard.writeText(u); toast(tr("rti.copied", "Copied")); } catch (e) { window.prompt("Copy this link:", u); } };

@@ -256,5 +256,13 @@
  "sv.courts": "Courts and free legal help",
  "sv.h": "Services",
  "sv.nearby": "Find nearby",
- "v4.priv": "Nothing you type here is stored or sent anywhere. It stays in this page; closing it clears it."
+ "v4.priv": "Nothing you type here is stored or sent anywhere. It stays in this page; closing it clears it.",
+ "qa.group": "Quick actions",
+ "qa.help": "Get help",
+ "qa.rti": "RTI writer",
+ "qa.schemes": "Schemes",
+ "map.show": "Show the map",
+ "map.show2": "about 1.5 MB; the district details work without it",
+ "map.loading": "Loading the map…",
+ "map.label": "District map of India"
 }

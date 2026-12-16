@@ -261,6 +261,26 @@
   function mapPadding() { const base = 40; if (!isMobile()) return { top: 70, bottom: 50, left: base, right: base };
     const wrap = $("#mapwrap").getBoundingClientRect(), sheetTop = $("#panel").getBoundingClientRect().top;
     const covered = Math.max(0, wrap.bottom - sheetTop); return { top: 64, left: 24, right: 24, bottom: Math.min(wrap.height * 0.6, covered + 24) }; }
+  // MapLibre (about 1 MB of script) loads only when the map is needed. On a phone opened on a district link the
+  // district details come first and the map waits for a tap on "Show the map" (saves data and time on slow networks).
+  let mapLib = null;
+  function loadMapLib() {
+    if (typeof maplibregl !== "undefined") return Promise.resolve();
+    if (mapLib) return mapLib;
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/maplibre-gl.css"; document.head.appendChild(css);
+    mapLib = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/maplibre-gl.js"; s.async = true; s.onload = ok; s.onerror = () => { mapLib = null; no(new Error("maplibre")); }; document.head.appendChild(s); });
+    return mapLib;
+  }
+  let mapStarted = false;
+  function startMap() {
+    if (mapStarted) return; mapStarted = true;
+    const b = $("#loadmap"); if (b) b.hidden = true; $("#loading").textContent = tr("map.loading", "Loading the map…");
+    loadMapLib().then(initDistrictMap).catch(() => { mapStarted = false; fail("The map library did not load."); });
+  }
+  function deferMap() {
+    $("#loading").textContent = ""; const b = $("#loadmap"); b.hidden = false; b.onclick = startMap;
+    $("#mapwrap").addEventListener("pointerdown", e => { if (!e.target.closest("#modebar")) startMap(); }, { once: true });
+  }
   function initDistrictMap() {
     if (typeof maplibregl === "undefined") { fail("The map library did not load."); return; }
     let ok = true; try { const c = document.createElement("canvas"); ok = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { ok = false; }
@@ -396,7 +416,7 @@
       if (!hexReady) { $("#loading").textContent = "Loading Civ view…"; try { await loadHexes(); hexInit(); } catch (e) { fail("The Civ view tiles (data/hexes.js) could not be downloaded."); return; } $("#loading").textContent = ""; }
       if (!GEO) { try { const g = await (await fetch("data/geo.json")).json(); GEO = g; g.districts.features.forEach(f => FEAT[f.properties.code] = f); } catch (e) { } }
       hexFit(); hexDraw(); if (S.sel) hexFlyTo(S.sel);
-    } else { if (!map) initDistrictMap(); else { map.resize(); paintDistricts(); applySel(true); } }
+    } else { if (!map) startMap(); else { map.resize(); paintDistricts(); applySel(true); } }
     renderPanel();
   }
   $("#modebar").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b && b.dataset.mode !== S.mode) setMode(b.dataset.mode); });
@@ -421,6 +441,7 @@
     const d = DIST[S.sel], np = NOP[S.sel];
     let html = `<div class="dhead"><div style="flex:1;min-width:0"><h2 id="dname">${esc(d.name)}</h2><div class="sub">${tr("panel.districtof", "District of")} ${sname(d.st)} · LGD ${tr("panel.code", "code")} ${d.code}</div></div>
       <div class="acts"><button type="button" class="btn" id="copylink" aria-label="${esc(tr("panel.copy", "Copy link") + ": " + d.name)}"><span aria-hidden="true">🔗</span> <span class="lbl">${tr("panel.copy", "Copy link")}</span></button><button type="button" class="btn" id="closesel" aria-label="${esc(tr("panel.close", "Close district") + ": " + d.name)}">✕</button></div></div>`;
+    html += `<div class="quickacts" role="group" aria-label="${esc(tr("qa.group", "Quick actions"))}"><button type="button" class="btn qa" data-v4="gethelp"><span aria-hidden="true">🆘</span> ${tr("qa.help", "Get help")}</button><button type="button" class="btn qa" data-v4="rti"><span aria-hidden="true">📝</span> ${tr("qa.rti", "RTI writer")}</button><button type="button" class="btn qa" data-v4="schemes"><span aria-hidden="true">🎯</span> ${tr("qa.schemes", "Schemes")}</button></div>`;
     if (np) html += `<div class="dbox">No official boundary yet: built from the villages listed in Ladakh's notification S.O. 180 (27 Apr 2026). The map shows, hatched, the polygon of <b>${esc((DIST[np.parent] || {}).name || "")}</b>, where most of its villages are.</div>`;
     html += `<div class="summary">${summary(d)}</div><div class="cards">${CARD_ORDER.map(id => card(id, d)).join("")}${rainCard(d, null, null).replace("Not in IMD's district rainfall table", "Loading…")}</div><div id="v4act"></div><div id="contactbox" aria-busy="true"><p class="hint">${tr("panel.loadingct", "Loading who to contact…")}</p></div>`;
     html += `<details class="more"><summary>${tr("panel.more", "All figures and notes")}${S.mode === "civ" && S.tile ? " · this tile" : ""}</summary><div${curLang() === "en" ? "" : ' lang="en"'}>${details(d)}</div></details>`;
@@ -664,7 +685,7 @@
 
   // ---------------- start ----------------
   renderLenses(); legend(); renderPanel(); sheet(S.sel ? "peek" : "min"); syncBasemapBtn();
-  if (S.mode === "civ") setMode("civ"); else initDistrictMap();
+  if (S.mode === "civ") setMode("civ"); else if (isMobile() && S.sel) deferMap(); else startMap();
   window.CIVAPP = { pt: code => { const f = FEAT[code]; if (!f || !map) return null; const p = map.project([f.properties.lx, f.properties.ly]), r = $("#dmap").getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; },
     hexpt: id => { const h = byId && byId[id]; if (!h) return null; const r = cv.getBoundingClientRect(); return [r.left + X(h.cx), r.top + Y(h.cy)]; }, select, clearSel, setMode, setBasemap, sheet, search, state: () => ({ ...S, mapReady, hexReady, sheet: sheetState }), setLens: id => { const b = document.querySelector(`[data-l="${id}"]`); if (b) b.click(); }, modal, showModal, closeModal, loadContact, D, esc, people, IN, sname, tr, ranks };
 })();
