@@ -47,10 +47,15 @@
 <header class="top">
   <div class="bar">
     <span class="brand" id="brand">Voiceless</span>
-    <button type="button" id="langBtn" class="pill" aria-haspopup="dialog"><span aria-hidden="true">🗣️</span> <span id="langName">English</span></button>
+    <div class="top-actions">
+      <button type="button" id="chatsBtn" class="pill" aria-haspopup="dialog"><span aria-hidden="true">💬</span> <span id="t-chats">Chats</span></button>
+      <button type="button" id="langBtn" class="pill" aria-haspopup="dialog"><span aria-hidden="true">🗣️</span> <span id="langName">English</span></button>
+    </div>
   </div>
   <div class="notice" id="notice" role="note"><b id="t-noticeTop">Made by AI · May be wrong · Not a govt website</b> <button type="button" id="noticeMore" class="more" aria-expanded="false" aria-controls="noticeFull"><span id="t-noticeMore">More</span></button>
     <p id="noticeFull" class="nfull" hidden><span id="noticeLongTop">AI-built and AI-developed: mistakes are possible. Not an official Government of India website. Every answer names its government source and year: check it there before relying on it.</span> <span class="en-notice" id="en-notice" lang="en">(AI-built. Not an official Government of India product.)</span> <a href="privacy.html#about" id="noticeAbout">About / Contact</a></p></div>
+  <label class="under18" id="under18Label"><input type="checkbox" id="under18"> <span id="t-under18">I am under 18</span></label>
+  <p id="under18Note" class="hint" hidden><span id="t-under18Note">Please use this with a parent or guardian. Nothing you ask is saved on this phone.</span></p>
 </header>
 
 <main id="main">
@@ -67,6 +72,11 @@
       <input id="q" name="q" type="text" maxlength="600" placeholder="Or type your question here" enterkeyhint="send">
       <button type="submit" id="send" class="btn">Ask</button>
     </form>
+    <div class="chips" aria-label="Suggestions">
+      <button type="button" class="chip" data-chip="chipLiteracy" id="t-chipLiteracy">How literate is my district?</button>
+      <button type="button" class="chip" data-chip="chipRain" id="t-chipRain">Rain in my district</button>
+      <button type="button" class="chip" data-chip="chipPension" id="t-chipPension">Tell me about pensions</button>
+    </div>
   </section>
 
   <section id="answer" class="answer" aria-live="polite" aria-atomic="false" hidden></section>
@@ -109,6 +119,7 @@
       </div>
     </fieldset>
     <label class="opt"><input type="checkbox" id="autoSpeak" checked> <span id="t-autoSpeak">Read answers aloud</span></label>
+    <label class="opt"><input type="checkbox" id="handsFree" disabled> <span id="t-handsFree">Hands-free listening (coming soon)</span></label>
     <p class="hint"><a id="chatLink" href="../chat/">Open the full chat</a></p>
   </details>
 </main>
@@ -142,6 +153,29 @@
     <button type="button" id="distDone" class="btn primary" disabled><span id="t-done">Done</span></button>
     <form method="dialog"><button class="btn ghost" id="t-close2">Close</button></form>
   </div>
+</dialog>
+
+<dialog id="chatsSheet" class="sheet chats-sheet" aria-labelledby="t-chatsTitle">
+  <h2 id="t-chatsTitle">Your chats on this phone</h2>
+  <button type="button" id="newChat" class="btn big"><span id="t-newChat">New chat</span></button>
+  <label class="opt"><input type="checkbox" id="privateMode"> <span id="t-privateMode">Private mode: do not save this chat</span></label>
+  <p class="hint" id="t-privateNote">Private chats disappear when this tab closes and are not included in backups.</p>
+  <div id="chatList" class="chat-list"></div>
+  <p id="noChats" class="hint"><span id="t-noChats">No saved chats yet.</span></p>
+  <section class="backup" aria-labelledby="t-backupTitle">
+    <h3 id="t-backupTitle">Encrypted backup</h3>
+    <label for="backupPass" id="t-passphrase">Backup passphrase</label>
+    <input id="backupPass" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint" id="t-backupPassNote">Only you know this, and we can't recover it.</p>
+    <div class="row backup-actions">
+      <button type="button" id="backupSave" class="btn"><span id="t-backupSave">Save backup</span></button>
+      <button type="button" id="backupRestore" class="btn ghost"><span id="t-backupRestore">Restore backup</span></button>
+    </div>
+    <input id="backupFile" type="file" accept=".json,application/json" hidden>
+    <p id="backupStatus" class="hint" role="status" aria-live="polite"></p>
+  </section>
+  <button type="button" id="deleteAll" class="btn danger"><span id="t-deleteAll">Delete all saved chats</span></button>
+  <form method="dialog"><button class="btn ghost" id="t-close3">Close</button></form>
 </dialog>
 
 <noscript><div class="noscript">This page needs JavaScript. <b>AI-built and AI-developed: mistakes are possible. Not an official Government of India product.</b> Open the <a href="../">My District map</a>.</div></noscript>
