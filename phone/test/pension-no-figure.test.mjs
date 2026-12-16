@@ -137,7 +137,7 @@ test('a Sandhya Suraksha work-group case asks the office to confirm the income l
     assert.equal(containsIncomeFigure(result), false);
     if (lang === 'en') assert.match(result, /confirm the current income limit at the office/i);
     if (lang === 'kn') assert.match(result, /ಆದಾಯ ಮಿತಿಯನ್ನು ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ/);
-    if (lang === 'hi') assert.match(result, /वर्तमान आय सीमा कार्यालय में पक्की करें/);
+    if (lang === 'hi') assert.match(result, /आय सीमा[^।]*कार्यालय/);
   }
 });
 

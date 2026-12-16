@@ -93,7 +93,7 @@ for k, v in js.items():
         if set(v) != set(en): fail(f"{k} keys differ from en.json: missing {sorted(set(en)-set(v))[:5]} extra {sorted(set(v)-set(en))[:5]}")
 # HTML
 parser = html5lib.HTMLParser(strict=False)
-NOTICE_PAGES = {"index.html", "404.html", "api/index.html", "impact/index.html", "privacy/index.html", "roadmap/index.html", "chat/index.html", "home-mockup/index.html", "home/index.html"}
+NOTICE_PAGES = {"index.html", "404.html", "api/index.html", "impact/index.html", "privacy/index.html", "roadmap/index.html", "chat/index.html", "home-mockup/index.html", "home/index.html", "home/check/index.html"}
 links = []; nh = 0
 for p in files:
     if p.suffix != ".html": continue
