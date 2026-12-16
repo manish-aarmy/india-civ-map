@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { webcrypto } from 'node:crypto';
 import { createStore } from '../home/store.js';
 import { createMemory } from '../home/memory.js';
-import { createChatSessions, validateChatImport, HANDS_FREE_DEFAULT } from '../home/chats.js';
+import { createChatSessions, validateChatImport, HANDS_FREE_DEFAULT, isSafeUrl } from '../home/chats.js';
 import { parseVoiceCommand, normalizeCommand } from '../home/commands.js';
 import { encryptBackup, decryptBackup } from '../home/backup.js';
 
@@ -161,4 +161,147 @@ test('M2 shell, UI controls, privacy guard and human-review flags are present', 
     const text = await readFile(new URL(`../home/strings/${code}.js`, import.meta.url), 'utf8');
     assert.ok(text.includes('// NEEDS HUMAN REVIEW (machine-drafted) — Phase 1 M2 UI strings.'), code);
   }
+});
+
+test('M2 isSafeUrl helper allows https, http, tel, mailto and rejects javascript, data, vbscript, blob, protocol-relative; allows same-site relative', () => {
+  assert.equal(isSafeUrl('https://example.com'), true);
+  assert.equal(isSafeUrl('http://example.com'), true);
+  assert.equal(isSafeUrl('tel:+1234567890'), true);
+  assert.equal(isSafeUrl('mailto:test@example.com'), true);
+  assert.equal(isSafeUrl('HTTPS://EXAMPLE.COM'), true);
+  assert.equal(isSafeUrl('  https://example.com  '), true);
+  assert.equal(isSafeUrl('javascript:alert(1)'), false);
+  assert.equal(isSafeUrl('JavaScript:alert(1)'), false);
+  assert.equal(isSafeUrl(' data:text/html,<script>alert(1)</script>'), false);
+  assert.equal(isSafeUrl('vbscript:msgbox(1)'), false);
+  assert.equal(isSafeUrl('blob:https://example.com/abc'), false);
+  assert.equal(isSafeUrl('../d/487/'), true); // same-site map link
+  assert.equal(isSafeUrl('/relative/path'), true);
+  assert.equal(isSafeUrl('//evil.example.com/x'), false);
+  assert.equal(isSafeUrl('java\tscript:alert(1)'), false);
+  assert.equal(isSafeUrl('\njavascript:alert(1)'), false);
+  assert.equal(isSafeUrl(''), false);
+  assert.equal(isSafeUrl(null), false);
+  assert.equal(isSafeUrl(undefined), false);
+});
+
+test('M2 URL sanitization on import removes unsafe urls from answer fields and drops link/action entries without safe url', () => {
+  const { sessions, persistentStore } = setup();
+  const maliciousAnswer = {
+    kind: 'chat',
+    text: 'Test',
+    actions: [
+      { label: 'Safe', url: 'https://safe.example.com' },
+      { label: 'Unsafe', url: 'javascript:alert(1)' },
+      { label: 'Data URI', url: 'data:text/html,<script>alert(1)</script>' },
+      { label: 'VBScript', url: 'vbscript:msgbox(1)' },
+      { label: 'Map', url: '../d/487/' },
+      { label: 'Spaced', url: ' JavaScript:alert(1)' },
+    ],
+    links: [
+      { label: 'Good', url: 'http://good.example.com' },
+      { label: 'Bad', url: 'javascript:steal()' },
+    ],
+    citations: [
+      { source: 'Test', year: 2026, url: 'https://cite.example.com' },
+      { source: 'Bad', year: 2026, url: 'javascript:bad()' },
+    ],
+    customField: { url: 'javascript:evil()', href: 'data:bad' },
+  };
+  const payload = {
+    format: 'voiceless-chats',
+    v: 1,
+    chats: [{
+      id: 'test-import',
+      title: 'Test',
+      messages: [
+        { role: 'user', content: 'Q' },
+        { role: 'assistant', content: 'A', answer: maliciousAnswer },
+      ],
+      createdAt: 1,
+      updatedAt: 2,
+    }],
+  };
+  sessions.importAll(payload);
+  const chat = persistentStore.get('test-import');
+  assert.ok(chat);
+  const assistantMsg = chat.messages[1];
+  const ans = assistantMsg.answer;
+  // Safe URLs kept
+  assert.deepEqual(ans.actions.map(x => x.url), ['https://safe.example.com', '../d/487/']);
+  assert.equal(ans.links.length, 1);
+  assert.equal(ans.links[0].url, 'http://good.example.com');
+  assert.equal(ans.citations.length, 2); // source text kept, unsafe url removed
+  assert.equal(ans.citations[0].url, 'https://cite.example.com');
+  assert.equal(ans.citations[1].url, undefined);
+  // Unsafe URLs removed from nested objects
+  assert.equal(ans.customField.url, undefined);
+  assert.equal(ans.customField.href, undefined);
+});
+
+test('M2 URL sanitization on restoreLatest and open cleans stored unsafe urls', () => {
+  const { sessions, persistentStore } = setup();
+  // Directly save a chat with unsafe URLs to simulate old data
+  const maliciousAnswer = {
+    kind: 'chat',
+    text: 'Test',
+    actions: [{ label: 'Unsafe', url: 'javascript:alert(1)' }],
+    links: [{ label: 'Bad', url: 'data:text/html,<script>alert(1)</script>' }],
+  };
+  persistentStore.save({
+    id: 'old-chat',
+    title: 'Old',
+    messages: [
+      { role: 'user', content: 'Q' },
+      { role: 'assistant', content: 'A', answer: maliciousAnswer },
+    ],
+    createdAt: 1,
+    updatedAt: 2,
+  });
+  // restoreLatest should sanitize
+  const restored = sessions.restoreLatest();
+  assert.equal(restored.id, 'old-chat');
+  const ans = restored.messages[1].answer;
+  assert.equal(ans.actions.length, 0);
+  assert.equal(ans.links.length, 0);
+  // open should also sanitize
+  const opened = sessions.open('old-chat');
+  assert.ok(opened);
+  const ans2 = opened.messages[1].answer;
+  assert.equal(ans2.actions.length, 0);
+  assert.equal(ans2.links.length, 0);
+});
+
+test('M2 under-18 lock forces private mode and prevents turning it off', () => {
+  const { sessions } = setup();
+  assert.equal(sessions.isUnder18Locked(), false);
+  sessions.setUnder18Lock(true);
+  assert.equal(sessions.isUnder18Locked(), true);
+  assert.equal(sessions.isPrivate(), true);
+  // Trying to turn off private mode should not work
+  const chat = sessions.setPrivate(false);
+  assert.equal(sessions.isPrivate(), true);
+  assert.equal(sessions.isUnder18Locked(), true);
+  // Releasing the lock should return to normal mode with fresh chat
+  sessions.setUnder18Lock(false);
+  assert.equal(sessions.isUnder18Locked(), false);
+  assert.equal(sessions.isPrivate(), false);
+  assert.equal(sessions.current().messages.length, 0);
+});
+
+test('M2 javascript: link in an imported backup is dropped, safe and map links kept, citation text kept', () => {
+  const payload = { format: 'voiceless-chats', v: 1, chats: [{ id: 'js-import', title: 'T', createdAt: 1, updatedAt: 2, messages: [
+    { role: 'user', content: 'Q' },
+    { role: 'assistant', content: 'A', answer: { kind: 'tile', tile: 'map', text: 'A',
+      actions: [{ label: 'Bad', url: 'javascript:alert(1)' }, { label: 'Map', url: '../d/487/' }],
+      links: [{ label: 'Phone', url: 'tel:112' }, { label: 'Mail', url: 'mailto:x@example.com' }],
+      citations: [{ source: 'Census 2011', year: 2011, url: '' }, { source: 'Bad cite', url: 'javascript:alert(2)' }] } },
+  ] }] };
+  const [chat] = validateChatImport(payload);
+  const a = chat.messages[1].answer;
+  assert.deepEqual(a.actions.map(x => x.url), ['../d/487/']);
+  assert.deepEqual(a.links.map(x => x.url), ['tel:112', 'mailto:x@example.com']);
+  assert.equal(a.citations.length, 2);
+  assert.equal(a.citations[1].url, undefined);
+  assert.ok(!JSON.stringify(chat).toLowerCase().includes('javascript:'));
 });

@@ -44,7 +44,8 @@ export default {
   noChats: "अद्याप कोणतीही चॅट जतन केलेली नाही.",
   backupTitle: "एन्क्रिप्ट केलेला बॅकअप",
   passphrase: "बॅकअप पासफ्रेज",
-  backupPassNote: "आम्ही हा पासफ्रेज पाहात नाही आणि तो परत मिळवू शकत नाही. त्याशिवाय हा बॅकअप उघडता येत नाही.",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  backupPassNote: "हे फक्त तुम्हालाच माहीत आहे, आणि आम्ही ते परत मिळवू शकत नाही.",
   backupSave: "बॅकअप जतन करा",
   backupRestore: "बॅकअप परत आणा",
   backupWorking: "काम सुरू आहे…",
@@ -57,7 +58,10 @@ export default {
   chipLiteracy: "माझ्या जिल्ह्यात साक्षरता किती आहे?",
   chipRain: "माझ्या जिल्ह्यात पाऊस",
   chipPension: "वृद्धापकाल पेन्शन",
-  handsFree: "हॅण्ड्स-फ्री ऐकणे (अजून उपलब्ध नाही)",
+  handsFree: "हॅण्ड्स-फ्री ऐकणे (लवकरच उपलब्ध)",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  under18: "मी १८ वर्षांपेक्षा लहान आहे",
+  under18Note: "कृपया पालक किंवा सरंक्षकसह हे वापरा. तुम्ही विचारणारा काहीच हा फोनमध्ये साठवले जतन नाही.",
   cmdNew: "नवीन चॅट",
   cmdChats: "चॅट्स उघडा",
   cmdStop: "बोलणे थांबवा",

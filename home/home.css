@@ -159,3 +159,8 @@ footer .small{font-size:15px;margin:6px 0}
 .btn.danger{background:#fff;color:var(--red);border-color:var(--red);margin:10px 0}
 .chats-sheet form{margin-top:8px}
 @media (max-width:480px){.brand{font-size:20px}.top-actions{gap:5px}.top-actions .pill{padding:7px 9px;font-size:15px;min-height:44px}.chips{justify-content:flex-start}}
+
+/* Under-18 switch on the main page (Phase 1 M2 fixes) */
+.under18{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 14px;font-weight:600;cursor:pointer}
+.under18 input{width:24px;height:24px;flex:none}
+#under18Note{margin:0 14px 8px;padding:8px 10px;border-left:4px solid #b45309;background:#fffbeb}

@@ -115,7 +115,8 @@ export default {
   noChats: "अभी कोई सेव की गई चैट नहीं है।",
   backupTitle: "एन्क्रिप्टेड बैकअप",
   passphrase: "बैकअप पासफ़्रेज़",
-  backupPassNote: "हम यह पासफ़्रेज़ नहीं देखते और इसे वापस नहीं ला सकते। इसके बिना यह बैकअप नहीं खोला जा सकता।",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  backupPassNote: "यह केवल आप जानते हैं, और हम इसे वापस नहीं पा सकते।",
   backupSave: "बैकअप सेव करें",
   backupRestore: "बैकअप वापस लाएँ",
   backupWorking: "काम जारी है…",
@@ -128,7 +129,10 @@ export default {
   chipLiteracy: "मेरे ज़िले में साक्षरता कितनी है?",
   chipRain: "मेरे ज़िले में बारिश",
   chipPension: "वृद्धावस्था पेंशन",
-  handsFree: "हैंड्स-फ़्री सुनना (अभी उपलब्ध नहीं)",
+  handsFree: "हैंड्स-फ़्री सुनना (जल्द आ रहा है)",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  under18: "मैं 18 साल से कम का हूँ",
+  under18Note: "कृपया माता-पिता या अभिभावक के साथ इसका उपयोग करें। आप जो पूछते हैं वह इस फ़ोन पर सेव नहीं होता।",
   cmdNew: "नई चैट",
   cmdChats: "चैट खोलें",
   cmdStop: "बोलना बंद करें",

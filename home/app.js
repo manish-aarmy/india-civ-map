@@ -10,7 +10,7 @@ import { Voice, hasRecognition } from './voice.js';
 import { districtAt, getPosition } from './geo.js';
 import { topicOf, isUnanswered } from './topics.js';
 import { createStore } from './store.js';
-import { createChatSessions, HANDS_FREE_DEFAULT } from './chats.js';
+import { createChatSessions, HANDS_FREE_DEFAULT, isSafeUrl } from './chats.js';
 import { parseVoiceCommand } from './commands.js';
 import { encryptBackup, decryptBackup, backupFileName } from './backup.js';
 
@@ -39,6 +39,12 @@ const chats = createChatSessions({ persistentStore: createStore() });
 let currentChat = chats.restoreLatest();
 const handsFree = HANDS_FREE_DEFAULT;
 
+// Under-18: read from sessionStorage (not localStorage)
+let under18 = ss.get('vh-under18') === '1';
+if (under18) {
+  currentChat = chats.setUnder18Lock(true);
+}
+
 // ---------------- state ----------------
 const firstVisit = !ls.get('vh-lang') && !params.get('lang');
 let lang = byCode(params.get('lang'))?.code || byCode(ls.get('vh-lang'))?.code || suggestLang(navigator.languages || [navigator.language]);
@@ -50,12 +56,12 @@ let autoSpeak = ls.get('vh-autospeak') !== '0';
 let busy = false, pendingTile = null, pendingQuestion = '', lastSpoken = null, voiceNote = '', booted = false;
 const voice = new Voice({ proxy: VOICE_PROXY, onState: s => { document.body.dataset.speaking = s === 'speaking' ? '1' : ''; } });
 
-window.VH = { agent, voice, chats, state: () => ({ lang, district, mode, ready: booted, engine: agent.llm ? agent.llm.provider : 'offline', lastSpoken, voiceNote, chatId: currentChat.id, privateMode: chats.isPrivate(), handsFree }) }; // for tests
+window.VH = { agent, voice, chats, state: () => ({ lang, district, mode, ready: booted, engine: agent.llm ? agent.llm.provider : 'offline', lastSpoken, voiceNote, chatId: currentChat.id, privateMode: chats.isPrivate(), handsFree, under18 }) }; // for tests
 
 // ---------------- anonymous counts (no cookies, no IDs, no question text) ----------------
 const counted = [];
 function count(t, extra = {}) {
-  if (!PROXY || mode === 'offline' || chats.isPrivate() || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  if (!PROXY || mode === 'offline' || chats.isPrivate() || under18 || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
   const ev = { t, lang, ...extra }; counted.push(ev);
   try { fetch(PROXY.replace(/\/$/, '') + '/event', { method: 'POST', body: JSON.stringify(ev), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(() => { }); } catch { }
 }
@@ -82,6 +88,14 @@ function applyLang() {
   renderDistrict();
   renderLangList();
   renderChatList();
+  // Under-18 UI: show label on main page, update note visibility
+  $('#under18Label').hidden = false;
+  $('#under18').checked = under18;
+  $('#under18Note').hidden = !under18;
+  $('#privateMode').disabled = under18;
+  $('#backupSave').disabled = under18;
+  $('#backupRestore').disabled = under18;
+  $('#deleteAll').disabled = under18;
 }
 function renderLangList() {
   const box = $('#langList'); box.textContent = '';
@@ -182,7 +196,13 @@ $('#autoSpeak').onchange = () => { autoSpeak = $('#autoSpeak').checked; ls.set('
 
 // ---------------- rendering (DOM only; data never goes through innerHTML) ----------------
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-function link(label, url) { const a = el('a', null, label); a.href = url; if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
+function link(label, url) {
+  if (!isSafeUrl(url)) return el('span', null, label);
+  const a = el('a', null, label);
+  a.href = url;
+  if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+  return a;
+}
 function linkify(parent, text) {
   text = String(text).replace(/\*\*|__/g, ''); // AI models sometimes add markdown bold; show and speak plain text
   const re = /https:\/\/[^\s)<>"]+[^\s)<>".,;:]/g; let i = 0, m;
@@ -300,6 +320,37 @@ function clearVisibleChat() {
   $('#history').textContent = ''; $('#historyBox').hidden = true;
   $('#q').value = ''; $('#micStatus').textContent = '';
 }
+
+// Restore chat into history area only (for page load). Does not show in #answer.
+function restoreToHistory(chat) {
+  const hist = $('#history');
+  hist.textContent = '';
+  const messages = chat?.messages || [];
+  for (let i = 0; i < messages.length - 1; i += 2) {
+    const user = messages[i], assistant = messages[i + 1];
+    if (user.role !== 'user' || assistant.role !== 'assistant') continue;
+    const answer = assistant.answer || { kind: 'chat', text: assistant.content };
+    const { card, englishOut } = renderChat(user.content, answer);
+    // Clone card for history (without controls)
+    const old = card.cloneNode(true);
+    old.removeAttribute('id');
+    old.removeAttribute('aria-live');
+    old.hidden = false;
+    old.querySelector('.controls')?.remove();
+    hist.prepend(old);
+  }
+  $('#historyBox').hidden = hist.children.length === 0;
+  while (hist.children.length > 5) hist.lastChild.remove();
+  // Set lastSpoken from the last assistant message for "Hear again" to work
+  const lastAssistant = [...messages].reverse().find(m => m.role === 'assistant');
+  if (lastAssistant) {
+    const answer = lastAssistant.answer || { kind: 'chat', text: lastAssistant.content };
+    const englishOut = (answer.engine || 'offline').startsWith('offline');
+    lastSpoken = { text: lastAssistant.content.slice(0, 200), locale: englishOut ? 'en-IN' : speechLocale() };
+  }
+}
+
+// Restore chat into #answer area (for explicit user action like opening from drawer)
 function restoreVisibleChat(chat) {
   clearVisibleChat();
   const messages = chat?.messages || [];
@@ -329,6 +380,11 @@ function renderChatList() {
     box.append(b);
   }
   $('#privateMode').checked = chats.isPrivate();
+  // Under-18 state in drawer
+  $('#privateMode').disabled = under18;
+  $('#backupSave').disabled = under18;
+  $('#backupRestore').disabled = under18;
+  $('#deleteAll').disabled = under18;
 }
 function startNewChat() {
   currentChat = chats.newChat(); agent.reset(); clearVisibleChat(); renderChatList();
@@ -363,6 +419,22 @@ $('#chatsBtn').onclick = openChats;
 $('#newChat').onclick = startNewChat;
 $('#privateMode').onchange = () => {
   currentChat = chats.setPrivate($('#privateMode').checked); agent.reset(); clearVisibleChat(); renderChatList();
+};
+$('#under18').onchange = () => {
+  const on = $('#under18').checked;
+  under18 = on;
+  ss.set('vh-under18', on ? '1' : '0');
+  currentChat = chats.setUnder18Lock(on);
+  agent.reset();
+  clearVisibleChat();
+  renderChatList();
+  $('#under18Label').hidden = false;
+  $('#under18Note').hidden = !on;
+  // Disable private mode checkbox and backup save when under-18 is on
+  $('#privateMode').disabled = on;
+  $('#backupSave').disabled = on;
+  $('#backupRestore').disabled = on;
+  $('#deleteAll').disabled = on;
 };
 $('#deleteAll').onclick = () => {
   if (!globalThis.confirm(S.f('deleteAllConfirm'))) return;
@@ -465,7 +537,7 @@ $('#mic').onclick = async () => {
 
 // ---------------- start ----------------
 if (params.get('d')) { const code = Number(params.get('d')); const d = (await data.districtIndex()).find(x => x.code === code); if (d) setDistrict(d); }
-applyLang(); configure(); chats.restoreAgent(agent, currentChat); restoreVisibleChat(currentChat); booted = true;
+applyLang(); configure(); chats.restoreAgent(agent, currentChat); restoreToHistory(currentChat); booted = true;
 try { if (!sessionStorage.getItem('vh-counted')) { sessionStorage.setItem('vh-counted', '1'); count('visit'); } } catch { }
 if (!hasRecognition() && voice.sttMode() === 'none') $('#mic').classList.add('nostt');
 if (firstVisit) { renderLangList(); try { $('#langSheet').showModal(); } catch { } }

@@ -48,6 +48,7 @@ async def main():
         await pg.evaluate('localStorage.clear(); sessionStorage.clear()')
         await pg.reload(wait_until='load'); await ready(pg)
         ok('hands-free default is false, disabled and no automatic recognition starts', await pg.evaluate("VH.state().handsFree === false && document.querySelector('#handsFree').disabled && !document.querySelector('#handsFree').checked && !window.__sttStarts"))
+        ok('hands-free label is "Hands-free listening (coming soon)"', await pg.evaluate("document.querySelector('#t-handsFree').textContent.includes('coming soon')"))
         ok('three localized suggestion chips are visible', await pg.locator('[data-chip]:visible').count() == 3)
 
         await pg.click('[data-chip="chipPension"]'); await answer(pg)
@@ -55,8 +56,8 @@ async def main():
         ok('chip asks a question and saves one two-turn local chat', len(chats) == 1 and len(chats[0]['messages']) == 2, chats)
         chat_id = await pg.evaluate('VH.state().chatId')
         await pg.reload(wait_until='load'); await ready(pg)
-        restored = await pg.evaluate("({id:VH.state().chatId,history:VH.agent.history.length,text:document.querySelector('#answer').innerText})")
-        ok('reload restores newest visible chat and agent history', restored['id'] == chat_id and restored['history'] == 2 and 'Old age pension' in restored['text'], restored)
+        restored = await pg.evaluate("({id:VH.state().chatId,history:VH.agent.history.length,answerText:document.querySelector('#answer').innerText,historyText:document.querySelector('#history').textContent,answerHidden:document.querySelector('#answer').hidden})")
+        ok('reload restores newest chat into history (not answer), agent history restored', restored['id'] == chat_id and restored['history'] == 2 and restored['answerHidden'] and 'Old age pension' in restored['historyText'], restored)
         await pg.evaluate("window.__spoken = []; window.FAKE_STT = 'hear again'")
         await pg.click('#mic'); await pg.wait_for_function('window.__spoken.length > 0')
         ok('voice command Hear again speaks the restored answer', await pg.evaluate(r"window.__spoken.length > 0 && VH.state().lastSpoken.text.replace(/\s+/g, ' ').startsWith(window.__spoken[0][1].replace(/\s+/g, ' '))"), await pg.evaluate("({spoken:window.__spoken,last:VH.state().lastSpoken})"))
@@ -73,7 +74,22 @@ async def main():
         await pg.click('#chatsBtn'); await pg.uncheck('#privateMode')
         ok('leaving private mode starts a separate normal chat', await pg.evaluate("!VH.state().privateMode && VH.agent.history.length === 0 && document.querySelector('#answer').hidden"))
 
+        # Under-18 switch test
+        if not await pg.evaluate("document.querySelector('#chatsSheet').open"): await pg.click('#chatsBtn')
+        await pg.click('#newChat')
+        if await pg.evaluate("document.querySelector('#chatsSheet').open"): await pg.click('#t-close3')
+        before_under18 = await pg.evaluate("localStorage.getItem('vh-chats-v1')")
+        await pg.check('#under18')
+        ok('under-18 switch visible and checkable', await pg.evaluate("document.querySelector('#under18').checked && !document.querySelector('#under18Label').hidden && document.querySelector('#under18Note').hidden === false"))
+        ok('under-18 forces private mode and disables private checkbox', await pg.evaluate("VH.state().privateMode === true && document.querySelector('#privateMode').disabled === true"))
+        await pg.click('[data-chip="chipPension"]'); await answer(pg)
+        ok('under-18: question asked but localStorage unchanged', await pg.evaluate("localStorage.getItem('vh-chats-v1')") == before_under18)
+        ok('under-18 note visible', await pg.evaluate("!document.querySelector('#under18Note').hidden"))
+        await pg.uncheck('#under18')
+        ok('under-18 off returns to normal mode with fresh chat', await pg.evaluate("!VH.state().under18 && !VH.state().privateMode && VH.agent.history.length === 0 && document.querySelector('#answer').hidden"))
+
         backup_path = OUT / 'backup.json'
+        if not await pg.evaluate("document.querySelector('#chatsSheet').open"): await pg.click('#chatsBtn')
         await pg.fill('#backupPass', 'correct horse')
         async with pg.expect_download(timeout=30000) as download_info:
             await pg.click('#backupSave')

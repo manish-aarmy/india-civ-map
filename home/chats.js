@@ -3,6 +3,45 @@
 import { createStore, STORE_FORMAT, STORE_VERSION } from './store.js';
 
 export const HANDS_FREE_DEFAULT = false;
+export { isSafeUrl };
+
+function isSafeUrl(u) {
+  if (!u || typeof u !== 'string') return false;
+  // Browsers ignore spaces and control characters inside a URL, so strip them before checking.
+  const t = u.replace(/[\u0000-\u0020\u007f]+/g, '').toLowerCase();
+  if (!t) return false;
+  if (t.startsWith('https://') || t.startsWith('http://') || t.startsWith('tel:') || t.startsWith('mailto:')) return true;
+  // Same-site relative links (e.g. the map link "../d/487/") carry no scheme and are safe.
+  // Reject any other scheme (javascript:, data:, vbscript:, blob: ...) and protocol-relative "//host".
+  if (/^[a-z][a-z0-9+.-]*:/.test(t) || t.startsWith('//')) return false;
+  return true;
+}
+
+function sanitizeUrlFields(obj, seen = new WeakSet()) {
+  if (!obj || typeof obj !== 'object' || seen.has(obj)) return;
+  seen.add(obj);
+  if (Array.isArray(obj)) {
+    for (const item of obj) sanitizeUrlFields(item, seen);
+    return;
+  }
+  for (const key of Object.keys(obj)) {
+    const val = obj[key];
+    if (key === 'url' || key === 'href') {
+      if (!isSafeUrl(val)) {
+        delete obj[key];
+      }
+    } else if (val && typeof val === 'object') {
+      sanitizeUrlFields(val, seen);
+    }
+  }
+  // Drop link/action entries left without a safe url (citations keep their source text;
+  // an unsafe citation url was already removed above and is rendered as plain text).
+  for (const key of ['links', 'actions']) {
+    if (Array.isArray(obj[key])) {
+      obj[key] = obj[key].filter(item => item && (isSafeUrl(item.url) || isSafeUrl(item.href)));
+    }
+  }
+}
 
 const validMessage = m => m && typeof m === 'object' && !Array.isArray(m)
   && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'
@@ -12,10 +51,17 @@ function cleanChat(chat) {
   if (!chat || typeof chat !== 'object' || Array.isArray(chat)
     || typeof chat.id !== 'string' || !chat.id || !Array.isArray(chat.messages)
     || !chat.messages.every(validMessage)) throw new Error('bad_backup');
+  const messages = chat.messages.map(m => {
+    const copy = { ...m };
+    if (copy.answer) {
+      sanitizeUrlFields(copy.answer);
+    }
+    return copy;
+  });
   return {
     id: chat.id,
     title: typeof chat.title === 'string' ? chat.title.slice(0, 120) : '',
-    messages: chat.messages.map(m => ({ ...m })),
+    messages,
     createdAt: Number.isFinite(chat.createdAt) ? chat.createdAt : 0,
     updatedAt: Number.isFinite(chat.updatedAt) ? chat.updatedAt : 0,
   };
@@ -39,6 +85,8 @@ export function createChatSessions({ persistentStore, privateStore, now = Date.n
   const ephemeral = privateStore || createStore({ storage: null });
   let privateMode = false;
   let current = null;
+  // Under-18 lock: when on, private mode is forced and cannot be turned off by the user.
+  let under18Lock = false;
 
   const activeStore = () => privateMode ? ephemeral : persistentStore;
   const blank = () => {
@@ -70,20 +118,38 @@ export function createChatSessions({ persistentStore, privateStore, now = Date.n
 
     setPrivate(value) {
       const next = Boolean(value);
+      if (under18Lock && !next) return current; // cannot turn off private mode when under-18 lock is on
       if (next === privateMode && current) return current;
       privateMode = next;
       // Always begin a separate session at the boundary; do not carry turns across.
       return select(blank());
     },
 
+    setUnder18Lock(on) {
+      under18Lock = Boolean(on);
+      if (under18Lock) {
+        // Force private mode when lock engages
+        privateMode = true;
+        return select(blank());
+      }
+      // When lock releases, return to normal mode with a fresh chat
+      privateMode = false;
+      return select(blank());
+    },
+
+    isUnder18Locked: () => under18Lock,
+
     recordTurn(question, answer, plainText) {
       const chat = ensure();
       const q = String(question || '').trim();
       if (!q) throw new Error('bad_chat');
       const at = Number(now());
+      // Sanitize answer before storing
+      const safeAnswer = answer ? { ...answer } : { kind: 'chat', text: '' };
+      sanitizeUrlFields(safeAnswer);
       const messages = chat.messages.concat([
         { role: 'user', content: q },
-        { role: 'assistant', content: String(plainText || answer?.text || ''), answer: answer || { kind: 'chat', text: '' } },
+        { role: 'assistant', content: String(plainText || answer?.text || ''), answer: safeAnswer },
       ]);
       const saved = activeStore().save({
         ...chat,
@@ -95,9 +161,24 @@ export function createChatSessions({ persistentStore, privateStore, now = Date.n
       return select(saved);
     },
 
+    // Sanitize answer objects in a chat's messages (for restore/open/import)
+    sanitizeChatMessages(chat) {
+      if (!chat || !Array.isArray(chat.messages)) return chat;
+      return {
+        ...chat,
+        messages: chat.messages.map(m => {
+          const copy = { ...m };
+          if (copy.answer) {
+            sanitizeUrlFields(copy.answer);
+          }
+          return copy;
+        }),
+      };
+    },
+
     open(id) {
       const chat = activeStore().get(id);
-      return chat ? select(chat) : null;
+      return chat ? select(this.sanitizeChatMessages(chat)) : null;
     },
 
     restoreLatest() {
@@ -105,7 +186,7 @@ export function createChatSessions({ persistentStore, privateStore, now = Date.n
       const first = persistentStore.list()[0];
       if (!first) return select(blank());
       const chat = persistentStore.get(first.id);
-      return chat ? select(chat) : select(blank());
+      return chat ? select(this.sanitizeChatMessages(chat)) : select(blank());
     },
 
     restoreAgent(agent, chat = ensure()) {
@@ -121,6 +202,7 @@ export function createChatSessions({ persistentStore, privateStore, now = Date.n
       persistentStore.clear();
       for (const chat of imported) persistentStore.save(chat);
       privateMode = false;
+      under18Lock = false;
       return this.restoreLatest();
     },
 
@@ -128,6 +210,7 @@ export function createChatSessions({ persistentStore, privateStore, now = Date.n
       persistentStore.clear();
       ephemeral.clear();
       privateMode = false;
+      under18Lock = false;
       return select(blank());
     },
   };

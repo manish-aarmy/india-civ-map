@@ -44,7 +44,8 @@ export default {
   noChats: "હજુ કોઈ ચેટ સાચવેલી નથી.",
   backupTitle: "એન્ક્રિપ્ટેડ બેકઅપ",
   passphrase: "બેકઅપ પાસફ્રેઝ",
-  backupPassNote: "અમે આ પાસફ્રેઝ જોતા નથી અને તે પાછો મેળવી શકતા નથી. તેના વગર આ બેકઅપ ખોલી શકાતો નથી.",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  backupPassNote: "આ ફક્ત તમે જ જાણો છો, અને અમે તેને પાછું મેળવી શકતા નથી.",
   backupSave: "બેકઅપ સાચવો",
   backupRestore: "બેકઅપ પાછો લાવો",
   backupWorking: "કામ ચાલુ છે…",
@@ -57,7 +58,10 @@ export default {
   chipLiteracy: "મારા જિલ્લામાં સાક્ષરતા કેટલી છે?",
   chipRain: "મારા જિલ્લામાં વરસાદ",
   chipPension: "વૃદ્ધાવસ્થા પેન્શન",
-  handsFree: "હેન્ડ્સ-ફ્રી સાંભળવું (હજુ ઉપલબ્ધ નથી)",
+  handsFree: "હેન્ડ્સ-ફ્રી સાંભળવું (જલ્દી આવશે)",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  under18: "હું 18 વર્ષ ની નીચે છું",
+  under18Note: "કૃપા કરીને માતા-પિતા અથવા વાલી સાથે આનો ઉપયોગ કરો. તમે જે પૂછો છો તે આ ફોનમાં સાચવવામાં આવતું નથી.",
   cmdNew: "નવી ચેટ",
   cmdChats: "ચેટ્સ ખોલો",
   cmdStop: "બોલવું બંધ કરો",

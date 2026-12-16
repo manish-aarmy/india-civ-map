@@ -54,6 +54,8 @@
   </div>
   <div class="notice" id="notice" role="note"><b id="t-noticeTop">Made by AI · May be wrong · Not a govt website</b> <button type="button" id="noticeMore" class="more" aria-expanded="false" aria-controls="noticeFull"><span id="t-noticeMore">More</span></button>
     <p id="noticeFull" class="nfull" hidden><span id="noticeLongTop">AI-built and AI-developed: mistakes are possible. Not an official Government of India website. Every answer names its government source and year: check it there before relying on it.</span> <span class="en-notice" id="en-notice" lang="en">(AI-built. Not an official Government of India product.)</span> <a href="privacy.html#about" id="noticeAbout">About / Contact</a></p></div>
+  <label class="under18" id="under18Label"><input type="checkbox" id="under18"> <span id="t-under18">I am under 18</span></label>
+  <p id="under18Note" class="hint" hidden><span id="t-under18Note">Please use this with a parent or guardian. Nothing you ask is saved on this phone.</span></p>
 </header>
 
 <main id="main">
@@ -117,7 +119,7 @@
       </div>
     </fieldset>
     <label class="opt"><input type="checkbox" id="autoSpeak" checked> <span id="t-autoSpeak">Read answers aloud</span></label>
-    <label class="opt"><input type="checkbox" id="handsFree" disabled> <span id="t-handsFree">Hands-free listening (not available yet)</span></label>
+    <label class="opt"><input type="checkbox" id="handsFree" disabled> <span id="t-handsFree">Hands-free listening (coming soon)</span></label>
     <p class="hint"><a id="chatLink" href="../chat/">Open the full chat</a></p>
   </details>
 </main>
@@ -164,7 +166,7 @@
     <h3 id="t-backupTitle">Encrypted backup</h3>
     <label for="backupPass" id="t-passphrase">Backup passphrase</label>
     <input id="backupPass" type="password" autocomplete="off" spellcheck="false">
-    <p class="hint" id="t-backupPassNote">We never see this passphrase and cannot recover it. Without it, this backup cannot be opened.</p>
+    <p class="hint" id="t-backupPassNote">Only you know this, and we can't recover it.</p>
     <div class="row backup-actions">
       <button type="button" id="backupSave" class="btn"><span id="t-backupSave">Save backup</span></button>
       <button type="button" id="backupRestore" class="btn ghost"><span id="t-backupRestore">Restore backup</span></button>

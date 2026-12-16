@@ -44,7 +44,8 @@ export default {
   noChats: "ਹਾਲੇ ਕੋਈ ਚੈਟ ਸੇਵ ਨਹੀਂ ਹੈ।",
   backupTitle: "ਇੰਕ੍ਰਿਪਟ ਕੀਤਾ ਬੈਕਅਪ",
   passphrase: "ਬੈਕਅਪ ਪਾਸਫ਼੍ਰੇਜ਼",
-  backupPassNote: "ਅਸੀਂ ਇਹ ਪਾਸਫ਼੍ਰੇਜ਼ ਨਹੀਂ ਦੇਖਦੇ ਅਤੇ ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਸਕਦੇ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਬੈਕਅਪ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਦਾ।",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  backupPassNote: "ਇਹ ਸਿਰਫ਼ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ, ਅਤੇ ਅਸੀਂ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਸਕਦੇ।",
   backupSave: "ਬੈਕਅਪ ਸੇਵ ਕਰੋ",
   backupRestore: "ਬੈਕਅਪ ਵਾਪਸ ਲਿਆਓ",
   backupWorking: "ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ…",
@@ -57,7 +58,10 @@ export default {
   chipLiteracy: "ਮੇਰੇ ਜ਼ਿਲ੍ਹੇ ਵਿੱਚ ਸਾਖ਼ਰਤਾ ਕਿੰਨੀ ਹੈ?",
   chipRain: "ਮੇਰੇ ਜ਼ਿਲ੍ਹੇ ਵਿੱਚ ਮੀਂਹ",
   chipPension: "ਬੁਢਾਪਾ ਪੈਨਸ਼ਨ",
-  handsFree: "ਹੈਂਡਜ਼-ਫ਼ਰੀ ਸੁਣਨਾ (ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ)",
+  handsFree: "ਹੈਂਡਜ਼-ਫ਼ਰੀ ਸੁਣਨਾ (ਜਲਦੀ ਉਪਲਬਧ)",
+  // NEEDS HUMAN REVIEW (machine-drafted)
+  under18: "ਮੈਂ 18 ਸਾਲ ਦਾ ਨਹੀਂ ਹਾਂ",
+  under18Note: "ਕਿਰਪਾ ਕਰਕੇ ਮਾਤਾ-ਪਿਤਾ ਜਾਂ ਸੰਰਕਸ਼ਕ ਨਾਲ ਇਸ ਦੀ ਵਰਤੋਂ ਕਰੋ। ਤੁਸੀਂ ਜੋ ਪੁੱਛਦੇ ਹੋ ਉਹ ਇਸ ਫ਼ੋਨ 'ਤੇ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ।",
   cmdNew: "ਨਵੀਂ ਚੈਟ",
   cmdChats: "ਚੈਟਾਂ ਖੋਲ੍ਹੋ",
   cmdStop: "ਬੋਲਣਾ ਬੰਦ ਕਰੋ",
