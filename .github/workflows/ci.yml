@@ -51,6 +51,7 @@ jobs:
         run: |
           node chat/eval/run_eval.mjs
           node --test tests/home_unit.test.mjs tests/safety.test.mjs tests/p0p1.test.mjs
+          node --test tests/visits_counter.test.mjs phone/visits/test/*.test.mjs
           cd civic-tools && npm ci --no-audit --no-fund && CIVIC_QUIET=1 npm test
       - name: Upload screenshots and results
         if: always()

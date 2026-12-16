@@ -1,0 +1,20 @@
+# voiceless-visits: anonymous visit counter for voiceless.in and map.voiceless.in. Cloudflare Workers FREE plan only.
+# Separate from voiceless-phone on purpose: deploying it never touches the phone/WhatsApp Worker or its secrets (WA_TOKEN).
+# Deploy from this folder (after Manish OKs):  npx wrangler@latest deploy
+name = "voiceless-visits"
+main = "counter.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No request logs: keep Workers Logs off so nothing about requests is stored.
+[observability]
+enabled = false
+
+# SQLite-backed Durable Object (allowed on the Free plan). Holds only (day, page, count) rows.
+[[durable_objects.bindings]]
+name = "VISITS"
+class_name = "VisitCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VisitCounter"]
