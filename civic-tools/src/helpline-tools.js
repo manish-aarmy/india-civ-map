@@ -170,7 +170,7 @@ export class HelplineTools {
     list.sort((a, b) => (b.occ.includes(occ) - a.occ.includes(occ)) || ((b.lvl === 'state') - (a.lvl === 'state')));
     return sanitize({
       district: d?.name, state: d?.state, total_matches: list.length,
-      schemes: list.slice(0, limit).map(x => ({ name: x.n, name_hi: x.hi, what: x.what, who: x.who, apply: x.apply, url: x.url })),
+      schemes: list.slice(0, limit).map(x => ({ id: x.id, name: x.n, name_hi: x.hi, what: x.what, who: x.who, apply: x.apply, url: x.url, kn: x.kn, hi_text: x.hi_text })),
       caution: meta.caution, more: meta.more, checked: meta.checked,
       source: 'Official scheme websites and myScheme (NeGD, MeitY), via My District',
     });
