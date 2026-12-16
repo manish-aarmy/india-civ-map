@@ -8,7 +8,10 @@ WhatsApp (main channel) and a Twilio ConversationRelay voice line that give the 
 - **Three pilot schemes**: ration card, PM-Kisan, old-age pension, from the **shared eligibility rules** (the same `data/eligibility/schemes.json` + `eligibility.js` as the website checker, vendored in `src/schemes/eligibility/`): overview with warnings first (e.g. *new ration card applications are currently suspended*), documents, where to apply, benefit, sources, and a **question-by-question eligibility check** on WhatsApp (reply numbers; answers kept in memory only until the result). `createSchemeModule(data)` takes any rules file of that format.
 - **Emergencies first, deterministic**: 112, 181, 1098, 108, 14416, 14567, 1930 (`src/safety.js`), before any data or AI.
 - **Everything else** goes to the website's engine (`civic-tools` ChatAgent: same guards, data and free-model Worker `ask-my-district`), or gets a polite out-of-scope reply.
-- **Privacy**: no call recording, no logs (observability off), no storage. Per-sender memory (language, last scheme, district) lives in a Durable Object's memory, named by a keyed hash of the number, never the number itself.
+- **Privacy**: no call recording, no logs (observability off). Per-sender memory (language, last scheme, district) lives in a
+  Durable Object's memory, named by a keyed hash of the number, never the number itself. The WhatsApp sender Durable Object
+  keeps only message ids and rate-limit timestamps, deleted 30 days after the sender's last message (alarm). Dedupe window
+  is 24 hours (max 200 ids). No message text and no phone number are stored.
 - **Signatures**: `X-Twilio-Signature` checked on every webhook and on the WebSocket handshake. No token, no service (503).
 
 ## Setup
@@ -44,7 +47,7 @@ Phone call   ─▶ Twilio ─POST /voice/incoming─▶ TwiML <ConversationRela
 ### Key files
 - `wrangler.toml` — Worker `voiceless-phone`, main `src/worker.js`, Cloudflare Workers Free, observability off
 - `docs/DEMO-SCRIPT.md` — 2-minute hackathon demo
-- `phone/test/` — 59 tests, no network
+- `phone/test/` — 98 tests, no network
 
 ## Configuration
 Names only, never values.
@@ -53,26 +56,27 @@ Env vars (`[vars]` in `wrangler.toml`): `DATA_BASE`, `ASK_URL`, `USE_LLM`.
 
 Service bindings: `ASK` → service `ask-my-district` (free-model chat; OpenRouter `:free` models only, key stays there); `AI` — Workers AI for WhatsApp voice notes (Whisper).
 
-Durable Object bindings (SQLite-backed, Free plan; nothing is written to storage): `SENDER` → `SenderSession`; `CALL` → `CallSession`.
+Durable Object bindings (SQLite-backed, Free plan): `SENDER` → `SenderSession` (the WhatsApp sender session: message ids and
+rate-limit timestamps only — deleted 30 days after last message; no text, no numbers); `CALL` → `CallSession`.
 
 Worker secrets (set only with `npx wrangler@latest secret put <NAME>`; never committed): `TWILIO_AUTH_TOKEN`, `WA_VERIFY_TOKEN`, `WA_APP_SECRET`, `WA_TOKEN`, `WA_PHONE_NUMBER_ID` (Meta WhatsApp Cloud API at `/wa/webhook`), and `HASH_KEY` (keys the hash that names per-sender memory).
 
 Routes: `GET /health`, `POST /voice/incoming`, `wss /voice/ws`, `POST /msg/incoming`, `/wa/webhook` (Meta).
 
-Observability: `[observability] enabled = false` — no request logs, so messages and numbers are never stored.
+Observability: `[observability] enabled = false` — no request logs, so message bodies and numbers are never logged.
 
 ## Run locally
 ```bash
 cd phone
-node --test test/*.test.mjs    # 59 tests, no network
+node --test test/*.test.mjs    # 98 tests, no network
 ```
 `node bin/smoke.mjs` runs signed fake Twilio requests against the live, deployed Worker (`SMOKE_TOKEN` set in the environment, never committed).
 
 ## Test
 ```bash
-npm test        # node --test test/*.test.mjs → 59 tests, no network
+npm test        # node --test test/*.test.mjs → 98 tests, no network
 ```
-Files: `test/messaging.test.mjs`, `test/schemes.test.mjs`, `test/signature.test.mjs`, `test/voice.test.mjs`, `test/wa.test.mjs`, with `test/helpers.mjs` and `test/fixtures/`.
+Files: `test/messaging.test.mjs`, `test/schemes.test.mjs`, `test/signature.test.mjs`, `test/voice.test.mjs`, `test/wa.test.mjs`, `test/wa-robust.test.mjs`, `test/hardening.test.mjs`, `test/log.test.mjs`, with `test/helpers.mjs` and `test/fixtures/`.
 
 ## Deploy
 Free tier only (Cloudflare Workers Free plan):
@@ -105,7 +109,7 @@ Then the person with the Twilio console pastes the Worker URL into Twilio (never
 | No WhatsApp replies | Meta webhook verify token mismatch; confirm `WA_VERIFY_TOKEN`, `WA_APP_SECRET`, `WA_TOKEN`, `WA_PHONE_NUMBER_ID` are set with `wrangler secret put` |
 | Voice notes not transcribed | Workers AI free daily allowance exhausted (10,000 neurons/day, ~200 minutes of Whisper) |
 | AI answers stop | OpenRouter free tier shared with the website (~50 free answers/day); falls back to the offline engine |
-| Per-sender memory gone after restart | Durable Objects keep memory in memory only; by design the number itself is never stored |
+| Per-sender memory gone after restart | The conversation memory is in memory only (by design the number itself is never stored). The WhatsApp dedupe map and rate-limit timestamps do survive a restart, because they are stored in the sender Durable Object |
 
 ### Rollback
 Revert `src/` and `wrangler.toml` to the previous commit and run `npx wrangler@latest deploy` again. Secrets persist across deploys because they are never in git.

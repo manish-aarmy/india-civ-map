@@ -17,6 +17,6 @@
   { "name": "district data answers like the website, with source", "body": "literacy rate in Bengaluru Urban", "expect": ["87.7%", "Census of India 2011"] },
   { "name": "caste question refused", "body": "caste population of Bengaluru Urban", "expect": ["caste, religion, crime"] },
   { "name": "Kannada ration card keeps the suspension warning", "body": "ಪಡಿತರ ಚೀಟಿ", "expect": ["ತಾತ್ಕಾಲಿಕವಾಗಿ ಸ್ಥಗಿತ", "ಮೂಲ"] },
-  { "name": "Hindi ration card keeps the suspension warning", "body": "राशन कार्ड", "expect": ["अस्थायी रूप से बंद"] },
+  { "name": "Hindi ration card keeps the suspension warning", "body": "राशन कार्ड", "expect": ["अस्थायी रूप से स्थगित"] },
   { "name": "language switch to Kannada", "body": "Kannada", "expect": ["ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ", "1. ಪಡಿತರ"] }
 ]

@@ -1,0 +1,240 @@
+{
+ "final": [
+  {
+   "id": "S016",
+   "lang": "hi",
+   "type": "grammar",
+   "severity": "medium",
+   "issue": "The phrase lacks the postposition needed to mean documents to keep ready.",
+   "current": "तैयार रखने के दस्तावेज़",
+   "suggestion": "तैयार रखने के लिए दस्तावेज़",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S022",
+   "lang": "kn",
+   "type": "typo",
+   "severity": "low",
+   "issue": "The Kannada spelling of WhatsApp contains an extra syllable.",
+   "current": "ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ",
+   "suggestion": "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S033",
+   "lang": "hi",
+   "type": "meaning_drift",
+   "severity": "medium",
+   "issue": "The phrase says review of the native language rather than a review by native speakers.",
+   "current": "मूल भाषी की समीक्षा बाकी",
+   "suggestion": "मूल भाषा के बोलने वालों की समीक्षा बाकी है",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S038",
+   "lang": "hi",
+   "type": "wrong_scheme_name",
+   "severity": "medium",
+   "issue": "The official Priority Household category name is missing the required word 'वाला'.",
+   "current": "प्राथमिकता परिवार (BPL)",
+   "suggestion": "प्राथमिकता वाला परिवार (BPL)",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S068",
+   "lang": "kn",
+   "type": "grammar",
+   "severity": "medium",
+   "issue": "The opening phrase is broken and does not clearly ask whether the family belongs to any of the listed categories.",
+   "current": "ನಿಮ್ಮ ಕುಟುಂಬ ಇವುಗಳಲ್ಲಿ ಒಂದೇ:",
+   "suggestion": "ನಿಮ್ಮ ಕುಟುಂಬ ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿ ಇದೆಯೇ?",
+   "confidence": "high",
+   "review": "accept: The opening phrase \"ಇವುಗಳಲ್ಲಿ ಒಂದೇ:\" is an incomplete question fragment; the suggested \"ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿ ಇದೆಯೇ?\" forms a proper question.",
+   "by": "MiniMax M3.1 Flash, reviewed by Nemotron 3 Ultra"
+  },
+  {
+   "id": "S068",
+   "lang": "kn",
+   "type": "meaning_drift",
+   "severity": "high",
+   "issue": "The first category \"ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರು\" means \"landless farm workers\" (people), but the English asks whether the household is one of these categories; a household cannot be plural workers.",
+   "current": "ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರು",
+   "suggestion": "ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರ ಕುಟುಂಬ",
+   "confidence": "high",
+   "review": "added by reviewer",
+   "by": "Nemotron 3 Ultra"
+  },
+  {
+   "id": "S068",
+   "lang": "hi",
+   "type": "meaning_drift",
+   "severity": "high",
+   "issue": "The first category \"भूमिहीन खेतिहर मज़दूर\" means \"landless farm workers\" (people), but the English asks whether the household is one of these categories; a household cannot be plural workers.",
+   "current": "भूमिहीन खेतिहर मज़दूर",
+   "suggestion": "भूमिहीन खेतिहर मज़दूर परिवार",
+   "confidence": "high",
+   "review": "added by reviewer",
+   "by": "Nemotron 3 Ultra"
+  },
+  {
+   "id": "S076",
+   "lang": "kn",
+   "type": "terminology",
+   "severity": "low",
+   "issue": "Inconsistent term for \"salary\": S048 uses \"ಸಂಬಳ\" but S076 uses \"ದೊರಕುವ ರಕ್ಕಮ\"; should be consistent across the flow.",
+   "current": "ದೊರಕುವ ರಕ್ಕಮ",
+   "suggestion": "ಸಂಬಳ",
+   "confidence": "medium",
+   "review": "added by reviewer",
+   "by": "Nemotron 3 Ultra"
+  },
+  {
+   "id": "S074",
+   "lang": "kn",
+   "type": "register_too_formal",
+   "severity": "low",
+   "issue": "Phrasing \"ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು\" is overly formal/bureaucratic for ordinary readers.",
+   "current": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು",
+   "suggestion": "ಅರ್ಹತೆ ಇಲ್ಲದಿರಲು ಸಾಧ್ಯತೆ ಹೆಚ್ಚು",
+   "confidence": "medium",
+   "review": "added by reviewer",
+   "by": "Nemotron 3 Ultra"
+  },
+  {
+   "id": "S083",
+   "lang": "hi",
+   "type": "wrong_scheme_name",
+   "severity": "medium",
+   "issue": "The Priority Household card name does not use the standard official wording.",
+   "current": "प्राथमिकता परिवार (BPL) कार्ड",
+   "suggestion": "प्राथमिकता वाला परिवार (BPL) कार्ड",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S085",
+   "lang": "hi",
+   "type": "meaning_drift",
+   "severity": "medium",
+   "issue": "The phrase “without fixed income” appears to modify only the widow rather than both kinds of household.",
+   "current": "बिना निश्चित आय वाली विधवा या बुज़ुर्ग के नेतृत्व वाले परिवार",
+   "suggestion": "बिना निश्चित आय वाले ऐसे परिवार जिनके मुखिया विधवा या बुज़ुर्ग हों",
+   "confidence": "medium",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S086",
+   "lang": "hi",
+   "type": "wrong_scheme_name",
+   "severity": "medium",
+   "issue": "The Priority Household card name does not use the standard official wording.",
+   "current": "प्राथमिकता परिवार (BPL) कार्ड",
+   "suggestion": "प्राथमिकता वाला परिवार (BPL) कार्ड",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S088",
+   "lang": "kn",
+   "type": "terminology",
+   "severity": "medium",
+   "issue": "Special application windows are described as opportunities rather than limited application periods.",
+   "current": "ವಿಶೇಷ ಅವಕಾಶಗಳನ್ನು",
+   "suggestion": "ವಿಶೇಷ ಅರ್ಜಿ ಅವಧಿಗಳನ್ನು",
+   "confidence": "medium",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S088",
+   "lang": "hi",
+   "type": "terminology",
+   "severity": "medium",
+   "issue": "Special application windows are translated literally as physical windows rather than special application periods.",
+   "current": "विशेष खिड़की",
+   "suggestion": "विशेष आवेदन अवधि",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S090",
+   "lang": "hi",
+   "type": "wrong_scheme_name",
+   "severity": "medium",
+   "issue": "The Priority Household card name does not use the standard official wording.",
+   "current": "प्राथमिकता परिवार कार्ड",
+   "suggestion": "प्राथमिकता वाला परिवार कार्ड",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S091",
+   "lang": "hi",
+   "type": "wrong_scheme_name",
+   "severity": "medium",
+   "issue": "The Priority Household card name does not use the standard official wording.",
+   "current": "प्राथमिकता परिवार (PHH)",
+   "suggestion": "प्राथमिकता वाला परिवार (PHH)",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S091",
+   "lang": "hi",
+   "type": "grammar",
+   "severity": "medium",
+   "issue": "The preposition “से” is missing before “केंद्र” in the parallel phrase.",
+   "current": "5 किलो केंद्र और 5 किलो राज्य से",
+   "suggestion": "केंद्र से 5 किलो और राज्य से 5 किलो",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  },
+  {
+   "id": "S095",
+   "lang": "hi",
+   "type": "wrong_scheme_name",
+   "severity": "medium",
+   "issue": "The Priority Household card name does not use the standard official wording.",
+   "current": "प्राथमिकता परिवार कार्ड",
+   "suggestion": "प्राथमिकता वाला परिवार कार्ड",
+   "confidence": "high",
+   "review": "not reviewed",
+   "by": "MiniMax M3.1 Flash"
+  }
+ ],
+ "rejected": [
+  [
+   {
+    "id": "S074",
+    "lang": "kn",
+    "type": "wrong_scheme_name",
+    "severity": "high",
+    "issue": "The Kannada term used for the Non-priority (APL) card is not the usual card name and is misleading.",
+    "current": "ಆದ್ಯತೇತರ (APL) ಚೀಟಿ",
+    "suggestion": "ಪ್ರಾಥಮಿಕತೆ ಇಲ್ಲದ (APL) ಚೀಟಿ",
+    "confidence": "medium"
+   },
+   {
+    "id": "S074",
+    "lang": "kn",
+    "verdict": "reject",
+    "reason": "The term \"ಆದ್ಯತೇತರ (APL) ಚೀಟಿ\" is the standard official name for the Non-priority/APL card in Karnataka; the proposed \"ಪ್ರಾಥಮಿಕತೆ ಇಲ್ಲದ\" is merely descriptive and not the official term."
+   }
+  ]
+ ]
+}

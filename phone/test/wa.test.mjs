@@ -61,13 +61,18 @@ test('POST with a bad or missing signature: 403, nothing sent', async () => {
   assert.equal(g.calls.length, 0);
 });
 
-test('POST without WA_APP_SECRET: accepted, and /health says not_configured', async () => {
+test('POST without WA_APP_SECRET: refused before reading the body or sending to Graph', async () => {
   _resetSeen();
   const { env, g } = waEnv({ WA_APP_SECRET: '' });
   const h = await (await worker.fetch(new Request(HOST + '/health'), env, {})).json();
   assert.equal(h.wa_signature_check, 'not_configured'); assert.equal(h.wa_app_secret_set, false);
-  const r = await run(env, post(payload([textMsg('wamid.C1', 'menu')]), { sig: null }));
-  assert.equal(r.status, 200); assert.ok(g.sent().length >= 1);
+
+  const request = post(payload([textMsg('wamid.C1', 'menu')]), { sig: null });
+  request.text = async () => { assert.fail('the body must not be read without WA_APP_SECRET'); };
+  const r = await run(env, request);
+  assert.equal(r.status, 500);
+  assert.equal(await r.text(), 'WhatsApp signature secret not configured');
+  assert.equal(g.calls.length, 0);
 });
 
 test('sample payload: marked read, answered through Graph with the Bearer token, notice included, Kannada by default', async () => {
@@ -128,6 +133,14 @@ test('without WA_TOKEN or phone number id nothing is sent, and the Worker still 
   const { env, g } = waEnv({ WA_TOKEN: '', WA_PHONE_NUMBER_ID: '' });
   assert.equal((await run(env, post(payload([textMsg('wamid.H1', 'menu')])))).status, 200);
   assert.equal(g.calls.length, 0);
+});
+
+test('concurrent webhook duplicate is answered once', async () => {
+  _resetSeen();
+  const { env, g } = waEnv();
+  const body = payload([textMsg('wamid.concurrent', 'menu')]);
+  await Promise.all([run(env, post(body)), run(env, post(body))]);
+  assert.equal(g.sent().length, 1);
 });
 
 test('/health lists the wa_* flags and never a value', async () => {

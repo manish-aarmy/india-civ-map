@@ -29,6 +29,13 @@ html = html.replace('<meta name="robots" content="noindex">', '<meta name="robot
 if not a.no_bundle_code:
     shutil.copytree(ROOT / "civic-tools" / "src", out / "civic-tools" / "src")
     shutil.copy(ROOT / "LICENSE", out / "LICENSE")
+# Scheme eligibility checker (home/check): ship the shared rules file and the evaluator next to the page.
+chk = out / "check"
+if chk.exists():
+    for f in ("schemes.json", "eligibility.js"): shutil.copy(ROOT / "data" / "eligibility" / f, chk / f)
+    ch = (chk / "index.html").read_text(encoding="utf-8")
+    ch = re.sub(r'<meta name="eligibility-base" content="[^"]*">', '<meta name="eligibility-base" content="./">', ch)
+    (chk / "index.html").write_text(ch, encoding="utf-8")
 if a.cname: (out / "CNAME").write_text(a.cname + "\n")
 (out / ".nojekyll").write_text("")
 left = [l for l in re.findall(r'(?:href|src)="(\.\./[^"]*)"', html)]

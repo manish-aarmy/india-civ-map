@@ -1,0 +1,1668 @@
+[
+ {
+  "id": "S001",
+  "path": "disclaimer",
+  "en": "Built with AI, not an official government service; rules can change, confirm at the office",
+  "kn": "AI ಬಳಸಿ ತಯಾರಿಸಲಾಗಿದೆ, ಇದು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಸೇವೆಯಲ್ಲ; ನಿಯಮಗಳು ಬದಲಾಗಬಹುದು, ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ",
+  "hi": "AI की मदद से बनाया गया, यह सरकारी सेवा नहीं है; नियम बदल सकते हैं, कार्यालय में पुष्टि करें"
+ },
+ {
+  "id": "S002",
+  "path": "ui.title",
+  "en": "Check your scheme eligibility",
+  "kn": "ಯೋಜನೆಗೆ ನೀವು ಅರ್ಹರೇ ಎಂದು ಪರಿಶೀಲಿಸಿ",
+  "hi": "योजना के लिए अपनी पात्रता जाँचें"
+ },
+ {
+  "id": "S003",
+  "path": "ui.subtitle",
+  "en": "My District pilot: Bengaluru Urban, Karnataka",
+  "kn": "ನನ್ನ ಜಿಲ್ಲೆ ಪ್ರಾಯೋಗಿಕ: ಬೆಂಗಳೂರು ನಗರ, ಕರ್ನಾಟಕ",
+  "hi": "मेरा ज़िला पायलट: बेंगलुरु शहरी, कर्नाटक"
+ },
+ {
+  "id": "S004",
+  "path": "ui.choose_scheme",
+  "en": "Which scheme do you want to check?",
+  "kn": "ಯಾವ ಯೋಜನೆಯನ್ನು ಪರಿಶೀಲಿಸಬೇಕು?",
+  "hi": "आप कौन-सी योजना जाँचना चाहते हैं?"
+ },
+ {
+  "id": "S005",
+  "path": "ui.language",
+  "en": "Language",
+  "kn": "ಭಾಷೆ",
+  "hi": "भाषा"
+ },
+ {
+  "id": "S006",
+  "path": "ui.question_of",
+  "en": "Question {n} of {total}",
+  "kn": "ಪ್ರಶ್ನೆ {n} / {total}",
+  "hi": "प्रश्न {n} / {total}"
+ },
+ {
+  "id": "S007",
+  "path": "ui.next",
+  "en": "Next",
+  "kn": "ಮುಂದೆ",
+  "hi": "आगे"
+ },
+ {
+  "id": "S008",
+  "path": "ui.back",
+  "en": "Back",
+  "kn": "ಹಿಂದೆ",
+  "hi": "पीछे"
+ },
+ {
+  "id": "S009",
+  "path": "ui.see_result",
+  "en": "See result",
+  "kn": "ಫಲಿತಾಂಶ ನೋಡಿ",
+  "hi": "नतीजा देखें"
+ },
+ {
+  "id": "S010",
+  "path": "ui.enter_number",
+  "en": "Type a number",
+  "kn": "ಸಂಖ್ಯೆಯನ್ನು ಬರೆಯಿರಿ",
+  "hi": "संख्या लिखें"
+ },
+ {
+  "id": "S011",
+  "path": "ui.need_answer",
+  "en": "Please choose or type an answer.",
+  "kn": "ದಯವಿಟ್ಟು ಉತ್ತರವನ್ನು ಆರಿಸಿ ಅಥವಾ ಬರೆಯಿರಿ.",
+  "hi": "कृपया उत्तर चुनें या लिखें।"
+ },
+ {
+  "id": "S012",
+  "path": "ui.dont_know",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S013",
+  "path": "ui.verdict_title",
+  "en": "Result",
+  "kn": "ಫಲಿತಾಂಶ",
+  "hi": "नतीजा"
+ },
+ {
+  "id": "S014",
+  "path": "ui.why",
+  "en": "Why",
+  "kn": "ಕಾರಣ",
+  "hi": "कारण"
+ },
+ {
+  "id": "S015",
+  "path": "ui.notes",
+  "en": "Please note",
+  "kn": "ಗಮನಿಸಿ",
+  "hi": "ध्यान दें"
+ },
+ {
+  "id": "S016",
+  "path": "ui.documents",
+  "en": "Documents to keep ready",
+  "kn": "ಸಿದ್ಧವಾಗಿಡಬೇಕಾದ ದಾಖಲೆಗಳು",
+  "hi": "तैयार रखने के दस्तावेज़"
+ },
+ {
+  "id": "S017",
+  "path": "ui.how_to_apply",
+  "en": "Where and how to apply",
+  "kn": "ಎಲ್ಲಿ ಮತ್ತು ಹೇಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು",
+  "hi": "कहाँ और कैसे आवेदन करें"
+ },
+ {
+  "id": "S018",
+  "path": "ui.benefit",
+  "en": "Benefit (as officially stated)",
+  "kn": "ಸೌಲಭ್ಯ (ಅಧಿಕೃತವಾಗಿ ತಿಳಿಸಿದಂತೆ)",
+  "hi": "लाभ (आधिकारिक रूप से बताए अनुसार)"
+ },
+ {
+  "id": "S019",
+  "path": "ui.as_of",
+  "en": "as of {date}",
+  "kn": "{date} ರಂತೆ",
+  "hi": "{date} की स्थिति में"
+ },
+ {
+  "id": "S020",
+  "path": "ui.helplines",
+  "en": "Helpline",
+  "kn": "ಸಹಾಯವಾಣಿ",
+  "hi": "हेल्पलाइन"
+ },
+ {
+  "id": "S021",
+  "path": "ui.sources",
+  "en": "Government sources",
+  "kn": "ಸರ್ಕಾರಿ ಮೂಲಗಳು",
+  "hi": "सरकारी स्रोत"
+ },
+ {
+  "id": "S022",
+  "path": "ui.share_whatsapp",
+  "en": "Share on WhatsApp",
+  "kn": "ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
+  "hi": "WhatsApp पर साझा करें"
+ },
+ {
+  "id": "S023",
+  "path": "ui.print",
+  "en": "Print",
+  "kn": "ಮುದ್ರಿಸಿ",
+  "hi": "प्रिंट करें"
+ },
+ {
+  "id": "S024",
+  "path": "ui.start_over",
+  "en": "Check another scheme",
+  "kn": "ಇನ್ನೊಂದು ಯೋಜನೆ ಪರಿಶೀಲಿಸಿ",
+  "hi": "दूसरी योजना जाँचें"
+ },
+ {
+  "id": "S025",
+  "path": "ui.report_mistake",
+  "en": "Report a mistake",
+  "kn": "ತಪ್ಪನ್ನು ವರದಿ ಮಾಡಿ",
+  "hi": "गलती बताएँ"
+ },
+ {
+  "id": "S026",
+  "path": "ui.report_note",
+  "en": "Opens GitHub in a new tab. You need a free GitHub account, and your report is public: please don't include personal details.",
+  "kn": "GitHub ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. ಉಚಿತ GitHub ಖಾತೆ ಬೇಕು ಮತ್ತು ನಿಮ್ಮ ವರದಿ ಸಾರ್ವಜನಿಕವಾಗಿರುತ್ತದೆ: ದಯವಿಟ್ಟು ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ಬರೆಯಬೇಡಿ.",
+  "hi": "GitHub नए टैब में खुलेगा। इसके लिए मुफ़्त GitHub खाता चाहिए और आपकी रिपोर्ट सार्वजनिक होगी: कृपया निजी जानकारी न लिखें।"
+ },
+ {
+  "id": "S027",
+  "path": "ui.privacy",
+  "en": "Your answers stay on this phone. Nothing is sent or saved anywhere.",
+  "kn": "ನಿಮ್ಮ ಉತ್ತರಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿಯೇ ಇರುತ್ತವೆ. ಯಾವುದೂ ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲ್ಪಡುವುದಿಲ್ಲ ಅಥವಾ ಉಳಿಸಲ್ಪಡುವುದಿಲ್ಲ.",
+  "hi": "आपके जवाब इसी फ़ोन में रहते हैं। कुछ भी कहीं भेजा या सहेजा नहीं जाता।"
+ },
+ {
+  "id": "S028",
+  "path": "ui.no_helpline",
+  "en": "No helpline number is listed on the official service page. Ask at the office.",
+  "kn": "ಅಧಿಕೃತ ಸೇವಾ ಪುಟದಲ್ಲಿ ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ ನೀಡಿಲ್ಲ. ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+  "hi": "आधिकारिक सेवा पृष्ठ पर हेल्पलाइन नंबर नहीं दिया गया है। कार्यालय में पूछें।"
+ },
+ {
+  "id": "S029",
+  "path": "ui.share_title",
+  "en": "Scheme check",
+  "kn": "ಯೋಜನೆ ಪರಿಶೀಲನೆ",
+  "hi": "योजना जाँच"
+ },
+ {
+  "id": "S030",
+  "path": "ui.share_check_at",
+  "en": "Where to go",
+  "kn": "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು",
+  "hi": "कहाँ जाएँ"
+ },
+ {
+  "id": "S031",
+  "path": "ui.share_try",
+  "en": "Check yours:",
+  "kn": "ನಿಮ್ಮದನ್ನು ಪರಿಶೀಲಿಸಿ:",
+  "hi": "अपनी जाँच करें:"
+ },
+ {
+  "id": "S032",
+  "path": "ui.pilot_note",
+  "en": "Pilot for Bengaluru Urban. Kannada and Hindi text is machine-drafted and awaiting review.",
+  "kn": "ಬೆಂಗಳೂರು ನಗರಕ್ಕೆ ಪ್ರಾಯೋಗಿಕ. ಕನ್ನಡ ಮತ್ತು ಹಿಂದಿ ಪಠ್ಯ ಯಂತ್ರ-ಕರಡು; ಪರಿಶೀಲನೆ ಬಾಕಿ.",
+  "hi": "बेंगलुरु शहरी के लिए पायलट। कन्नड़ और हिंदी पाठ मशीन-अनुवाद का मसौदा है और समीक्षा बाकी है।"
+ },
+ {
+  "id": "S033",
+  "path": "ui.machine_draft",
+  "en": "Machine-drafted translation, awaiting native review.",
+  "kn": "ಯಂತ್ರ-ಕರಡು ಅನುವಾದ; ಸ್ಥಳೀಯ ಭಾಷಿಕರ ಪರಿಶೀಲನೆ ಬಾಕಿ.",
+  "hi": "मशीन-अनुवाद का मसौदा; मूल भाषी की समीक्षा बाकी।"
+ },
+ {
+  "id": "S034",
+  "path": "ui.verdicts.likely_eligible",
+  "en": "Likely eligible",
+  "kn": "ಅರ್ಹರಾಗಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು",
+  "hi": "पात्र होने की संभावना अधिक"
+ },
+ {
+  "id": "S035",
+  "path": "ui.verdicts.likely_not",
+  "en": "Likely not eligible",
+  "kn": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು",
+  "hi": "पात्र न होने की संभावना अधिक"
+ },
+ {
+  "id": "S036",
+  "path": "ui.verdicts.check_at_office",
+  "en": "Check at the office",
+  "kn": "ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ",
+  "hi": "कार्यालय में जाँच करें"
+ },
+ {
+  "id": "S037",
+  "path": "schemes.ration_card.name",
+  "en": "Ration card (Karnataka)",
+  "kn": "ಪಡಿತರ ಚೀಟಿ (ಕರ್ನಾಟಕ)",
+  "hi": "राशन कार्ड (कर्नाटक)"
+ },
+ {
+  "id": "S038",
+  "path": "schemes.ration_card.summary",
+  "en": "Priority Household (BPL) and Antyodaya (AAY) cards, and the Non-priority (APL) card, from the Karnataka Food, Civil Supplies and Consumer Affairs department.",
+  "kn": "ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆಯ ಆದ್ಯತಾ ಕುಟುಂಬ (BPL), ಅಂತ್ಯೋದಯ (AAY) ಮತ್ತು ಆದ್ಯತೇತರ (APL) ಪಡಿತರ ಚೀಟಿಗಳು.",
+  "hi": "कर्नाटक खाद्य, नागरिक आपूर्ति एवं उपभोक्ता मामले विभाग के प्राथमिकता परिवार (BPL), अंत्योदय (AAY) और गैर-प्राथमिकता (APL) राशन कार्ड।"
+ },
+ {
+  "id": "S039",
+  "path": "schemes.ration_card.administered_by",
+  "en": "Dept of Food, Civil Supplies and Consumer Affairs, Government of Karnataka (under the National Food Security Act, 2013)",
+  "kn": "ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆ, ಕರ್ನಾಟಕ ಸರ್ಕಾರ (ರಾಷ್ಟ್ರೀಯ ಆಹಾರ ಭದ್ರತಾ ಕಾಯ್ದೆ, 2013)",
+  "hi": "खाद्य, नागरिक आपूर्ति एवं उपभोक्ता मामले विभाग, कर्नाटक सरकार (राष्ट्रीय खाद्य सुरक्षा अधिनियम, 2013 के तहत)"
+ },
+ {
+  "id": "S040",
+  "path": "schemes.ration_card.questions.r_karnataka.text",
+  "en": "Does your family live in Karnataka?",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬ ಕರ್ನಾಟಕದಲ್ಲಿ ವಾಸಿಸುತ್ತಿದೆಯೇ?",
+  "hi": "क्या आपका परिवार कर्नाटक में रहता है?"
+ },
+ {
+  "id": "S041",
+  "path": "schemes.ration_card.questions.r_karnataka.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S042",
+  "path": "schemes.ration_card.questions.r_karnataka.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S043",
+  "path": "schemes.ration_card.questions.r_has_card.text",
+  "en": "Does your family already have a ration card?",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಈಗಾಗಲೇ ಪಡಿತರ ಚೀಟಿ ಇದೆಯೇ?",
+  "hi": "क्या आपके परिवार के पास पहले से राशन कार्ड है?"
+ },
+ {
+  "id": "S044",
+  "path": "schemes.ration_card.questions.r_has_card.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S045",
+  "path": "schemes.ration_card.questions.r_has_card.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S046",
+  "path": "schemes.ration_card.questions.r_income.text",
+  "en": "About how much does your whole family earn in a year, all members together (in rupees)?",
+  "kn": "ನಿಮ್ಮ ಇಡೀ ಕುಟುಂಬದ (ಎಲ್ಲಾ ಸದಸ್ಯರ) ವಾರ್ಷಿಕ ಆದಾಯ ಸುಮಾರು ಎಷ್ಟು (ರೂಪಾಯಿಗಳಲ್ಲಿ)?",
+  "hi": "आपके पूरे परिवार (सभी सदस्यों) की सालाना कमाई लगभग कितनी है (रुपये में)?"
+ },
+ {
+  "id": "S047",
+  "path": "schemes.ration_card.questions.r_income.unit",
+  "en": "₹ per year",
+  "kn": "₹ ವರ್ಷಕ್ಕೆ",
+  "hi": "₹ प्रति वर्ष"
+ },
+ {
+  "id": "S048",
+  "path": "schemes.ration_card.questions.r_employee.text",
+  "en": "Is anyone in your family a permanent employee of the government, or of a government-owned or government-funded institution, board or corporation (whatever the salary)?",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಸರ್ಕಾರದ ಅಥವಾ ಸರ್ಕಾರಿ ಸ್ವಾಮ್ಯದ / ಸರ್ಕಾರದ ಅನುದಾನ ಪಡೆಯುವ ಸಂಸ್ಥೆ, ಮಂಡಳಿ ಅಥವಾ ನಿಗಮದ ಕಾಯಂ ನೌಕರರಾಗಿದ್ದಾರೆಯೇ (ಸಂಬಳ ಎಷ್ಟೇ ಇರಲಿ)?",
+  "hi": "क्या आपके परिवार में कोई सरकार, या सरकारी स्वामित्व / सरकारी सहायता वाली संस्था, बोर्ड या निगम का स्थायी कर्मचारी है (वेतन चाहे जितना हो)?"
+ },
+ {
+  "id": "S049",
+  "path": "schemes.ration_card.questions.r_employee.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S050",
+  "path": "schemes.ration_card.questions.r_employee.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S051",
+  "path": "schemes.ration_card.questions.r_employee.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S052",
+  "path": "schemes.ration_card.questions.r_tax.text",
+  "en": "Does your family pay income tax, service tax, VAT or professional tax?",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬ ಆದಾಯ ತೆರಿಗೆ, ಸೇವಾ ತೆರಿಗೆ, ವ್ಯಾಟ್ (VAT) ಅಥವಾ ವೃತ್ತಿ ತೆರಿಗೆ ಪಾವತಿಸುತ್ತದೆಯೇ?",
+  "hi": "क्या आपका परिवार आयकर, सेवा कर, वैट (VAT) या व्यवसाय कर (professional tax) देता है?"
+ },
+ {
+  "id": "S053",
+  "path": "schemes.ration_card.questions.r_tax.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S054",
+  "path": "schemes.ration_card.questions.r_tax.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S055",
+  "path": "schemes.ration_card.questions.r_tax.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S056",
+  "path": "schemes.ration_card.questions.r_vehicle.text",
+  "en": "Does your family own a four-wheeler such as a car or jeep? Do not count a tractor, maxicab or taxi that you drive yourself for your living.",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬದ ಬಳಿ ಕಾರು, ಜೀಪ್‌ನಂತಹ ನಾಲ್ಕು ಚಕ್ರದ ವಾಹನ ಇದೆಯೇ? ಜೀವನೋಪಾಯಕ್ಕಾಗಿ ನೀವೇ ಓಡಿಸುವ ಟ್ರ್ಯಾಕ್ಟರ್, ಮ್ಯಾಕ್ಸಿಕ್ಯಾಬ್ ಅಥವಾ ಟ್ಯಾಕ್ಸಿಯನ್ನು ಲೆಕ್ಕಿಸಬೇಡಿ.",
+  "hi": "क्या आपके परिवार के पास कार या जीप जैसा चार पहिया वाहन है? जिस ट्रैक्टर, मैक्सीकैब या टैक्सी को आप अपनी रोज़ी के लिए खुद चलाते हैं, उसे न गिनें।"
+ },
+ {
+  "id": "S057",
+  "path": "schemes.ration_card.questions.r_vehicle.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S058",
+  "path": "schemes.ration_card.questions.r_vehicle.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S059",
+  "path": "schemes.ration_card.questions.r_vehicle.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S060",
+  "path": "schemes.ration_card.questions.r_house.text",
+  "en": "In a city or town, does your family own a concrete (RCC) house bigger than 1,000 square feet?",
+  "kn": "ನಗರ ಅಥವಾ ಪಟ್ಟಣದಲ್ಲಿ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ 1,000 ಚದರ ಅಡಿಗಿಂತ ದೊಡ್ಡದಾದ ಕಾಂಕ್ರೀಟ್ (RCC) ಮನೆ ಇದೆಯೇ?",
+  "hi": "शहर या कस्बे में क्या आपके परिवार का 1,000 वर्ग फुट से बड़ा पक्का (RCC) मकान है?"
+ },
+ {
+  "id": "S061",
+  "path": "schemes.ration_card.questions.r_house.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S062",
+  "path": "schemes.ration_card.questions.r_house.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S063",
+  "path": "schemes.ration_card.questions.r_house.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S064",
+  "path": "schemes.ration_card.questions.r_land.text",
+  "en": "In a village, does your family own 3 hectares (about 7.5 acres) or more of dry land, or an equivalent area of irrigated land?",
+  "kn": "ಹಳ್ಳಿಯಲ್ಲಿ ನಿಮ್ಮ ಕುಟುಂಬದ ಬಳಿ 3 ಹೆಕ್ಟೇರ್ (ಸುಮಾರು 7.5 ಎಕರೆ) ಅಥವಾ ಹೆಚ್ಚು ಒಣ ಭೂಮಿ, ಅಥವಾ ಅದಕ್ಕೆ ಸಮನಾದ ನೀರಾವರಿ ಭೂಮಿ ಇದೆಯೇ?",
+  "hi": "गाँव में क्या आपके परिवार के पास 3 हेक्टेयर (लगभग 7.5 एकड़) या अधिक सूखी ज़मीन, या उसके बराबर सिंचित ज़मीन है?"
+ },
+ {
+  "id": "S065",
+  "path": "schemes.ration_card.questions.r_land.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S066",
+  "path": "schemes.ration_card.questions.r_land.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S067",
+  "path": "schemes.ration_card.questions.r_land.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S068",
+  "path": "schemes.ration_card.questions.r_aay.text",
+  "en": "Is your household one of these: landless farm workers; a household headed by a widow with no fixed income; or a household headed by an elderly person with no fixed income?",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬ ಇವುಗಳಲ್ಲಿ ಒಂದೇ: ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರು; ನಿಶ್ಚಿತ ಆದಾಯವಿಲ್ಲದ ವಿಧವೆ ನೇತೃತ್ವದ ಕುಟುಂಬ; ಅಥವಾ ನಿಶ್ಚಿತ ಆದಾಯವಿಲ್ಲದ ಹಿರಿಯ ವ್ಯಕ್ತಿ ನೇತೃತ್ವದ ಕುಟುಂಬ?",
+  "hi": "क्या आपका परिवार इनमें से है: भूमिहीन खेतिहर मज़दूर; बिना निश्चित आय वाली विधवा के नेतृत्व वाला परिवार; या बिना निश्चित आय वाले बुज़ुर्ग के नेतृत्व वाला परिवार?"
+ },
+ {
+  "id": "S069",
+  "path": "schemes.ration_card.questions.r_aay.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S070",
+  "path": "schemes.ration_card.questions.r_aay.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S071",
+  "path": "schemes.ration_card.questions.r_aay.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S072",
+  "path": "schemes.ration_card.outcomes.not_karnataka.label",
+  "en": "This service covers Karnataka ration cards only",
+  "kn": "ಇದು ಕರ್ನಾಟಕದ ಪಡಿತರ ಚೀಟಿಗಳಿಗೆ ಮಾತ್ರ",
+  "hi": "यह सेवा केवल कर्नाटक के राशन कार्ड के लिए है"
+ },
+ {
+  "id": "S073",
+  "path": "schemes.ration_card.outcomes.not_karnataka.reasons.0.text",
+  "en": "This checker uses Karnataka's rules. Ask your own State's food department.",
+  "kn": "ಈ ಪರಿಶೀಲನೆ ಕರ್ನಾಟಕದ ನಿಯಮಗಳನ್ನು ಬಳಸುತ್ತದೆ. ನಿಮ್ಮ ರಾಜ್ಯದ ಆಹಾರ ಇಲಾಖೆಯನ್ನು ಕೇಳಿ.",
+  "hi": "यह जाँच कर्नाटक के नियमों पर आधारित है। अपने राज्य के खाद्य विभाग से पूछें।"
+ },
+ {
+  "id": "S074",
+  "path": "schemes.ration_card.outcomes.excluded.label",
+  "en": "Probably not eligible for a Priority Household (BPL) card. A Non-priority (APL) card needs only Aadhaar.",
+  "kn": "ಆದ್ಯತಾ ಕುಟುಂಬ (BPL) ಚೀಟಿಗೆ ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು. ಆದ್ಯತೇತರ (APL) ಚೀಟಿಗೆ ಆಧಾರ್ ಮಾತ್ರ ಸಾಕು.",
+  "hi": "प्राथमिकता परिवार (BPL) कार्ड के लिए पात्र न होने की संभावना अधिक। गैर-प्राथमिकता (APL) कार्ड के लिए केवल आधार चाहिए।"
+ },
+ {
+  "id": "S075",
+  "path": "schemes.ration_card.outcomes.excluded.reasons.0.text",
+  "en": "Family income is above ₹1.20 lakh a year, which is the limit for a Priority Household card.",
+  "kn": "ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ₹1.20 ಲಕ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚಿದೆ; ಇದು ಆದ್ಯತಾ ಕುಟುಂಬ ಚೀಟಿಯ ಮಿತಿ.",
+  "hi": "परिवार की सालाना आय ₹1.20 लाख से अधिक है, जो प्राथमिकता परिवार कार्ड की सीमा है।"
+ },
+ {
+  "id": "S076",
+  "path": "schemes.ration_card.outcomes.excluded.reasons.1.text",
+  "en": "A permanent government (or government-institution) employee in the family makes the household ineligible, whatever the salary.",
+  "kn": "ಕುಟುಂಬದಲ್ಲಿ ಸರ್ಕಾರಿ (ಅಥವಾ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯ) ಕಾಯಂ ನೌಕರರಿದ್ದರೆ, ಸಂಬಳ ಎಷ್ಟೇ ಇರಲಿ, ಕುಟುಂಬ ಅರ್ಹವಲ್ಲ.",
+  "hi": "परिवार में सरकारी (या सरकारी संस्था के) स्थायी कर्मचारी होने पर, वेतन चाहे जितना हो, परिवार पात्र नहीं है।"
+ },
+ {
+  "id": "S077",
+  "path": "schemes.ration_card.outcomes.excluded.reasons.2.text",
+  "en": "Families that pay income tax, service tax, VAT or professional tax are not eligible.",
+  "kn": "ಆದಾಯ ತೆರಿಗೆ, ಸೇವಾ ತೆರಿಗೆ, ವ್ಯಾಟ್ ಅಥವಾ ವೃತ್ತಿ ತೆರಿಗೆ ಪಾವತಿಸುವ ಕುಟುಂಬಗಳು ಅರ್ಹರಲ್ಲ.",
+  "hi": "आयकर, सेवा कर, वैट या व्यवसाय कर देने वाले परिवार पात्र नहीं हैं।"
+ },
+ {
+  "id": "S078",
+  "path": "schemes.ration_card.outcomes.excluded.reasons.3.text",
+  "en": "Owning a four-wheeler (other than a tractor, maxicab or taxi you drive yourself for your living) makes the household ineligible.",
+  "kn": "ನಾಲ್ಕು ಚಕ್ರದ ವಾಹನ (ಜೀವನೋಪಾಯಕ್ಕಾಗಿ ನೀವೇ ಓಡಿಸುವ ಟ್ರ್ಯಾಕ್ಟರ್, ಮ್ಯಾಕ್ಸಿಕ್ಯಾಬ್ ಅಥವಾ ಟ್ಯಾಕ್ಸಿ ಹೊರತುಪಡಿಸಿ) ಇದ್ದರೆ ಕುಟುಂಬ ಅರ್ಹವಲ್ಲ.",
+  "hi": "चार पहिया वाहन (अपनी रोज़ी के लिए खुद चलाए जाने वाले ट्रैक्टर, मैक्सीकैब या टैक्सी को छोड़कर) होने पर परिवार पात्र नहीं है।"
+ },
+ {
+  "id": "S079",
+  "path": "schemes.ration_card.outcomes.excluded.reasons.4.text",
+  "en": "An RCC house bigger than 1,000 sq ft in a city or town makes the household ineligible.",
+  "kn": "ನಗರ ಅಥವಾ ಪಟ್ಟಣದಲ್ಲಿ 1,000 ಚದರ ಅಡಿಗಿಂತ ದೊಡ್ಡ RCC ಮನೆ ಇದ್ದರೆ ಕುಟುಂಬ ಅರ್ಹವಲ್ಲ.",
+  "hi": "शहर या कस्बे में 1,000 वर्ग फुट से बड़ा RCC मकान होने पर परिवार पात्र नहीं है।"
+ },
+ {
+  "id": "S080",
+  "path": "schemes.ration_card.outcomes.excluded.reasons.5.text",
+  "en": "Owning 3 hectares or more of dry land (or equivalent irrigated land) in a village makes the household ineligible.",
+  "kn": "ಹಳ್ಳಿಯಲ್ಲಿ 3 ಹೆಕ್ಟೇರ್ ಅಥವಾ ಹೆಚ್ಚು ಒಣ ಭೂಮಿ (ಅಥವಾ ಸಮನಾದ ನೀರಾವರಿ ಭೂಮಿ) ಇದ್ದರೆ ಕುಟುಂಬ ಅರ್ಹವಲ್ಲ.",
+  "hi": "गाँव में 3 हेक्टेयर या अधिक सूखी ज़मीन (या बराबर सिंचित ज़मीन) होने पर परिवार पात्र नहीं है।"
+ },
+ {
+  "id": "S081",
+  "path": "schemes.ration_card.outcomes.unsure.label",
+  "en": "Not enough information: check at the Food office",
+  "kn": "ಸಾಕಷ್ಟು ಮಾಹಿತಿ ಇಲ್ಲ: ಆಹಾರ ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ",
+  "hi": "पर्याप्त जानकारी नहीं: खाद्य कार्यालय में जाँच करें"
+ },
+ {
+  "id": "S082",
+  "path": "schemes.ration_card.outcomes.unsure.reasons.0.text",
+  "en": "You said \"I don't know\" to a question that decides eligibility (income, employment, tax, vehicle, house or land). The Food office can check this with your documents.",
+  "kn": "ಅರ್ಹತೆಯನ್ನು ನಿರ್ಧರಿಸುವ ಪ್ರಶ್ನೆಗೆ (ಆದಾಯ, ಉದ್ಯೋಗ, ತೆರಿಗೆ, ವಾಹನ, ಮನೆ ಅಥವಾ ಭೂಮಿ) ನೀವು \"ಗೊತ್ತಿಲ್ಲ\" ಎಂದಿದ್ದೀರಿ. ಆಹಾರ ಕಚೇರಿ ನಿಮ್ಮ ದಾಖಲೆಗಳೊಂದಿಗೆ ಇದನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.",
+  "hi": "आपने पात्रता तय करने वाले सवाल (आय, नौकरी, कर, वाहन, मकान या ज़मीन) पर \"पता नहीं\" कहा। खाद्य कार्यालय आपके दस्तावेज़ों से यह जाँच सकता है।"
+ },
+ {
+  "id": "S083",
+  "path": "schemes.ration_card.outcomes.aay.label",
+  "en": "You seem to meet the conditions for a Priority Household (BPL) card. Antyodaya (AAY) may apply; the department decides.",
+  "kn": "ನೀವು ಆದ್ಯತಾ ಕುಟುಂಬ (BPL) ಚೀಟಿಯ ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸುವಂತೆ ಕಾಣುತ್ತದೆ. ಅಂತ್ಯೋದಯ (AAY) ಅನ್ವಯಿಸಬಹುದು; ಇಲಾಖೆ ನಿರ್ಧರಿಸುತ್ತದೆ.",
+  "hi": "आप प्राथमिकता परिवार (BPL) कार्ड की शर्तें पूरी करते दिखते हैं। अंत्योदय (AAY) लागू हो सकता है; फ़ैसला विभाग करता है।"
+ },
+ {
+  "id": "S084",
+  "path": "schemes.ration_card.outcomes.aay.reasons.0.text",
+  "en": "None of the exclusions apply and income is within ₹1.20 lakh a year.",
+  "kn": "ಯಾವ ಹೊರಗಿಡುವ ಷರತ್ತೂ ಅನ್ವಯಿಸುವುದಿಲ್ಲ ಮತ್ತು ಆದಾಯ ವರ್ಷಕ್ಕೆ ₹1.20 ಲಕ್ಷದ ಒಳಗಿದೆ.",
+  "hi": "कोई भी अपवर्जन लागू नहीं होता और आय सालाना ₹1.20 लाख के भीतर है।"
+ },
+ {
+  "id": "S085",
+  "path": "schemes.ration_card.outcomes.aay.reasons.1.text",
+  "en": "Landless farm workers, widow-headed and elderly-headed households with no fixed income are among the groups the department lists for Antyodaya (AAY).",
+  "kn": "ಭೂಮಿಯಿಲ್ಲದ ಕೃಷಿ ಕಾರ್ಮಿಕರು, ನಿಶ್ಚಿತ ಆದಾಯವಿಲ್ಲದ ವಿಧವೆ ಅಥವಾ ಹಿರಿಯರ ನೇತೃತ್ವದ ಕುಟುಂಬಗಳು ಅಂತ್ಯೋದಯ (AAY) ಗೆ ಇಲಾಖೆ ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಸೇರಿವೆ.",
+  "hi": "भूमिहीन खेतिहर मज़दूर, बिना निश्चित आय वाली विधवा या बुज़ुर्ग के नेतृत्व वाले परिवार अंत्योदय (AAY) के लिए विभाग द्वारा सूचीबद्ध समूहों में हैं।"
+ },
+ {
+  "id": "S086",
+  "path": "schemes.ration_card.outcomes.phh.label",
+  "en": "You seem to meet the conditions for a Priority Household (BPL) card.",
+  "kn": "ನೀವು ಆದ್ಯತಾ ಕುಟುಂಬ (BPL) ಚೀಟಿಯ ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸುವಂತೆ ಕಾಣುತ್ತದೆ.",
+  "hi": "आप प्राथमिकता परिवार (BPL) कार्ड की शर्तें पूरी करते दिखते हैं।"
+ },
+ {
+  "id": "S087",
+  "path": "schemes.ration_card.outcomes.phh.reasons.0.text",
+  "en": "None of the exclusions apply and income is within ₹1.20 lakh a year.",
+  "kn": "ಯಾವ ಹೊರಗಿಡುವ ಷರತ್ತೂ ಅನ್ವಯಿಸುವುದಿಲ್ಲ ಮತ್ತು ಆದಾಯ ವರ್ಷಕ್ಕೆ ₹1.20 ಲಕ್ಷದ ಒಳಗಿದೆ.",
+  "hi": "कोई भी अपवर्जन लागू नहीं होता और आय सालाना ₹1.20 लाख के भीतर है।"
+ },
+ {
+  "id": "S088",
+  "path": "schemes.ration_card.notices.0.text",
+  "en": "Important: the department's portal says applications for new ration cards are temporarily suspended (checked 10 Dec 2026). Meeting the conditions does not mean you can apply today. The portal lists only special windows for some cases (for example e-Shram registered workers and medical emergencies). Ask at the Food office.",
+  "kn": "ಮುಖ್ಯ: ಹೊಸ ಪಡಿತರ ಚೀಟಿ ಅರ್ಜಿಗಳನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ಸ್ಥಗಿತಗೊಳಿಸಲಾಗಿದೆ ಎಂದು ಇಲಾಖೆಯ ಪೋರ್ಟಲ್ ಹೇಳುತ್ತದೆ (10 ಡಿಸೆಂಬರ್ 2026 ರಂದು ಪರಿಶೀಲಿಸಲಾಗಿದೆ). ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸಿದರೂ ಇಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು ಎಂದಲ್ಲ. ಕೆಲವು ಪ್ರಕರಣಗಳಿಗೆ (ಉದಾಹರಣೆಗೆ ಇ-ಶ್ರಮ್ ನೋಂದಾಯಿತ ಕಾರ್ಮಿಕರು, ವೈದ್ಯಕೀಯ ತುರ್ತು) ಮಾತ್ರ ವಿಶೇಷ ಅವಕಾಶಗಳನ್ನು ಪೋರ್ಟಲ್ ತೋರಿಸುತ್ತದೆ. ಆಹಾರ ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+  "hi": "ज़रूरी: विभाग का पोर्टल कहता है कि नए राशन कार्ड के आवेदन अस्थायी रूप से बंद हैं (10 दिसंबर 2026 को देखा गया)। शर्तें पूरी करने का मतलब यह नहीं कि आज आवेदन हो सकता है। पोर्टल केवल कुछ मामलों (जैसे ई-श्रम पंजीकृत श्रमिक, चिकित्सा आपात) के लिए विशेष खिड़की दिखाता है। खाद्य कार्यालय में पूछें।"
+ },
+ {
+  "id": "S089",
+  "path": "schemes.ration_card.notices.1.text",
+  "en": "You already have a card: use the department portal to check its status or ask for corrections. Ration is given after Aadhaar authentication at the ration shop.",
+  "kn": "ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ ಚೀಟಿ ಇದೆ: ಸ್ಥಿತಿ ನೋಡಲು ಅಥವಾ ತಿದ್ದುಪಡಿಗೆ ಇಲಾಖೆಯ ಪೋರ್ಟಲ್ ಬಳಸಿ. ಪಡಿತರ ಅಂಗಡಿಯಲ್ಲಿ ಆಧಾರ್ ದೃಢೀಕರಣದ ನಂತರ ಪಡಿತರ ನೀಡಲಾಗುತ್ತದೆ.",
+  "hi": "आपके पास पहले से कार्ड है: स्थिति देखने या सुधार के लिए विभाग का पोर्टल इस्तेमाल करें। राशन दुकान पर आधार सत्यापन के बाद राशन मिलता है।"
+ },
+ {
+  "id": "S090",
+  "path": "schemes.ration_card.notices.2.text",
+  "en": "An income certificate for the head of the family is needed for a Priority Household card.",
+  "kn": "ಆದ್ಯತಾ ಕುಟುಂಬ ಚೀಟಿಗೆ ಕುಟುಂಬದ ಮುಖ್ಯಸ್ಥರ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ಬೇಕು.",
+  "hi": "प्राथमिकता परिवार कार्ड के लिए परिवार के मुखिया का आय प्रमाणपत्र चाहिए।"
+ },
+ {
+  "id": "S091",
+  "path": "schemes.ration_card.benefit.items.0",
+  "en": "Priority Household (PHH): 5 kg food grain per person per month under the National Food Security Act. The district food department page says that from February 2025 each beneficiary gets 10 kg of rice a month free (5 kg from the Centre and 5 kg from the State).",
+  "kn": "ಆದ್ಯತಾ ಕುಟುಂಬ (PHH): ರಾಷ್ಟ್ರೀಯ ಆಹಾರ ಭದ್ರತಾ ಕಾಯ್ದೆಯಡಿ ಪ್ರತಿ ವ್ಯಕ್ತಿಗೆ ತಿಂಗಳಿಗೆ 5 ಕೆ.ಜಿ ಆಹಾರಧಾನ್ಯ. ಫೆಬ್ರವರಿ 2025 ರಿಂದ ಪ್ರತಿ ಫಲಾನುಭವಿಗೆ ತಿಂಗಳಿಗೆ 10 ಕೆ.ಜಿ ಅಕ್ಕಿ ಉಚಿತ (ಕೇಂದ್ರದಿಂದ 5 ಕೆ.ಜಿ ಮತ್ತು ರಾಜ್ಯದಿಂದ 5 ಕೆ.ಜಿ) ಎಂದು ಜಿಲ್ಲಾ ಆಹಾರ ಇಲಾಖೆ ಪುಟ ಹೇಳುತ್ತದೆ.",
+  "hi": "प्राथमिकता परिवार (PHH): राष्ट्रीय खाद्य सुरक्षा अधिनियम के तहत प्रति व्यक्ति प्रति माह 5 किलो अनाज। ज़िला खाद्य विभाग के पृष्ठ के अनुसार फ़रवरी 2025 से हर लाभार्थी को हर माह 10 किलो चावल मुफ़्त (5 किलो केंद्र और 5 किलो राज्य से)।"
+ },
+ {
+  "id": "S092",
+  "path": "schemes.ration_card.benefit.items.1",
+  "en": "Antyodaya (AAY): 35 kg of food grain per family per month.",
+  "kn": "ಅಂತ್ಯೋದಯ (AAY): ಕುಟುಂಬಕ್ಕೆ ತಿಂಗಳಿಗೆ 35 ಕೆ.ಜಿ ಆಹಾರಧಾನ್ಯ.",
+  "hi": "अंत्योदय (AAY): प्रति परिवार प्रति माह 35 किलो अनाज।"
+ },
+ {
+  "id": "S093",
+  "path": "schemes.ration_card.documents.0.text",
+  "en": "Aadhaar of every family member (Aadhaar is mandatory)",
+  "kn": "ಕುಟುಂಬದ ಪ್ರತಿ ಸದಸ್ಯರ ಆಧಾರ್ (ಆಧಾರ್ ಕಡ್ಡಾಯ)",
+  "hi": "परिवार के हर सदस्य का आधार (आधार अनिवार्य है)"
+ },
+ {
+  "id": "S094",
+  "path": "schemes.ration_card.documents.1.text",
+  "en": "Mobile number linked to Aadhaar (for the OTP)",
+  "kn": "ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಆಗಿರುವ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (OTP ಗಾಗಿ)",
+  "hi": "आधार से जुड़ा मोबाइल नंबर (OTP के लिए)"
+ },
+ {
+  "id": "S095",
+  "path": "schemes.ration_card.documents.2.text",
+  "en": "Income certificate of the head of the family (for a Priority Household card only; a Non-priority card needs no other document)",
+  "kn": "ಕುಟುಂಬದ ಮುಖ್ಯಸ್ಥರ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (ಆದ್ಯತಾ ಕುಟುಂಬ ಚೀಟಿಗೆ ಮಾತ್ರ; ಆದ್ಯತೇತರ ಚೀಟಿಗೆ ಬೇರೆ ದಾಖಲೆ ಬೇಡ)",
+  "hi": "परिवार के मुखिया का आय प्रमाणपत्र (केवल प्राथमिकता परिवार कार्ड के लिए; गैर-प्राथमिकता कार्ड के लिए और कोई दस्तावेज़ नहीं)"
+ },
+ {
+  "id": "S096",
+  "path": "schemes.ration_card.apply.online.label",
+  "en": "Karnataka ration card portal (new card, corrections, status, grievance)",
+  "kn": "ಕರ್ನಾಟಕ ಪಡಿತರ ಚೀಟಿ ಪೋರ್ಟಲ್ (ಹೊಸ ಚೀಟಿ, ತಿದ್ದುಪಡಿ, ಸ್ಥಿತಿ, ದೂರು)",
+  "hi": "कर्नाटक राशन कार्ड पोर्टल (नया कार्ड, सुधार, स्थिति, शिकायत)"
+ },
+ {
+  "id": "S097",
+  "path": "schemes.ration_card.apply.offices.0.type",
+  "en": "Food, Civil Supplies and Consumer Affairs department office for your area (Bengaluru)",
+  "kn": "ನಿಮ್ಮ ಪ್ರದೇಶದ ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆ ಕಚೇರಿ (ಬೆಂಗಳೂರು)",
+  "hi": "आपके क्षेत्र का खाद्य, नागरिक आपूर्ति एवं उपभोक्ता मामले विभाग कार्यालय (बेंगलुरु)"
+ },
+ {
+  "id": "S098",
+  "path": "schemes.ration_card.apply.offices.0.note",
+  "en": "Applications reach the ward (city) or Grama Panchayat official for checking.",
+  "kn": "ಅರ್ಜಿಗಳು ಪರಿಶೀಲನೆಗಾಗಿ ವಾರ್ಡ್ (ನಗರ) ಅಥವಾ ಗ್ರಾಮ ಪಂಚಾಯತಿ ಅಧಿಕಾರಿಗೆ ಹೋಗುತ್ತವೆ.",
+  "hi": "आवेदन जाँच के लिए वार्ड (शहर) या ग्राम पंचायत अधिकारी के पास जाते हैं।"
+ },
+ {
+  "id": "S099",
+  "path": "schemes.ration_card.apply.offices.1.type",
+  "en": "Your ration shop (fair price shop), for Aadhaar authentication and ration",
+  "kn": "ನಿಮ್ಮ ಪಡಿತರ ಅಂಗಡಿ (ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿ): ಆಧಾರ್ ದೃಢೀಕರಣ ಮತ್ತು ಪಡಿತರಕ್ಕಾಗಿ",
+  "hi": "आपकी राशन दुकान (उचित मूल्य दुकान): आधार सत्यापन और राशन के लिए"
+ },
+ {
+  "id": "S100",
+  "path": "schemes.ration_card.apply.steps.0",
+  "en": "Open the portal, choose Kannada or English, and pick New Ration Card Request (when it is open).",
+  "kn": "ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ, ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್ ಆರಿಸಿ, ಮತ್ತು ಹೊಸ ಪಡಿತರ ಚೀಟಿ ವಿನಂತಿ ಆರಿಸಿ (ತೆರೆದಿದ್ದಾಗ).",
+  "hi": "पोर्टल खोलें, कन्नड़ या अंग्रेज़ी चुनें और नया राशन कार्ड अनुरोध चुनें (जब खुला हो)।"
+ },
+ {
+  "id": "S101",
+  "path": "schemes.ration_card.apply.steps.1",
+  "en": "Enter the Aadhaar number and the Aadhaar-linked mobile number, then verify with the OTP.",
+  "kn": "ಆಧಾರ್ ಸಂಖ್ಯೆ ಮತ್ತು ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಆದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ, OTP ಯಿಂದ ದೃಢೀಕರಿಸಿ.",
+  "hi": "आधार नंबर और आधार से जुड़ा मोबाइल नंबर डालें, फिर OTP से सत्यापित करें।"
+ },
+ {
+  "id": "S102",
+  "path": "schemes.ration_card.apply.steps.2",
+  "en": "Add the family members, choose your ward and ration shop, and submit. Keep the acknowledgement.",
+  "kn": "ಕುಟುಂಬ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ, ನಿಮ್ಮ ವಾರ್ಡ್ ಮತ್ತು ಪಡಿತರ ಅಂಗಡಿ ಆರಿಸಿ, ಸಲ್ಲಿಸಿ. ಸ್ವೀಕೃತಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ.",
+  "hi": "परिवार के सदस्य जोड़ें, अपना वार्ड और राशन दुकान चुनें और जमा करें। पावती संभालकर रखें।"
+ },
+ {
+  "id": "S103",
+  "path": "schemes.ration_card.apply.helplines.1967.label",
+  "en": "Food department toll-free",
+  "kn": "ಆಹಾರ ಇಲಾಖೆ ಟೋಲ್-ಫ್ರೀ",
+  "hi": "खाद्य विभाग टोल-फ्री"
+ },
+ {
+  "id": "S104",
+  "path": "schemes.pm_kisan.name",
+  "en": "PM-Kisan (₹6,000 a year for farmer families)",
+  "kn": "ಪಿಎಂ-ಕಿಸಾನ್ (ರೈತ ಕುಟುಂಬಗಳಿಗೆ ವರ್ಷಕ್ಕೆ ₹6,000)",
+  "hi": "पीएम-किसान (किसान परिवारों को साल में ₹6,000)"
+ },
+ {
+  "id": "S105",
+  "path": "schemes.pm_kisan.summary",
+  "en": "Pradhan Mantri Kisan Samman Nidhi: income support to landholding farmer families. A family means husband, wife and minor children.",
+  "kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ: ಭೂಮಿ ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ಆದಾಯ ಬೆಂಬಲ. ಕುಟುಂಬ ಎಂದರೆ ಪತಿ, ಪತ್ನಿ ಮತ್ತು ಅಪ್ರಾಪ್ತ ಮಕ್ಕಳು.",
+  "hi": "प्रधानमंत्री किसान सम्मान निधि: ज़मीन वाले किसान परिवारों को आय सहायता। परिवार का मतलब है पति, पत्नी और नाबालिग बच्चे।"
+ },
+ {
+  "id": "S106",
+  "path": "schemes.pm_kisan.administered_by",
+  "en": "Dept of Agriculture and Farmers Welfare, Government of India; in Karnataka, farmers are registered through FRUITS",
+  "kn": "ಕೃಷಿ ಮತ್ತು ರೈತರ ಕಲ್ಯಾಣ ಇಲಾಖೆ, ಭಾರತ ಸರ್ಕಾರ; ಕರ್ನಾಟಕದಲ್ಲಿ ರೈತರನ್ನು FRUITS ಮೂಲಕ ನೋಂದಾಯಿಸಲಾಗುತ್ತದೆ",
+  "hi": "कृषि एवं किसान कल्याण विभाग, भारत सरकार; कर्नाटक में किसानों का पंजीकरण FRUITS के ज़रिए होता है"
+ },
+ {
+  "id": "S107",
+  "path": "schemes.pm_kisan.questions.k_land.text",
+  "en": "Is farm (cultivable) land recorded in the land records (RTC / pahani) in the name of you, your spouse or your minor children?",
+  "kn": "ನಿಮ್ಮ, ನಿಮ್ಮ ಪತಿ/ಪತ್ನಿಯ ಅಥವಾ ಅಪ್ರಾಪ್ತ ಮಕ್ಕಳ ಹೆಸರಿನಲ್ಲಿ ಕೃಷಿ ಭೂಮಿ ಭೂ ದಾಖಲೆಗಳಲ್ಲಿ (ಆರ್‌ಟಿಸಿ / ಪಹಣಿ) ದಾಖಲಾಗಿದೆಯೇ?",
+  "hi": "क्या खेती की ज़मीन आपके, आपके पति/पत्नी या नाबालिग बच्चों के नाम भूमि रिकॉर्ड (RTC / पहाणी) में दर्ज है?"
+ },
+ {
+  "id": "S108",
+  "path": "schemes.pm_kisan.questions.k_land.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S109",
+  "path": "schemes.pm_kisan.questions.k_land.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S110",
+  "path": "schemes.pm_kisan.questions.k_land.help",
+  "en": "Farming land that belongs to your parents or relatives, or land you only cultivate on rent, does not count.",
+  "kn": "ನಿಮ್ಮ ಪೋಷಕರು ಅಥವಾ ಸಂಬಂಧಿಕರ ಹೆಸರಿನ ಭೂಮಿ, ಅಥವಾ ನೀವು ಬಾಡಿಗೆಗೆ ಮಾತ್ರ ಉಳುಮೆ ಮಾಡುವ ಭೂಮಿ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ.",
+  "hi": "माता-पिता या रिश्तेदारों के नाम की ज़मीन, या जिस ज़मीन पर आप सिर्फ़ किराए पर खेती करते हैं, वह नहीं गिनी जाती।"
+ },
+ {
+  "id": "S111",
+  "path": "schemes.pm_kisan.questions.k_how.text",
+  "en": "When and how did the family get the land?",
+  "kn": "ಕುಟುಂಬಕ್ಕೆ ಭೂಮಿ ಯಾವಾಗ ಮತ್ತು ಹೇಗೆ ಬಂತು?",
+  "hi": "परिवार को ज़मीन कब और कैसे मिली?"
+ },
+ {
+  "id": "S112",
+  "path": "schemes.pm_kisan.questions.k_how.options.before.label",
+  "en": "It was in the family's name on or before 1 February 2019",
+  "kn": "1 ಫೆಬ್ರವರಿ 2019 ರಂದು ಅಥವಾ ಅದಕ್ಕೂ ಮೊದಲು ಕುಟುಂಬದ ಹೆಸರಿನಲ್ಲಿತ್ತು",
+  "hi": "1 फ़रवरी 2019 को या उससे पहले परिवार के नाम थी"
+ },
+ {
+  "id": "S113",
+  "path": "schemes.pm_kisan.questions.k_how.options.inherited.label",
+  "en": "It came by inheritance after the owner's death",
+  "kn": "ಮಾಲೀಕರ ಮರಣದ ನಂತರ ಉತ್ತರಾಧಿಕಾರದಿಂದ ಬಂತು",
+  "hi": "मालिक की मृत्यु के बाद विरासत में मिली"
+ },
+ {
+  "id": "S114",
+  "path": "schemes.pm_kisan.questions.k_how.options.after.label",
+  "en": "The family bought it, or got it as a gift or by partition, after 1 February 2019",
+  "kn": "1 ಫೆಬ್ರವರಿ 2019 ರ ನಂತರ ಕುಟುಂಬ ಖರೀದಿ, ದಾನ ಅಥವಾ ಪಾಲು ವಿಭಾಗದಿಂದ ಪಡೆದಿದೆ",
+  "hi": "परिवार ने 1 फ़रवरी 2019 के बाद खरीद, उपहार या बँटवारे से ली"
+ },
+ {
+  "id": "S115",
+  "path": "schemes.pm_kisan.questions.k_how.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S116",
+  "path": "schemes.pm_kisan.questions.k_inst.text",
+  "en": "Is the land held by an institution (company, trust, society, government body) rather than by a farmer family?",
+  "kn": "ಭೂಮಿ ರೈತ ಕುಟುಂಬದ ಬದಲಿಗೆ ಸಂಸ್ಥೆಯ (ಕಂಪನಿ, ಟ್ರಸ್ಟ್, ಸೊಸೈಟಿ, ಸರ್ಕಾರಿ ಸಂಸ್ಥೆ) ಹೆಸರಿನಲ್ಲಿದೆಯೇ?",
+  "hi": "क्या ज़मीन किसान परिवार की बजाय किसी संस्था (कंपनी, ट्रस्ट, सोसाइटी, सरकारी निकाय) के नाम है?"
+ },
+ {
+  "id": "S117",
+  "path": "schemes.pm_kisan.questions.k_inst.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S118",
+  "path": "schemes.pm_kisan.questions.k_inst.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S119",
+  "path": "schemes.pm_kisan.questions.k_inst.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S120",
+  "path": "schemes.pm_kisan.questions.k_post.text",
+  "en": "Is anyone in the family (husband, wife, minor children), now or earlier, a Minister, MP, MLA, MLC, Mayor, Chairperson of a district panchayat, or holder of a constitutional post?",
+  "kn": "ಕುಟುಂಬದಲ್ಲಿ (ಪತಿ, ಪತ್ನಿ, ಅಪ್ರಾಪ್ತ ಮಕ್ಕಳು) ಯಾರಾದರೂ ಈಗ ಅಥವಾ ಹಿಂದೆ ಮಂತ್ರಿ, ಸಂಸದ, ಶಾಸಕ, ವಿಧಾನ ಪರಿಷತ್ ಸದಸ್ಯ, ಮೇಯರ್, ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಅಧ್ಯಕ್ಷ ಅಥವಾ ಸಾಂವಿಧಾನಿಕ ಹುದ್ದೆಯಲ್ಲಿದ್ದರೇ?",
+  "hi": "क्या परिवार (पति, पत्नी, नाबालिग बच्चे) में कोई अभी या पहले मंत्री, सांसद, विधायक, विधान परिषद सदस्य, मेयर, ज़िला पंचायत अध्यक्ष या संवैधानिक पद पर रहा है?"
+ },
+ {
+  "id": "S121",
+  "path": "schemes.pm_kisan.questions.k_post.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S122",
+  "path": "schemes.pm_kisan.questions.k_post.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S123",
+  "path": "schemes.pm_kisan.questions.k_post.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S124",
+  "path": "schemes.pm_kisan.questions.k_govt.text",
+  "en": "Is anyone in the family a serving or retired officer or employee of the Central or State government, a government company or office, or a local body? (Multi-tasking staff, Class IV and Group D employees do not count.)",
+  "kn": "ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಕೇಂದ್ರ ಅಥವಾ ರಾಜ್ಯ ಸರ್ಕಾರ, ಸರ್ಕಾರಿ ಕಂಪನಿ/ಕಚೇರಿ ಅಥವಾ ಸ್ಥಳೀಯ ಸಂಸ್ಥೆಯ ಸೇವೆಯಲ್ಲಿರುವ ಅಥವಾ ನಿವೃತ್ತ ಅಧಿಕಾರಿ/ನೌಕರರೇ? (ಬಹು-ಕಾರ್ಯ ಸಿಬ್ಬಂದಿ, ನಾಲ್ಕನೇ ದರ್ಜೆ ಮತ್ತು ಗ್ರೂಪ್ ಡಿ ನೌಕರರನ್ನು ಲೆಕ್ಕಿಸಬೇಡಿ.)",
+  "hi": "क्या परिवार में कोई केंद्र या राज्य सरकार, सरकारी कंपनी/कार्यालय या स्थानीय निकाय का सेवारत या सेवानिवृत्त अधिकारी/कर्मचारी है? (मल्टी-टास्किंग स्टाफ़, चतुर्थ श्रेणी और ग्रुप डी कर्मचारी न गिनें।)"
+ },
+ {
+  "id": "S125",
+  "path": "schemes.pm_kisan.questions.k_govt.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S126",
+  "path": "schemes.pm_kisan.questions.k_govt.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S127",
+  "path": "schemes.pm_kisan.questions.k_govt.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S128",
+  "path": "schemes.pm_kisan.questions.k_tax.text",
+  "en": "Did anyone in the family pay income tax in the last assessment year?",
+  "kn": "ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಕಳೆದ ಮೌಲ್ಯಮಾಪನ ವರ್ಷದಲ್ಲಿ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸಿದ್ದಾರೆಯೇ?",
+  "hi": "क्या परिवार में किसी ने पिछले आकलन वर्ष में आयकर दिया?"
+ },
+ {
+  "id": "S129",
+  "path": "schemes.pm_kisan.questions.k_tax.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S130",
+  "path": "schemes.pm_kisan.questions.k_tax.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S131",
+  "path": "schemes.pm_kisan.questions.k_tax.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S132",
+  "path": "schemes.pm_kisan.questions.k_prof.text",
+  "en": "Is anyone in the family a doctor, engineer, lawyer, chartered accountant or architect, registered with a professional body and practising?",
+  "kn": "ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ವೃತ್ತಿಪರ ಸಂಸ್ಥೆಯಲ್ಲಿ ನೋಂದಾಯಿತರಾಗಿ ವೃತ್ತಿ ನಡೆಸುತ್ತಿರುವ ವೈದ್ಯರು, ಎಂಜಿನಿಯರ್, ವಕೀಲರು, ಚಾರ್ಟರ್ಡ್ ಅಕೌಂಟೆಂಟ್ ಅಥವಾ ವಾಸ್ತುಶಿಲ್ಪಿಯೇ?",
+  "hi": "क्या परिवार में कोई पेशेवर निकाय में पंजीकृत और प्रैक्टिस कर रहा डॉक्टर, इंजीनियर, वकील, चार्टर्ड अकाउंटेंट या आर्किटेक्ट है?"
+ },
+ {
+  "id": "S133",
+  "path": "schemes.pm_kisan.questions.k_prof.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S134",
+  "path": "schemes.pm_kisan.questions.k_prof.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S135",
+  "path": "schemes.pm_kisan.questions.k_prof.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S136",
+  "path": "schemes.pm_kisan.questions.k_nri.text",
+  "en": "Is the family a Non-Resident Indian (NRI) family as defined by the Income Tax Act?",
+  "kn": "ಕುಟುಂಬ ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆಯ ವ್ಯಾಖ್ಯಾನದಂತೆ ಅನಿವಾಸಿ ಭಾರತೀಯ (NRI) ಕುಟುಂಬವೇ?",
+  "hi": "क्या परिवार आयकर अधिनियम की परिभाषा के अनुसार अनिवासी भारतीय (NRI) परिवार है?"
+ },
+ {
+  "id": "S137",
+  "path": "schemes.pm_kisan.questions.k_nri.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S138",
+  "path": "schemes.pm_kisan.questions.k_nri.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S139",
+  "path": "schemes.pm_kisan.questions.k_nri.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S140",
+  "path": "schemes.pm_kisan.questions.k_dup.text",
+  "en": "Does anyone else in the family (husband, wife or a minor child) already receive PM-Kisan?",
+  "kn": "ಕುಟುಂಬದಲ್ಲಿ ಬೇರೆ ಯಾರಾದರೂ (ಪತಿ, ಪತ್ನಿ ಅಥವಾ ಅಪ್ರಾಪ್ತ ಮಗು) ಈಗಾಗಲೇ ಪಿಎಂ-ಕಿಸಾನ್ ಪಡೆಯುತ್ತಿದ್ದಾರೆಯೇ?",
+  "hi": "क्या परिवार में कोई और (पति, पत्नी या नाबालिग बच्चा) पहले से पीएम-किसान ले रहा है?"
+ },
+ {
+  "id": "S141",
+  "path": "schemes.pm_kisan.questions.k_dup.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S142",
+  "path": "schemes.pm_kisan.questions.k_dup.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S143",
+  "path": "schemes.pm_kisan.outcomes.no_land.label",
+  "en": "Probably not eligible: the land must be in the family's own name",
+  "kn": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು: ಭೂಮಿ ಕುಟುಂಬದ ಸ್ವಂತ ಹೆಸರಿನಲ್ಲಿರಬೇಕು",
+  "hi": "पात्र न होने की संभावना अधिक: ज़मीन परिवार के अपने नाम होनी चाहिए"
+ },
+ {
+  "id": "S144",
+  "path": "schemes.pm_kisan.outcomes.no_land.reasons.0.text",
+  "en": "Owning cultivable land, as recorded in the State land records, is the basic condition. Cultivating someone else's land does not qualify.",
+  "kn": "ರಾಜ್ಯದ ಭೂ ದಾಖಲೆಗಳಲ್ಲಿ ದಾಖಲಾದ ಕೃಷಿ ಭೂಮಿಯ ಮಾಲೀಕತ್ವ ಮೂಲ ಷರತ್ತು. ಬೇರೆಯವರ ಭೂಮಿಯಲ್ಲಿ ಕೃಷಿ ಮಾಡುವುದು ಅರ್ಹತೆ ನೀಡುವುದಿಲ್ಲ.",
+  "hi": "राज्य के भूमि रिकॉर्ड में दर्ज खेती की ज़मीन का मालिक होना बुनियादी शर्त है। दूसरे की ज़मीन पर खेती करने से पात्रता नहीं बनती।"
+ },
+ {
+  "id": "S145",
+  "path": "schemes.pm_kisan.outcomes.excluded.label",
+  "en": "Probably not eligible: an exclusion applies",
+  "kn": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು: ಹೊರಗಿಡುವ ಷರತ್ತು ಅನ್ವಯಿಸುತ್ತದೆ",
+  "hi": "पात्र न होने की संभावना अधिक: एक अपवर्जन लागू होता है"
+ },
+ {
+  "id": "S146",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.0.text",
+  "en": "Land bought, gifted or partitioned after 1 February 2019 does not qualify the new owner (the cut-off date for eligibility).",
+  "kn": "1 ಫೆಬ್ರವರಿ 2019 ರ ನಂತರ ಖರೀದಿ, ದಾನ ಅಥವಾ ಪಾಲು ವಿಭಾಗದಿಂದ ಬಂದ ಭೂಮಿಯು ಹೊಸ ಮಾಲೀಕರಿಗೆ ಅರ್ಹತೆ ನೀಡುವುದಿಲ್ಲ (ಅರ್ಹತೆಯ ಕೊನೆಯ ದಿನಾಂಕ).",
+  "hi": "1 फ़रवरी 2019 के बाद खरीद, उपहार या बँटवारे से आई ज़मीन नए मालिक को पात्र नहीं बनाती (पात्रता की कट-ऑफ़ तारीख)।"
+ },
+ {
+  "id": "S147",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.1.text",
+  "en": "Institutional land holders are excluded.",
+  "kn": "ಸಂಸ್ಥೆಗಳ ಹೆಸರಿನ ಭೂಮಿ ಹೊಂದಿರುವವರನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ.",
+  "hi": "संस्थागत भूमिधारक बाहर हैं।"
+ },
+ {
+  "id": "S148",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.2.text",
+  "en": "A family with a present or former Minister, MP, MLA, MLC, Mayor, district panchayat chairperson or constitutional post holder is excluded.",
+  "kn": "ಈಗಿನ ಅಥವಾ ಮಾಜಿ ಮಂತ್ರಿ, ಸಂಸದ, ಶಾಸಕ, ವಿಧಾನ ಪರಿಷತ್ ಸದಸ್ಯ, ಮೇಯರ್, ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಅಧ್ಯಕ್ಷ ಅಥವಾ ಸಾಂವಿಧಾನಿಕ ಹುದ್ದೆ ಹೊಂದಿದವರಿರುವ ಕುಟುಂಬವನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ.",
+  "hi": "जिस परिवार में वर्तमान या पूर्व मंत्री, सांसद, विधायक, एमएलसी, मेयर, ज़िला पंचायत अध्यक्ष या संवैधानिक पदधारी हो, वह बाहर है।"
+ },
+ {
+  "id": "S149",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.3.text",
+  "en": "A family with a serving or retired government or local-body officer or employee (other than multi-tasking / Class IV / Group D staff) is excluded.",
+  "kn": "ಸೇವೆಯಲ್ಲಿರುವ ಅಥವಾ ನಿವೃತ್ತ ಸರ್ಕಾರಿ ಅಥವಾ ಸ್ಥಳೀಯ ಸಂಸ್ಥೆಯ ಅಧಿಕಾರಿ/ನೌಕರರಿರುವ ಕುಟುಂಬವನ್ನು (ಬಹು-ಕಾರ್ಯ / ನಾಲ್ಕನೇ ದರ್ಜೆ / ಗ್ರೂಪ್ ಡಿ ಸಿಬ್ಬಂದಿ ಹೊರತುಪಡಿಸಿ) ಹೊರಗಿಡಲಾಗಿದೆ.",
+  "hi": "जिस परिवार में सेवारत या सेवानिवृत्त सरकारी या स्थानीय निकाय का अधिकारी/कर्मचारी (मल्टी-टास्किंग / चतुर्थ श्रेणी / ग्रुप डी को छोड़कर) हो, वह बाहर है।"
+ },
+ {
+  "id": "S150",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.4.text",
+  "en": "A family in which someone paid income tax in the last assessment year is excluded.",
+  "kn": "ಕಳೆದ ಮೌಲ್ಯಮಾಪನ ವರ್ಷದಲ್ಲಿ ಯಾರಾದರೂ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿಸಿದ ಕುಟುಂಬವನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ.",
+  "hi": "जिस परिवार में किसी ने पिछले आकलन वर्ष में आयकर दिया हो, वह बाहर है।"
+ },
+ {
+  "id": "S151",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.5.text",
+  "en": "Registered, practising doctors, engineers, lawyers, chartered accountants and architects (and their families) are excluded.",
+  "kn": "ನೋಂದಾಯಿತ, ವೃತ್ತಿ ನಡೆಸುತ್ತಿರುವ ವೈದ್ಯರು, ಎಂಜಿನಿಯರ್, ವಕೀಲರು, ಚಾರ್ಟರ್ಡ್ ಅಕೌಂಟೆಂಟ್ ಮತ್ತು ವಾಸ್ತುಶಿಲ್ಪಿಗಳನ್ನು (ಮತ್ತು ಅವರ ಕುಟುಂಬಗಳನ್ನು) ಹೊರಗಿಡಲಾಗಿದೆ.",
+  "hi": "पंजीकृत और प्रैक्टिस कर रहे डॉक्टर, इंजीनियर, वकील, चार्टर्ड अकाउंटेंट और आर्किटेक्ट (और उनके परिवार) बाहर हैं।"
+ },
+ {
+  "id": "S152",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.6.text",
+  "en": "Non-Resident Indian landholding families are excluded for new beneficiaries.",
+  "kn": "ಹೊಸ ಫಲಾನುಭವಿಗಳಿಗೆ ಅನಿವಾಸಿ ಭಾರತೀಯ ಭೂಮಾಲೀಕ ಕುಟುಂಬಗಳನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ.",
+  "hi": "नए लाभार्थियों के लिए अनिवासी भारतीय भूमिधारक परिवार बाहर हैं।"
+ },
+ {
+  "id": "S153",
+  "path": "schemes.pm_kisan.outcomes.excluded.reasons.7.text",
+  "en": "Only one member of a family (husband, wife and minor children) can receive the benefit. The portal says benefits are being held where more than one family member receives it.",
+  "kn": "ಕುಟುಂಬದ (ಪತಿ, ಪತ್ನಿ ಮತ್ತು ಅಪ್ರಾಪ್ತ ಮಕ್ಕಳು) ಒಬ್ಬ ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ ಸೌಲಭ್ಯ ಸಿಗುತ್ತದೆ. ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಸದಸ್ಯರು ಪಡೆಯುತ್ತಿದ್ದರೆ ಸೌಲಭ್ಯ ತಡೆಹಿಡಿಯಲಾಗುತ್ತಿದೆ ಎಂದು ಪೋರ್ಟಲ್ ಹೇಳುತ್ತದೆ.",
+  "hi": "परिवार (पति, पत्नी और नाबालिग बच्चे) के केवल एक सदस्य को लाभ मिल सकता है। पोर्टल के अनुसार एक से अधिक सदस्य को मिलने पर लाभ रोका जा रहा है।"
+ },
+ {
+  "id": "S154",
+  "path": "schemes.pm_kisan.outcomes.unsure.label",
+  "en": "Not enough information: check at the Raitha Samparka Kendra or taluk office",
+  "kn": "ಸಾಕಷ್ಟು ಮಾಹಿತಿ ಇಲ್ಲ: ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ",
+  "hi": "पर्याप्त जानकारी नहीं: रैयत संपर्क केंद्र या तालुक कार्यालय में जाँच करें"
+ },
+ {
+  "id": "S155",
+  "path": "schemes.pm_kisan.outcomes.unsure.reasons.0.text",
+  "en": "You said \"I don't know\" to a question that decides eligibility. The agriculture or taluk office can check the land record and the exclusion list.",
+  "kn": "ಅರ್ಹತೆಯನ್ನು ನಿರ್ಧರಿಸುವ ಪ್ರಶ್ನೆಗೆ ನೀವು \"ಗೊತ್ತಿಲ್ಲ\" ಎಂದಿದ್ದೀರಿ. ಕೃಷಿ ಅಥವಾ ತಾಲ್ಲೂಕು ಕಚೇರಿ ಭೂ ದಾಖಲೆ ಮತ್ತು ಹೊರಗಿಡುವ ಪಟ್ಟಿಯನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.",
+  "hi": "आपने पात्रता तय करने वाले सवाल पर \"पता नहीं\" कहा। कृषि या तालुक कार्यालय भूमि रिकॉर्ड और अपवर्जन सूची जाँच सकता है।"
+ },
+ {
+  "id": "S156",
+  "path": "schemes.pm_kisan.outcomes.eligible.label",
+  "en": "You seem to meet the conditions for PM-Kisan",
+  "kn": "ನೀವು ಪಿಎಂ-ಕಿಸಾನ್‌ನ ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸುವಂತೆ ಕಾಣುತ್ತದೆ",
+  "hi": "आप पीएम-किसान की शर्तें पूरी करते दिखते हैं"
+ },
+ {
+  "id": "S157",
+  "path": "schemes.pm_kisan.outcomes.eligible.reasons.0.text",
+  "en": "The land is in the family's name, it was not acquired after 1 February 2019 by sale, gift or partition, and none of the exclusions you were asked about applies. There is no limit on the size of the holding.",
+  "kn": "ಭೂಮಿ ಕುಟುಂಬದ ಹೆಸರಿನಲ್ಲಿದೆ, 1 ಫೆಬ್ರವರಿ 2019 ರ ನಂತರ ಮಾರಾಟ, ದಾನ ಅಥವಾ ಪಾಲಿನಿಂದ ಪಡೆದಿಲ್ಲ, ಮತ್ತು ನಿಮ್ಮನ್ನು ಕೇಳಿದ ಯಾವ ಹೊರಗಿಡುವ ಷರತ್ತೂ ಅನ್ವಯಿಸುವುದಿಲ್ಲ. ಹಿಡುವಳಿಯ ಗಾತ್ರಕ್ಕೆ ಮಿತಿ ಇಲ್ಲ.",
+  "hi": "ज़मीन परिवार के नाम है, 1 फ़रवरी 2019 के बाद बिक्री, उपहार या बँटवारे से नहीं ली गई, और जो अपवर्जन आपसे पूछे गए उनमें से कोई लागू नहीं होता। जोत के आकार की कोई सीमा नहीं है।"
+ },
+ {
+  "id": "S158",
+  "path": "schemes.pm_kisan.notices.0.text",
+  "en": "eKYC is mandatory for registered PM-Kisan farmers. The portal says benefits are held for suspected exclusion cases (for example land acquired after 1 February 2019, or two family members both receiving the benefit) until physical verification.",
+  "kn": "ನೋಂದಾಯಿತ ಪಿಎಂ-ಕಿಸಾನ್ ರೈತರಿಗೆ eKYC ಕಡ್ಡಾಯ. ಶಂಕಿತ ಹೊರಗಿಡುವ ಪ್ರಕರಣಗಳಲ್ಲಿ (ಉದಾಹರಣೆಗೆ 1 ಫೆಬ್ರವರಿ 2019 ರ ನಂತರ ಪಡೆದ ಭೂಮಿ, ಅಥವಾ ಕುಟುಂಬದ ಇಬ್ಬರೂ ಸೌಲಭ್ಯ ಪಡೆಯುತ್ತಿರುವುದು) ಭೌತಿಕ ಪರಿಶೀಲನೆ ಮುಗಿಯುವವರೆಗೆ ಸೌಲಭ್ಯ ತಡೆಹಿಡಿಯಲಾಗುತ್ತದೆ ಎಂದು ಪೋರ್ಟಲ್ ಹೇಳುತ್ತದೆ.",
+  "hi": "पंजीकृत पीएम-किसान किसानों के लिए eKYC अनिवार्य है। पोर्टल के अनुसार संदिग्ध अपवर्जन मामलों (जैसे 1 फ़रवरी 2019 के बाद ली गई ज़मीन, या परिवार के दो सदस्यों को लाभ) में भौतिक सत्यापन तक लाभ रोका जाता है।"
+ },
+ {
+  "id": "S159",
+  "path": "schemes.pm_kisan.notices.1.text",
+  "en": "Land that came by inheritance after the owner's death can qualify, even after 1 February 2019, if the family is otherwise eligible. Ask the office to update the land record first.",
+  "kn": "ಮಾಲೀಕರ ಮರಣದ ನಂತರ ಉತ್ತರಾಧಿಕಾರದಿಂದ ಬಂದ ಭೂಮಿಯು, ಕುಟುಂಬ ಉಳಿದಂತೆ ಅರ್ಹವಾಗಿದ್ದರೆ, 1 ಫೆಬ್ರವರಿ 2019 ರ ನಂತರವೂ ಅರ್ಹತೆ ನೀಡಬಹುದು. ಮೊದಲು ಭೂ ದಾಖಲೆ ನವೀಕರಿಸಲು ಕಚೇರಿಯನ್ನು ಕೇಳಿ.",
+  "hi": "मालिक की मृत्यु के बाद विरासत में आई ज़मीन, यदि परिवार बाकी शर्तें पूरी करता है, 1 फ़रवरी 2019 के बाद भी पात्र हो सकती है। पहले कार्यालय से भूमि रिकॉर्ड अपडेट करवाएँ।"
+ },
+ {
+  "id": "S160",
+  "path": "schemes.pm_kisan.benefit.items.0",
+  "en": "₹6,000 a year in three equal instalments, paid directly to the bank account. The portal says the 24th instalment was released on 30 October 2026.",
+  "kn": "ವರ್ಷಕ್ಕೆ ₹6,000, ಮೂರು ಸಮಾನ ಕಂತುಗಳಲ್ಲಿ, ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ. 24ನೇ ಕಂತನ್ನು 30 ಅಕ್ಟೋಬರ್ 2026 ರಂದು ಬಿಡುಗಡೆ ಮಾಡಲಾಗಿದೆ ಎಂದು ಪೋರ್ಟಲ್ ಹೇಳುತ್ತದೆ.",
+  "hi": "साल में ₹6,000, तीन बराबर किस्तों में, सीधे बैंक खाते में। पोर्टल के अनुसार 24वीं किस्त 30 अक्टूबर 2026 को जारी हुई।"
+ },
+ {
+  "id": "S161",
+  "path": "schemes.pm_kisan.documents.0.text",
+  "en": "Aadhaar number",
+  "kn": "ಆಧಾರ್ ಸಂಖ್ಯೆ",
+  "hi": "आधार नंबर"
+ },
+ {
+  "id": "S162",
+  "path": "schemes.pm_kisan.documents.1.text",
+  "en": "Land record (RTC / pahani) showing the land in the family's name",
+  "kn": "ಕುಟುಂಬದ ಹೆಸರಿನಲ್ಲಿ ಭೂಮಿ ತೋರಿಸುವ ಭೂ ದಾಖಲೆ (ಆರ್‌ಟಿಸಿ / ಪಹಣಿ)",
+  "hi": "परिवार के नाम ज़मीन दिखाने वाला भूमि रिकॉर्ड (RTC / पहाणी)"
+ },
+ {
+  "id": "S163",
+  "path": "schemes.pm_kisan.documents.2.text",
+  "en": "Bank account number and IFSC (Aadhaar-seeded account, in the farmer's own name)",
+  "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು IFSC (ಆಧಾರ್ ಜೋಡಣೆಯಾದ, ರೈತರ ಸ್ವಂತ ಹೆಸರಿನ ಖಾತೆ)",
+  "hi": "बैंक खाता नंबर और IFSC (आधार से जुड़ा, किसान के अपने नाम का खाता)"
+ },
+ {
+  "id": "S164",
+  "path": "schemes.pm_kisan.documents.3.text",
+  "en": "Mobile number linked to Aadhaar (for OTP and eKYC)",
+  "kn": "ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಆದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (OTP ಮತ್ತು eKYC ಗಾಗಿ)",
+  "hi": "आधार से जुड़ा मोबाइल नंबर (OTP और eKYC के लिए)"
+ },
+ {
+  "id": "S165",
+  "path": "schemes.pm_kisan.documents.4.text",
+  "en": "In Karnataka: your FRUITS ID (farmer registration). The Raitha Samparka Kendra can create it.",
+  "kn": "ಕರ್ನಾಟಕದಲ್ಲಿ: ನಿಮ್ಮ FRUITS ಐಡಿ (ರೈತ ನೋಂದಣಿ). ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಇದನ್ನು ಮಾಡಿಕೊಡಬಹುದು.",
+  "hi": "कर्नाटक में: आपकी FRUITS आईडी (किसान पंजीकरण)। रैयत संपर्क केंद्र इसे बना सकता है।"
+ },
+ {
+  "id": "S166",
+  "path": "schemes.pm_kisan.apply.online.label",
+  "en": "PM-Kisan portal: Farmers Corner (New Farmer Registration, Know Your Status)",
+  "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಪೋರ್ಟಲ್: ರೈತರ ಮೂಲೆ (ಹೊಸ ರೈತ ನೋಂದಣಿ, ನಿಮ್ಮ ಸ್ಥಿತಿ ತಿಳಿಯಿರಿ)",
+  "hi": "पीएम-किसान पोर्टल: किसान कॉर्नर (नए किसान का पंजीकरण, अपनी स्थिति जानें)"
+ },
+ {
+  "id": "S167",
+  "path": "schemes.pm_kisan.apply.also.0.label",
+  "en": "Karnataka FRUITS farmer registration",
+  "kn": "ಕರ್ನಾಟಕ FRUITS ರೈತ ನೋಂದಣಿ",
+  "hi": "कर्नाटक FRUITS किसान पंजीकरण"
+ },
+ {
+  "id": "S168",
+  "path": "schemes.pm_kisan.apply.also.1.label",
+  "en": "Karnataka PM-Kisan payment status (FRUITS-PMK)",
+  "kn": "ಕರ್ನಾಟಕ ಪಿಎಂ-ಕಿಸಾನ್ ಪಾವತಿ ಸ್ಥಿತಿ (FRUITS-PMK)",
+  "hi": "कर्नाटक पीएम-किसान भुगतान स्थिति (FRUITS-PMK)"
+ },
+ {
+  "id": "S169",
+  "path": "schemes.pm_kisan.apply.offices.0.type",
+  "en": "Raitha Samparka Kendra (RSK) of your hobli, or the taluk Horticulture department office",
+  "kn": "ನಿಮ್ಮ ಹೋಬಳಿಯ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ (RSK), ಅಥವಾ ತಾಲ್ಲೂಕು ತೋಟಗಾರಿಕೆ ಇಲಾಖೆ ಕಚೇರಿ",
+  "hi": "आपके होबळी का रैयत संपर्क केंद्र (RSK), या तालुक बागवानी विभाग कार्यालय"
+ },
+ {
+  "id": "S170",
+  "path": "schemes.pm_kisan.apply.offices.0.note",
+  "en": "Register in FRUITS here, or online through Citizen Login on the FRUITS site.",
+  "kn": "ಇಲ್ಲಿ FRUITS ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ, ಅಥವಾ FRUITS ತಾಣದ ಸಿಟಿಜನ್ ಲಾಗಿನ್ ಮೂಲಕ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ.",
+  "hi": "यहाँ FRUITS में पंजीकरण करें, या FRUITS साइट के सिटिज़न लॉगिन से ऑनलाइन।"
+ },
+ {
+  "id": "S171",
+  "path": "schemes.pm_kisan.apply.steps.0",
+  "en": "Register as a farmer in FRUITS (Raitha Samparka Kendra, taluk Horticulture office, or Citizen Login online) with Aadhaar and your RTC.",
+  "kn": "ಆಧಾರ್ ಮತ್ತು ಆರ್‌ಟಿಸಿ ಯೊಂದಿಗೆ FRUITS ನಲ್ಲಿ ರೈತರಾಗಿ ನೋಂದಾಯಿಸಿ (ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ, ತಾಲ್ಲೂಕು ತೋಟಗಾರಿಕೆ ಕಚೇರಿ, ಅಥವಾ ಆನ್‌ಲೈನ್ ಸಿಟಿಜನ್ ಲಾಗಿನ್).",
+  "hi": "आधार और RTC के साथ FRUITS में किसान के रूप में पंजीकरण करें (रैयत संपर्क केंद्र, तालुक बागवानी कार्यालय, या ऑनलाइन सिटिज़न लॉगिन)।"
+ },
+ {
+  "id": "S172",
+  "path": "schemes.pm_kisan.apply.steps.1",
+  "en": "Submit the PM-Kisan details with the self-declaration about the exclusions. The State then verifies the record.",
+  "kn": "ಹೊರಗಿಡುವ ಷರತ್ತುಗಳ ಸ್ವಯಂ ಘೋಷಣೆಯೊಂದಿಗೆ ಪಿಎಂ-ಕಿಸಾನ್ ವಿವರಗಳನ್ನು ಸಲ್ಲಿಸಿ. ನಂತರ ರಾಜ್ಯ ದಾಖಲೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+  "hi": "अपवर्जन के बारे में स्वघोषणा के साथ पीएम-किसान का विवरण जमा करें। फिर राज्य रिकॉर्ड का सत्यापन करता है।"
+ },
+ {
+  "id": "S173",
+  "path": "schemes.pm_kisan.apply.steps.2",
+  "en": "Complete eKYC, and check your status on the PM-Kisan portal (Know Your Status).",
+  "kn": "eKYC ಪೂರ್ಣಗೊಳಿಸಿ, ಮತ್ತು ಪಿಎಂ-ಕಿಸಾನ್ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಸ್ಥಿತಿ ನೋಡಿ (ನಿಮ್ಮ ಸ್ಥಿತಿ ತಿಳಿಯಿರಿ).",
+  "hi": "eKYC पूरा करें और पीएम-किसान पोर्टल पर अपनी स्थिति देखें (अपनी स्थिति जानें)।"
+ },
+ {
+  "id": "S174",
+  "path": "schemes.pm_kisan.apply.helplines.155261.label",
+  "en": "PM-Kisan helpline (24x7, status)",
+  "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಸಹಾಯವಾಣಿ (24x7, ಸ್ಥಿತಿ)",
+  "hi": "पीएम-किसान हेल्पलाइन (24x7, स्थिति)"
+ },
+ {
+  "id": "S175",
+  "path": "schemes.pm_kisan.apply.helplines.1800-11-5526.label",
+  "en": "PM-Kisan toll-free",
+  "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಟೋಲ್-ಫ್ರೀ",
+  "hi": "पीएम-किसान टोल-फ्री"
+ },
+ {
+  "id": "S176",
+  "path": "schemes.old_age_pension.name",
+  "en": "Old-age pension (IGNOAPS and Sandhya Suraksha)",
+  "kn": "ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ (IGNOAPS ಮತ್ತು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ)",
+  "hi": "वृद्धावस्था पेंशन (IGNOAPS और संध्या सुरक्षा)"
+ },
+ {
+  "id": "S177",
+  "path": "schemes.old_age_pension.summary",
+  "en": "The central Indira Gandhi National Old Age Pension Scheme under NSAP (now named Pradhan Mantri Vridhavastha Pension Yojana) and Karnataka's Sandhya Suraksha Yojane, through the Directorate of Social Security and Pensions.",
+  "kn": "NSAP ಅಡಿಯ ಕೇಂದ್ರದ ಇಂದಿರಾ ಗಾಂಧಿ ರಾಷ್ಟ್ರೀಯ ವೃದ್ಧಾಪ್ಯ ವೇತನ ಯೋಜನೆ (ಈಗ ಪ್ರಧಾನ ಮಂತ್ರಿ ವೃದ್ಧಾವಸ್ಥೆ ಪಿಂಚಣಿ ಯೋಜನೆ ಎಂದು ಮರುನಾಮಕರಣ) ಮತ್ತು ಕರ್ನಾಟಕದ ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಯೋಜನೆ, ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ಪಿಂಚಣಿ ನಿರ್ದೇಶನಾಲಯದ ಮೂಲಕ.",
+  "hi": "NSAP के तहत केंद्र की इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना (अब नाम प्रधानमंत्री वृद्धावस्था पेंशन योजना) और कर्नाटक की संध्या सुरक्षा योजना, सामाजिक सुरक्षा एवं पेंशन निदेशालय के ज़रिए।"
+ },
+ {
+  "id": "S178",
+  "path": "schemes.old_age_pension.administered_by",
+  "en": "Directorate of Social Security and Pensions (Revenue Department), Government of Karnataka; central scheme of the Ministry of Rural Development",
+  "kn": "ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ಪಿಂಚಣಿ ನಿರ್ದೇಶನಾಲಯ (ಕಂದಾಯ ಇಲಾಖೆ), ಕರ್ನಾಟಕ ಸರ್ಕಾರ; ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಸಚಿವಾಲಯದ ಕೇಂದ್ರ ಯೋಜನೆ",
+  "hi": "सामाजिक सुरक्षा एवं पेंशन निदेशालय (राजस्व विभाग), कर्नाटक सरकार; ग्रामीण विकास मंत्रालय की केंद्रीय योजना"
+ },
+ {
+  "id": "S179",
+  "path": "schemes.old_age_pension.questions.p_karnataka.text",
+  "en": "Do you live in Karnataka?",
+  "kn": "ನೀವು ಕರ್ನಾಟಕದಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಾ?",
+  "hi": "क्या आप कर्नाटक में रहते हैं?"
+ },
+ {
+  "id": "S180",
+  "path": "schemes.old_age_pension.questions.p_karnataka.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S181",
+  "path": "schemes.old_age_pension.questions.p_karnataka.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S182",
+  "path": "schemes.old_age_pension.questions.p_age.text",
+  "en": "What is your age in completed years?",
+  "kn": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು (ಪೂರ್ಣಗೊಂಡ ವರ್ಷಗಳು)?",
+  "hi": "आपकी उम्र कितने पूरे वर्ष है?"
+ },
+ {
+  "id": "S183",
+  "path": "schemes.old_age_pension.questions.p_age.unit",
+  "en": "years",
+  "kn": "ವರ್ಷಗಳು",
+  "hi": "वर्ष"
+ },
+ {
+  "id": "S184",
+  "path": "schemes.old_age_pension.questions.p_other.text",
+  "en": "Do you already receive any other pension, government or private?",
+  "kn": "ನೀವು ಈಗಾಗಲೇ ಬೇರೆ ಯಾವುದಾದರೂ ಪಿಂಚಣಿ (ಸರ್ಕಾರಿ ಅಥವಾ ಖಾಸಗಿ) ಪಡೆಯುತ್ತಿದ್ದೀರಾ?",
+  "hi": "क्या आप पहले से कोई और पेंशन (सरकारी या निजी) ले रहे हैं?"
+ },
+ {
+  "id": "S185",
+  "path": "schemes.old_age_pension.questions.p_other.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S186",
+  "path": "schemes.old_age_pension.questions.p_other.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S187",
+  "path": "schemes.old_age_pension.questions.p_bpl.text",
+  "en": "Does your family have a BPL ration card (Priority Household or Antyodaya)?",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ BPL ಪಡಿತರ ಚೀಟಿ (ಆದ್ಯತಾ ಕುಟುಂಬ ಅಥವಾ ಅಂತ್ಯೋದಯ) ಇದೆಯೇ?",
+  "hi": "क्या आपके परिवार के पास BPL राशन कार्ड (प्राथमिकता परिवार या अंत्योदय) है?"
+ },
+ {
+  "id": "S188",
+  "path": "schemes.old_age_pension.questions.p_bpl.options.yes.label",
+  "en": "Yes",
+  "kn": "ಹೌದು",
+  "hi": "हाँ"
+ },
+ {
+  "id": "S189",
+  "path": "schemes.old_age_pension.questions.p_bpl.options.no.label",
+  "en": "No",
+  "kn": "ಇಲ್ಲ",
+  "hi": "नहीं"
+ },
+ {
+  "id": "S190",
+  "path": "schemes.old_age_pension.questions.p_bpl.options.unsure.label",
+  "en": "I don't know",
+  "kn": "ಗೊತ್ತಿಲ್ಲ",
+  "hi": "पता नहीं"
+ },
+ {
+  "id": "S191",
+  "path": "schemes.old_age_pension.questions.p_work.text",
+  "en": "What is your main work?",
+  "kn": "ನಿಮ್ಮ ಮುಖ್ಯ ಕೆಲಸ ಯಾವುದು?",
+  "hi": "आपका मुख्य काम क्या है?"
+ },
+ {
+  "id": "S192",
+  "path": "schemes.old_age_pension.questions.p_work.options.farmer.label",
+  "en": "Small or marginal farmer",
+  "kn": "ಸಣ್ಣ ಅಥವಾ ಅತಿ ಸಣ್ಣ ರೈತ",
+  "hi": "छोटा या सीमांत किसान"
+ },
+ {
+  "id": "S193",
+  "path": "schemes.old_age_pension.questions.p_work.options.labour.label",
+  "en": "Agricultural labourer",
+  "kn": "ಕೃಷಿ ಕಾರ್ಮಿಕ",
+  "hi": "खेतिहर मज़दूर"
+ },
+ {
+  "id": "S194",
+  "path": "schemes.old_age_pension.questions.p_work.options.weaver.label",
+  "en": "Weaver",
+  "kn": "ನೇಕಾರ",
+  "hi": "बुनकर"
+ },
+ {
+  "id": "S195",
+  "path": "schemes.old_age_pension.questions.p_work.options.fisher.label",
+  "en": "Fisherman or fisherwoman",
+  "kn": "ಮೀನುಗಾರ",
+  "hi": "मछुआरा"
+ },
+ {
+  "id": "S196",
+  "path": "schemes.old_age_pension.questions.p_work.options.unorg.label",
+  "en": "Other unorganised-sector worker",
+  "kn": "ಇತರ ಅಸಂಘಟಿತ ವಲಯದ ಕಾರ್ಮಿಕ",
+  "hi": "अन्य असंगठित क्षेत्र का कामगार"
+ },
+ {
+  "id": "S197",
+  "path": "schemes.old_age_pension.questions.p_work.options.none.label",
+  "en": "None of these, or not working",
+  "kn": "ಇವುಗಳಲ್ಲಿ ಯಾವುದೂ ಅಲ್ಲ, ಅಥವಾ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ",
+  "hi": "इनमें से कोई नहीं, या काम नहीं करते"
+ },
+ {
+  "id": "S198",
+  "path": "schemes.old_age_pension.questions.p_work.help",
+  "en": "Sandhya Suraksha is for these groups. It does not cover people registered under the Building and Other Construction Workers Act.",
+  "kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಈ ಗುಂಪುಗಳಿಗೆ. ಕಟ್ಟಡ ಮತ್ತು ಇತರ ನಿರ್ಮಾಣ ಕಾರ್ಮಿಕರ ಕಾಯ್ದೆಯಡಿ ನೋಂದಾಯಿತರಿಗೆ ಇದು ಅನ್ವಯಿಸುವುದಿಲ್ಲ.",
+  "hi": "संध्या सुरक्षा इन समूहों के लिए है। भवन एवं अन्य निर्माण श्रमिक अधिनियम के तहत पंजीकृत लोगों पर यह लागू नहीं होती।"
+ },
+ {
+  "id": "S199",
+  "path": "schemes.old_age_pension.questions.p_income.text",
+  "en": "About how much do you and your husband or wife earn together in a year (in rupees)?",
+  "kn": "ನೀವು ಮತ್ತು ನಿಮ್ಮ ಪತಿ/ಪತ್ನಿ ಸೇರಿ ವರ್ಷಕ್ಕೆ ಸುಮಾರು ಎಷ್ಟು ಸಂಪಾದಿಸುತ್ತೀರಿ (ರೂಪಾಯಿಗಳಲ್ಲಿ)?",
+  "hi": "आप और आपके पति/पत्नी मिलकर साल में लगभग कितना कमाते हैं (रुपये में)?"
+ },
+ {
+  "id": "S200",
+  "path": "schemes.old_age_pension.questions.p_income.unit",
+  "en": "₹ per year",
+  "kn": "₹ ವರ್ಷಕ್ಕೆ",
+  "hi": "₹ प्रति वर्ष"
+ },
+ {
+  "id": "S201",
+  "path": "schemes.old_age_pension.outcomes.not_karnataka.label",
+  "en": "This service covers Karnataka only",
+  "kn": "ಈ ಸೇವೆ ಕರ್ನಾಟಕಕ್ಕೆ ಮಾತ್ರ",
+  "hi": "यह सेवा केवल कर्नाटक के लिए है"
+ },
+ {
+  "id": "S202",
+  "path": "schemes.old_age_pension.outcomes.not_karnataka.reasons.0.text",
+  "en": "Sandhya Suraksha and the State's old-age pension are Karnataka services. Ask the pension office of your own State.",
+  "kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಮತ್ತು ರಾಜ್ಯದ ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ ಕರ್ನಾಟಕದ ಸೇವೆಗಳು. ನಿಮ್ಮ ರಾಜ್ಯದ ಪಿಂಚಣಿ ಕಚೇರಿಯನ್ನು ಕೇಳಿ.",
+  "hi": "संध्या सुरक्षा और राज्य की वृद्धावस्था पेंशन कर्नाटक की सेवाएँ हैं। अपने राज्य के पेंशन कार्यालय से पूछें।"
+ },
+ {
+  "id": "S203",
+  "path": "schemes.old_age_pension.outcomes.too_young.label",
+  "en": "Probably not eligible: the minimum age is 60",
+  "kn": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು: ಕನಿಷ್ಠ ವಯಸ್ಸು 60",
+  "hi": "पात्र न होने की संभावना अधिक: न्यूनतम आयु 60 वर्ष है"
+ },
+ {
+  "id": "S204",
+  "path": "schemes.old_age_pension.outcomes.too_young.reasons.0.text",
+  "en": "The old-age pension is for people aged 60 or more (Sandhya Suraksha: above 65).",
+  "kn": "ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ 60 ವರ್ಷ ಅಥವಾ ಮೇಲ್ಪಟ್ಟವರಿಗೆ (ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ: 65 ಕ್ಕಿಂತ ಹೆಚ್ಚು).",
+  "hi": "वृद्धावस्था पेंशन 60 वर्ष या अधिक आयु के लोगों के लिए है (संध्या सुरक्षा: 65 से अधिक)।"
+ },
+ {
+  "id": "S205",
+  "path": "schemes.old_age_pension.outcomes.other_pension.label",
+  "en": "Probably not eligible: you already receive another pension",
+  "kn": "ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು: ನೀವು ಈಗಾಗಲೇ ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿದ್ದೀರಿ",
+  "hi": "पात्र न होने की संभावना अधिक: आप पहले से दूसरी पेंशन ले रहे हैं"
+ },
+ {
+  "id": "S206",
+  "path": "schemes.old_age_pension.outcomes.other_pension.reasons.0.text",
+  "en": "People who receive another pension from a public or private source are not eligible for these schemes.",
+  "kn": "ಸಾರ್ವಜನಿಕ ಅಥವಾ ಖಾಸಗಿ ಮೂಲದಿಂದ ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುವವರು ಈ ಯೋಜನೆಗಳಿಗೆ ಅರ್ಹರಲ್ಲ.",
+  "hi": "सार्वजनिक या निजी स्रोत से दूसरी पेंशन पाने वाले लोग इन योजनाओं के लिए पात्र नहीं हैं।"
+ },
+ {
+  "id": "S207",
+  "path": "schemes.old_age_pension.outcomes.ignoaps.label",
+  "en": "You seem to meet the conditions for the old-age pension (IGNOAPS / PM Vridhavastha Pension Yojana)",
+  "kn": "ನೀವು ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿಯ (IGNOAPS / ಪ್ರಧಾನ ಮಂತ್ರಿ ವೃದ್ಧಾವಸ್ಥೆ ಪಿಂಚಣಿ ಯೋಜನೆ) ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸುವಂತೆ ಕಾಣುತ್ತದೆ",
+  "hi": "आप वृद्धावस्था पेंशन (IGNOAPS / प्रधानमंत्री वृद्धावस्था पेंशन योजना) की शर्तें पूरी करते दिखते हैं"
+ },
+ {
+  "id": "S208",
+  "path": "schemes.old_age_pension.outcomes.ignoaps.reasons.0.text",
+  "en": "You are 60 or older and your family has a BPL ration card, which is the main condition. You do not receive another pension.",
+  "kn": "ನೀವು 60 ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರು ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ BPL ಪಡಿತರ ಚೀಟಿ ಇದೆ; ಇದು ಮುಖ್ಯ ಷರತ್ತು. ನೀವು ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿಲ್ಲ.",
+  "hi": "आप 60 वर्ष या अधिक के हैं और आपके परिवार के पास BPL राशन कार्ड है, जो मुख्य शर्त है। आप दूसरी पेंशन नहीं ले रहे।"
+ },
+ {
+  "id": "S209",
+  "path": "schemes.old_age_pension.outcomes.sandhya.label",
+  "en": "You seem to meet the conditions for Sandhya Suraksha",
+  "kn": "ನೀವು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾದ ಷರತ್ತುಗಳನ್ನು ಪೂರೈಸುವಂತೆ ಕಾಣುತ್ತದೆ",
+  "hi": "आप संध्या सुरक्षा की शर्तें पूरी करते दिखते हैं"
+ },
+ {
+  "id": "S210",
+  "path": "schemes.old_age_pension.outcomes.sandhya.reasons.0.text",
+  "en": "You are above 65, you work in one of the listed groups, your combined income with your spouse is within ₹20,000 a year (the figure on the official service page), and you receive no other pension.",
+  "kn": "ನೀವು 65 ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರು, ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಒಂದರಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ, ಪತಿ/ಪತ್ನಿಯ ಜೊತೆ ಒಟ್ಟು ಆದಾಯ ವರ್ಷಕ್ಕೆ ₹20,000 ರ ಒಳಗಿದೆ (ಅಧಿಕೃತ ಸೇವಾ ಪುಟದ ಮೊತ್ತ), ಮತ್ತು ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿಲ್ಲ.",
+  "hi": "आप 65 से अधिक उम्र के हैं, सूचीबद्ध समूहों में से एक में काम करते हैं, पति/पत्नी के साथ कुल आय सालाना ₹20,000 के भीतर है (आधिकारिक सेवा पृष्ठ की राशि), और कोई दूसरी पेंशन नहीं लेते।"
+ },
+ {
+  "id": "S211",
+  "path": "schemes.old_age_pension.outcomes.income_mid.label",
+  "en": "Check at the Nadakacheri / taluk office: the income limit may have changed",
+  "kn": "ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ: ಆದಾಯ ಮಿತಿ ಬದಲಾಗಿರಬಹುದು",
+  "hi": "नाडकचेरी / तालुक कार्यालय में जाँच करें: आय सीमा बदल सकती है"
+ },
+ {
+  "id": "S212",
+  "path": "schemes.old_age_pension.outcomes.income_mid.reasons.0.text",
+  "en": "The official Seva Sindhu page shows an income limit of ₹20,000 a year, but income limits for social security pensions in Karnataka may have been revised and the page may be out of date. The office can tell you the current limit.",
+  "kn": "ಅಧಿಕೃತ ಸೇವಾ ಸಿಂಧು ಪುಟ ವರ್ಷಕ್ಕೆ ₹20,000 ಆದಾಯ ಮಿತಿ ತೋರಿಸುತ್ತದೆ, ಆದರೆ ಕರ್ನಾಟಕದ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿಗಳ ಆದಾಯ ಮಿತಿಗಳು ಪರಿಷ್ಕೃತವಾಗಿರಬಹುದು ಮತ್ತು ಪುಟ ಹಳೆಯದಾಗಿರಬಹುದು. ಈಗಿನ ಮಿತಿಯನ್ನು ಕಚೇರಿ ತಿಳಿಸುತ್ತದೆ.",
+  "hi": "आधिकारिक सेवा सिंधु पृष्ठ पर सालाना ₹20,000 की आय सीमा दिखती है, पर कर्नाटक में सामाजिक सुरक्षा पेंशन की आय सीमाएँ संशोधित हुई हो सकती हैं और पृष्ठ पुराना हो सकता है। मौजूदा सीमा कार्यालय बताएगा।"
+ },
+ {
+  "id": "S213",
+  "path": "schemes.old_age_pension.outcomes.bpl_unsure.label",
+  "en": "Check at the Nadakacheri / taluk office: your BPL status decides this",
+  "kn": "ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ: ನಿಮ್ಮ BPL ಸ್ಥಿತಿ ಇದನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ",
+  "hi": "नाडकचेरी / तालुक कार्यालय में जाँच करें: आपकी BPL स्थिति इसे तय करेगी"
+ },
+ {
+  "id": "S214",
+  "path": "schemes.old_age_pension.outcomes.bpl_unsure.reasons.0.text",
+  "en": "The old-age pension is for BPL families. The office can check your family's BPL status.",
+  "kn": "ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ BPL ಕುಟುಂಬಗಳಿಗೆ. ನಿಮ್ಮ ಕುಟುಂಬದ BPL ಸ್ಥಿತಿಯನ್ನು ಕಚೇರಿ ಪರಿಶೀಲಿಸಬಹುದು.",
+  "hi": "वृद्धावस्था पेंशन BPL परिवारों के लिए है। कार्यालय आपके परिवार की BPL स्थिति जाँच सकता है।"
+ },
+ {
+  "id": "S215",
+  "path": "schemes.old_age_pension.outcomes.income_unsure.label",
+  "en": "Check at the Nadakacheri / taluk office: your income needs a certificate",
+  "kn": "ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ: ನಿಮ್ಮ ಆದಾಯಕ್ಕೆ ಪ್ರಮಾಣಪತ್ರ ಬೇಕು",
+  "hi": "नाडकचेरी / तालुक कार्यालय में जाँच करें: आपकी आय के लिए प्रमाणपत्र चाहिए"
+ },
+ {
+  "id": "S216",
+  "path": "schemes.old_age_pension.outcomes.income_unsure.reasons.0.text",
+  "en": "Sandhya Suraksha depends on family income, which is shown by an income certificate.",
+  "kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಕುಟುಂಬದ ಆದಾಯವನ್ನು ಅವಲಂಬಿಸಿದೆ; ಅದನ್ನು ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ ತೋರಿಸುತ್ತದೆ.",
+  "hi": "संध्या सुरक्षा परिवार की आय पर निर्भर है, जो आय प्रमाणपत्र से पता चलती है।"
+ },
+ {
+  "id": "S217",
+  "path": "schemes.old_age_pension.outcomes.default_not.label",
+  "en": "Probably not eligible under these two schemes",
+  "kn": "ಈ ಎರಡು ಯೋಜನೆಗಳಿಗೆ ಅರ್ಹರಲ್ಲದಿರುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು",
+  "hi": "इन दोनों योजनाओं के लिए पात्र न होने की संभावना अधिक"
+ },
+ {
+  "id": "S218",
+  "path": "schemes.old_age_pension.outcomes.default_not.reasons.0.text",
+  "en": "Your family does not have a BPL ration card, and you do not meet all the Sandhya Suraksha conditions (above 65, one of the listed groups, income within the limit).",
+  "kn": "ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ BPL ಪಡಿತರ ಚೀಟಿ ಇಲ್ಲ, ಮತ್ತು ಸಂಧ್ಯಾ ಸುರಕ್ಷಾದ ಎಲ್ಲ ಷರತ್ತುಗಳನ್ನು (65 ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸು, ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಒಂದು, ಆದಾಯ ಮಿತಿಯ ಒಳಗೆ) ಪೂರೈಸುವುದಿಲ್ಲ.",
+  "hi": "आपके परिवार के पास BPL राशन कार्ड नहीं है, और आप संध्या सुरक्षा की सभी शर्तें (65 से अधिक आयु, सूचीबद्ध समूहों में से एक, आय सीमा के भीतर) पूरी नहीं करते।"
+ },
+ {
+  "id": "S219",
+  "path": "schemes.old_age_pension.notices.0.text",
+  "en": "BPL status is decided from the department's list. If your ration card was recently changed to Non-priority (APL), ask at the Nadakacheri whether you can still be considered.",
+  "kn": "BPL ಸ್ಥಿತಿಯನ್ನು ಇಲಾಖೆಯ ಪಟ್ಟಿಯಿಂದ ನಿರ್ಧರಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಪಡಿತರ ಚೀಟಿ ಇತ್ತೀಚೆಗೆ ಆದ್ಯತೇತರ (APL) ಗೆ ಬದಲಾಗಿದ್ದರೆ, ನಿಮ್ಮನ್ನು ಇನ್ನೂ ಪರಿಗಣಿಸಬಹುದೇ ಎಂದು ನಾಡಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+  "hi": "BPL स्थिति विभाग की सूची से तय होती है। यदि आपका राशन कार्ड हाल में गैर-प्राथमिकता (APL) में बदला गया है, तो नाडकचेरी में पूछें कि क्या आपको अब भी माना जा सकता है।"
+ },
+ {
+  "id": "S220",
+  "path": "schemes.old_age_pension.notices.1.text",
+  "en": "The Union Cabinet decided on 14 October 2026 that the old-age pension continues in its existing form for 2026-27 to 2030-31; the scheme has been renamed Pradhan Mantri Vridhavastha Pension Yojana.",
+  "kn": "2026-27 ರಿಂದ 2030-31 ರವರೆಗೆ ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ ಈಗಿರುವ ರೂಪದಲ್ಲೇ ಮುಂದುವರಿಯುತ್ತದೆ ಎಂದು ಕೇಂದ್ರ ಸಚಿವ ಸಂಪುಟ 14 ಅಕ್ಟೋಬರ್ 2026 ರಂದು ನಿರ್ಧರಿಸಿದೆ; ಯೋಜನೆಯನ್ನು ಪ್ರಧಾನ ಮಂತ್ರಿ ವೃದ್ಧಾವಸ್ಥೆ ಪಿಂಚಣಿ ಯೋಜನೆ ಎಂದು ಮರುನಾಮಕರಣ ಮಾಡಲಾಗಿದೆ.",
+  "hi": "केंद्रीय मंत्रिमंडल ने 14 अक्टूबर 2026 को तय किया कि वृद्धावस्था पेंशन 2026-27 से 2030-31 तक मौजूदा रूप में जारी रहेगी; योजना का नाम प्रधानमंत्री वृद्धावस्था पेंशन योजना कर दिया गया है।"
+ },
+ {
+  "id": "S221",
+  "path": "schemes.old_age_pension.benefit.items.0",
+  "en": "Central assistance under IGNOAPS: ₹200 a month for ages 60 to 79 and ₹500 a month from age 80. States add their own top-up.",
+  "kn": "IGNOAPS ಅಡಿಯಲ್ಲಿ ಕೇಂದ್ರದ ನೆರವು: 60 ರಿಂದ 79 ವಯಸ್ಸಿಗೆ ತಿಂಗಳಿಗೆ ₹200 ಮತ್ತು 80 ವರ್ಷದಿಂದ ತಿಂಗಳಿಗೆ ₹500. ರಾಜ್ಯಗಳು ತಮ್ಮ ಹೆಚ್ಚುವರಿ ಮೊತ್ತವನ್ನು ಸೇರಿಸುತ್ತವೆ.",
+  "hi": "IGNOAPS के तहत केंद्र की सहायता: 60 से 79 वर्ष के लिए ₹200 प्रति माह और 80 वर्ष से ₹500 प्रति माह। राज्य अपनी ओर से अतिरिक्त राशि जोड़ते हैं।"
+ },
+ {
+  "id": "S222",
+  "path": "schemes.old_age_pension.benefit.items.1",
+  "en": "Karnataka department page: ₹600 a month for ages 60 to 65 and ₹1,000 a month above 65 (the page is undated; confirm the current amount at the office).",
+  "kn": "ಕರ್ನಾಟಕ ಇಲಾಖೆ ಪುಟ: 60 ರಿಂದ 65 ವಯಸ್ಸಿಗೆ ತಿಂಗಳಿಗೆ ₹600 ಮತ್ತು 65 ಕ್ಕಿಂತ ಹೆಚ್ಚಿಗೆ ತಿಂಗಳಿಗೆ ₹1,000 (ಪುಟಕ್ಕೆ ದಿನಾಂಕ ಇಲ್ಲ; ಈಗಿನ ಮೊತ್ತವನ್ನು ಕಚೇರಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿ).",
+  "hi": "कर्नाटक विभाग का पृष्ठ: 60 से 65 वर्ष के लिए ₹600 प्रति माह और 65 से ऊपर के लिए ₹1,000 प्रति माह (पृष्ठ पर तारीख नहीं है; मौजूदा राशि कार्यालय में पक्की करें)।"
+ },
+ {
+  "id": "S223",
+  "path": "schemes.old_age_pension.benefit.items.2",
+  "en": "Sandhya Suraksha: the official service pages we checked do not state the monthly amount. Ask at the office.",
+  "kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ: ನಾವು ಪರಿಶೀಲಿಸಿದ ಅಧಿಕೃತ ಸೇವಾ ಪುಟಗಳು ಮಾಸಿಕ ಮೊತ್ತವನ್ನು ತಿಳಿಸುವುದಿಲ್ಲ. ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+  "hi": "संध्या सुरक्षा: हमारे देखे आधिकारिक सेवा पृष्ठों पर मासिक राशि नहीं बताई गई है। कार्यालय में पूछें।"
+ },
+ {
+  "id": "S224",
+  "path": "schemes.old_age_pension.documents.0.text",
+  "en": "Applicant's photo",
+  "kn": "ಅರ್ಜಿದಾರರ ಫೋಟೋ",
+  "hi": "आवेदक की फ़ोटो"
+ },
+ {
+  "id": "S225",
+  "path": "schemes.old_age_pension.documents.1.text",
+  "en": "Ration card",
+  "kn": "ಪಡಿತರ ಚೀಟಿ",
+  "hi": "राशन कार्ड"
+ },
+ {
+  "id": "S226",
+  "path": "schemes.old_age_pension.documents.2.text",
+  "en": "Voter ID (EPIC) and another ID proof",
+  "kn": "ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ (EPIC) ಮತ್ತು ಇನ್ನೊಂದು ಗುರುತಿನ ಪುರಾವೆ",
+  "hi": "मतदाता पहचान पत्र (EPIC) और एक और पहचान प्रमाण"
+ },
+ {
+  "id": "S227",
+  "path": "schemes.old_age_pension.documents.3.text",
+  "en": "Residence certificate and address proof",
+  "kn": "ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ವಿಳಾಸ ಪುರಾವೆ",
+  "hi": "निवास प्रमाणपत्र और पते का प्रमाण"
+ },
+ {
+  "id": "S228",
+  "path": "schemes.old_age_pension.documents.4.text",
+  "en": "Age certificate",
+  "kn": "ವಯಸ್ಸಿನ ಪ್ರಮಾಣಪತ್ರ",
+  "hi": "आयु प्रमाणपत्र"
+ },
+ {
+  "id": "S229",
+  "path": "schemes.old_age_pension.documents.5.text",
+  "en": "Income certificate",
+  "kn": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ",
+  "hi": "आय प्रमाणपत्र"
+ },
+ {
+  "id": "S230",
+  "path": "schemes.old_age_pension.documents.6.text",
+  "en": "Bank passbook (first page)",
+  "kn": "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ (ಮೊದಲ ಪುಟ)",
+  "hi": "बैंक पासबुक (पहला पृष्ठ)"
+ },
+ {
+  "id": "S231",
+  "path": "schemes.old_age_pension.apply.online.label",
+  "en": "Seva Sindhu (apply online, track status)",
+  "kn": "ಸೇವಾ ಸಿಂಧು (ಆನ್‌ಲೈನ್ ಅರ್ಜಿ, ಸ್ಥಿತಿ ಟ್ರ್ಯಾಕ್)",
+  "hi": "सेवा सिंधु (ऑनलाइन आवेदन, स्थिति ट्रैक)"
+ },
+ {
+  "id": "S232",
+  "path": "schemes.old_age_pension.apply.also.0.label",
+  "en": "NSAP portal (central scheme)",
+  "kn": "NSAP ಪೋರ್ಟಲ್ (ಕೇಂದ್ರ ಯೋಜನೆ)",
+  "hi": "NSAP पोर्टल (केंद्रीय योजना)"
+ },
+ {
+  "id": "S233",
+  "path": "schemes.old_age_pension.apply.offices.0.type",
+  "en": "Nadakacheri / Atalji Janasnehi Kendra at your taluk office",
+  "kn": "ನಿಮ್ಮ ತಾಲ್ಲೂಕು ಕಚೇರಿಯ ನಾಡಕಚೇರಿ / ಅಟಲ್‌ಜೀ ಜನಸ್ನೇಹಿ ಕೇಂದ್ರ",
+  "hi": "आपके तालुक कार्यालय की नाडकचेरी / अटलजी जनस्नेही केंद्र"
+ },
+ {
+  "id": "S234",
+  "path": "schemes.old_age_pension.apply.offices.1.type",
+  "en": "Grama One, Bangalore One or Karnataka One centre",
+  "kn": "ಗ್ರಾಮ ಒನ್, ಬೆಂಗಳೂರು ಒನ್ ಅಥವಾ ಕರ್ನಾಟಕ ಒನ್ ಕೇಂದ್ರ",
+  "hi": "ग्राम वन, बेंगलुरु वन या कर्नाटक वन केंद्र"
+ },
+ {
+  "id": "S235",
+  "path": "schemes.old_age_pension.apply.offices.1.note",
+  "en": "Service charge ₹32; no application fee.",
+  "kn": "ಸೇವಾ ಶುಲ್ಕ ₹32; ಅರ್ಜಿ ಶುಲ್ಕ ಇಲ್ಲ.",
+  "hi": "सेवा शुल्क ₹32; आवेदन शुल्क नहीं।"
+ },
+ {
+  "id": "S236",
+  "path": "schemes.old_age_pension.apply.steps.0",
+  "en": "Keep the documents ready. Apply on Seva Sindhu (choose Directorate of Social Security and Pensions), or at the Nadakacheri / service centre.",
+  "kn": "ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ. ಸೇವಾ ಸಿಂಧುವಿನಲ್ಲಿ (ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ಪಿಂಚಣಿ ನಿರ್ದೇಶನಾಲಯ ಆರಿಸಿ) ಅಥವಾ ನಾಡಕಚೇರಿ / ಸೇವಾ ಕೇಂದ್ರದಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.",
+  "hi": "दस्तावेज़ तैयार रखें। सेवा सिंधु पर (सामाजिक सुरक्षा एवं पेंशन निदेशालय चुनें) या नाडकचेरी / सेवा केंद्र में आवेदन करें।"
+ },
+ {
+  "id": "S237",
+  "path": "schemes.old_age_pension.apply.steps.1",
+  "en": "Verify with the Aadhaar OTP and e-sign. Note the Application Reference Number from the acknowledgement or SMS.",
+  "kn": "ಆಧಾರ್ OTP ಯಿಂದ ದೃಢೀಕರಿಸಿ ಮತ್ತು ಇ-ಸಹಿ ಮಾಡಿ. ಸ್ವೀಕೃತಿ ಅಥವಾ SMS ನಿಂದ ಅರ್ಜಿ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಯನ್ನು ಬರೆದುಕೊಳ್ಳಿ.",
+  "hi": "आधार OTP से सत्यापित करें और ई-साइन करें। पावती या SMS से आवेदन संदर्भ संख्या नोट करें।"
+ },
+ {
+  "id": "S238",
+  "path": "schemes.old_age_pension.apply.steps.2",
+  "en": "Track the status on Seva Sindhu with that number. The stated service time is 45 days.",
+  "kn": "ಆ ಸಂಖ್ಯೆಯಿಂದ ಸೇವಾ ಸಿಂಧುವಿನಲ್ಲಿ ಸ್ಥಿತಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ. ತಿಳಿಸಿರುವ ಸೇವಾ ಸಮಯ 45 ದಿನಗಳು.",
+  "hi": "उस नंबर से सेवा सिंधु पर स्थिति देखें। बताया गया सेवा समय 45 दिन है।"
+ }
+]

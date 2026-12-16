@@ -1,6 +1,8 @@
 test-shots/
 node_modules/
 __pycache__/
+
+# secrets / local state (never commit)
 .wrangler/
 .env
 .env.*

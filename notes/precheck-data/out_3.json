@@ -1,0 +1,92 @@
+[
+  {
+    "id": "S083",
+    "lang": "hi",
+    "type": "wrong_scheme_name",
+    "severity": "medium",
+    "issue": "The Priority Household card name does not use the standard official wording.",
+    "current": "प्राथमिकता परिवार (BPL) कार्ड",
+    "suggestion": "प्राथमिकता वाला परिवार (BPL) कार्ड",
+    "confidence": "high"
+  },
+  {
+    "id": "S085",
+    "lang": "hi",
+    "type": "meaning_drift",
+    "severity": "medium",
+    "issue": "The phrase “without fixed income” appears to modify only the widow rather than both kinds of household.",
+    "current": "बिना निश्चित आय वाली विधवा या बुज़ुर्ग के नेतृत्व वाले परिवार",
+    "suggestion": "बिना निश्चित आय वाले ऐसे परिवार जिनके मुखिया विधवा या बुज़ुर्ग हों",
+    "confidence": "medium"
+  },
+  {
+    "id": "S086",
+    "lang": "hi",
+    "type": "wrong_scheme_name",
+    "severity": "medium",
+    "issue": "The Priority Household card name does not use the standard official wording.",
+    "current": "प्राथमिकता परिवार (BPL) कार्ड",
+    "suggestion": "प्राथमिकता वाला परिवार (BPL) कार्ड",
+    "confidence": "high"
+  },
+  {
+    "id": "S088",
+    "lang": "kn",
+    "type": "terminology",
+    "severity": "medium",
+    "issue": "Special application windows are described as opportunities rather than limited application periods.",
+    "current": "ವಿಶೇಷ ಅವಕಾಶಗಳನ್ನು",
+    "suggestion": "ವಿಶೇಷ ಅರ್ಜಿ ಅವಧಿಗಳನ್ನು",
+    "confidence": "medium"
+  },
+  {
+    "id": "S088",
+    "lang": "hi",
+    "type": "terminology",
+    "severity": "medium",
+    "issue": "Special application windows are translated literally as physical windows rather than special application periods.",
+    "current": "विशेष खिड़की",
+    "suggestion": "विशेष आवेदन अवधि",
+    "confidence": "high"
+  },
+  {
+    "id": "S090",
+    "lang": "hi",
+    "type": "wrong_scheme_name",
+    "severity": "medium",
+    "issue": "The Priority Household card name does not use the standard official wording.",
+    "current": "प्राथमिकता परिवार कार्ड",
+    "suggestion": "प्राथमिकता वाला परिवार कार्ड",
+    "confidence": "high"
+  },
+  {
+    "id": "S091",
+    "lang": "hi",
+    "type": "wrong_scheme_name",
+    "severity": "medium",
+    "issue": "The Priority Household card name does not use the standard official wording.",
+    "current": "प्राथमिकता परिवार (PHH)",
+    "suggestion": "प्राथमिकता वाला परिवार (PHH)",
+    "confidence": "high"
+  },
+  {
+    "id": "S091",
+    "lang": "hi",
+    "type": "grammar",
+    "severity": "medium",
+    "issue": "The preposition “से” is missing before “केंद्र” in the parallel phrase.",
+    "current": "5 किलो केंद्र और 5 किलो राज्य से",
+    "suggestion": "केंद्र से 5 किलो और राज्य से 5 किलो",
+    "confidence": "high"
+  },
+  {
+    "id": "S095",
+    "lang": "hi",
+    "type": "wrong_scheme_name",
+    "severity": "medium",
+    "issue": "The Priority Household card name does not use the standard official wording.",
+    "current": "प्राथमिकता परिवार कार्ड",
+    "suggestion": "प्राथमिकता वाला परिवार कार्ड",
+    "confidence": "high"
+  }
+]

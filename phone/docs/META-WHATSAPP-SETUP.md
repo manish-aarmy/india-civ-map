@@ -56,9 +56,11 @@ If messages arrive but no reply: check `/health` flags, that the access token ha
 - Text messages (also button and list replies) are answered. Images, audio, stickers and the rest get a polite "please type your question" reply. Voice notes are a later item (they need a media download with the token).
 - Each reply is at most 4,000 characters (WhatsApp's limit is 4,096); longer ones go out as up to 3 messages.
 - The incoming message is marked read; the webhook returns 200 at once and the reply is sent afterwards (`ctx.waitUntil`).
-- A repeated message id from Meta is answered once (in-memory guard per Worker instance).
-- `X-Hub-Signature-256` (HMAC-SHA256 of the raw body with the app secret) is enforced once `WA_APP_SECRET` is set. Until then `/health` says `wa_signature_check: "not_configured"` and the webhook still accepts, but nothing can be sent without `WA_TOKEN`.
-- Nothing is stored: no message log, no number list (the sender's number only names an in-memory session through a keyed hash). Workers Logs stay off.
+- A repeated message id from Meta is answered once (dedupe map in the sender's Durable Object, so it holds across Worker instances).
+- `X-Hub-Signature-256` (HMAC-SHA256 of the raw body with the app secret) is enforced. If `WA_APP_SECRET` is not set, the webhook returns 500 "WhatsApp signature secret not configured" before reading the body, and `/health` says `wa_signature_check: "not_configured"`. Nothing can be sent without `WA_TOKEN`.
+- What is stored: only the recent **message ids** (up to 200, for 24 hours) and the **rate-limit timestamps** in the
+  sender's Durable Object, so a duplicate is answered once and the 15-per-10-minute / 80-per-day limits survive a restart.
+  No message text, no phone number (the sender is named by a keyed hash), no answer cache. Workers Logs stay off.
 
 ## Token lifetime
 
