@@ -2412,9 +2412,9 @@
      "reasons": [
       {
        "text": {
-        "en": "You are above 65, you work in one of the listed groups, your combined income with your spouse is within ₹20,000 a year (the figure on the official service page), and you receive no other pension.",
-        "kn": "ನೀವು 65 ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರು, ಪಟ್ಟಿ ಮಾಡಿದ ಗುಂಪುಗಳಲ್ಲಿ ಒಂದರಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ, ಪತಿ/ಪತ್ನಿಯ ಜೊತೆ ಒಟ್ಟು ಆದಾಯ ವರ್ಷಕ್ಕೆ ₹20,000 ರ ಒಳಗಿದೆ (ಅಧಿಕೃತ ಸೇವಾ ಪುಟದ ಮೊತ್ತ), ಮತ್ತು ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿಲ್ಲ.",
-        "hi": "आप 65 से अधिक उम्र के हैं, सूचीबद्ध समूहों में से एक में काम करते हैं, पति/पत्नी के साथ कुल आय सालाना ₹20,000 के भीतर है (आधिकारिक सेवा पृष्ठ की राशि), और कोई दूसरी पेंशन नहीं लेते।"
+        "en": "You are above 65 and receive no other pension. The income limit may have changed — check at the Nadakacheri / taluk office for the current limit.",
+        "kn": "ನೀವು 65 ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರು ಮತ್ತು ಬೇರೆ ಪಿಂಚಣಿ ಪಡೆಯುವುದಿಲ್ಲ. ಆದಾಯ ಮಿತಿ ಬದಲಾಗಿರಬಹುದು, ನಾಡಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಮಿತಿ ಪರಿಶೀಲಿಸಿ.",
+        "hi": "आप 65 वर्ष से अधिक हैं और कोई दूसरी पेंशन नहीं ले रहे। आय सीमा बदल सकती है, नाडकचेरी / तालुक कार्यालय में वर्तमान सीमा जाँचें।"
        },
        "sources": [
         "sevasindhu_sandhya",
@@ -2464,9 +2464,9 @@
      "reasons": [
       {
        "text": {
-        "en": "The official Seva Sindhu page shows an income limit of ₹20,000 a year, but income limits for social security pensions in Karnataka may have been revised and the page may be out of date. The office can tell you the current limit.",
-        "kn": "ಅಧಿಕೃತ ಸೇವಾ ಸಿಂಧು ಪುಟ ವರ್ಷಕ್ಕೆ ₹20,000 ಆದಾಯ ಮಿತಿ ತೋರಿಸುತ್ತದೆ, ಆದರೆ ಕರ್ನಾಟಕದ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿಗಳ ಆದಾಯ ಮಿತಿಗಳು ಪರಿಷ್ಕೃತವಾಗಿರಬಹುದು ಮತ್ತು ಪುಟ ಹಳೆಯದಾಗಿರಬಹುದು. ಈಗಿನ ಮಿತಿಯನ್ನು ಕಚೇರಿ ತಿಳಿಸುತ್ತದೆ.",
-        "hi": "आधिकारिक सेवा सिंधु पृष्ठ पर सालाना ₹20,000 की आय सीमा दिखती है, पर कर्नाटक में सामाजिक सुरक्षा पेंशन की आय सीमाएँ संशोधित हुई हो सकती हैं और पृष्ठ पुराना हो सकता है। मौजूदा सीमा कार्यालय बताएगा।"
+        "en": "Income limits for social security pensions in Karnataka may have been revised. The office can tell you the current limit.",
+        "kn": "ಕರ್ನಾಟಕದ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿಗಳ ಆದಾಯ ಮಿತಿಗಳು ಪರಿಷ್ಕೃತವಾಗಿರಬಹುದು. ಈಗಿನ ಮಿತಿಯನ್ನು ಕಚೇರಿ ತಿಳಿಸುತ್ತದೆ.",
+        "hi": "कर्नाटक में सामाजिक सुरक्षा पेंशन की आय सीमाएँ संशोधित हो सकती हैं। मौजूदा सीमा कार्यालय बताएगी।"
        },
        "sources": [
         "sevasindhu_sandhya",
