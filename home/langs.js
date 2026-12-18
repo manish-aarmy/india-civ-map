@@ -16,7 +16,7 @@ export const LANGS = [
   { code: 'te', name: 'తెలుగు', en: 'Telugu', speech: 'te-IN', level: 'chat', script: /[\u0C00-\u0C7F]/ },
   { code: 'ta', name: 'தமிழ்', en: 'Tamil', speech: 'ta-IN', level: 'chat', script: /[\u0B80-\u0BFF]/ },
   { code: 'gu', name: 'ગુજરાતી', en: 'Gujarati', speech: 'gu-IN', level: 'ui', script: /[\u0A80-\u0AFF]/ },
-  { code: 'kn', name: 'ಕನ್ನಡ', en: 'Kannada', speech: 'kn-IN', level: 'ui', script: /[\u0C80-\u0CFF]/ },
+  { code: 'kn', name: 'ಕನ್ನಡ', en: 'Kannada', speech: 'kn-IN', level: 'full', script: /[\u0C80-\u0CFF]/ },
   { code: 'ml', name: 'മലയാളം', en: 'Malayalam', speech: 'ml-IN', level: 'ui', script: /[\u0D00-\u0D7F]/ },
   { code: 'pa', name: 'ਪੰਜਾਬੀ', en: 'Punjabi', speech: 'pa-IN', level: 'ui', script: /[\u0A00-\u0A7F]/ },
 ];

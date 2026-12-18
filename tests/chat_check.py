@@ -48,7 +48,7 @@ async def run(p, w, h, tag):
     ok(f"{tag}: footer not-official present", n["f"], n)
     ok(f"{tag}: no horizontal overflow", n["ow"] <= 1, n["ow"])
     ok(f"{tag}: offline engine by default, no key field", await pg.evaluate("document.querySelector('#engine').value === 'offline' && document.querySelector('#keyrow').hidden"))
-    ok(f"{tag}: six languages", await pg.evaluate("document.querySelectorAll('#lang option').length") == 6)
+    ok(f"{tag}: seven languages (Kannada added for the pilot)", await pg.evaluate("document.querySelectorAll('#lang option').length") == 7)
     await pg.screenshot(path=f"{OUT}/chat-{tag}-01-start.png")
 
     a = await ask(pg, "What is the literacy rate in Nashik?")

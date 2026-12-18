@@ -5,6 +5,7 @@
 import { METRICS, RANKABLE } from './tools.js';
 import { t, NOT_IN_DATA, metricLabel } from './i18n.js';
 import { detectScope, scopeAnswer } from './safety.js';
+import { localSteps, localCentralFor, officeLabel, schemeName, schemeText, localMissing } from './chat-l10n.js';
 
 const fmt = (v, unit) => {
   if (typeof v === 'number') { const s = v.toLocaleString('en-IN', { maximumFractionDigits: 2 }); return unit === '%' ? `${s}%` : unit ? `${s} ${unit}` : s; }
@@ -15,11 +16,11 @@ const cite = f => ({ source: f.source, year: f.year, url: f.source_url });
 const COMPARE = /\b(compare|comparison|vs\.?|versus)\b|तुलना|तुलनात्मक|ஒப்பிடு|ஒப்பீடு|పోల్చు|పోలిక|তুলনা/iu;
 const RANK = /\b(lowest|highest|least|most|top|bottom|worst|best|maximum|minimum|rank)\b|सबसे\s*(कम|ज़्यादा|ज्यादा|अधिक)|सर्वात|सर्वाधिक|குறைந்த|அதிக|తక్కువ|ఎక్కువ|সবচেয়ে/iu;
 const TOP = /\b(highest|most|top|best|maximum)\b|ज़्यादा|ज्यादा|अधिक|सर्वाधिक|அதிக|ఎక్కువ|সর্বোচ্চ|সবচেয়ে বেশি/iu;
-const SCHEME = /\b(scheme|schemes|yojana|yojna|benefit|benefits|subsidy|pension|welfare)\b|योजना|योजनाएँ|योजनाएं|योजनांची|திட்ட|పథక|প্রকল্প/iu;
-const COMPLAIN = /\b(complain|complaint|grievance|shikayat|report a problem|not working|bribe)\b|शिकायत|तक्रार|புகார்|ఫిర్యాదు|অভিযোগ/iu;
-const RTI = /\brti\b|right to information|सूचना का अधिकार|माहिती अधिकार|आरटीआई|தகவல் அறியும்|సమాచార హక్కు|তথ্যের অধিকার/iu;
+const SCHEME = /\b(scheme|schemes|yojana|yojna|benefit|benefits|subsidy|pension|welfare)\b|योजना|योजनाएँ|योजनाएं|योजनांची|திட்ட|పథక|প্রকল্প|ಯೋಜನೆ|ಪಿಂಚಣಿ|ಪೆನ್ಷನ್|ವೃದ್ಧಾಪ್ಯ ವೇತನ|ವಿಧವಾ ವೇತನ|पेंशन|पेन्शन/iu;
+const COMPLAIN = /\b(complain|complaint|grievance|shikayat|report a problem|not working|bribe)\b|शिकायत|तक्रार|புகார்|ఫిర్యాదు|অভিযোগ|ದೂರು/iu;
+const RTI = /\brti\b|right to information|सूचना का अधिकार|माहिती अधिकार|आरटीआई|தகவல் அறியும்|సమాచార హక్కు|তথ্যের অধিকার|ಮಾಹಿತಿ ಹಕ್ಕು/iu;
 const DRAFT = /\b(write|draft|letter|application|format|template)\b|लिख|आवेदन|मसौदा|अर्ज|எழுது|రాయ|লিখ/iu;
-const OFFICE = /\b(office|offices|collector|collectorate|dm|deputy commissioner|contact|helpline|whos who|who's who|tehsil|court)\b|कार्यालय|दफ़्तर|दफ्तर|कलेक्टर|जिलाधिकारी|संपर्क|அலுவலக|కార్యాలయ|অফিস/iu;
+const OFFICE = /\b(office|offices|collector|collectorate|dm|deputy commissioner|contact|helpline|whos who|who's who|tehsil|court)\b|कार्यालय|दफ़्तर|दफ्तर|कलेक्टर|जिलाधिकारी|संपर्क|அலுவலக|కార్యాలయ|অফিস|ಕಚೇರಿ|ಜಿಲ್ಲಾಧಿಕಾರಿ/iu;
 const SOURCES = /\b(sources?|datasets?|where does (the|your) data come from|what data)\b|स्रोत|डेटा कहाँ/iu;
 const HELP = /^\s*(hi|hello|hey|namaste|namaskar|help|start|what can you do|नमस्ते|नमस्कार|मदद|வணக்கம்|నమస్తే|নমস্কার)\b[\s!?.]*$/iu;
 
@@ -28,9 +29,15 @@ const OCC = [
   ['vendor', /vendor|hawker|thela|रेहड़ी|ठेला|फेरीवाला|வியாபாரி|వ్యాపారి|হকার/iu], ['worker', /worker|labour|labor|mazdoor|majdoor|मज़दूर|मजदूर|श्रमिक|कामगार|தொழிலாளி|కార్మిక|শ্রমিক/iu],
   ['artisan', /artisan|weaver|craft|karigar|कारीगर|बुनकर|கைவினை|చేతివృత్తి|কারিগর/iu], ['business', /business|shop owner|msme|entrepreneur|व्यापार|दुकानदार|उद्यम|வணிக|వ్యాపారం|ব্যবসা/iu],
   ['homemaker', /homemaker|housewife|gruhini|गृहिणी|गृहिणी|இல்லத்தரசி|గృహిణి|গৃহিণী/iu], ['jobseeker', /job ?seeker|unemployed|looking for (a )?job|naukri|नौकरी|बेरोज़गार|बेरोजगार|வேலை தேடு|ఉద్యోగం కోసం|চাকরি/iu],
-  ['retired', /retired|senior citizen|old age|elderly|बुज़ुर्ग|बुजुर्ग|वरिष्ठ|सेवानिवृत्त|முதியோர்|వృద్ధ|প্রবীণ/iu],
+  ['retired', /retired|senior citizen|old age|elderly|बुज़ुर्ग|बुजुर्ग|वरिष्ठ|सेवानिवृत्त|முதியோர்|వృద్ధ|প্রবীণ|ವೃದ್ಧ|ಹಿರಿಯ ನಾಗರಿಕ|ವೃದ್ಧಾಪ್ಯ/iu],
 ];
-const FEMALE = /\b(woman|women|female|girl|widow|mother)\b|महिला|लड़की|बेटी|विधवा|स्त्री|பெண்|మహిళ|মহিলা/iu;
+// Named pension schemes: the scheme the person asked about goes first, with its eligibility (no amounts; confirm at the office).
+const NAMED_SCHEMES = [
+  ['ignoaps', /old[\s-]?age pension|elderly pension|senior citizen pension|वृद्धावस्था पेंशन|बुढ़ापा पेंशन|बुजुर्ग पेंशन|ವೃದ್ಧಾಪ್ಯ ವೇತನ|ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ|ಹಿರಿಯ ನಾಗರಿಕರ ಪಿಂಚಣಿ/iu],
+  ['ignwps', /widow pension|विधवा पेंशन|ವಿಧವಾ ವೇತನ|ವಿಧವೆ ಪಿಂಚಣಿ/iu],
+  ['apy', /atal pension|अटल पेंशन|ಅಟಲ್ ಪಿಂಚಣಿ/iu],
+];
+const FEMALE = /\b(woman|women|female|girl|widow|mother)\b|महिला|लड़की|बेटी|विधवा|स्त्री|பெண்|మహిళ|মহিলা|ಮಹಿಳೆ|ವಿಧವೆ/iu;
 
 // Words to drop before matching district names, so "rate" or "water" never look like a district.
 const NOISE = new RegExp('\\b(' + [
@@ -38,10 +45,10 @@ const NOISE = new RegExp('\\b(' + [
   ...METRICS.flatMap(m => m.kw.split('|').filter(x => /^[a-z .?]+$/i.test(x))),
   'scheme', 'schemes', 'yojana', 'benefit', 'benefits', 'complain', 'complaint', 'grievance', 'rti', 'office', 'offices', 'collector', 'contact', 'farmer', 'student', 'worker', 'vendor', 'woman', 'women', 'ration', 'road', 'water', 'health', 'jobs', 'job', 'electricity', 'rain', 'bank', 'banks', 'crops', 'literacy', 'population', 'unemployment', 'about', 'tap', 'connection', 'connections',
 ].map(x => x.replace(/[.?]/g, '')).join('|') + ')\\b', 'giu');
-const NOISE_IN = /(में|का|की|के|है|क्या|कितना|कितनी|सबसे|कम|ज़्यादा|अधिक|ज़िला|ज़िले|जिला|जिले|तुलना|और|पानी|नल|साक्षरता|बिजली|बारिश|योजना|योजनाएँ|शिकायत|किसान|के लिए|कैसे|करें|लिखें|मध्ये|आणि|जिल्हा|பற்றி|மாவட்டம்|జిల్లా|জেলা)/gu;
+const NOISE_IN = /(में|का|की|के|है|क्या|कितना|कितनी|सबसे|कम|ज़्यादा|अधिक|ज़िला|ज़िले|जिला|जिले|तुलना|और|पानी|नल|साक्षरता|बिजली|बारिश|योजना|योजनाएँ|शिकायत|किसान|के लिए|कैसे|करें|लिखें|सरकारी|सेवा|की|को|किस|संपर्क|करना|चाहिए|पात्र|हूँ|हूं|मिल|सकती|लगाना|लगाएँ|घरों|घर|किसानों|वृद्धावस्था|पेंशन|विधवा|राशन|कार्ड|बनवाएँ|कार्यालय|काम|कौन|सा|मध्ये|आणि|जिल्हा|பற்றி|மாவட்டம்|జిల్లా|জেলা)/gu;
 
 // Whole words only (so 'दर' = rate is dropped but Darbhanga 'दरभंगा' is kept): "my", "rate", "how much" and similar in Hindi and Kannada.
-const NOISE_WORDS = /(?<![\p{L}\p{M}])(?:दर|मेरे|मेरा|मेरी|हमारे|हमारा|हमारी|यहाँ|यहां|प्रतिशत|ನನ್ನ|ನಮ್ಮ|ಜಿಲ್ಲೆಯ|ಜಿಲ್ಲೆಯಲ್ಲಿ|ಜಿಲ್ಲೆ|ಪ್ರಮಾಣ|ಎಷ್ಟು|ಏನು)(?![\p{L}\p{M}])/gu;
+const NOISE_WORDS = /(?<![\p{L}\p{M}])(?:दर|मेरे|मेरा|मेरी|हमारे|हमारा|हमारी|यहाँ|यहां|प्रतिशत|ನನ್ನ|ನಮ್ಮ|ಜಿಲ್ಲೆಯ|ಜಿಲ್ಲೆಯಲ್ಲಿ|ಜಿಲ್ಲೆ|ಪ್ರಮಾಣ|ಎಷ್ಟು|ಏನು|ಸರ್ಕಾರಿ|ಸೇವೆಯ|ಸೇವೆ|ಬಗ್ಗೆ|ದೂರು|ದೂರನ್ನು|ಹೇಗೆ|ನೀಡುವುದು|ಕೊಡುವುದು|ಸಲ್ಲಿಸುವುದು|ಮಾಹಿತಿ|ಹಕ್ಕು|ಅರ್ಜಿ|ಕಚೇರಿ|ಕಚೇರಿಯನ್ನು|ಸಂಪರ್ಕಿಸಬೇಕು|ಯಾವ|ನಾನು|ಯೋಜನೆಗಳು|ಯೋಜನೆ|ಮನೆಗಳಿಗೆ|ಮನೆಗಳಲ್ಲಿ|ನಲ್ಲಿ|ನೀರು|ಇದೆ|ರೈತರಿಗೆ|ಅರ್ಹನೇ|ಅರ್ಹರು|ಸಿಗುತ್ತದೆ|ಯಾರಿಗೆ|ಕಚೇರಿಗೆ|ಪಡಿತರ|ಚೀಟಿ|ಚೀಟಿಗೆ|ಕಾರ್ಡ್|ರೇಷನ್|ಹೊಸ|ಪಡೆಯುವುದು|ವೃದ್ಧಾಪ್ಯ|ವೇತನ|ವೇತನಕ್ಕೆ|ಪಿಂಚಣಿ|ವಿಧವಾ|ಬೇಕು|ಇದೆಯೇ)(?![\p{L}\p{M}])/gu;
 function clean(text) { return String(text).replace(NOISE_WORDS, ' ').replace(NOISE_IN, ' ').replace(/[?!.,;:()"'“”]/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim(); }
 
 function metricsIn(text) {
@@ -128,10 +135,18 @@ export class OfflineBrain {
       const d = r.status === 'found' ? r.district : null; remember(d);
       const occ = (OCC.find(([, re]) => re.test(text)) || ['any'])[0];
       const age = Number((text.match(/(\d{2})\s*(?:years?|yrs?|साल|वर्ष)/i) || [])[1]) || undefined;
-      const res = await call('find_schemes', 'findSchemes', { code: d?.code, occupation: occ, gender: FEMALE.test(text) ? 'f' : 'any', age, limit: 5 });
+      const named = NAMED_SCHEMES.filter(([, re]) => re.test(text)).map(([id]) => id);
+      const res = await call('find_schemes', 'findSchemes', { code: d?.code, occupation: named.length ? 'any' : occ, gender: FEMALE.test(text) ? 'f' : 'any', age: age || (named.includes('ignoaps') ? 60 : undefined), limit: named.length ? 40 : 5 });
+      if (named.length) {
+        const top = named.map(id => res.schemes.find(s => s.id === id)).filter(Boolean);
+        res.schemes = [...top, ...res.schemes.filter(s => !named.includes(s.id))].slice(0, Math.max(3, top.length));
+        if (top.length) return { kind: 'schemes', district: d, text: t(lang, 'schemesIntro', top.length) + (d ? ` (${d.name}, ${d.state})` : ''),
+          blocks: [{ type: 'list', items: top.map(s => `${schemeName(lang, s)}: ${schemeText(lang, s, 'what')} ${t(lang, 'whoLabel')} ${schemeText(lang, s, 'who')} ${t(lang, 'applyLabel')} ${schemeText(lang, s, 'apply')}`) }, { type: 'p', text: t(lang, 'schemesCaution') }],
+          links: [...top.map(s => ({ label: schemeName(lang, s), url: s.url })), { label: 'myScheme', url: res.more }], citations: [{ source: res.source, year: `list checked ${res.checked}` }], tools: used };
+      }
       return { kind: 'schemes', district: d, text: t(lang, 'schemesIntro', res.total_matches) + (d ? ` (${d.name}, ${d.state})` : ''),
-        blocks: [{ type: 'list', items: res.schemes.map(s => `${s.name}: ${s.what} Apply: ${s.apply}`) }, { type: 'p', text: t(lang, 'schemesCaution') }],
-        links: [...res.schemes.map(s => ({ label: s.name, url: s.url })), { label: 'myScheme', url: res.more }], citations: [{ source: res.source, year: `list checked ${res.checked}` }], tools: used };
+        blocks: [{ type: 'list', items: res.schemes.map(s => `${schemeName(lang, s)}: ${schemeText(lang, s, 'what')} ${t(lang, 'applyLabel')} ${schemeText(lang, s, 'apply')}`) }, { type: 'p', text: t(lang, 'schemesCaution') }],
+        links: [...res.schemes.map(s => ({ label: schemeName(lang, s), url: s.url })), { label: 'myScheme', url: res.more }], citations: [{ source: res.source, year: `list checked ${res.checked}` }], tools: used };
     }
 
     if (wantsComplain || wantsRti || wantsOffice) {
@@ -148,15 +163,15 @@ export class OfflineBrain {
         const qline = (text.split(/[:：]/)[1] || '').trim();
         const subject = qline || (text.match(/\babout\s+(.+?)(?:\s+in\s+[A-Z].*)?$/i) || [])[1] || '';
         const res = await call('rti_draft', 'rtiDraft', { code: d.code, subject: subject.slice(0, 120), questions: qline ? qline.split(/;|\n/) : [], lang: lang === 'hi' || /[\u0900-\u097F]/.test(text) ? 'hi' : 'en' });
-        return { kind: 'rti_draft', district: d, text: t(lang, 'rtiDraftIntro'), blocks: [{ type: 'pre', text: res.letter }, { type: 'list', items: res.how_to_send || [] }], links: [res.writer && { label: 'RTI writer on the district page', url: res.writer }, res.state_rti_portal && { label: 'State RTI portal', url: res.state_rti_portal }].filter(Boolean), citations: [{ source: res.source }], tools: used };
+        return { kind: 'rti_draft', district: d, text: t(lang, 'rtiDraftIntro'), blocks: [{ type: 'pre', text: res.letter }, { type: 'list', items: localSteps(lang, 'rti', res.how_to_send || []) }], links: [res.writer && { label: 'RTI writer on the district page', url: res.writer }, res.state_rti_portal && { label: 'State RTI portal', url: res.state_rti_portal }].filter(Boolean), citations: [{ source: res.source }], tools: used };
       }
       if (wantsRti) {
         const res = await call('rti_steps', 'getRtiSteps', { code: d.code });
-        return { kind: 'rti', district: d, text: `${t(lang, 'rtiIntro')} (${d.name}, ${d.state})`, blocks: [{ type: 'list', items: res.steps }], links: [res.online.state_portal && { label: 'State RTI portal', url: res.online.state_portal }, { label: 'RTI Online (central offices only)', url: res.online.central_offices_only }, { label: 'RTI writer', url: res.writer }].filter(Boolean), citations: [{ source: res.source }], tools: used };
+        return { kind: 'rti', district: d, text: `${t(lang, 'rtiIntro')} (${d.name}, ${d.state})`, blocks: [{ type: 'list', items: localSteps(lang, 'rti', res.steps) }], links: [res.online.state_portal && { label: 'State RTI portal', url: res.online.state_portal }, { label: 'RTI Online (central offices only)', url: res.online.central_offices_only }, { label: 'RTI writer', url: res.writer }].filter(Boolean), citations: [{ source: res.source }], tools: used };
       }
       if (wantsComplain) {
         const res = await call('grievance_route', 'getGrievanceRoutes', { code: d.code });
-        const items = [res.state_portal && `${res.state_portal.name}: ${res.state_portal.url}`, `${res.central.name}: ${res.central.url} — ${res.central.for}`, ...res.steps].filter(Boolean);
+        const items = [res.state_portal && `${res.state_portal.name}: ${res.state_portal.url}`, `${res.central.name}: ${res.central.url} — ${localCentralFor(lang, res.central.for)}`, ...localSteps(lang, 'grievance', res.steps)].filter(Boolean);
         return { kind: 'grievance', district: d, text: `${t(lang, 'complainIntro')} (${d.name}, ${d.state})`, blocks: [{ type: 'list', items }], links: [res.state_portal && { label: res.state_portal.name, url: res.state_portal.url }, { label: 'CPGRAMS', url: res.central.url }].filter(Boolean), citations: [{ source: res.source, year: `links checked ${res.checked}` }], tools: used };
       }
       const res = await call('get_offices', 'getOffices', { code: d.code });
@@ -171,8 +186,8 @@ export class OfflineBrain {
     const d = r.district; remember(d);
     const res = await call('get_district', 'getDistrict', { code: d.code, metrics: ms.length ? ms : undefined });
     const items = res.facts.map(f => `${metricLabel(lang, f.id, f.label)}: ${fmt(f.value, f.unit)}${f.detail ? ` (${f.detail})` : ''}${f.previous ? `; ${f.previous}` : ''}${f.caution ? ` [${f.caution}]` : ''} — ${f.source}, ${f.year}`);
-    if (res.not_in_data.length) items.push(`${t(lang, 'noData')} (${res.not_in_data.join('; ')})`);
-    if (!res.facts.length) return { kind: 'not_in_data', refused: true, district: d, text: `${d.name}, ${d.state}: ${t(lang, 'noData')} (${res.not_in_data.join('; ')})`, links: [{ label: t(lang, 'page'), url: res.page }], tools: used };
+    if (res.not_in_data.length) items.push(`${t(lang, 'noData')} (${localMissing(lang, res.not_in_data, METRICS).join('; ')})`);
+    if (!res.facts.length) return { kind: 'not_in_data', refused: true, district: d, text: `${d.name}, ${d.state}: ${t(lang, 'noData')} (${localMissing(lang, res.not_in_data, METRICS).join('; ')})`, links: [{ label: t(lang, 'page'), url: res.page }], tools: used };
     return { kind: 'facts', district: d, text: t(lang, 'factsIntro', res.district, res.state), blocks: [{ type: 'list', items }], citations: dedupe(res.facts.map(cite)), links: [{ label: t(lang, 'page'), url: res.page }], tools: used };
   }
 
@@ -197,7 +212,7 @@ export class OfflineBrain {
     const items = res.offices.map(o => `${o.office}${o.listed_on ? `: ${o.listed_on}` : ''}`);
     if (res.whos_who_page) items.push(`Who's Who: ${res.whos_who_page}`);
     if (res.district_website) items.push(`District website: ${res.district_website}`);
-    return { kind: 'offices', district: d, text: `${t(lang, 'officesIntro')} (${d.name}, ${d.state})`, blocks: [{ type: 'list', items }, { type: 'p', text: res.note }], links: [res.whos_who_page && { label: "Who's Who", url: res.whos_who_page }, res.district_website && { label: 'District website', url: res.district_website }].filter(Boolean), citations: [{ source: res.source }], tools: used };
+    return { kind: 'offices', district: d, text: `${t(lang, 'officesIntro')} (${d.name}, ${d.state})`, blocks: [{ type: 'list', items: items.map(x => officeLabel(lang, x)) }, { type: 'p', text: t(lang, 'officesNote') === 'officesNote' ? res.note : t(lang, 'officesNote') }], links: [res.whos_who_page && { label: "Who's Who", url: res.whos_who_page }, res.district_website && { label: 'District website', url: res.district_website }].filter(Boolean), citations: [{ source: res.source }], tools: used };
   }
 }
 
