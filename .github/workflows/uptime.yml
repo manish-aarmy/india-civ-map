@@ -1,0 +1,40 @@
+name: Uptime check
+# Free uptime check (GitHub Actions, public repo): every 30 minutes, fetch both live sites and a data file.
+# A failed run shows red in Actions and GitHub emails the repo owner about failed scheduled runs. Nothing is deployed or changed.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check voiceless.in and map.voiceless.in
+        shell: bash
+        run: |
+          set -u
+          fail=0
+          check() { # url, text that must be in the page
+            local url="$1" want="$2" code body t
+            for i in 1 2 3; do
+              body=$(curl -sS -L --max-time 20 -w '\n%{http_code} %{time_total}' "$url" 2>/dev/null) || body=$'\n000 0'
+              code=$(printf '%s' "$body" | tail -n1 | cut -d' ' -f1); t=$(printf '%s' "$body" | tail -n1 | cut -d' ' -f2)
+              if [ "$code" = "200" ] && printf '%s' "$body" | grep -Fq -- "$want"; then
+                echo "UP   $url ($code, ${t}s)"; echo "| $url | up | $code | ${t}s |" >> "$GITHUB_STEP_SUMMARY"; return 0; fi
+              sleep 10
+            done
+            echo "DOWN $url (last status $code)"; echo "| $url | **DOWN** | $code | |" >> "$GITHUB_STEP_SUMMARY"; fail=1
+          }
+          echo "| URL | State | HTTP | Time |" >> "$GITHUB_STEP_SUMMARY"; echo "|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          check "https://voiceless.in/" "Voiceless"
+          check "https://voiceless.in/privacy.html" "Privacy"
+          check "https://map.voiceless.in/" "My District"
+          check "https://map.voiceless.in/api/v1/districts.json" "Bengaluru Urban"
+          check "https://map.voiceless.in/d/525/" "Bengaluru Urban"
+          exit $fail
