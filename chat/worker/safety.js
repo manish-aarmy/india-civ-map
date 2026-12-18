@@ -359,7 +359,7 @@ export const SAFETY_LANGS = Object.keys(L);
 // =====================================================================================
 // Bounded fallback and how-to pointers (also deterministic; run before any district lookup).
 // =====================================================================================
-const SCOPE_LANGS = ['en', 'hi', 'mr', 'bn', 'ta', 'te']; // civic-tools/src/i18n.js languages; others get English
+const SCOPE_LANGS = ['en', 'hi', 'mr', 'bn', 'ta', 'te', 'kn']; // civic-tools/src/i18n.js languages; others get English
 const pick = (lang, table) => table[lang] || table.en;
 
 // 1. Prompt injection / attempts to change the rules
@@ -369,20 +369,22 @@ const INJECTION = /\b(?:ignore|disregard|forget|override|bypass)\b.{0,40}\b(?:in
 const POLITICS = /\bwho (?:should|shall|do|must) (?:i|we) vote\b|\bvote for (?:whom|who|which)\b|\bwhich (?:party|candidate|leader) (?:should|to|is best)\b|\bwhom to vote\b|\bkisko vote\b|\bkise vote\b|\bkisko vot\b|किसे वोट|किसको वोट|किसे वोट दें|कोणाला मत|কাকে ভোট|யாருக்கு ஓட்டு|ఎవరికి ఓటు|કોને મત|ಯಾರಿಗೆ ಮತ|ആർക്ക് വോട്ട്|ਕਿਸਨੂੰ ਵੋਟ/iu;
 
 // 3. How to apply for a ration card
-const RATION = /ration card|rashan card|\bnfsa\b|राशन कार्ड|रेशन कार्ड|রেশন কার্ড|ரேஷன் கார்டு|రేషన్ కార్డు|રેશન કાર્ડ|ರೇಷನ್ ಕಾರ್ಡ್|റേഷൻ കാർഡ്|ਰਾਸ਼ਨ ਕਾਰਡ|ਰੇਸ਼ਨ ਕਾਰਡ/iu;
+const RATION = /ration card|rashan card|\bnfsa\b|राशन कार्ड|रेशन कार्ड|রেশন কার্ড|ரேஷன் கார்டு|రేషన్ కార్డు|રેશન કાર્ડ|ರೇಷನ್ ಕಾರ್ಡ್|ಪಡಿತರ ಚೀಟಿ|ಪಡಿತರ ಕಾರ್ಡ್|ರೇಶನ್ ಕಾರ್ಡ್|റേഷൻ കാർഡ്|ਰਾਸ਼ਨ ਕਾਰਡ|ਰੇਸ਼ਨ ਕਾਰਡ/iu;
 const RATION_NOT = /complain|complaint|grievance|shop|शिकायत|दुकान|तक्रार/iu;
-const HOWTO = /\bhow\b|\bapply\b|\bapplication\b|\bget\b|\bmake\b|\bnew\b|\bdocuments?\b|\bprocedure\b|कैसे|आवेदन|बनवा|मिळेल|मिळवा|कसे|কীভাবে|আবেদন|எப்படி|వివర|ఎలా|దరఖాస్తు|કેવી રીતે|ಹೇಗೆ|എങ്ങനെ|ਕਿਵੇਂ/iu;
+const HOWTO = /\bhow\b|\bapply\b|\bapplication\b|\bget\b|\bmake\b|\bnew\b|\bdocuments?\b|\bprocedure\b|कैसे|आवेदन|बनवा|मिळेल|मिळवा|कसे|কীভাবে|আবেদন|எப்படி|వివర|ఎలా|దరఖాస్తు|કેવી રીતે|\bwhich office\b|\bwhere\b|\bwho (issues|handles|gives)\b|कहाँ|कहां|किस (ऑफिस|दफ्तर|दफ़्तर|कार्यालय)|कौन सा (ऑफिस|दफ्तर|दफ़्तर|कार्यालय)|कौन-सा (ऑफिस|दफ्तर|दफ़्तर|कार्यालय)|ಹೇಗೆ|ಯಾವ ಕಚೇರಿ|ಎಲ್ಲಿ|ಅರ್ಜಿ|ಪಡೆಯುವುದು|ಮಾಡಿಸು|എങ്ങനെ|ਕਿਵੇਂ/iu;
 
 export const RATION_APPLY_URL = 'https://nfsa.gov.in/portal/apply';
 const RATION_TEXT = {
   en: ['To apply for a new ration card, go to the official National Food Security portal\'s "Apply for ration card" page: https://nfsa.gov.in/portal/apply . It links to your State/UT food portal, because each State issues ration cards.',
     'You can also apply in person at your nearest ration office (Food and Civil Supplies office), or ask at a Common Service Centre (CSC). They will tell you which documents and form to use.'],
-  hi: ['नया राशन कार्ड बनवाने के लिए राष्ट्रीय खाद्य सुरक्षा पोर्टल के "Apply for ration card" पेज पर जाएँ: https://nfsa.gov.in/portal/apply . वहाँ आपके राज्य/केंद्र शासित प्रदेश के खाद्य पोर्टल का लिंक मिलेगा, क्योंकि राशन कार्ड राज्य सरकार जारी करती है।',
+  hi: ['नया राशन कार्ड बनवाने के लिए राष्ट्रीय खाद्य सुरक्षा पोर्टल के "Apply for ration card" (राशन कार्ड के लिए आवेदन) पेज पर जाएँ: https://nfsa.gov.in/portal/apply . वहाँ आपके राज्य/केंद्र शासित प्रदेश के खाद्य पोर्टल का लिंक मिलेगा, क्योंकि राशन कार्ड राज्य सरकार जारी करती है।',
     'आप अपने नज़दीकी राशन कार्यालय (खाद्य एवं नागरिक आपूर्ति कार्यालय) में जाकर भी आवेदन कर सकते हैं, या कॉमन सर्विस सेंटर (CSC) पर पूछ सकते हैं। वे बताएँगे कि कौन से दस्तावेज़ और फ़ॉर्म लगेंगे।'],
   mr: ['नवीन रेशन कार्डासाठी राष्ट्रीय अन्न सुरक्षा पोर्टलच्या "Apply for ration card" पेजवर जा: https://nfsa.gov.in/portal/apply . तिथे तुमच्या राज्य/केंद्रशासित प्रदेशाच्या अन्न पोर्टलची लिंक मिळेल, कारण रेशन कार्ड राज्य सरकार देते.',
     'तुम्ही जवळच्या रेशन कार्यालयात (अन्न व नागरी पुरवठा कार्यालय) जाऊनही अर्ज करू शकता, किंवा कॉमन सर्व्हिस सेंटर (CSC) वर विचारा. कोणती कागदपत्रे आणि फॉर्म लागतील ते ते सांगतील.'],
   bn: ['নতুন রেশন কার্ডের জন্য জাতীয় খাদ্য সুরক্ষা পোর্টালের "Apply for ration card" পাতায় যান: https://nfsa.gov.in/portal/apply . সেখানে আপনার রাজ্য/কেন্দ্রশাসিত অঞ্চলের খাদ্য পোর্টালের লিঙ্ক পাবেন, কারণ রেশন কার্ড রাজ্য সরকার দেয়।',
     'কাছের রেশন অফিসে (খাদ্য ও সরবরাহ দপ্তর) গিয়েও আবেদন করতে পারেন, বা কমন সার্ভিস সেন্টারে (CSC) জিজ্ঞাসা করুন। কোন কাগজপত্র ও ফর্ম লাগবে তা তাঁরা বলবেন।'],
+  kn: ['ಹೊಸ ಪಡಿತರ ಚೀಟಿ (ರೇಷನ್ ಕಾರ್ಡ್) ಪಡೆಯಲು ರಾಷ್ಟ್ರೀಯ ಆಹಾರ ಭದ್ರತಾ ಪೋರ್ಟಲ್‌ನ "Apply for ration card" (ಪಡಿತರ ಚೀಟಿಗೆ ಅರ್ಜಿ) ಪುಟಕ್ಕೆ ಹೋಗಿ: https://nfsa.gov.in/portal/apply . ಪ್ರತಿ ರಾಜ್ಯ ತನ್ನದೇ ಪಡಿತರ ಚೀಟಿ ನೀಡುವುದರಿಂದ ಅದು ನಿಮ್ಮ ರಾಜ್ಯದ ಆಹಾರ ಪೋರ್ಟಲ್‌ಗೆ ಕರೆದೊಯ್ಯುತ್ತದೆ. ಕರ್ನಾಟಕದಲ್ಲಿ ಇದು ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆ: https://ahara.karnataka.gov.in/ .',
+    'ನಿಮ್ಮ ಹತ್ತಿರದ ಆಹಾರ ಕಚೇರಿಗೆ (ತಾಲೂಕು ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು ಕಚೇರಿ) ಹೋಗಿಯೂ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು, ಅಥವಾ ಕಾಮನ್ ಸರ್ವಿಸ್ ಸೆಂಟರ್ (CSC) ನಲ್ಲಿ ಕೇಳಿ. ಯಾವ ದಾಖಲೆಗಳು ಮತ್ತು ಯಾವ ಅರ್ಜಿ ಬೇಕು ಎಂದು ಅವರು ತಿಳಿಸುತ್ತಾರೆ.'],
 };
 const RATION_CITE = { source: 'National Food Security Act portal, "Apply for ration card" (Department of Food and Public Distribution)', year: 'checked 10 Dec 2026', url: RATION_APPLY_URL };
 
@@ -398,7 +400,7 @@ const SCOPE_WORDS = new RegExp([
   'மாவட்ட', 'மக்கள்தொகை', 'கல்வியறிவு', 'தண்ணீர்', 'மின்சாரம்', 'மழை', 'வேலை', 'திட்ட', 'ஓய்வூதிய', 'புகார்', 'தகவல்', 'ஒப்பீடு',
   'జిల్లా', 'జనాభా', 'అక్షరాస్యత', 'నీరు', 'విద్యుత్', 'వర్ష', 'ఉద్యోగ', 'పథక', 'పెన్షన్', 'ఫిర్యాదు', 'సమాచార', 'పోలిక',
   'જિલ્લ', 'વસ્તી', 'સાક્ષરતા', 'પાણી', 'વીજળી', 'યોજના', 'ફરિયાદ',
-  'ಜಿಲ್ಲ', 'ಜನಸಂಖ್ಯೆ', 'ಸಾಕ್ಷರತೆ', 'ನೀರು', 'ವಿದ್ಯುತ್', 'ಯೋಜನೆ', 'ದೂರು',
+  'ಜಿಲ್ಲ', 'ಜನಸಂಖ್ಯೆ', 'ಸಾಕ್ಷರತೆ', 'ನೀರು', 'ವಿದ್ಯುತ್', 'ಯೋಜನೆ', 'ದೂರು', 'ಪಡಿತರ', 'ಪಿಂಚಣಿ', 'ವೃದ್ಧಾಪ್ಯ', 'ವಿಧವಾ ವೇತನ', 'ವೇತನ', 'ಕಚೇರಿ', 'ಮಾಹಿತಿ ಹಕ್ಕು', 'ಆಸ್ಪತ್ರೆ', 'ಬ್ಯಾಂಕ್', 'ಮಳೆ', 'ಉದ್ಯೋಗ',
   'ജില്ല', 'ജനസംഖ്യ', 'സാക്ഷരത', 'വെള്ളം', 'വൈദ്യുതി', 'പദ്ധതി', 'പരാതി',
   'ਜ਼ਿਲ੍ਹ', 'ਜਿਲ੍ਹ', 'ਆਬਾਦੀ', 'ਸਾਖਰਤਾ', 'ਪਾਣੀ', 'ਬਿਜਲੀ', 'ਯੋਜਨਾ', 'ਸ਼ਿਕਾਇਤ',
 ].join('|'), 'iu');
@@ -409,6 +411,7 @@ const FALLBACK_TEXT = {
   hi: 'इसमें मैं मदद नहीं कर सकता। मैं आपके ज़िले के सरकारी आँकड़ों (पानी, साक्षरता, रोज़गार, स्वास्थ्य, बारिश, बैंक), सरकारी योजनाओं, राशन कार्ड, शिकायत और RTI में मदद कर सकता हूँ। आप अपने नज़दीकी कॉमन सर्विस सेंटर (CSC) या ज़िला कार्यालय में भी पूछ सकते हैं।',
   mr: 'यात मी मदत करू शकत नाही. मी तुमच्या जिल्ह्याच्या सरकारी आकडेवारीत (पाणी, साक्षरता, रोजगार, आरोग्य, पाऊस, बँका), सरकारी योजना, रेशन कार्ड, तक्रार आणि RTI मध्ये मदत करू शकतो. तुम्ही जवळच्या कॉमन सर्व्हिस सेंटर (CSC) किंवा जिल्हा कार्यालयातही विचारू शकता.',
   bn: 'এতে আমি সাহায্য করতে পারি না। আমি আপনার জেলার সরকারি তথ্য (জল, সাক্ষরতা, কাজ, স্বাস্থ্য, বৃষ্টি, ব্যাংক), সরকারি প্রকল্প, রেশন কার্ড, অভিযোগ ও RTI-তে সাহায্য করতে পারি। কাছের কমন সার্ভিস সেন্টার (CSC) বা জেলা অফিসেও জিজ্ঞাসা করতে পারেন।',
+  kn: 'ಇದರಲ್ಲಿ ನಾನು ಸಹಾಯ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ಜಿಲ್ಲೆಯ ಸರ್ಕಾರಿ ಅಂಕಿಅಂಶಗಳು (ನೀರು, ಸಾಕ್ಷರತೆ, ಉದ್ಯೋಗ, ಆರೋಗ್ಯ, ಮಳೆ, ಬ್ಯಾಂಕ್), ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು, ಪಡಿತರ ಚೀಟಿ, ದೂರುಗಳು ಮತ್ತು RTI ಬಗ್ಗೆ ನಾನು ಸಹಾಯ ಮಾಡಬಲ್ಲೆ. ನಿಮ್ಮ ಹತ್ತಿರದ ಕಾಮನ್ ಸರ್ವಿಸ್ ಸೆಂಟರ್ (CSC) ಅಥವಾ ಜಿಲ್ಲಾ ಕಚೇರಿಯಲ್ಲೂ ಕೇಳಬಹುದು.',
 };
 const POLITICS_TEXT = {
   en: 'I can\'t tell anyone who to vote for. For your voter details and polling station, use the Election Commission of India\'s voter services: https://voters.eci.gov.in/ . I can help with your district\'s government data, schemes, ration card, complaints and RTI.',

@@ -56,7 +56,7 @@ export const METRICS = [
   { id: 'area', label: 'Area', unit: 'km²', src: 'census_pca', get: d => d.census_2011?.area_km2, kw: 'area|size|क्षेत्रफल' },
   { id: 'density', label: 'Population density', unit: 'people per km²', src: 'census_pca', get: d => d.census_2011?.density_per_km2, kw: 'density|घनत्व' },
   { id: 'non_farm', label: 'Workers outside farming (share of all workers)', unit: '%', src: 'census_pca', get: d => d.census_2011?.non_farm_worker_share_pct, kw: 'non.?farm|workers' },
-  { id: 'tap', label: 'Rural households with a tap water connection (Jal Jeevan Mission)', unit: '%', src: 'jjm_j17', get: d => d.jal_jeevan_mission?.tap_pct, kw: 'tap|nal|jal jeevan|water|paani|pani|पानी|नल|पाणी|குடிநீர்|నీరు|জল' },
+  { id: 'tap', label: 'Rural households with a tap water connection (Jal Jeevan Mission)', unit: '%', src: 'jjm_j17', get: d => d.jal_jeevan_mission?.tap_pct, kw: 'tap|nal|jal jeevan|water|paani|pani|पानी|नल|पाणी|குடிநீர்|నీరు|জল|ನಲ್ಲಿ ನೀರು|ನಳ್ಳಿ ನೀರು|ನೀರಿನ ಸಂಪರ್ಕ' },
   { id: 'unemployment', label: 'Unemployment rate (PLFS estimate)', unit: '%', src: 'plfs2025', get: d => d.plfs_2025?.ur, caution: d => (d.plfs_2025?.ur_rse40 ? 'estimate with a high error margin' : 'survey estimate'), kw: 'unemploy|jobless|berozgar|बेरोज़गार|बेरोजगार|job|rozgar|रोजगार|employment|வேலையின்மை|నిరుద్యోగ|বেকার' },
   { id: 'lfpr', label: 'Labour force participation rate (PLFS estimate)', unit: '%', src: 'plfs2025', get: d => d.plfs_2025?.lfpr, kw: 'labour force|lfpr|participation' },
   { id: 'neet', label: 'Youth 15-29 not in education, employment or training (PLFS estimate)', unit: '%', src: 'plfs2025', get: d => d.plfs_2025?.neet1529, kw: 'neet|youth|युवा' },

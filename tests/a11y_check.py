@@ -24,7 +24,7 @@ VIEWS = [
 async def scan(pg, name, path, ready, action=None):
     await pg.goto(BASE + path, wait_until="load")
     if path in ("/", "/#district=487") or path.startswith(("/#", "/?")):
-        await pg.wait_for_function("window.CIVAPP && CIVAPP.state().mapReady", timeout=60000)
+        await pg.wait_for_function("window.CIVAPP && (CIVAPP.state().mapReady || !document.querySelector('#loadmap').hidden)", timeout=60000)
     if ready: await pg.wait_for_function(ready, timeout=30000)
     if action: await pg.evaluate(action)
     await pg.wait_for_timeout(1200)

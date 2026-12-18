@@ -3,6 +3,7 @@
 // and language go to the Worker as fixed labels, never the question text; off in "Offline only" mode or with Do Not Track / GPC.
 // Saved on this phone only: language, district code, answer-engine choice (localStorage);
 // a BYO AI key stays in sessionStorage (this tab only). Location is used on the phone and never sent.
+import { localName } from './district-names.js';
 import { LANGS, byCode, suggestLang, loadStrings } from './langs.js';
 import { tileAnswer, mapLinks } from './tiles.js';
 import { buildEngine } from './engine.js';
@@ -12,7 +13,8 @@ import { topicOf, isUnanswered } from './topics.js';
 
 const $ = s => document.querySelector(s);
 const meta = n => (document.querySelector(`meta[name="${n}"]`)?.content || '').trim();
-const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { } } };
+let minor = false; // under-18 read-only mode: in memory only, so nothing about it is stored either
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { if (minor) return; try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { } } };
 const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { } } };
 const params = new URLSearchParams(location.search);
 
@@ -70,7 +72,8 @@ function applyLang() {
   $('#q').placeholder = S.f('typePh'); $('#t-typeLabel').textContent = S.f('typePh'); $('#send').textContent = S.f('ask');
   $('#chatLink').textContent = S.f('openChat');
   $('#chatLink').parentElement.hidden = CHAT_PAGE === 'none';
-  $('#chatLink').href = `${CHAT_PAGE}?lang=${['en', 'hi', 'mr', 'ta', 'te', 'bn'].includes(lang) ? lang : 'en'}${district ? '&d=' + district.code : ''}`;
+  if (CHAT_PAGE === 'none') $('#chatLink').removeAttribute('href');
+  else $('#chatLink').href = `${CHAT_PAGE}?lang=${['en', 'hi', 'mr', 'ta', 'te', 'bn'].includes(lang) ? lang : 'en'}${district ? '&d=' + district.code : ''}`;
   $('#mapLink').href = MAP_BASE + '/';
   renderDistrict();
   renderLangList();
@@ -99,28 +102,33 @@ $('#langBtn').onclick = () => { renderLangList(); $('#langSheet').showModal(); }
 // ---------------- district ----------------
 function renderDistrict() {
   const btn = $('#distBtn');
-  $('#distLabel').textContent = district ? `${district.name}, ${district.state}` : S.f('dist_none');
+  $('#distLabel').textContent = district ? `${localName(lang, 'district', district.code, district.name)}, ${localName(lang, 'state', district.state_code, district.state)}` : S.f('dist_none');
   $('#t-change').hidden = !district; btn.classList.toggle('need', !district);
   if (district) agent.ctx = { code: district.code, name: district.name, state: district.state }; // carry it into chat and voice
-  const cl = $('#chatLink'); if (cl) cl.href = cl.href.replace(/&d=\d+/, '') + (district ? '&d=' + district.code : '');
+  const cl = $('#chatLink'); if (cl && CHAT_PAGE !== 'none' && cl.getAttribute('href')) cl.href = cl.href.replace(/&d=\d+/, '') + (district ? '&d=' + district.code : '');
 }
 function setDistrict(d) {
   district = d ? { code: d.code, name: d.name, state: d.state, state_code: d.state_code } : null;
   ls.set('vh-district', district ? JSON.stringify(district) : null);
   agent.reset(); renderDistrict();
 }
-let statesLoaded = false;
+// State and district names in the chosen script where we have them (home/district-names.js), else English.
+// The English name stays in brackets so people can match it with signboards and forms.
+const shown = (kind, code, en) => { const l = localName(lang, kind, code, en); return l === en ? en : `${l} (${en})`; };
+let statesLang = null;
 async function loadStates() {
-  if (statesLoaded) return; statesLoaded = true;
+  if (statesLang === lang) return; statesLang = lang;
   const states = (await data.states()).slice().sort((a, b) => a.name.localeCompare(b.name));
-  const sel = $('#state');
-  for (const s of states) { const o = document.createElement('option'); o.value = s.code; o.textContent = s.name; sel.append(o); }
+  const sel = $('#state'), keep = sel.value;
+  for (const o of [...sel.options]) if (o.value) o.remove();
+  for (const s of states) { const o = document.createElement('option'); o.value = s.code; o.textContent = shown('state', s.code, s.name); sel.append(o); }
+  if (keep) sel.value = keep;
 }
 async function fillDistricts(stateCode, selectCode) {
   const idx = await data.districtIndex();
   const sel = $('#district'); sel.textContent = '';
   sel.append(new Option('—', ''));
-  for (const d of idx.filter(x => x.state_code === Number(stateCode)).sort((a, b) => a.name.localeCompare(b.name))) sel.append(new Option(d.name, d.code));
+  for (const d of idx.filter(x => x.state_code === Number(stateCode)).sort((a, b) => a.name.localeCompare(b.name))) sel.append(new Option(shown('district', d.code, d.name), d.code));
   sel.disabled = !stateCode; if (selectCode) sel.value = selectCode;
   $('#distDone').disabled = !sel.value;
 }
@@ -145,14 +153,14 @@ $('#useLoc').onclick = async () => {
     const code = districtAt(shapes, pos.lat, pos.lon);
     const d = code && (await data.districtIndex()).find(x => x.code === code);
     if (!d) throw new Error('none');
-    msg.textContent = S.f('locConfirm', `${d.name}, ${d.state}`);
+    msg.textContent = S.f('locConfirm', `${shown('district', d.code, d.name)}, ${shown('state', d.state_code, d.state)}`);
     const row = document.createElement('div'); row.className = 'row';
     const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'btn'; yes.id = 'locYes'; yes.textContent = S.f('yes');
     const no = document.createElement('button'); no.type = 'button'; no.className = 'btn ghost'; no.textContent = S.f('no');
     yes.onclick = () => { setDistrict(d); $('#distSheet').close(); afterDistrict(); };
     no.onclick = async () => { msg.textContent = ''; await loadStates(); $('#state').value = d.state_code; await fillDistricts(d.state_code); $('#state').focus(); };
     row.append(yes, no); msg.append(row);
-    speak(S.f('locConfirm', d.name), { force: true });
+    speak(S.f('locConfirm', localName(lang, 'district', d.code, d.name)), { force: true });
   } catch { msg.textContent = S.f('locFail'); await loadStates(); }
 };
 function afterDistrict() { $('#micStatus').textContent = ''; if (pendingTile) { const t = pendingTile; pendingTile = null; runTile(t); } }
@@ -170,6 +178,12 @@ $('#provider').onchange = configure;
 $('#apikey').oninput = () => { ss.set('vh-key-' + $('#provider').value, $('#apikey').value.trim()); configure(); };
 $('#model').oninput = configure;
 $('#autoSpeak').checked = autoSpeak;
+$('#minor').onchange = () => {
+  minor = $('#minor').checked; $('#t-minorNote').hidden = !minor;
+  if (minor) { for (const k of ['vh-lang', 'vh-district', 'vh-mode', 'vh-autospeak']) { try { localStorage.removeItem(k); } catch { } } mode = 'offline'; }
+  for (const r of document.querySelectorAll('input[name="mode"]')) { r.disabled = minor; r.checked = r.value === mode; }
+  configure();
+};
 $('#autoSpeak').onchange = () => { autoSpeak = $('#autoSpeak').checked; ls.set('vh-autospeak', autoSpeak ? '1' : '0'); if (!autoSpeak) voice.stop(); };
 
 // ---------------- rendering (DOM only; data never goes through innerHTML) ----------------
@@ -304,7 +318,7 @@ async function runTile(id) {
   if (needs && !district) { pendingTile = id; $('#micStatus').textContent = S.f('needDistrict'); speak(S.f('needDistrict')); return openDistrict(); }
   setMic('thinking');
   try {
-    const a = await tileAnswer(id, { tools: agent.tools, data, S, district: district && { ...district }, mapBase: MAP_BASE });
+    const a = await tileAnswer(id, { tools: agent.tools, data, S, district: district && { ...district, name: localName(lang, 'district', district.code, district.name) }, mapBase: MAP_BASE });
     const topic = TILE_TOPIC[id] || 'other';
     const shareText = [a.title, ...(a.paras || []), ...(a.list || []), ...(a.actions || []).filter(x => /^tel:/.test(x.url)).map(x => x.label.replace('📞 ', ''))].filter(Boolean).join('\n');
     showCard(renderTile(a), a.say, a.englishDetail ? 'en-IN' : undefined, topic, shareText);
