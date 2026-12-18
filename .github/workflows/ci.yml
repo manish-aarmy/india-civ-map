@@ -41,6 +41,8 @@ jobs:
         env:
           AXE_PATH: /tmp/axe/node_modules/axe-core/axe.min.js
         run: python tests/a11y_check.py http://127.0.0.1:8000 test-shots/axe.json
+      - name: Pilot checks (phone district link without MapLibre, quick actions, 16px text / 44px targets, Compare Enter)
+        run: python tests/pilot_check.py http://127.0.0.1:8000 test-shots/pilot
       - name: Chat prototype (offline mode + mocked LLM, desktop + phone; no real API calls)
         run: python tests/chat_check.py http://127.0.0.1:8000 test-shots/chat
       - name: Voiceless home (voice-first homepage; fake speech + mocked AI, phone 390 + desktop; no real API calls)

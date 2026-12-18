@@ -24,7 +24,6 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,7 +36,7 @@
 <main id="app">
   <div id="searchbox" role="search">
     <label for="search" class="sr"><span data-i18n="search.label">Find a district</span></label>
-    <input id="search" type="search" placeholder="Search a district, e.g. Pune" data-i18n-ph="search.ph" autocomplete="off" spellcheck="false" aria-controls="results" aria-autocomplete="list">
+    <input id="search" type="search" role="combobox" aria-expanded="false" placeholder="Search a district, e.g. Pune" data-i18n-ph="search.ph" autocomplete="off" spellcheck="false" aria-controls="results" aria-autocomplete="list">
     <button type="button" class="listbtn" data-open="list" aria-label="List of all districts" data-i18n-al="list.btn" title="List of all districts"><span aria-hidden="true">☰</span></button>
     <div id="results" role="listbox" aria-label="Search results"></div>
   </div>
@@ -45,7 +44,7 @@
     <div class="boxhead" id="lenshead" data-i18n="lens.head">Colour the map by</div>
     <div id="lenses" role="toolbar" aria-labelledby="lenshead"></div>
   </div>
-  <section id="mapwrap" aria-label="Map">
+  <section id="mapwrap" aria-label="District map of India" data-i18n-al="map.label">
     <div id="dmap" role="region" aria-label="District map of India. With the keyboard: arrow keys move the map, plus and minus zoom. To pick a district, use the search box or the list of all districts."></div>
     <canvas id="hexmap" hidden tabindex="0" aria-label="Civ view: equal-area tiles of India. Use the search box to pick a district."></canvas>
     <div id="modebar" role="group" aria-label="Map type">
@@ -56,6 +55,7 @@
     <div id="hover" aria-hidden="true"></div>
     <div id="toast" role="status" aria-live="polite"></div>
     <div id="loading">Loading the map…</div>
+    <button type="button" id="loadmap" class="btn loadmap" hidden><span aria-hidden="true">🗺️</span> <span data-i18n="map.show">Show the map</span> <small data-i18n="map.show2">about 1.5 MB; the district details work without it</small></button>
   </section>
   <aside id="panel" aria-label="District details">
     <div id="grab" role="button" tabindex="0" aria-label="Show more or less of the district details"><span></span></div>
@@ -70,7 +70,6 @@
 <div id="err" role="alert" hidden></div>
 <div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="box"><button type="button" class="close" aria-label="Close">✕</button><div id="modal-body"></div></div></div>
 <noscript><div class="noscript">This map needs JavaScript. AI-built and AI-developed: mistakes are possible. Not an official Government of India product.</div></noscript>
-<script src="vendor/maplibre-gl.js" defer></script>
 <script src="data/core.js" defer></script>
 <script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
