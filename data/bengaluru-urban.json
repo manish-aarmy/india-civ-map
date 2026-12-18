@@ -1,0 +1,2267 @@
+{
+ "meta": {
+  "district": "Bengaluru Urban",
+  "lgd": 525,
+  "state": "Karnataka",
+  "state_code": 29,
+  "checked": "2026-12-18",
+  "privacy": "Office-level information only: office titles, office landlines, office addresses and official government links. No personal names, personal phone numbers or personal emails. No caste, religion, crime, health or affidavit data (the official ward population reports also list caste-group counts; those columns are deliberately not copied).",
+  "disclaimer": "AI-built and AI-developed: mistakes are possible. Not an official Government of India product. Check the linked official source before relying on any detail.",
+  "note_gba": "Since the Karnataka Gazette notification No. UDD 170 BBS 2025 (2 September 2025), the city area is run by the Greater Bengaluru Authority (GBA) through 5 city corporations. bbmp.gov.in now serves the GBA website."
+ },
+ "taluks": [
+  {
+   "taluk": "Bengaluru North",
+   "office": "Taluk Office (Tahsildar), Bengaluru North Taluk",
+   "kn": "ತಾಲ್ಲೂಕು ಕಚೇರಿ (ತಹಶೀಲ್ದಾರ್), ಬೆಂಗಳೂರು ಉತ್ತರ ತಾಲ್ಲೂಕು",
+   "office_landline": "080-22232050",
+   "sources": [
+    "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+    "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+   ]
+  },
+  {
+   "taluk": "Bengaluru South",
+   "office": "Taluk Office (Tahsildar), Bengaluru South Taluk",
+   "kn": "ತಾಲ್ಲೂಕು ಕಚೇರಿ (ತಹಶೀಲ್ದಾರ್), ಬೆಂಗಳೂರು ದಕ್ಷಿಣ ತಾಲ್ಲೂಕು",
+   "office_landline": "080-22223152 / 080-22220373",
+   "sources": [
+    "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+    "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+   ]
+  },
+  {
+   "taluk": "Bengaluru East (K.R. Pura)",
+   "office": "Taluk Office (Tahsildar), Bengaluru East Taluk",
+   "kn": "ತಾಲ್ಲೂಕು ಕಚೇರಿ (ತಹಶೀಲ್ದಾರ್), ಬೆಂಗಳೂರು ಪೂರ್ವ ತಾಲ್ಲೂಕು",
+   "office_landline": null,
+   "office_landline_note": "No office landline is listed on the official page.",
+   "sources": [
+    "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+    "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+   ]
+  },
+  {
+   "taluk": "Yelahanka (listed as Bengaluru North (Addl.) on the district site)",
+   "office": "Taluk Office (Tahsildar), Bengaluru North (Addl.) / Yelahanka Taluk",
+   "kn": "ತಾಲ್ಲೂಕು ಕಚೇರಿ (ತಹಶೀಲ್ದಾರ್), ಯಲಹಂಕ ತಾಲ್ಲೂಕು",
+   "office_landline": "080-28560696",
+   "sources": [
+    "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+    "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+   ]
+  },
+  {
+   "taluk": "Anekal",
+   "office": "Taluk Office (Tahsildar), Anekal Taluk",
+   "kn": "ತಾಲ್ಲೂಕು ಕಚೇರಿ (ತಹಶೀಲ್ದಾರ್), ಆನೇಕಲ್ ತಾಲ್ಲೂಕು",
+   "office_landline": null,
+   "office_landline_note": "No office landline is listed on the official page.",
+   "sources": [
+    "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+    "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+   ]
+  }
+ ],
+ "district_office": {
+  "office": "Office of the Deputy Commissioner, Bengaluru Urban",
+  "address": "DC Office, Bengaluru Urban 560009",
+  "office_landline": "080-22211292",
+  "website": "https://bengaluruurban.nic.in/en/",
+  "sources": [
+   "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+   "https://bengaluruurban.nic.in/en/contact-us/"
+  ]
+ },
+ "sub_divisions": [
+  {
+   "name": "North Sub Division (Assistant Commissioner)",
+   "office_landline": "080-22100056",
+   "sources": [
+    "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+    "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+   ]
+  },
+  {
+   "name": "South Sub Division (Assistant Commissioner)",
+   "office_landline": "080-22100056",
+   "sources": [
+    "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/",
+    "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+   ]
+  }
+ ],
+ "gba": {
+  "name": "Greater Bengaluru Authority (GBA)",
+  "kn": "ಗ್ರೇಟರ್ ಬೆಂಗಳೂರು ಪ್ರಾಧಿಕಾರ",
+  "address": "Hudson Circle, N.R. Square, Bengaluru, Karnataka 560001",
+  "helpline": "1533 (toll free)",
+  "website": "https://bbmp.gov.in/",
+  "ward_delimitation": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html",
+  "know_your_corporation_and_ward": "https://gba.karnataka.gov.in/KnowYourNewCorporation/index.html",
+  "online_complaints": "https://support.bbmp.gov.in/raise/",
+  "gazette": "Karnataka Gazette notification No. UDD 170 BBS 2025, 2 September 2025 (Urban Development Department), constituting 5 city corporations",
+  "gazette_source": "https://udd.karnataka.gov.in/",
+  "sources": [
+   "https://bbmp.gov.in/",
+   "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html"
+  ]
+ },
+ "corporations": [
+  {
+   "corporation": "Bengaluru Central City Corporation",
+   "kn": "ಬೆಂಗಳೂರು ಕೇಂದ್ರ ನಗರ ಪಾಲಿಕೆ",
+   "ward_count": 63,
+   "website": "https://bengalurucentral.karnataka.gov.in/home",
+   "assembly_segments": [
+    {
+     "assembly": "Chamrajapet",
+     "wards": 10,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20CENTRAL%20CITY%20CORPORATION_168%20-%20Chamrajapet.pdf"
+    },
+    {
+     "assembly": "Chickpet",
+     "wards": 12,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20CENTRAL%20CITY%20CORPORATION_169%20-%20Chickpet.pdf"
+    },
+    {
+     "assembly": "C.V. Raman Nagar",
+     "wards": 13,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20CENTRAL%20CITY%20CORPORATION_161%20-%20C.V.%20Raman%20Nagar.pdf"
+    },
+    {
+     "assembly": "Gandhinagara",
+     "wards": 10,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20CENTRAL%20CITY%20CORPORATION_164%20-%20Gandhinagara.pdf"
+    },
+    {
+     "assembly": "Shanthinagar",
+     "wards": 10,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20CENTRAL%20CITY%20CORPORATION_163%20-%20Shanthinagar.pdf"
+    },
+    {
+     "assembly": "Shivajinagar",
+     "wards": 8,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20CENTRAL%20CITY%20CORPORATION_162%20-%20Shivajinagar.pdf"
+    }
+   ],
+   "wards": [
+    {
+     "no": 1,
+     "name": "Ramaswamy Palya",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 2,
+     "name": "Jayamahal",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 3,
+     "name": "Vasanth Nagar",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 4,
+     "name": "Sampangirama Nagar",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 5,
+     "name": "Shivajinagar",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 6,
+     "name": "Bharathi Nagar",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 7,
+     "name": "K Kamaraj Ward",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 8,
+     "name": "Halasuru",
+     "assembly": "Shivajinagar"
+    },
+    {
+     "no": 9,
+     "name": "Hoysala Nagara Central",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 10,
+     "name": "Cox Town",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 11,
+     "name": "Old Baiyappanahalli",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 12,
+     "name": "Kasturi Nagar",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 13,
+     "name": "Krishnaiahnapalya",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 14,
+     "name": "Nagavarapalya",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 15,
+     "name": "Indiranagar",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 16,
+     "name": "New Thippasandra",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 17,
+     "name": "Kaggadasapura",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 18,
+     "name": "G.M Palya",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 19,
+     "name": "Jeevan Bhimanagar",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 20,
+     "name": "Kodihalli",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 21,
+     "name": "Konena Agrahara",
+     "assembly": "C.V. Raman Nagar"
+    },
+    {
+     "no": 22,
+     "name": "Domluru",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 23,
+     "name": "Jogpalya",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 24,
+     "name": "Agaram",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 25,
+     "name": "Ashokanagar",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 26,
+     "name": "Vannarpet",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 27,
+     "name": "Ambedkarnagar",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 28,
+     "name": "Neelasandra",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 29,
+     "name": "Austin Town",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 30,
+     "name": "Vinayakanagar",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 31,
+     "name": "Shanthinagar",
+     "assembly": "Shanthinagar"
+    },
+    {
+     "no": 32,
+     "name": "SilverJubilee Park Ward",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 33,
+     "name": "Dharmaraya Swamy Temple Ward",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 34,
+     "name": "D.V Gundappa Ward",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 35,
+     "name": "Hombegowda Nagara",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 36,
+     "name": "Someshwara Nagara",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 37,
+     "name": "BHEL Ward",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 38,
+     "name": "Kanakanapalya",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 39,
+     "name": "Venkat Reddy Nagara",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 40,
+     "name": "Ashoka Pillar",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 41,
+     "name": "V.V Puram",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 42,
+     "name": "Sunkenahalli",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 43,
+     "name": "Devaraj Urs Ward",
+     "assembly": "Chickpet"
+    },
+    {
+     "no": 44,
+     "name": "Chamarajpet",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 45,
+     "name": "K.R Market",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 46,
+     "name": "Cheluvadi Palya",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 47,
+     "name": "IPD Salappa Ward",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 48,
+     "name": "Azad Nagar",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 49,
+     "name": "Kasturbha Nagar",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 50,
+     "name": "JJR Nagara",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 51,
+     "name": "Old Guddadahalli",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 52,
+     "name": "Padarayanapura",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 53,
+     "name": "Rayapuram",
+     "assembly": "Chamrajapet"
+    },
+    {
+     "no": 54,
+     "name": "Binnypete",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 55,
+     "name": "Bhuvaneshwari Nagar",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 56,
+     "name": "Gopalpura",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 57,
+     "name": "Cottonpete",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 58,
+     "name": "Chickpete",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 59,
+     "name": "Nehru Nagar",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 60,
+     "name": "Seshadripuram",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 61,
+     "name": "Dattatreya Ward",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 62,
+     "name": "Swatantra Palya Ward",
+     "assembly": "Gandhinagara"
+    },
+    {
+     "no": 63,
+     "name": "Okalipuram",
+     "assembly": "Gandhinagara"
+    }
+   ],
+   "source": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html"
+  },
+  {
+   "corporation": "Bengaluru North City Corporation",
+   "kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ",
+   "ward_count": 72,
+   "website": "https://bengalurunorth.karnataka.gov.in/home",
+   "assembly_segments": [
+    {
+     "assembly": "Dasarahalli",
+     "wards": 8,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20NORTH%20CITY%20CORPORATION_155%20-%20Dasarahalli.pdf"
+    },
+    {
+     "assembly": "Pulakeshinagar",
+     "wards": 11,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20NORTH%20CITY%20CORPORATION_159%20-%20Pulakeshinagar.pdf"
+    },
+    {
+     "assembly": "Byatarayanapura",
+     "wards": 14,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20NORTH%20CITY%20CORPORATION_152%20-%20Byatarayanapura.pdf"
+    },
+    {
+     "assembly": "Yelahanka",
+     "wards": 7,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20NORTH%20CITY%20CORPORATION_150%20-%20Yelahanka.pdf"
+    },
+    {
+     "assembly": "Rajarajeshwarinagar",
+     "wards": 5,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20NORTH%20CITY%20CORPORATION_154%20-%20Rajarajeshwarinagar.pdf"
+    },
+    {
+     "assembly": "Sarvagnanagar",
+     "wards": 16,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20NORTH%20CITY%20CORPORATION_160%20-%20Sarvagnanagar.pdf"
+    },
+    {
+     "assembly": "Hebbal",
+     "wards": 11,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20NORTH%20CITY%20CORPORATION_158%20-%20Hebbal.pdf"
+    }
+   ],
+   "wards": [
+    {
+     "no": 1,
+     "name": "Raja Kempegowda ward",
+     "assembly": "Yelahanka"
+    },
+    {
+     "no": 2,
+     "name": "Aerocity",
+     "assembly": "Yelahanka"
+    },
+    {
+     "no": 3,
+     "name": "Chowdeshwari ward",
+     "assembly": "Yelahanka"
+    },
+    {
+     "no": 4,
+     "name": "Nyayanga Badavane",
+     "assembly": "Yelahanka"
+    },
+    {
+     "no": 5,
+     "name": "Yelahanka Satellite Town",
+     "assembly": "Yelahanka"
+    },
+    {
+     "no": 6,
+     "name": "Doddabettahalli",
+     "assembly": "Yelahanka"
+    },
+    {
+     "no": 7,
+     "name": "Attur",
+     "assembly": "Yelahanka"
+    },
+    {
+     "no": 8,
+     "name": "Singapura",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 9,
+     "name": "Kuvempunagara",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 10,
+     "name": "Vidyaranyapura",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 11,
+     "name": "Doddabommasandra",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 12,
+     "name": "Thindlu",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 13,
+     "name": "Kodigehalli",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 14,
+     "name": "Rajiv Gandhi Nagar",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 15,
+     "name": "Byatarayanapura",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 16,
+     "name": "Amruthahalli",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 17,
+     "name": "Jakkur",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 18,
+     "name": "Kempapura",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 19,
+     "name": "Thanisandra",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 20,
+     "name": "Sampigehalli",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 21,
+     "name": "Kogilu",
+     "assembly": "Byatarayanapura"
+    },
+    {
+     "no": 22,
+     "name": "Nagavara",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 23,
+     "name": "Hennur",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 24,
+     "name": "HBR Layout",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 25,
+     "name": "Govindapura",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 26,
+     "name": "Samadhana Nagar",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 27,
+     "name": "K.G.Halli",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 28,
+     "name": "Venkateshpuram",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 29,
+     "name": "Lingarajpura",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 30,
+     "name": "Kacharakanahalli",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 31,
+     "name": "Kalyan Nagar",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 32,
+     "name": "Banaswadi",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 33,
+     "name": "HRBR Layout",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 34,
+     "name": "Subbayanapalya",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 35,
+     "name": "Kammanahalli",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 36,
+     "name": "Maruthi Seva Nagara",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 37,
+     "name": "Jeevanahalli",
+     "assembly": "Sarvagnanagar"
+    },
+    {
+     "no": 38,
+     "name": "Shampura",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 39,
+     "name": "Kaval Byrasandra",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 40,
+     "name": "Shakthi Nagar",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 41,
+     "name": "Periyar Nagar",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 42,
+     "name": "Aruna Asif Ali Ward",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 43,
+     "name": "Varalakshmi Nagar",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 44,
+     "name": "Doddanna Nagar",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 45,
+     "name": "Kushal Nagar",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 46,
+     "name": "Sagayapuram",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 47,
+     "name": "Pulakeshi Nagar",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 48,
+     "name": "S.K Garden",
+     "assembly": "Pulakeshinagar"
+    },
+    {
+     "no": 49,
+     "name": "Jaya Chamarajendra Nagara",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 50,
+     "name": "Dinnur",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 51,
+     "name": "Manorayanapalya",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 52,
+     "name": "Vishwanatha Nagenahalli",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 53,
+     "name": "R.T Nagar",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 54,
+     "name": "Gangenahalli",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 55,
+     "name": "Ganganagar",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 56,
+     "name": "Hebbal",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 57,
+     "name": "Bhoopasandra",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 58,
+     "name": "Nagashettyhalli",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 59,
+     "name": "Geddalahalli",
+     "assembly": "Hebbal"
+    },
+    {
+     "no": 60,
+     "name": "Jalahalli",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 61,
+     "name": "HMT Ward",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 62,
+     "name": "Brundavana Nagara",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 63,
+     "name": "J.P PARK",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 64,
+     "name": "Yeshwanthpura",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 65,
+     "name": "Abbigere",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 66,
+     "name": "Kammagondanahalli",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 67,
+     "name": "Shettihalli",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 68,
+     "name": "Mallasandra",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 69,
+     "name": "Bagalagunte",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 70,
+     "name": "Manjunatha Nagar",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 71,
+     "name": "Nele Maheshwaramma Temple Ward",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 72,
+     "name": "Dasarahalli",
+     "assembly": "Dasarahalli"
+    }
+   ],
+   "source": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html"
+  },
+  {
+   "corporation": "Bengaluru East City Corporation",
+   "kn": "ಬೆಂಗಳೂರು ಪೂರ್ವ ನಗರ ಪಾಲಿಕೆ",
+   "ward_count": 50,
+   "website": "https://bengalurueast.karnataka.gov.in/home",
+   "assembly_segments": [
+    {
+     "assembly": "K.R. Pura",
+     "wards": 27,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20EAST%20CITY%20CORPORATION_151%20-%20K.R.%20Pura.pdf"
+    },
+    {
+     "assembly": "Mahadevapura",
+     "wards": 23,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20EAST%20CITY%20CORPORATION_174%20-%20Mahadevapura.pdf"
+    }
+   ],
+   "wards": [
+    {
+     "no": 1,
+     "name": "K Narayanapura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 2,
+     "name": "Horamavu",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 3,
+     "name": "Chellakere",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 4,
+     "name": "Babusab Palya",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 5,
+     "name": "Hoysala Nagara East",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 6,
+     "name": "Kalkere",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 7,
+     "name": "K Chennasandra",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 8,
+     "name": "Anandapura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 9,
+     "name": "Bhattarahalli",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 10,
+     "name": "Basavanapura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 11,
+     "name": "Krishnanagar",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 12,
+     "name": "Devasandra",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 13,
+     "name": "Rajarajeshwari Temple ward",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 14,
+     "name": "K.R Pura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 15,
+     "name": "Ramamurthy Nagara",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 16,
+     "name": "Kotthur",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 17,
+     "name": "Vijinapura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 18,
+     "name": "Dooravaninagar",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 19,
+     "name": "K.S. Nissar Ahmed Ward",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 20,
+     "name": "A Narayanapura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 21,
+     "name": "Uday Nagar",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 22,
+     "name": "Mahadevapura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 23,
+     "name": "Sangama Ward",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 24,
+     "name": "Vignananagara",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 25,
+     "name": "L.B Shastri Nagar",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 26,
+     "name": "Jagadish Nagar",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 27,
+     "name": "Vibhootipura",
+     "assembly": "K.R. Pura"
+    },
+    {
+     "no": 28,
+     "name": "Byrathi",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 29,
+     "name": "Hoodi",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 30,
+     "name": "Belathur",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 31,
+     "name": "Kadugodi",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 32,
+     "name": "Channasandra",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 33,
+     "name": "S.M Krishna Ward",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 34,
+     "name": "Kaveri Nagara",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 35,
+     "name": "Garudachar Palya",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 36,
+     "name": "Bharath Aikya Ward",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 37,
+     "name": "Kundalahalli",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 38,
+     "name": "Whitefield",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 39,
+     "name": "Hagaduru",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 40,
+     "name": "Varthur",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 41,
+     "name": "Munnenkolalu",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 42,
+     "name": "Priyadarshini Ward",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 43,
+     "name": "Dodda Nekkundi",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 44,
+     "name": "Ashwath Nagar",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 45,
+     "name": "Marathahalli",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 46,
+     "name": "Yamalur",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 47,
+     "name": "Bellanduru",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 48,
+     "name": "Panathur",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 49,
+     "name": "Shivanasamudra Ward",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 50,
+     "name": "Gunjur",
+     "assembly": "Mahadevapura"
+    }
+   ],
+   "source": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html"
+  },
+  {
+   "corporation": "Bengaluru South City Corporation",
+   "kn": "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ ನಗರ ಪಾಲಿಕೆ",
+   "ward_count": 72,
+   "website": "https://bengalurusouth.karnataka.gov.in/home",
+   "assembly_segments": [
+    {
+     "assembly": "Anekal",
+     "wards": 1,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_177%20-%20Anekal.pdf"
+    },
+    {
+     "assembly": "Jayanagar",
+     "wards": 10,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_173%20-%20Jayanagar.pdf"
+    },
+    {
+     "assembly": "Padmanabanagar",
+     "wards": 6,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_171%20-%20Padmanabanagar.pdf"
+    },
+    {
+     "assembly": "B.T.M Layout",
+     "wards": 14,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_172%20-%20B.T.M%20Layout.pdf"
+    },
+    {
+     "assembly": "Bangalore South",
+     "wards": 19,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_176%20-%20Bangalore%20South.pdf"
+    },
+    {
+     "assembly": "Bommanahalli",
+     "wards": 20,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_175%20-%20Bommanahalli.pdf"
+    },
+    {
+     "assembly": "Mahadevapura",
+     "wards": 1,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_174%20-%20Mahadevapura.pdf"
+    },
+    {
+     "assembly": "Yeshwanthapura",
+     "wards": 1,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_153%20-%20Yeshwanthapura.pdf"
+    },
+    {
+     "assembly": "Rajarajeshwarinagar",
+     "wards": 0,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20SOUTH%20CITY%20CORPORATION_154%20-%20Rajarajeshwarinagar.pdf"
+    }
+   ],
+   "wards": [
+    {
+     "no": 1,
+     "name": "Padmanabhanagara",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 2,
+     "name": "Kadirenahalli",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 3,
+     "name": "Yarab nagar",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 4,
+     "name": "Banashankari Temple Ward",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 5,
+     "name": "Kane Muneshwara Ward",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 6,
+     "name": "Gowdanapalya",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 7,
+     "name": "Byrasandra",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 8,
+     "name": "Tilak Nagara",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 9,
+     "name": "N.A.L Layout",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 10,
+     "name": "Abdul Kalam Nagar",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 11,
+     "name": "Jayanagar East",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 12,
+     "name": "Pattabhirama Nagara",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 13,
+     "name": "Marenahalli South",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 14,
+     "name": "J.P Nagar",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 15,
+     "name": "Shakambarinagara",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 16,
+     "name": "Sarakki",
+     "assembly": "Jayanagar"
+    },
+    {
+     "no": 17,
+     "name": "N.S Palya",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 18,
+     "name": "Viswamanava Kuvempu Ward",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 19,
+     "name": "New Tavarekere",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 20,
+     "name": "Madiwala",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 21,
+     "name": "Chikka Adugodi",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 22,
+     "name": "S.G Palya",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 23,
+     "name": "Lakkasandra",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 24,
+     "name": "A Adugodi",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 25,
+     "name": "National Games Village",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 26,
+     "name": "Ejipura",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 27,
+     "name": "Sri Lakshmi Devi Ward",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 28,
+     "name": "Kormangala East",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 29,
+     "name": "Kormangala West",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 30,
+     "name": "Jakkasandra",
+     "assembly": "B.T.M Layout"
+    },
+    {
+     "no": 31,
+     "name": "Kasavanahalli",
+     "assembly": "Mahadevapura"
+    },
+    {
+     "no": 32,
+     "name": "Kudlu",
+     "assembly": "Anekal"
+    },
+    {
+     "no": 33,
+     "name": "Naganathapura",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 34,
+     "name": "Chikkathoguru",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 35,
+     "name": "Vishwapriya Nagara",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 36,
+     "name": "Beguru",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 37,
+     "name": "Yelenahalli",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 38,
+     "name": "Doddakammanahalli",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 39,
+     "name": "Gottigere",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 40,
+     "name": "Anjanapura",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 41,
+     "name": "Kothanur",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 42,
+     "name": "RBI Layout",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 43,
+     "name": "Bheereshwara Nagar",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 44,
+     "name": "Harinagar",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 45,
+     "name": "Konanakunte",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 46,
+     "name": "Yelachenahalli",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 47,
+     "name": "Chandranagara",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 48,
+     "name": "Vasanthapura",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 49,
+     "name": "Uttarahalli",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 50,
+     "name": "Sarvabhouma Nagar",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 51,
+     "name": "Subramanyapura",
+     "assembly": "Bangalore South"
+    },
+    {
+     "no": 52,
+     "name": "Talagattapura",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 53,
+     "name": "Jaraganahalli",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 54,
+     "name": "Kengal Hanumanthaiah South",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 55,
+     "name": "Puttenahalli",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 56,
+     "name": "Doresanipalya",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 57,
+     "name": "Hulimavu",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 58,
+     "name": "Arakere",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 59,
+     "name": "Vijaya Bank Layout",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 60,
+     "name": "Bilekahalli",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 61,
+     "name": "Kodi Chikkanahalli",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 62,
+     "name": "Devarachikkanahalli",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 63,
+     "name": "Bommanahalli",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 64,
+     "name": "Hongasandra",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 65,
+     "name": "Garvebavi Palya",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 66,
+     "name": "Singasandra",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 67,
+     "name": "Bandepalya",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 68,
+     "name": "Mangammana Palya",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 69,
+     "name": "Hosapalya",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 70,
+     "name": "Iblur",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 71,
+     "name": "Agara",
+     "assembly": "Bommanahalli"
+    },
+    {
+     "no": 72,
+     "name": "HSR Layout",
+     "assembly": "Bommanahalli"
+    }
+   ],
+   "source": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html"
+  },
+  {
+   "corporation": "Bengaluru West City Corporation",
+   "kn": "ಬೆಂಗಳೂರು ಪಶ್ಚಿಮ ನಗರ ಪಾಲಿಕೆ",
+   "ward_count": 112,
+   "website": "https://bengaluruwest.karnataka.gov.in/home",
+   "assembly_segments": [
+    {
+     "assembly": "Govindraj Nagar",
+     "wards": 13,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_166%20-%20Govindraj%20Nagar.pdf"
+    },
+    {
+     "assembly": "Dasarahalli",
+     "wards": 10,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_155%20-%20Dasarahalli.pdf"
+    },
+    {
+     "assembly": "Padmanabanagar",
+     "wards": 8,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_171%20-%20Padmanabanagar.pdf"
+    },
+    {
+     "assembly": "Basavanagudi",
+     "wards": 10,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_170%20-%20Basavanagudi.pdf"
+    },
+    {
+     "assembly": "Malleshwaram",
+     "wards": 10,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_157%20-%20Malleshwaram.pdf"
+    },
+    {
+     "assembly": "Mahalakshmi Layout",
+     "wards": 12,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_156%20-%20Mahalakshmi%20Layout.pdf"
+    },
+    {
+     "assembly": "Yeshwanthapura",
+     "wards": 11,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_153%20-%20Yeshwanthapura.pdf"
+    },
+    {
+     "assembly": "Rajarajeshwarinagar",
+     "wards": 14,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_154%20-%20Rajarajeshwarinagar.pdf"
+    },
+    {
+     "assembly": "Rajajinagar",
+     "wards": 11,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_165%20-%20Rajajinagar.pdf"
+    },
+    {
+     "assembly": "Vijayanagar",
+     "wards": 13,
+     "ward_map": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/assets/BENGALURU%20WEST%20CITY%20CORPORATION_167%20-%20Vijayanagar.pdf"
+    }
+   ],
+   "wards": [
+    {
+     "no": 1,
+     "name": "Nagasandra",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 2,
+     "name": "Chokkasandra",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 3,
+     "name": "Nelagadaranahalli",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 4,
+     "name": "Parvathi Nagar",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 5,
+     "name": "Rajeshwarinagar",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 6,
+     "name": "Shivapura",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 7,
+     "name": "Rajagopala Nagara",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 8,
+     "name": "Hegganahalli",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 9,
+     "name": "Srigandhanagar",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 10,
+     "name": "Sunkadakatte",
+     "assembly": "Dasarahalli"
+    },
+    {
+     "no": 11,
+     "name": "Dodda Bidarakallu",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 12,
+     "name": "Andrahalli",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 13,
+     "name": "Nada prabhu Kempegowda Nagara",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 14,
+     "name": "Herohalli",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 15,
+     "name": "Byadarahalli",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 16,
+     "name": "Ullal",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 17,
+     "name": "Nagadevanahalli",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 18,
+     "name": "Kengal Hanumanthaiah West",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 19,
+     "name": "Shivanapalya",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 20,
+     "name": "Kengeri Kote ward",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 21,
+     "name": "Kengeri",
+     "assembly": "Yeshwanthapura"
+    },
+    {
+     "no": 22,
+     "name": "Bangarappa Nagara",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 23,
+     "name": "Rajarajeshwari Nagara",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 24,
+     "name": "Jnana Bharathi Ward",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 25,
+     "name": "Vinayaka Layout",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 26,
+     "name": "Mallathahalli",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 27,
+     "name": "Srigandada Kaval",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 28,
+     "name": "Kottegepalya",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 29,
+     "name": "Chowdeshwari Nagar",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 30,
+     "name": "Kempegowda Layout",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 31,
+     "name": "Freedom Fighter Ward",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 32,
+     "name": "Laggere",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 33,
+     "name": "Lakshmi Devi Nagar",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 34,
+     "name": "Peenya",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 35,
+     "name": "Goraguntepalya",
+     "assembly": "Rajarajeshwarinagar"
+    },
+    {
+     "no": 36,
+     "name": "Nalwadi Krishnaraja Wadiyar Ward",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 37,
+     "name": "Dr. Puneeth Rajkumar Ward",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 38,
+     "name": "Nandini Layout",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 39,
+     "name": "Jai Maruthi Nagar",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 40,
+     "name": "Mahalakshmipuram",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 41,
+     "name": "Nagapura",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 42,
+     "name": "Raja Mayura Varma Ward",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 43,
+     "name": "Kethamaranahalli",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 44,
+     "name": "Shankar Mutt",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 45,
+     "name": "Shakthi Ganapathi Nagara",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 46,
+     "name": "Kamalanagara",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 47,
+     "name": "Vrishabhavathi Nagar",
+     "assembly": "Mahalakshmi Layout"
+    },
+    {
+     "no": 48,
+     "name": "Mathikere",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 49,
+     "name": "Aramane Nagara",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 50,
+     "name": "Sadashiva Nagara",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 51,
+     "name": "Rajamahal",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 52,
+     "name": "Kodandarampura",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 53,
+     "name": "Malleshwaram",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 54,
+     "name": "Subedarpalya",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 55,
+     "name": "Subramanyanagara",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 56,
+     "name": "Gayathri Nagara",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 57,
+     "name": "Kuvempu Ward",
+     "assembly": "Malleshwaram"
+    },
+    {
+     "no": 58,
+     "name": "Dayanand Nagara",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 59,
+     "name": "Bandi Reddy Circle Ward",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 60,
+     "name": "Prakash Nagara",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 61,
+     "name": "Da.Ra. Bendre Ward",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 62,
+     "name": "Rama Mandira",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 63,
+     "name": "Rajajinagara",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 64,
+     "name": "Shivanagara",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 65,
+     "name": "Manjunath Nagara",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 66,
+     "name": "Sane Guruvana Halli",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 67,
+     "name": "Basaveshwara Nagara",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 68,
+     "name": "Kamakshipalya",
+     "assembly": "Rajajinagar"
+    },
+    {
+     "no": 69,
+     "name": "Agrahara Dasarahalli",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 70,
+     "name": "Dr Rajkumar Ward",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 71,
+     "name": "Thimmenahalli",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 72,
+     "name": "Kaveripura",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 73,
+     "name": "Dr. Vishnuvardhan Ward",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 74,
+     "name": "Pattegar Palya",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 75,
+     "name": "Marenahalli West",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 76,
+     "name": "Moodalapalya",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 77,
+     "name": "Maruthi Mandira Ward",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 78,
+     "name": "Anubhava Nagara",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 79,
+     "name": "Nagarbhavi",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 80,
+     "name": "Chandra Layout",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 81,
+     "name": "Nayanda Halli",
+     "assembly": "Govindraj Nagar"
+    },
+    {
+     "no": 82,
+     "name": "Attigupe",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 83,
+     "name": "Hampi Nagar",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 84,
+     "name": "Hosahalli",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 85,
+     "name": "Adi Chunchanagiri Ward",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 86,
+     "name": "Vidyaranyanagara",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 87,
+     "name": "K.P Agrahara",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 88,
+     "name": "Sangolli Rayanna Ward",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 89,
+     "name": "Bapuji Nagara",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 90,
+     "name": "Krishnadevaraya ward",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 91,
+     "name": "Gali Anjaneya Temple Ward",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 92,
+     "name": "Muneshwara Block",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 93,
+     "name": "Avalahalli",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 94,
+     "name": "Deepanjali Nagara",
+     "assembly": "Vijayanagar"
+    },
+    {
+     "no": 95,
+     "name": "Swamy Vivekananda Ward",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 96,
+     "name": "Kathriguppe",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 97,
+     "name": "Srinivasa Nagara",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 98,
+     "name": "Ashoka Nagara",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 99,
+     "name": "T.R Shamanna Nagar",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 100,
+     "name": "Srinagar",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 101,
+     "name": "Kempambudhi Ward",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 102,
+     "name": "Hanumanthanagar",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 103,
+     "name": "N.R Colony",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 104,
+     "name": "Thyagarajnagar",
+     "assembly": "Basavanagudi"
+    },
+    {
+     "no": 105,
+     "name": "Yediyuru",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 106,
+     "name": "Devagiri Temple Ward",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 107,
+     "name": "Dharmagiri Ward",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 108,
+     "name": "Ganesh Mandira Ward",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 109,
+     "name": "Kamakya Layout",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 110,
+     "name": "Chikkalasandra",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 111,
+     "name": "Ittamadu",
+     "assembly": "Padmanabanagar"
+    },
+    {
+     "no": 112,
+     "name": "Hosakerehalli",
+     "assembly": "Padmanabanagar"
+    }
+   ],
+   "source": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html"
+  }
+ ],
+ "ward_total": 369,
+ "helplines": [
+  {
+   "name": "GBA / BBMP toll-free helpline",
+   "number": "1533",
+   "source": "https://bbmp.gov.in/"
+  },
+  {
+   "name": "Karnataka public grievance portal (IPGRS)",
+   "url": "https://ipgrs.karnataka.gov.in/",
+   "source": "https://ipgrs.karnataka.gov.in/"
+  },
+  {
+   "name": "Seva Sindhu (Karnataka government services)",
+   "url": "https://sevasindhu.karnataka.gov.in/",
+   "source": "https://sevasindhu.karnataka.gov.in/"
+  },
+  {
+   "name": "Karnataka One centres",
+   "url": "https://www.karnatakaone.gov.in/",
+   "source": "https://www.karnatakaone.gov.in/"
+  },
+  {
+   "name": "Nadakacheri (AJSK) centres",
+   "url": "https://nadakacheri.karnataka.gov.in/ajsk",
+   "source": "https://nadakacheri.karnataka.gov.in/ajsk"
+  },
+  {
+   "name": "Karnataka RTI Online",
+   "url": "https://rtionline.karnataka.gov.in/",
+   "source": "https://rtionline.karnataka.gov.in/"
+  },
+  {
+   "name": "Police",
+   "number": "100",
+   "source": "https://bengaluruurban.nic.in/en/helpline/"
+  },
+  {
+   "name": "Fire",
+   "number": "101",
+   "source": "https://bengaluruurban.nic.in/en/helpline/"
+  },
+  {
+   "name": "Ambulance",
+   "number": "102",
+   "source": "https://bengaluruurban.nic.in/en/helpline/"
+  },
+  {
+   "name": "Food & Civil Supplies Sahayavani (Anna Bhagya complaints)",
+   "number": "1967 / 1800 425 9339",
+   "source": "https://bengaluruurban.nic.in/en/scheme/anna-bhagya/"
+  },
+  {
+   "name": "Shakti scheme helpline",
+   "number": "1902",
+   "source": "https://bengaluruurban.nic.in/en/scheme/shakti-scheme/"
+  }
+ ],
+ "sahaaya_note": "Sahaaya 2.0 (Namma Bengaluru) is the BBMP/GBA grievance app listed on the Karnataka Government App Store (apps.karnataka.gov.in). That page did not load from our test machine on 2026-12-18, so no link is given here; use the GBA helpline 1533 or the GBA eHelpdesk.",
+ "sources": [
+  {
+   "name": "Bengaluru Urban district: Subdivision & Blocks",
+   "url": "https://bengaluruurban.nic.in/en/subdivision-blocks/"
+  },
+  {
+   "name": "Bengaluru Urban district: District Administration Contact Numbers (office landlines only used)",
+   "url": "https://bengaluruurban.nic.in/en/district-administration-contact-numbers/"
+  },
+  {
+   "name": "Bengaluru Urban district: Helpline",
+   "url": "https://bengaluruurban.nic.in/en/helpline/"
+  },
+  {
+   "name": "Greater Bengaluru Authority (bbmp.gov.in)",
+   "url": "https://bbmp.gov.in/"
+  },
+  {
+   "name": "GBA ward delimitation 2025 portal (ward maps and ward population reports)",
+   "url": "https://gba.karnataka.gov.in/gba-corporations-delimitation-2025/index.html"
+  },
+  {
+   "name": "Urban Development Department, Karnataka",
+   "url": "https://udd.karnataka.gov.in/"
+  }
+ ]
+}

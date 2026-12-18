@@ -99,16 +99,16 @@
 
   // ================= RTI application helper =================
   const OFFICES = [
-    ["collector", "Office of the District Collector / District Magistrate / Deputy Commissioner (Collectorate)", "कार्यालय जिलाधिकारी / जिला कलेक्टर / उपायुक्त (कलेक्टरेट)"],
-    ["sp", "Office of the Superintendent of Police", "कार्यालय पुलिस अधीक्षक"],
-    ["deo", "Office of the District Education Officer", "कार्यालय जिला शिक्षा अधिकारी"],
-    ["cmo", "Office of the Chief Medical Officer / District Health Officer", "कार्यालय मुख्य चिकित्सा अधिकारी / जिला स्वास्थ्य अधिकारी"],
-    ["zp", "Office of the Chief Executive Officer, Zila Parishad / District Panchayat", "कार्यालय मुख्य कार्यपालन अधिकारी, जिला परिषद / जिला पंचायत"],
-    ["bdo", "Office of the Block Development Officer", "कार्यालय खंड विकास अधिकारी"],
-    ["tehsil", "Office of the Tehsildar / Taluk office", "कार्यालय तहसीलदार"],
-    ["muni", "Office of the Municipal Commissioner / Executive Officer (municipality)", "कार्यालय नगर आयुक्त / अधिशासी अधिकारी (नगर निकाय)"],
-    ["court", "Office of the Principal District & Sessions Judge (District Court)", "कार्यालय प्रधान जिला एवं सत्र न्यायाधीश (जिला न्यायालय)"],
-    ["central", "A Central Government office (for example a post office, a central ministry or a PSU)", "केंद्र सरकार का कार्यालय"],
+    ["collector", "Office of the District Collector / District Magistrate / Deputy Commissioner (Collectorate)", "कार्यालय जिलाधिकारी / जिला कलेक्टर / उपायुक्त (कलेक्टरेट)", "ಜಿಲ್ಲಾಧಿಕಾರಿ / ಜಿಲ್ಲಾ ದಂಡಾಧಿಕಾರಿ / ಉಪಾಯುಕ್ತರ ಕಚೇರಿ (ಕಲೆಕ್ಟೊರೇಟ್)"],
+    ["sp", "Office of the Superintendent of Police", "कार्यालय पुलिस अधीक्षक", "ಪೊಲೀಸ್ ವರಿಷ್ಠಾಧಿಕಾರಿಗಳ ಕಚೇರಿ"],
+    ["deo", "Office of the District Education Officer", "कार्यालय जिला शिक्षा अधिकारी", "ಜಿಲ್ಲಾ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳ ಕಚೇರಿ"],
+    ["cmo", "Office of the Chief Medical Officer / District Health Officer", "कार्यालय मुख्य चिकित्सा अधिकारी / जिला स्वास्थ्य अधिकारी", "ಮುಖ್ಯ ವೈದ್ಯಾಧಿಕಾರಿ / ಜಿಲ್ಲಾ ಆರೋಗ್ಯಾಧಿಕಾರಿಗಳ ಕಚೇರಿ"],
+    ["zp", "Office of the Chief Executive Officer, Zila Parishad / District Panchayat", "कार्यालय मुख्य कार्यपालन अधिकारी, जिला परिषद / जिला पंचायत", "ಮುಖ್ಯ ಕಾರ್ಯನಿರ್ವಾಹಕ ಅಧಿಕಾರಿಗಳ ಕಚೇರಿ, ಜಿಲ್ಲಾ ಪಂಚಾಯತ್"],
+    ["bdo", "Office of the Block Development Officer", "कार्यालय खंड विकास अधिकारी", "ಕ್ಷೇತ್ರ ಅಭಿವೃದ್ಧಿ ಅಧಿಕಾರಿಗಳ ಕಚೇರಿ (ಬ್ಲಾಕ್)"],
+    ["tehsil", "Office of the Tehsildar / Taluk office", "कार्यालय तहसीलदार", "ತಹಶೀಲ್ದಾರ್ ಕಚೇರಿ / ತಾಲ್ಲೂಕು ಕಚೇರಿ"],
+    ["muni", "Office of the Municipal Commissioner / Executive Officer (municipality)", "कार्यालय नगर आयुक्त / अधिशासी अधिकारी (नगर निकाय)", "ಪೌರಾಯುಕ್ತರು / ಕಾರ್ಯನಿರ್ವಾಹಕ ಅಧಿಕಾರಿಗಳ ಕಚೇರಿ (ನಗರಸಭೆ / ಮಹಾನಗರ ಪಾಲಿಕೆ)"],
+    ["court", "Office of the Principal District & Sessions Judge (District Court)", "कार्यालय प्रधान जिला एवं सत्र न्यायाधीश (जिला न्यायालय)", "ಪ್ರಧಾನ ಜಿಲ್ಲಾ ಮತ್ತು ಸತ್ರ ನ್ಯಾಯಾಧೀಶರ ಕಚೇರಿ (ಜಿಲ್ಲಾ ನ್ಯಾಯಾಲಯ)"],
+    ["central", "A Central Government office (for example a post office, a central ministry or a PSU)", "केंद्र सरकार का कार्यालय", "ಕೇಂದ್ರ ಸರ್ಕಾರದ ಕಚೇರಿ (ಉದಾ. ಅಂಚೆ ಕಚೇರಿ, ಕೇಂದ್ರ ಸಚಿವಾಲಯ ಅಥವಾ ಸಾರ್ವಜನಿಕ ಉದ್ಯಮ)"],
   ];
   function openRTI(code) {
     const d = code ? DIST[code] : null;
@@ -121,7 +121,7 @@
         <label>${tr("rti.q", "Your questions (one per line)")}<textarea name="q" rows="5" placeholder="${tr("rti.q.ph", "e.g. Copy of the sanction order and the amount spent on the road from X to Y\nNames of the contractors and the date the work was completed")}"></textarea></label>
         <label>${tr("rti.period", "Period the information covers (optional)")}<input name="period" type="text" placeholder="${tr("rti.period.ph", "e.g. 1 April 2024 to 31 March 2026")}"></label>
         <div class="row2"><label>${tr("rti.fmt", "I want")}<select name="fmt"><option value="copies">${tr("rti.fmt.copies", "certified photocopies")}</option><option value="soft">${tr("rti.fmt.soft", "a soft copy by email / CD")}</option><option value="inspect">${tr("rti.fmt.inspect", "to inspect the records")}</option></select></label>
-        <label>${tr("rti.lang", "Letter language")}<select name="ll"><option value="en">English</option><option value="hi" ${lang() === "hi" ? "selected" : ""}>हिन्दी</option></select></label></div>
+        <label>${tr("rti.lang", "Letter language")}<select name="ll"><option value="en">English</option><option value="hi" ${lang() === "hi" ? "selected" : ""}>हिन्दी</option><option value="kn" lang="kn" ${lang() === "kn" ? "selected" : ""}>ಕನ್ನಡ</option></select></label></div>
         <label class="chk"><input type="checkbox" name="bpl"> ${tr("rti.bpl", "I have a BPL (Below Poverty Line) card: no fee (Section 7(5))")}</label>
         <details><summary>${tr("rti.you", "Your name and address (optional: you can also write them by hand)")}</summary>
           <label>${tr("rti.name", "Name")}<input name="name" type="text" autocomplete="off"></label><label>${tr("rti.addr", "Address for the reply")}<textarea name="addr" rows="2" autocomplete="off"></textarea></label></details>
@@ -138,13 +138,23 @@
   }
   let RTIACT = null;
   function renderRTI(f, d) {
-    const v = n => (f.elements[n].value || "").trim(), hi = v("ll") === "hi", off = OFFICES.find(o => o[0] === v("office")) || OFFICES[0];
+    const v = n => (f.elements[n].value || "").trim(), hi = v("ll") === "hi", kn = v("ll") === "kn", off = OFFICES.find(o => o[0] === v("office")) || OFFICES[0];
     const qs = v("q").split(/\n+/).map(s => s.trim()).filter(Boolean);
     const blank = "____________________";
     const fmtEn = { copies: "certified photocopies", soft: "a soft copy (email or CD)", inspect: "inspection of the records, followed by copies of the pages I select" }[v("fmt")];
+    const fmtKn = { copies: "ಪ್ರಮಾಣೀಕೃತ ಛಾಯಾಪ್ರತಿಗಳ", soft: "ಸಾಫ್ಟ್ ಪ್ರತಿಯ (ಇಮೇಲ್ ಅಥವಾ ಸಿಡಿ)", inspect: "ದಾಖಲೆಗಳ ಪರಿಶೀಲನೆ ಮತ್ತು ನಾನು ಆಯ್ಕೆ ಮಾಡುವ ಪುಟಗಳ ಪ್ರತಿಗಳ" }[v("fmt")];
     const fmtHi = { copies: "प्रमाणित फोटोकॉपी", soft: "सॉफ्ट कॉपी (ईमेल या सीडी)", inspect: "अभिलेखों का निरीक्षण और चुने गए पृष्ठों की प्रतियाँ" }[v("fmt")];
     const central = off[0] === "central", bpl = f.elements.bpl.checked;
-    const L = hi ? [
+    const L = kn ? [
+      "ಇವರಿಗೆ,", "ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಅಧಿಕಾರಿ (PIO),", off[3] + ",", (v("offname") || blank) + ".", "",
+      `ವಿಷಯ: ಮಾಹಿತಿ ಹಕ್ಕು ಅಧಿನಿಯಮ, 2005 ರ ಕಲಂ 6(1) ರ ಅಡಿಯಲ್ಲಿ ಮಾಹಿತಿಗಾಗಿ ಅರ್ಜಿ${v("subject") ? " — " + v("subject") : ""}`, "", "ಮಾನ್ಯರೇ,", "",
+      "ಮಾಹಿತಿ ಹಕ್ಕು ಅಧಿನಿಯಮ, 2005 ರ ಕಲಂ 6(1) ರ ಅಡಿಯಲ್ಲಿ, ದಯವಿಟ್ಟು ಈ ಕೆಳಗಿನ ಮಾಹಿತಿಯನ್ನು ನೀಡಬೇಕಾಗಿ ಕೋರುತ್ತೇನೆ:", "",
+      ...(qs.length ? qs.map((q, i) => `${i + 1}. ${q}`) : ["1. " + blank]), "",
+      v("period") ? `ಅವಧಿ: ${v("period")}` : "", `ಈ ಮಾಹಿತಿಯನ್ನು ನಾನು ${fmtKn} ರೂಪದಲ್ಲಿ ಪಡೆಯಲು ಬಯಸುತ್ತೇನೆ.`,
+      bpl ? "ನಾನು ಬಡತನ ರೇಖೆಗಿಂತ ಕೆಳಗಿನ (BPL) ಕುಟುಂಬಕ್ಕೆ ಸೇರಿದವನು/ಸೇರಿದವಳು. ನನ್ನ BPL ಕಾರ್ಡ್‌ನ ಪ್ರತಿಯನ್ನು ಲಗತ್ತಿಸಿದ್ದೇನೆ; ಆದ್ದರಿಂದ ಕಲಂ 7(5) ರ ಅಡಿಯಲ್ಲಿ ಯಾವುದೇ ಶುಲ್ಕ ಪಾವತಿಸಬೇಕಾಗಿಲ್ಲ." : `ಅರ್ಜಿ ಶುಲ್ಕ ₹10${central ? "" : " (ಅಥವಾ ರಾಜ್ಯದ RTI ನಿಯಮಗಳ ಪ್ರಕಾರ)"} ಅನ್ನು ______ ಮೂಲಕ ಪಾವತಿಸಿದ್ದೇನೆ (ವಿವರ: ${blank}).`,
+      "ಈ ಮಾಹಿತಿಯು ಬೇರೆ ಯಾವುದೇ ಸಾರ್ವಜನಿಕ ಪ್ರಾಧಿಕಾರದ ಬಳಿ ಇದ್ದರೆ, ದಯವಿಟ್ಟು ಕಲಂ 6(3) ರ ಅಡಿಯಲ್ಲಿ ಈ ಅರ್ಜಿಯನ್ನು ಅಲ್ಲಿಗೆ ವರ್ಗಾಯಿಸಿ ನನಗೆ ತಿಳಿಸಿ.", "ನಾನು ಭಾರತದ ನಾಗರಿಕ.", "",
+      `ಹೆಸರು: ${v("name") || blank}`, `ಉತ್ತರಕ್ಕಾಗಿ ವಿಳಾಸ: ${v("addr").replace(/\n/g, ", ") || blank}`, `ದೂರವಾಣಿ / ಇಮೇಲ್ (ಐಚ್ಛಿಕ): ${blank}`, `ದಿನಾಂಕ: ${today()}`, `ಸ್ಥಳ: ${blank}`, `ಸಹಿ: ${blank}`
+    ] : hi ? [
       "सेवा में,", "लोक सूचना अधिकारी (PIO),", off[2] + ",", (v("offname") || blank) + "।", "",
       `विषय: सूचना का अधिकार अधिनियम, 2005 की धारा 6(1) के अंतर्गत सूचना हेतु आवेदन${v("subject") ? " — " + v("subject") : ""}`, "", "महोदय / महोदया,", "",
       "सूचना का अधिकार अधिनियम, 2005 की धारा 6(1) के अंतर्गत कृपया निम्नलिखित सूचना प्रदान करें:", "",
