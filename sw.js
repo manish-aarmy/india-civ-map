@@ -7,7 +7,7 @@
 "use strict";
 const BUILD = "v4.3.1-0d961172f7";
 const SHELL_CACHE = "md-shell-" + BUILD, DATA_CACHE = "md-data-v1";
-const SHELL = ["./", "index.html", "style.css", "app.js", "v4.js", "v41.js", "i18n.js", "data/core.js", "data/geo.json", "data/schemes.json", "data/act.json", "data/scorecard.json", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "favicon.svg", "manifest.webmanifest", "icon-192.png", "i18n/bn.json", "i18n/en.json", "i18n/hi.json", "i18n/mr.json", "i18n/ta.json", "i18n/te.json"];
+const SHELL = ["./", "index.html", "style.css", "app.js", "v4.js", "v41.js", "i18n.js", "data/core.js", "data/local-names.js", "data/geo.json", "data/schemes.json", "data/act.json", "data/scorecard.json", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "favicon.svg", "manifest.webmanifest", "icon-192.png", "i18n/bn.json", "i18n/en.json", "i18n/hi.json", "i18n/kn.json", "i18n/mr.json", "i18n/ta.json", "i18n/te.json"];
 const SLOW_MS = 6000;
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL_CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));

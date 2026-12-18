@@ -56,6 +56,10 @@ jobs:
           node --test tests/home_unit.test.mjs tests/safety.test.mjs tests/p0p1.test.mjs tests/sources.test.mjs tests/pilot_regressions.test.mjs tests/pilot_sources.test.mjs
           node --test tests/visits_counter.test.mjs phone/visits/test/*.test.mjs
           cd civic-tools && npm ci --no-audit --no-fund && CIVIC_QUIET=1 npm test
+      - name: Probe QA fixes (VL-2 Kannada/Hindi search, VL-3 Kannada on the map, VL-5 RTI download, VL-6 Streets off by default)
+        run: |
+          node --test tests/qa_vl_fixes.test.mjs
+          python tests/qa_vl_check.py http://127.0.0.1:8000 test-shots/qa-vl
       - name: Upload screenshots and results
         if: always()
         uses: actions/upload-artifact@v5

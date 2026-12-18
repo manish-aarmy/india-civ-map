@@ -150,7 +150,7 @@
     { id: "sci", icon: "🔬", en: "Science: literates", key: "sci" }, { id: "cult", icon: "🎭", en: "Culture: ASI monuments", key: "cult" },
     { id: "gold", icon: "💰", en: "Gold: GDP per person", key: "gold" }, { id: "work", icon: "👷", en: "Work (PLFS 2025)", key: "work" },
     { id: "unemp", icon: "📉", en: "Unemployment (PLFS 2025)", key: "unemp" }, { id: "amen", icon: "🏠", en: "Amenities (NFHS-6)", key: "amen" }];
-  const S = { mode: "district", dlens: "tap", hlens: "civ", sel: null, tile: null, basemap: true };
+  const S = { mode: "district", dlens: "tap", hlens: "civ", sel: null, tile: null, basemap: false }; // VL-6: Streets off by default, so OpenFreeMap is not contacted until the user turns Streets on
 
   // ---------------- hash (deep links) ----------------
   function readHash() {
@@ -158,12 +158,12 @@
     const c = p.get("district") || p.get("d"); if (c && DIST[c]) S.sel = +c;
     const m = p.get("mode"); if (m === "civ" || m === "district") S.mode = m;
     const l = p.get("lens"); if (l) { if (S.mode === "civ" && HL.some(x => x.id === l)) S.hlens = l; else if (DL.some(x => x.id === l)) S.dlens = l; }
-    if (p.get("streets") === "0") S.basemap = false;
+    S.basemap = p.get("streets") === "1"; // only an explicit #streets=1 turns the street background on
   }
   function writeHash() {
     const p = new URLSearchParams(); if (S.sel) p.set("district", S.sel);
     const l = S.mode === "civ" ? S.hlens : S.dlens; if (l !== (S.mode === "civ" ? "civ" : "tap")) p.set("lens", l);
-    if (S.mode === "civ") p.set("mode", "civ"); if (!S.basemap) p.set("streets", "0");
+    if (S.mode === "civ") p.set("mode", "civ"); if (S.basemap) p.set("streets", "1");
     const h = p.toString(); history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
   }
   readHash();
@@ -198,8 +198,10 @@
   // ---------------- district map (MapLibre) ----------------
   let map = null, GEO = null, mapReady = false, FEAT = {};
   const OFM = "https://tiles.openfreemap.org/styles/positron", GLYPHS = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
+  // VL-6: with Streets off, district labels use a copy of the same Latin glyphs served from this site, so nothing goes to OpenFreeMap.
+  const LOCAL_GLYPHS = "vendor/fonts/{fontstack}/{range}.pbf";
   let JK = null; // J&K + Ladakh outline: OSM place labels hidden inside it
-  function blankStyle() { return { version: 8, glyphs: GLYPHS, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#0b1a26" } }] }; }
+  function blankStyle() { return { version: 8, glyphs: LOCAL_GLYPHS, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#0b1a26" } }] }; }
   let baseCache = null;
   async function baseStyle() {
     if (baseCache) return JSON.parse(JSON.stringify(baseCache));
@@ -619,11 +621,31 @@
 
   // ---------------- search (prefix first, aliases) ----------------
   const norm = s => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+  // VL-2: keep letters, vowel signs and other marks of every script (Kannada, Devanagari ...), drop spaces/punctuation.
+  const unorm = s => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
   const IDX = [];
+  const LIDX = []; // local-script names: { code, k, label, st }
   Object.values(DIST).forEach(d => IDX.push({ code: d.code, k: norm(d.name), label: esc(d.name), st: d.st }));
   const byName = {}; Object.values(DIST).forEach(d => byName[d.name + "|" + d.st] = d.code);
   (D.aliases || []).forEach(([a, n, s]) => { const c = byName[n + "|" + s]; if (c) IDX.push({ code: c, k: norm(a), label: `${esc(a)} <small>→ ${esc(n)}</small>`, st: s }); });
+  (() => { const L = window.CIV_LOCAL_NAMES; if (!L) return;
+    ["kn", "hi"].forEach(lg => {
+      Object.entries((L.districts || {})[lg] || {}).forEach(([c, n]) => { const d = DIST[c]; if (d) LIDX.push({ code: d.code, k: unorm(n), label: `${esc(d.name)} <small>· ${esc(n)}</small>`, st: d.st }); });
+      Object.entries((L.states || {})[lg] || {}).forEach(([st, n]) => { const k = unorm(n); Object.values(DIST).forEach(d => { if (String(d.st) === String(st)) LIDX.push({ code: d.code, k, label: esc(d.name), st: d.st, state: true }); }); });
+    });
+    // Short everyday names: "ಬೆಂಗಳೂರು" / "बेंगलुरु" alone means Bengaluru (Urban first, then Rural, then South).
+    [["ಬೆಂಗಳೂರು", [525, 526, 631]], ["बेंगलुरु", [525, 526, 631]], ["बंगलुरु", [525, 526, 631]], ["बंगलौर", [525, 526, 631]], ["बैंगलोर", [525, 526, 631]]].forEach(([a, codes]) => codes.forEach((c, i) => { const d = DIST[c]; if (d) LIDX.push({ code: c, k: unorm(a), label: esc(d.name), st: d.st, ord: i }); }));
+  })();
+  function searchLocal(q) {
+    q = unorm(q); if (!q) return [];
+    const best = {};
+    LIDX.forEach(e => { let sc = null; if (e.k === q) sc = 0; else if (e.k.startsWith(q)) sc = 1; else if (q.length >= 2 && e.k.includes(q)) sc = 3;
+      if (e.state && sc != null) sc += 4;
+      if (sc != null && (!best[e.code] || sc < best[e.code].sc)) best[e.code] = { ...e, sc }; });
+    return Object.values(best).sort((a, b) => a.sc - b.sc || (a.ord ?? 9) - (b.ord ?? 9) || a.code - b.code).slice(0, 12);
+  }
   function search(q) {
+    if (/[^\x00-\x7f]/.test(String(q)) && /[\p{L}\p{M}]/u.test(String(q))) { const lr = searchLocal(q); if (lr.length || !norm(q)) return lr; }
     q = norm(q); if (q.length < 2) return [];
     const best = {};
     IDX.forEach(e => { let sc = null; if (e.k === q) sc = 0; else if (e.k.startsWith(q)) sc = 1; else if (e.k.split(" ").some(w => w.startsWith(q))) sc = 2; else if (norm(sname(e.st)).startsWith(q)) sc = 4; else if (q.length >= 3 && e.k.includes(q)) sc = 3;
@@ -635,7 +657,7 @@
     if (!list) { R.classList.remove("open"); R.innerHTML = ""; $("#search").setAttribute("aria-expanded", "false"); return; }
     R.innerHTML = list.length ? list.map((e, i) => `<button type="button" role="option" id="r${i}" data-c="${e.code}">${e.label} <small>· ${sname(e.st)}</small></button>`).join("") : `<div class="none">No district found. Try another spelling, or the State name.</div>`;
     R.classList.add("open"); $("#search").setAttribute("aria-expanded", "true"); }
-  $("#search").addEventListener("input", e => { const q = e.target.value; showResults(norm(q).length < 2 ? null : search(q)); });
+  $("#search").addEventListener("input", e => { const q = e.target.value; showResults((norm(q).length < 2 && unorm(q).length < 2) ? null : search(q)); });
   $("#search").addEventListener("keydown", e => { const bs = $$("#results button");
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!bs.length) return; resIdx = (resIdx + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.classList.toggle("active", i === resIdx)); $("#search").setAttribute("aria-activedescendant", "r" + resIdx); }
     else if (e.key === "Enter") { e.preventDefault(); const b = bs[Math.max(0, resIdx)]; if (b) b.click(); }
