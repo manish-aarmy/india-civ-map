@@ -1,0 +1,35 @@
+name: AI language test (kn / hi / en)
+# Manual only. Runs tile answers, chat answers and the scheme finder for Bengaluru Urban in Kannada, Hindi and English,
+# then asks a free NVIDIA NIM writer model to back-translate and a DIFFERENT free NIM judge model to flag wrong meaning,
+# untranslated or missing text, and any pension figure. Without the NVIDIA_API_KEY repository secret it runs the
+# deterministic checks only. Not a CI gate: AI judges can be wrong; a native speaker confirms failures.
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages to test besides English"
+        default: "kn,hi"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+      - name: Run the AI language tester
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          LANGS: ${{ inputs.langs }}
+        run: node tools/ai-lang-test/run.mjs --langs "$LANGS"
+      - name: Report in the run summary
+        if: always()
+        run: cat tools/ai-lang-test/reports/*.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ai-language-report
+          path: tools/ai-lang-test/reports/

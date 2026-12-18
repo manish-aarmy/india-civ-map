@@ -18,3 +18,4 @@ secure/
 dns-backups/
 *.log
 venv/
+tools/ai-lang-test/reports/
