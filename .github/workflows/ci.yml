@@ -53,7 +53,7 @@ jobs:
         run: |
           node chat/eval/run_eval.mjs
           node tools/ai-lang-test/run.mjs --no-ai
-          node --test tests/home_unit.test.mjs tests/safety.test.mjs tests/p0p1.test.mjs tests/sources.test.mjs tests/pilot_regressions.test.mjs tests/pilot_sources.test.mjs
+          node --test tests/home_unit.test.mjs tests/safety.test.mjs tests/p0p1.test.mjs tests/sources.test.mjs tests/pilot_regressions.test.mjs tests/pilot_sources.test.mjs tests/home_no_assistarmy.test.mjs
           node --test tests/visits_counter.test.mjs phone/visits/test/*.test.mjs
           cd civic-tools && npm ci --no-audit --no-fund && CIVIC_QUIET=1 npm test
       - name: Upload screenshots and results

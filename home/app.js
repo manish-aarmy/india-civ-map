@@ -200,12 +200,10 @@ function citesBox(cites) {
   cites.filter(x => x && x.source).forEach((s, i) => { if (i) c.append('; '); const label = s.source + (s.year ? `, ${s.year}` : ''); if (s.url && /^https:\/\//.test(s.url)) c.append(link(label, s.url)); else c.append(label); });
   return c;
 }
-// "Report a mistake" on every answer: opens the person's email app with the question and answer quoted
-// (goes to the contact address on the privacy page). Nothing is sent unless they press send.
-const REPORT_EMAIL = 'manish@assistarmy.in';
+// "Report a mistake": opens a prefilled public GitHub issue with the question and answer quoted. Nothing is sent unless the person submits it.
 function reportMailto(box) {
   const body = (box.innerText || '').replace(/\n{3,}/g, '\n\n').slice(0, 1200);
-  return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('voiceless.in: report a mistake')}&body=${encodeURIComponent('What is wrong in this answer?\n\n---\n' + body + '\n---\nPage: ' + location.href)}`;
+  return 'https://github.com/manish-aarmy/india-civ-map/issues/new?title=' + encodeURIComponent('voiceless.in: report a mistake') + '&body=' + encodeURIComponent('What is wrong in this answer?\n\n---\n' + body + '\n---\nPage: ' + location.href);
 }
 
 const SITE = 'https://voiceless.in/';
