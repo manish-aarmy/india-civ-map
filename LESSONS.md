@@ -126,3 +126,11 @@ The preview worker tries OpenRouter first, then falls back to a local rule engin
 - 2026-12-15 (Chief M2): Test product command strings against the real offline engine before using them in chips. A plausible “Tell me about pensions” question was parsed as a district name; “Old age pension” follows the supported offline scheme path.
 - 2026-12-15 (Chief M2): Normalize voice commands with a leading/trailing trim before punctuation cleanup, then test whitespace + punctuation together. Unit tests alone did not catch browser persistence; browser tests alone did not catch punctuation—both layers are needed.
 - 2026-12-15 (Chief M2): Keep independent-model review as a hard done gate even when implementation and test results are strong; self-review is recorded but never substitutes for a different model or native speaker.
+
+### 2026-12-19 — Civi hourly wake: items (a)(b)(c) complete, PRs blocked by auth
+
+Result: verified all three Civi feature branches are complete, tested, and in sync with origin (local == origin for wip/wa-hardening, phase1-local-first, eligibility-checker; chatbot-prototype clean and up to date). No new code work remains on items (a)(b)(c); per the 2026-12-17 rules they are not redone and all new work is based on chatbot-prototype.
+
+Lesson: deploy keys cannot open or retarget pull requests — `gh` is unauthenticated and pushing to refs/pull/<n>/head is rejected ("deny updating a hidden ref"). Per the rules I do not ask for GitHub logins, device codes, or tokens. Feature branches are pushed to origin and their names are listed in the run summary instead. Draft PRs into chatbot-prototype, Nemotron 3 Ultra reviews, Agentis final checks, and Manish's merge yes remain blocked until Manish acts or auth is resolved; never stop waiting for a reply.
+
+Branch pushed this wake: civi/wake-2026-12-19 (this lesson log). PRs opened: 0.
