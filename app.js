@@ -521,15 +521,13 @@
     return o.p;
   }
   const OFF_GENERIC = { collector: "Collector / District Magistrate", sp: "Superintendent of Police", cp: "Commissioner of Police", judge: "District & Sessions Judge" };
+  // Office-level contacts only: show the post and the official page, never a person's name.
   function officersHTML(c, kind) {
     const list = (c.o || []).filter(o => kind === "judge" ? o.p === "judge" : o.p !== "judge");
     if (!list.length) return "";
     const rows = list.map(o => {
-      if (o.k) return `<li><b>${esc(OFF_GENERIC[o.p] || o.p)}:</b> <span class="null">name not shown</span> <small>Two official sources name different people. Check the official page.</small></li>`;
-      if (o.f) return `<li><b>${esc(OFF_GENERIC[o.p] || o.p)}:</b> <span class="null">name not shown</span> <small>A State transfer order dated ${esc(fmtISO(o.fd))} names this post, so the page may be out of date. Check the official page.</small></li>`;
-      const age = offAgeDays(o.c);
-      if (!(age >= -1 && age <= OFF_MAX_DAYS)) return `<li><b>${esc(offLabel(o))}:</b> <span class="null">see the official page</span> <small>(our last check, ${esc(fmtISO(o.c))}, is more than ${OFF_MAX_DAYS} days old)</small></li>`;
-      return `<li><b>${esc(offLabel(o))}:</b> ${esc(o.n)} <small>(checked ${esc(fmtISO(o.c))}, ${ext(o.u, "source")})</small></li>`;
+      const src = o.u ? ` <small>(${ext(o.u, "official page")})</small>` : ` <small>see the official Who's Who page</small>`;
+      return `<li><b>${esc(o.k || o.f ? (OFF_GENERIC[o.p] || o.p) : offLabel(o))}</b>${src}</li>`;
     }).join("");
     return `<ul class="offs">${rows}</ul>`;
   }
@@ -550,15 +548,14 @@
     } else {
       h += `<p>No district website found yet (new district or site not reachable).</p>${meta.portal ? `<div class="meta">State portal: ${ext(meta.portal, esc(meta.portal.replace(/^https?:\/\/(www\.)?/, "")))}</div>` : ""}<div class="meta">${chk}</div>`;
     }
-    h += `<div class="meta offnote">Officers are transferred often; confirm on the official page.${(c.o || []).some(o => o.n) ? ` Names are read from the official page and shown only for ${OFF_MAX_DAYS} days after we checked; after that only the post and link are shown.` : ""}</div>`;
+    h += `<div class="meta offnote">Office posts only: officer names are not shown here. Officers are transferred often; see the official Who's Who page for who holds each post now.</div>`;
     // MPs
     const mp = c.mp || [];
     h += `<h4>${mp.length > 1 ? tr("ct.mps", "Your Lok Sabha MPs") : tr("ct.mp", "Your Lok Sabha MP")}</h4>`;
     if (c.mh === "delhi_all") h += `<div class="caut">⚠ The official seat-to-district list does not yet cover Delhi's re-drawn districts, so all 7 Delhi MPs are shown. ${ext("https://electoralsearch.eci.gov.in/", "Find your exact seat (ECI)")}</div>`;
     else if (mp.length > 1) h += `<div class="meta">This district is split across ${mp.length} Lok Sabha seats. ${ext("https://electoralsearch.eci.gov.in/", "Find your exact seat (ECI)")}</div>`;
-    h += `<ul class="mps">` + mp.map(m => m.v ? `<li><b>${esc(m.pc)}</b> seat: <span class="null">vacant</span> <small>(no sitting member on sansad.in)</small></li>`
-      : `<li><b>${esc(m.n)}</b> <small>${esc(m.p || "")}</small><br><small>${esc(m.pc)} seat${m.s ? " (also covers other districts)" : ""}</small>${(m.e && m.e.length) ? `<br>${[...new Set(m.e)].map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join(", ")}` : ""}</li>`).join("") + `</ul>`;
-    h += `<div class="meta"><span class="badge">sansad.in · ${esc(meta.sansad_fetched.split("-").reverse().join("."))}</span> Official @sansad.in email only. Seats matched to districts with LGD's constituency mapping.</div>`;
+    h += `<ul class="mps">` + mp.map(m => `<li><b>${esc(m.pc)}</b> Lok Sabha seat${m.s ? " <small>(also covers other districts)</small>" : ""}${m.v ? ` <small><span class="null">vacant</span> (no sitting member on sansad.in)</small>` : ""}</li>`).join("") + `</ul>`;
+    h += `<div class="meta"><span class="badge">sansad.in · ${esc(meta.sansad_fetched.split("-").reverse().join("."))}</span> Seats matched to districts with LGD's constituency mapping. Names of sitting members: ${ext("https://sansad.in/ls/members", "sansad.in members list")}.</div>`;
     // complaints + helplines
     h += `<h4>${tr("ct.compl", "Complaints and RTI")}</h4><ul class="links"><li>${ext("https://pgportal.gov.in/", "CPGRAMS")} <small>complaints to any central ministry</small></li>`;
     if (meta.griev) h += `<li>${ext(meta.griev[1], esc(meta.griev[0]))} <small>${esc(meta.state.replace(/ And /g, " and "))} grievance portal</small></li>`;
