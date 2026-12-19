@@ -43,6 +43,10 @@ jobs:
         run: python tests/a11y_check.py http://127.0.0.1:8000 test-shots/axe.json
       - name: Pilot checks (phone district link without MapLibre, quick actions, 16px text / 44px targets, Compare Enter)
         run: python tests/pilot_check.py http://127.0.0.1:8000 test-shots/pilot
+      - name: Bengaluru Urban pilot pack (taluk offices, GBA wards, Karnataka schemes, privacy and pension rules, Kannada RTI letter)
+        run: |
+          node --test tests/bengaluru_pilot.test.mjs
+          python tests/bengaluru_pilot_check.py http://127.0.0.1:8000 test-shots/bengaluru
       - name: Chat prototype (offline mode + mocked LLM, desktop + phone; no real API calls)
         run: python tests/chat_check.py http://127.0.0.1:8000 test-shots/chat
       - name: Voiceless home (voice-first homepage; fake speech + mocked AI, phone 390 + desktop; no real API calls)
