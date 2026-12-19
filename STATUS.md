@@ -1,0 +1,3 @@
+- 22:40 IST: india-civ-map branch fix/qa-vl-2-3-5-6: VL-6 (Streets off by default, #streets=1 opts in, local glyph copy vendor/fonts so labels don't call OpenFreeMap), VL-2 (data/local-names.js + local-script search), VL-3 (kn in picker, i18n/kn.json drafted by me, AI; native review pending), VL-5 (RTI Download .txt with BOM). Tests: tests/qa_vl_fixes.test.mjs + tests/qa_vl_check.py added to CI; smoke_check expects 7 languages.
+- voiceless-home branch fix/qa-vl-4-map-lang: map-lang.js + sync on language change + MutationObserver; tests qa_vl4.test.mjs, qa_vl4_browser.py; new CI workflow.
+- Rakazo Kannada translation jobs (Bridge Writer, Bridge Research) timed out after ~800 s with empty answers.

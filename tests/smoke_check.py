@@ -27,7 +27,7 @@ async def run(p, w, h, tag):
     await pg.goto(BASE + "/", wait_until="load"); await pg.wait_for_function("window.CIVAPP && CIVAPP.state().mapReady", timeout=60000); await pg.wait_for_timeout(1500)
     ok(f"{tag}: version v4.0", (await pg.evaluate("CIV.version")).startswith("v4."))
     await notices(pg, tag + " home"); await shot("01-home")
-    ok(f"{tag}: language menu has 6", await pg.evaluate("document.querySelectorAll('#lang option').length") == 6)
+    ok(f"{tag}: language menu has 7 (Kannada added, VL-3)", await pg.evaluate("document.querySelectorAll('#lang option').length") == 7)
     await pg.evaluate("CIVAPP.select(487)"); await pg.wait_for_function("document.querySelector('#v4act [data-v4=rti]')", timeout=20000); await pg.wait_for_timeout(800)
     act = await pg.evaluate("document.querySelector('#v4act').innerText")
     ok(f"{tag}: act card CPGRAMS + state portal", "CPGRAMS" in act and "Aaple Sarkar" in act, act[:300])

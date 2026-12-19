@@ -127,13 +127,20 @@
           <label>${tr("rti.name", "Name")}<input name="name" type="text" autocomplete="off"></label><label>${tr("rti.addr", "Address for the reply")}<textarea name="addr" rows="2" autocomplete="off"></textarea></label></details>
       </form>
       <h3>${tr("rti.preview", "Your application")}</h3><pre id="rtiout" class="letter" tabindex="0" aria-live="polite"></pre>
-      <div class="actrow"><button type="button" class="btn" id="rticopy">📋 ${tr("rti.copy", "Copy")}</button><button type="button" class="btn" id="rtiprint">🖨 ${tr("rti.print", "Print")}</button></div>
+      <div class="actrow"><button type="button" class="btn" id="rticopy">📋 ${tr("rti.copy", "Copy")}</button><button type="button" class="btn" id="rtiprint">🖨 ${tr("rti.print", "Print")}</button><button type="button" class="btn" id="rtidl">⬇ ${tr("rti.download", "Download")}</button></div>
       <div id="rtiguide"></div>`;
     A.showModal(html);
     const f = $("#rtiform"); const upd = () => renderRTI(f, d);
     f.addEventListener("input", upd); f.addEventListener("change", upd); upd();
     $("#rticopy").onclick = async () => { const t = $("#rtiout").textContent; try { await navigator.clipboard.writeText(t); toast(tr("rti.copied", "Copied")); } catch (e) { const r = document.createRange(); r.selectNodeContents($("#rtiout")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(tr("rti.selected", "Text selected: copy it with your device's copy command")); } };
     $("#rtiprint").onclick = () => printLetter($("#rtiout").textContent);
+    // VL-5: save the letter as a UTF-8 .txt file, built in the browser only (nothing is uploaded). The BOM helps older editors show Kannada/Hindi correctly.
+    $("#rtidl").onclick = () => {
+      const t = $("#rtiout").textContent; const blob = new Blob(["\ufeff", t], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href = url; a.download = "rti-application.txt"; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000); toast(tr("rti.downloaded", "Downloaded"));
+    };
     getJSON("data/act.json").then(act => { RTIACT = act; upd(); }).catch(() => { });
   }
   let RTIACT = null;

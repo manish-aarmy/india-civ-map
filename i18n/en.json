@@ -178,6 +178,8 @@
  "rti.bpl": "I have a BPL (Below Poverty Line) card: no fee (Section 7(5))",
  "rti.copied": "Copied",
  "rti.copy": "Copy",
+ "rti.download": "Download",
+ "rti.downloaded": "Downloaded",
  "rti.fmt": "I want",
  "rti.fmt.copies": "certified photocopies",
  "rti.fmt.inspect": "to inspect the records",

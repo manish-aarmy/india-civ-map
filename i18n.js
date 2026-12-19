@@ -3,7 +3,7 @@
    Translations are AI-assisted and need review by native speakers. Source notes and figure captions stay in English. */
 (function () {
   "use strict";
-  const LANGS = [["en", "English", "en-IN"], ["hi", "हिन्दी", "hi-IN"], ["bn", "বাংলা", "bn-IN"], ["mr", "मराठी", "mr-IN"], ["ta", "தமிழ்", "ta-IN"], ["te", "తెలుగు", "te-IN"]];
+  const LANGS = [["en", "English", "en-IN"], ["hi", "हिन्दी", "hi-IN"], ["kn", "ಕನ್ನಡ", "kn-IN"], ["bn", "বাংলা", "bn-IN"], ["mr", "मराठी", "mr-IN"], ["ta", "தமிழ்", "ta-IN"], ["te", "తెలుగు", "te-IN"]];
   let dict = {}, lang = "en";
   const ok = c => LANGS.some(l => l[0] === c);
   function T(k, fb) { return (lang !== "en" && dict[k]) || fb; }
