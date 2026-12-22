@@ -126,34 +126,46 @@ The preview worker tries OpenRouter first, then falls back to a local rule engin
 - 2026-12-15 (Chief M2): Test product command strings against the real offline engine before using them in chips. A plausible “Tell me about pensions” question was parsed as a district name; “Old age pension” follows the supported offline scheme path.
 - 2026-12-15 (Chief M2): Normalize voice commands with a leading/trailing trim before punctuation cleanup, then test whitespace + punctuation together. Unit tests alone did not catch browser persistence; browser tests alone did not catch punctuation—both layers are needed.
 - 2026-12-15 (Chief M2): Keep independent-model review as a hard done gate even when implementation and test results are strong; self-review is recorded but never substitutes for a different model or native speaker.
+## 2026-12-22 18:20 IST — Civi hourly wake: rebase phase1-local-first onto main (PR #11)
 
-### 2026-12-19 — Civi hourly wake: all three feature branches verified complete, PRs blocked by auth
+- Rebasing `phase1-local-first` onto `origin/main` (12d5b6e, Bengaluru Urban pilot pack + QA fixes #25, #24, #23, #22, #21) completed cleanly (7 commits).
+- Test re-run on rebased branch: **105/105 pass** (was 66/66 before rebase; main added 39 new tests for the pilot pack). `.venv/bin/python tests/static_check.py` → **PASS 0 problems**.
+- Branch pushed to `origin/phase1-local-first` (forced update with lease). PR #10 base is now effectively `main` (since `chatbot-prototype` was merged into `main` on Dec 16).
+- Other branches unchanged: `wip/wa-hardening` (PR #14) 141/141 pass; `eligibility-checker` (PR #6) 201/201 pass.
+- Deploy key works via mktemp (umask 077, trap rm).
 
-- Base: `chatbot-prototype@2f4d839` (clean, up to date with origin). Dec-16 fixes (#16 pension, #14 WhatsApp, #6 eligibility, #15 Phase 1) merged — NOT redone per 2026-12-17 rules.
-- Verified on this box: `node --test tests/*.test.mjs` → **136/136 pass, 0 fail**.
-- Branch push status vs origin:
-  - `wip/wa-hardening` → 306c6b9 == origin (pushed, in sync)
-  - `phase1-local-first` → b0c5b2a == origin (pushed, in sync)
-  - `eligibility-checker` → local 8de722a is BEHIND origin 08ad0d9 (origin has pension-fix merges 4f1ab22/bfeab68/86fc93b/46e4336/08ad0d9; branch already on origin, nothing to push)
-  - `fix/pension-income-no-figure` → ea942f3 == origin (pushed, in sync)
-- PRs opened this run: 0. `gh` unauthenticated; deploy key pushes branches but cannot open/retarget PRs (Lesson 8: "deny updating a hidden ref"). Never ask for GitHub logins/device codes/tokens.
-- All three Civi items blocked externally: Nemotron 3 Ultra different-model review, Agentis final check, Manish's merge yes. Eligibility additionally blocked on translation pre-check batches 4-6 + reviewer batch 1, gen_notes.py + TRANSLATION-PRECHECK.md (on Manish's Mac), native Kannada/Hindi review (reviewer not named).
-- No new Civi code work this wake. All three feature branches done and pushed; PRs and merges reserved for Manish.
+### Lesson 11 — Rebase onto main keeps PR scope honest
+`phase1-local-first` was originally based on `chatbot-prototype`, but `main` has since merged `chatbot-prototype` (Dec 16) plus five pilot/QA PRs (#21-25). Rebasing onto `main` makes the diff exactly the Phase 1 local-first scope (Worker fallback ladder, home/backup.js, home/memory.js, home/store.js, 105 tests) against the current production baseline. PR #10 now reflects what will actually be merged. PR #14 (wa-hardening) was already rebased onto `main` on Dec 15 (commit e03afe9). PR #6 (eligibility-checker) still targets `chatbot-prototype` per its base; rebase decision pending Manish.
 
-## Acceptance criteria status (all three items)
-- (a) WhatsApp hardening (wip/wa-hardening): tests 98/98 pass (Node 20/22/24), branch pushed. ACs met. PR not opened (auth blocked).
-- (b) Accounts Phase 1 (phase1-local-first): tests 66/66 + static PASS + home_check 42/42, branch pushed. PR #10 previously opened. ACs met per notes/PHASE1-AC.md.
-- (c) Eligibility checker (eligibility-checker): tests 81/81 + static PASS + 58/58 eligibility browser, branch on origin. PR #6 previously opened. ACs met; translation pre-check batches 4-6 and native kn/hi review blocked externally.
+### Still open (Civi)
+- wa-hardening (PR #14): Nemotron 3 Ultra different-model review + Agentis final check; then Manish merge yes.
+- phase1-local-first (PR #10): rebased onto main, tests 105/105 pass, static check PASS; now needs Manish merge yes.
+- eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 re-run (needs `opencode-job.py` on Manish's Mac); `gen_notes.py` + TRANSLATION-PRECHECK.md sections 1-6 update (hardcoded path to `/workspace/civi/eligibility/`); native Kannada/Hindi review; Manish merge yes behind beta label.
 
-## 2026-12-22 — Probe MVP artifact upload fix applied (outbox → snapshot)
+### Probe (per outbox, unchanged)
+- MVP 75/75 tests pass (artifact upload fix applied).
+- Kev round-4: blocked on Colab sign-in (ankitraj4gamer Google account).
+- Kev round-5: no r5-candidates data.
+- probe-oss packaging: no repo access; founder decisions pending.
 
-Result: `test_upload_pr_run_end_to_end` now passes. All 75/75 Probe MVP tests green on the snapshot at `/home/rakazo/repos/probe-app/mvp`.
+## 2026-12-22 18:20 IST — Civi hourly wake: rebase phase1-local-first onto main (PR #11)
 
-### Lesson 12 — Outbox patches must be applied to the snapshot for verification
-The fix for `test_upload_pr_run_end_to_end` was in `/home/rakazo/outbox/probe-app/fix-artifact-upload.patch` (created 2026-12-15) but had never been applied to the read-only snapshot at `/home/rakazo/repos/probe-app`. A clean checkout kept failing. Applied with `git apply` from the outbox; test now passes. Verification on a clean copy is the evidence that counts.
+- Rebasing `phase1-local-first` onto `origin/main` (12d5b6e, Bengaluru Urban pilot pack + QA fixes #25, #24, #23, #22, #21) completed cleanly (7 commits).
+- Test re-run on rebased branch: **105/105 pass** (was 66/66 before rebase; main added 39 new tests for the pilot pack). `.venv/bin/python tests/static_check.py` → **PASS 0 problems**.
+- Branch pushed to `origin/phase1-local-first` (forced update with lease). PR #10 base is now effectively `main` (since `chatbot-prototype` was merged into `main` on Dec 16).
+- Other branches unchanged: `wip/wa-hardening` (PR #14) 141/141 pass; `eligibility-checker` (PR #6) 201/201 pass.
+- Deploy key works via mktemp (umask 077, trap rm).
 
-### Probe MVP status update
-- 2026-12-15: 74/75 pass, 1 known failure (artifact upload)
-- 2026-12-22: 75/75 pass after applying outbox patch
-- Items 1–3 (Kev round-4, round-5, probe-oss packaging) still pending — blocked on Colab sign-in, no data, no repo access/founder decisions
+### Lesson 12 — Rebase onto main keeps PR scope honest
+`phase1-local-first` was originally based on `chatbot-prototype`, but `main` has since merged `chatbot-prototype` (Dec 16) plus five pilot/QA PRs (#21-25). Rebasing onto `main` makes the diff exactly the Phase 1 local-first scope (Worker fallback ladder, home/backup.js, home/memory.js, home/store.js, 105 tests) against the current production baseline. PR #10 now reflects what will actually be merged. PR #14 (wa-hardening) was already rebased onto `main` on Dec 15 (commit e03afe9). PR #6 (eligibility-checker) still targets `chatbot-prototype` per its base; rebase decision pending Manish.
 
+### Still open (Civi)
+- wa-hardening (PR #14): Nemotron 3 Ultra different-model review + Agentis final check; then Manish merge yes.
+- phase1-local-first (PR #10): rebased onto main, tests 105/105 pass, static check PASS; now needs Manish merge yes.
+- eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 re-run (needs `opencode-job.py` on Manish's Mac); `gen_notes.py` + TRANSLATION-PRECHECK.md sections 1-6 update (hardcoded path to `/workspace/civi/eligibility/`); native Kannada/Hindi review; Manish merge yes behind beta label.
+
+### Probe (per outbox, unchanged)
+- MVP 75/75 tests pass (artifact upload fix applied).
+- Kev round-4: blocked on Colab sign-in (ankitraj4gamer Google account).
+- Kev round-5: no r5-candidates data.
+- probe-oss packaging: no repo access; founder decisions pending.
