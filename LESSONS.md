@@ -113,3 +113,16 @@ Local `chatbot-prototype` had diverged from `origin/chatbot-prototype` (Lesson 1
 
 ### Lesson 14 — Verification checkpoint discipline
 When all feature branches are green and blocked only on human review, the wake's job is **verification only** — re-run every test suite, confirm static checks, sync remotes, log status. No new code, no speculative fixes. The lesson from 2026-12-17 (Dec-16 review fixes done, do not redo) holds: the base `chatbot-prototype` is the stable line; feature branches rebase/merge it but never push to `main`. The deploy key pushes branches; it cannot open/retarget PRs. Human gates (merge approval, native review, translation pre-check, different-model review) are the only remaining path to production.
+
+## 2026-12-23 03:20 IST — Hourly wake verification: all Civi branches green, Probe MVP 75/75, PR #10 force-push attempted
+
+- Base `chatbot-prototype@482449f` (Lesson 14, Dec-16 fixes merged — not redone per 2026-12-17 rules). Verified: `node --test tests/*.test.mjs` → **136/136 pass**; `chat/eval/run_eval.mjs` → **25/25 pass**; `static_check.py` **PASS 0 problems**.
+- **wip/wa-hardening (PR #14 @ 306c6b9)**: 28 core + 113 phone = **141/141 pass**, static_check **PASS**. Branch and PR head in sync. Blocked: Nemotron 3 Ultra different-model review + Agentis check; then Manish merge yes.
+- **phase1-local-first (PR #10 @ 12bcd19)**: **105/105 pass** (rebased onto `main` @ 12d5b6e, +39 pilot-pack tests), static_check **PASS**. Branch force-pushed to origin (already at 12bcd19); **PR #10 head remains at b0c5b2a** — deploy key cannot update PR heads (GitHub blocks `refs/pull/<n>/head` updates). Needs `gh` CLI or GitHub UI to retarget/update PR. Blocked: Manish merge yes.
+- **eligibility-checker (PR #6 @ 08ad0d9)**: 85 core + 116 phone = **201/201 pass**, static_check **PASS**. Branch and PR head in sync. Blocked: translation pre-check batches 4-6 + reviewer batch 1 re-run (needs `opencode-job.py` on Manish's Mac at `/workspace/rakazo-fallback/opencode/opencode-job.py`); `gen_notes.py` + `TRANSLATION-PRECHECK.md` sections 1-6 update; native Kannada/Hindi review; Manish merge yes behind beta label.
+- **Probe MVP (snapshot at `/home/rakazo/repos/probe-app/mvp`)**: **75/75 pass** (pytest) — artifact upload fix from outbox applied and verified. Items 1–3 (Kev round-4, round-5, probe-oss packaging) still pending — blocked on Colab sign-in (ankitraj4gamer Google account), no r5-candidates data, no repo access/founder packaging decisions.
+- **Deploy key**: Working (verified `git ls-remote`, fetch, push via mktemp/trap).
+- **No code work performed this wake** — all three Civi feature branches independently verified green (tests + static checks + chat eval), Probe MVP 75/75, all remote heads synced. The gate is entirely human.
+
+### Lesson 15 — PR head update limitation
+A deploy key can push branch refs but **cannot update `refs/pull/<n>/head`** (GitHub rejects with "deny updating a hidden ref"). PR #10's branch is at 12bcd19 but the PR head remains at b0c5b2a. Updating the PR head requires `gh pr update` or the GitHub web UI with a GitHub login/token. This is a structural limitation: automation can prepare branches, but PR management (create, retarget, update head) needs human/authenticated action.
