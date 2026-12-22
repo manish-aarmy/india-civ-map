@@ -169,3 +169,28 @@ The preview worker tries OpenRouter first, then falls back to a local rule engin
 - Kev round-4: blocked on Colab sign-in (ankitraj4gamer Google account).
 - Kev round-5: no r5-candidates data.
 - probe-oss packaging: no repo access; founder decisions pending.
+
+## 2026-12-22 19:20 IST — Civi hourly wake: all three Civi branches green, Probe MVP 75/75, sync + verify
+
+- Synced `chatbot-prototype` with `origin/chatbot-prototype` (rebased local Lesson 11 onto origin's Lesson 12 + Probe MVP Lesson 12). `LESSONS.md` now 171 lines with full history.
+- Verified all three Civi feature branches on this box:
+  - `wip/wa-hardening` (PR #14): **141/141 pass** (28 core + 113 phone). Static check PASS. Branch pushed, in sync with origin.
+  - `phase1-local-first` (PR #10): **105/105 pass** (rebased onto `main` at 12d5b6e, +39 pilot-pack tests). Static check PASS. Branch pushed (forced update with lease). PR #10 base now effectively `main`.
+  - `eligibility-checker` (PR #6): **201/201 pass** (85 core + 116 phone). Static check PASS. Branch pushed, in sync with origin.
+- All three branches based on `chatbot-prototype@2f4d839` (Dec-16 fixes merged — not redone per 2026-12-17 rules). Base `node --test tests/*.test.mjs` → **136/136 pass**.
+- Probe MVP (snapshot at `/home/rakazo/repos/probe-app/mvp`): **75/75 tests pass** (artifact upload fix from outbox applied).
+- Deploy key works via mktemp (umask 077, trap rm).
+
+### Still open (Civi)
+- wa-hardening (PR #14): Nemotron 3 Ultra different-model review + Agentis final check; then Manish merge yes.
+- phase1-local-first (PR #10): rebased onto main, tests 105/105 pass, static check PASS; now needs Manish merge yes.
+- eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 re-run (needs `opencode-job.py` on Manish's Mac); `gen_notes.py` + TRANSLATION-PRECHECK.md sections 1-6 update (hardcoded path to `/workspace/civi/eligibility/`); native Kannada/Hindi review; Manish merge yes behind beta label.
+
+### Probe (per outbox, unchanged)
+- MVP 75/75 tests pass (artifact upload fix applied).
+- Kev round-4: blocked on Colab sign-in (ankitraj4gamer Google account).
+- Kev round-5: no r5-candidates data.
+- probe-oss packaging: no repo access; founder decisions pending.
+
+### Lesson 13 — Sync chatbot-prototype before each wake; LESSONS.md is the canonical log
+Local `chatbot-prototype` had diverged from `origin/chatbot-prototype` (Lesson 11 vs Lesson 12 + Probe MVP Lesson 12). Rebasing and taking the remote's `LESSONS.md` (which had both) avoids duplicate/conflicting lesson entries. The canonical `LESSONS.md` lives on `chatbot-prototype` and `main`; feature branches should not carry their own copies. Update it on `chatbot-prototype` and merge forward.
