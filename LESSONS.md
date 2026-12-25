@@ -178,3 +178,20 @@ When all feature branches are green and blocked only on human/external gates, th
 - Deploy key: local heads match origin for all four branches (synced); no branch advanced this wake, so no feature-branch push needed.
 - **No code work performed** — all open Civi items blocked on named human/external gates. Steady state continues.
 - Probe MVP 75/75 (unchanged); Kev round-4 blocked on Colab sign-in (ankitraj4gamer); Kev round-5 no r5-candidates data; probe-oss packaging no repo access/founder decisions.
+
+## 2026-12-26 01:20 IST — Verification-only wake (Lesson 20)
+
+Result: base `chatbot-prototype@daf2c56` verified green; all four feature branches in sync with origin; no code advanced (all blocked on human/external gates).
+
+- Base `node --test tests/*.test.mjs` → **136/136 pass, 0 fail**
+- `static_check.py` (via .venv) → **PASS 0 problem(s)** — 867 JSON files, 790 district API files, 802 HTML files, 2509 links/assets checked, 0 broken
+- Deploy key GIT_DEPLOY_KEY_INDIA_CIV_MAP fetched origin via mktemp/umask 077/trap rm — works; no secrets printed
+- All four branch heads match origin (synced): chatbot-prototype daf2c56, wip/wa-hardening 306c6b9, phase1-local-first 12bcd19, eligibility-checker 08ad0d9
+- No feature-branch push needed (heads already match origin). PRs not opened: deploy key cannot create/retarget/update PR heads; `gh` unauthenticated and not asking for login/token per rules.
+- No code work performed — steady state: every open Civi item blocked on a named human/external gate:
+  - wa-hardening (PR #14): Nemotron 3 Ultra different-model review + Agentis final check → Manish merge
+  - phase1-local-first (PR #10): PR head stuck at b0c5b2a; needs gh auth + Manish merge yes
+  - eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 (opencode-job.py on Manish's Mac); gen_notes.py + TRANSLATION-PRECHECK.md sections 1-6; native kn/hi review; Manish merge yes behind beta label
+
+### Lesson 20 — Verification-only wake is the steady state
+When every feature branch is green and blocked only on human/external gates, the wake's job is verification: re-run every test suite, confirm static checks, sync remotes via deploy key (mktemp/trap rm), log status. No speculative fixes, no new code, no PR management. The deploy key pushes branches but cannot create, retarget, or update PR heads. Human gates (merge approval, native review, translation pre-check, different-model review, gh auth) are the only path forward. Next wake repeats verification unless a gate clears.
