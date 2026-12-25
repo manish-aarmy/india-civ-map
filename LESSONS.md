@@ -157,3 +157,6 @@ The fix for `test_upload_pr_run_end_to_end` was in `/home/rakazo/outbox/probe-ap
 - 2026-12-22: 75/75 pass after applying outbox patch
 - Items 1–3 (Kev round-4, round-5, probe-oss packaging) still pending — blocked on Colab sign-in, no data, no repo access/founder decisions
 
+
+### Lesson 16 — Hourly wake: all feature branches complete, PRs blocked by auth (2026-12-25)
+All three Civi feature branches (wip/wa-hardening, phase1-local-first, eligibility-checker) are complete, tested, pushed to origin, and in sync — 0 ahead/behind. Base chatbot-prototype: 136/136 pass, 0 fail. No new code work is possible this wake. Every item is blocked externally: Nemotron 3 Ultra different-model review, Agentis final check, Manish's merge yes, gh auth (deploy key pushes branches but cannot open or retarget PRs — GitHub denies hidden-ref updates), translation pre-check batches 4-6 + reviewer batch 1 + gen_notes.py + TRANSLATION-PRECHECK.md (on Manish's Mac, unreachable), native Kannada/Hindi reviewer not named. Per 2026-12-17 rules: do not redo Dec-16 fixes, do not ask for GitHub logins/device codes/tokens, push branches and list them in the run summary, never stop waiting for input. Probe items (Kev round-4, round-5, probe-oss packaging) also blocked externally (Colab sign-in, no data, no repo access/founder decisions); MVP 75/75 green is done.
