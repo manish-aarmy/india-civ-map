@@ -166,3 +166,15 @@ When all feature branches are green and blocked only on human/external gates, th
   - phase1-local-first (PR #10): PR head stuck at b0c5b2a; needs gh auth to update + Manish merge yes
   - eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 (needs opencode-job.py on Manish's Mac); gen_notes.py + TRANSLATION-PRECHECK.md sections 1-6; native kn/hi review; Manish merge yes behind beta label
   - Probe Kev round-4: blocked on Colab sign-in (ankitraj4gamer); Kev round-5: no r5-candidates data; probe-oss packaging: no repo access/founder decisions
+
+### Lesson 19 — Verification-only wake, 2026-12-26 00:20 IST
+- Base `chatbot-prototype@bc663ef`: `node --test tests/*.test.mjs` → **136/136 pass, 0 fail**
+- `static_check.py` (via .venv): **PASS 0 problem(s)** — 867 JSON files, 790 district API files, 802 HTML files, 2509 links/assets checked, 0 broken
+- All four branches unchanged and in sync with origin (rev-parse identical); results carried from Lesson 18:
+  - `wip/wa-hardening@306c6b9` (PR #14): 141/141 (28 core + 113 phone), static PASS — blocked: Nemotron 3 Ultra different-model review + Agentis final check → Manish merge
+  - `phase1-local-first@12bcd19` (PR #10): 105/105 + static PASS + home_check 42/42 — blocked: PR head stuck at b0c5b2a (deploy key cannot update refs/pull/<n>/head); needs gh auth + Manish merge yes
+  - `eligibility-checker@08ad0d9` (PR #6): 201/201 (85 core + 116 phone), static PASS — blocked: translation pre-check batches 4-6 + reviewer batch 1 (needs opencode-job.py on Manish's Mac); gen_notes.py + TRANSLATION-PRECHECK.md sections 1-6; native kn/hi review; Manish merge yes behind beta label
+- Nemotron 3 Ultra review NOT possible from this box: `phone/docs/HANDOFF.md` forbids public-chat NVIDIA NIM calls; shared NIM key was HTTP 429 rate-limited; `opencode-job.py` runs on Manish's Mac (unreachable). Gate stays open.
+- Deploy key: local heads match origin for all four branches (synced); no branch advanced this wake, so no feature-branch push needed.
+- **No code work performed** — all open Civi items blocked on named human/external gates. Steady state continues.
+- Probe MVP 75/75 (unchanged); Kev round-4 blocked on Colab sign-in (ankitraj4gamer); Kev round-5 no r5-candidates data; probe-oss packaging no repo access/founder decisions.
