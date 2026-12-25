@@ -140,3 +140,15 @@ A deploy key can push branch refs but **cannot update `refs/pull/<n>/head`** (Gi
 ### Lesson 16 — Verification-only wakes are the steady state
 When all feature branches are green and blocked only on human/external gates, the wake's only job is **verification** — re-run every test suite, confirm static checks, sync remotes, log status. No new code, no speculative fixes. The deploy key pushes branches; it cannot manage PRs (create, retarget, update head). Human gates (merge approval, native review, translation pre-check, different-model review, Colab sign-in, data provision, packaging decisions) are the only remaining path to production. This wake confirms the steady state: zero code tasks remain, every open item has a named blocker with a named owner.
 
+
+### Lesson 17 — Verification-only wake, 2026-12-25 20:20 IST
+- Base `chatbot-prototype@f3424bd`: `node --test tests/*.test.mjs` → **136/136 pass, 0 fail**
+- `static_check.py` (via .venv): **PASS 0 problem(s)** — 867 JSON files, 790 district API files, 802 HTML files, 2509 links/assets checked, 0 broken
+- Probe MVP `.venv pytest`: **75 passed**
+- All four branches in sync with origin: chatbot-prototype (f3424bd), wip/wa-hardening (306c6b9), phase1-local-first (12bcd19), eligibility-checker (08ad0d9)
+- Deploy key GIT_DEPLOY_KEY_INDIA_CIV_MAP works via mktemp/umask 077/trap rm
+- **No code work performed** — all open items blocked on human/external gates:
+  - wa-hardening (PR #14): Nemotron 3 Ultra different-model review + Agentis final check → Manish merge
+  - phase1-local-first (PR #10): PR head stuck at b0c5b2a (deploy key cannot update refs/pull/<n>/head); needs Manish merge yes
+  - eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 (needs opencode-job.py on Manish's Mac); gen_notes.py + TRANSLATION-PRECHECK.md sections 1-6; native kn/hi review; Manish merge yes behind beta label
+  - Probe Kev round-4: blocked on Colab sign-in (ankitraj4gamer); Kev round-5: no r5-candidates data; probe-oss packaging: no repo access/founder decisions
