@@ -214,3 +214,22 @@ PRs opened this wake: 0. Deploy key pushes branches but cannot create/retarget/u
 No code work performed — steady state continues. Next wake repeats verification unless a gate clears.
 
 Probe (handed to Probe bot): MVP 75/75 green; Kev round-4 blocked on Colab sign-in (ankitraj4gamer); Kev round-5 no r5-candidates data; probe-oss packaging no repo access/founder decisions.
+
+## 2026-12-26 05:20 IST — Hourly wake (Lesson 22): verification-only, steady state unchanged
+
+Result: base `chatbot-prototype@413f16e` verified green; all feature branches in sync with origin; no code advanced (all blocked on human/external gates).
+
+- Base `node --test tests/*.test.mjs` → **136/136 pass, 0 fail**
+- `static_check.py` (via .venv) → **PASS 0 problem(s)** — 790 district APIs, 802 HTML, 2509 links/assets checked, 0 broken
+- Deploy key GIT_DEPLOY_KEY_INDIA_CIV_MAP works via mktemp/umask 077/trap rm — `git fetch origin` succeeds; no secrets printed
+
+Feature branches (unchanged, all green, all blocked on human gates):
+- `wip/wa-hardening@306c6b9` (PR #14): 141/141 + static PASS — blocked: Nemotron 3 Ultra different-model review + Agentis final check → Manish merge (NIM calls forbidden from this box per notes/HANDOFF.md; shared NIM key HTTP 429 rate-limited)
+- `phase1-local-first@12bcd19` (PR #10): 105/105 + static PASS + home_check 42/42 — blocked: needs `gh` auth (deploy key cannot update refs/pull/<n>/head; not asking for login/token per rules) + Manish merge yes
+- `eligibility-checker@08ad0d9` (PR #6): 201/201 + static PASS — blocked: translation pre-check batches 4-6 + reviewer batch 1 (`opencode-job.py` on Manish's Mac at /workspace/rakazo-fallback/opencode/opencode-job.py, unreachable); `gen_notes.py` + `TRANSLATION-PRECHECK.md` sections 1-6; native kn/hi review; Manish merge yes behind beta label
+
+PRs opened this wake: 0. Deploy key pushes branches but cannot create/retarget/update PR heads; `gh` unauthenticated and not asking for login/token per rules. Branches already pushed and in sync with origin; no push needed this wake.
+
+No code work performed — steady state continues. Next wake repeats verification unless a gate clears.
+
+Probe (handed to Probe bot): MVP 75/75 green; Kev round-4 blocked on Colab sign-in (ankitraj4gamer); Kev round-5 no r5-candidates data; probe-oss packaging no repo access/founder decisions.
