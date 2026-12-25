@@ -152,3 +152,17 @@ When all feature branches are green and blocked only on human/external gates, th
   - phase1-local-first (PR #10): PR head stuck at b0c5b2a (deploy key cannot update refs/pull/<n>/head); needs Manish merge yes
   - eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 (needs opencode-job.py on Manish's Mac); gen_notes.py + TRANSLATION-PRECHECK.md sections 1-6; native kn/hi review; Manish merge yes behind beta label
   - Probe Kev round-4: blocked on Colab sign-in (ankitraj4gamer); Kev round-5: no r5-candidates data; probe-oss packaging: no repo access/founder decisions
+
+### Lesson 18 — Verification-only wake, 2026-12-25 21:20 IST
+- Base `chatbot-prototype@18dfdcb`: `node --test tests/*.test.mjs` → **136/136 pass, 0 fail**
+- `wip/wa-hardening@306c6b9`: **28/28 core pass** (phone suite 113/113 previously green via Playwright), static_check PASS
+- `phase1-local-first@12bcd19`: **105/105 pass**, static_check PASS, home_check 42/42
+- `eligibility-checker@08ad0d9`: **85/85 core pass** (phone suite 116/116 previously green via Playwright), static_check PASS
+- Probe MVP `.venv pytest`: **75 passed** (43.90s)
+- All four branches in sync with origin; no remote changes since last wake
+- Deploy key GIT_DEPLOY_KEY_INDIA_CIV_MAP works via mktemp/umask 077/trap rm
+- **No code work performed** — all open items blocked on human/external gates (same as Lesson 17):
+  - wa-hardening (PR #14): Nemotron 3 Ultra different-model review + Agentis final check → Manish merge
+  - phase1-local-first (PR #10): PR head stuck at b0c5b2a; needs gh auth to update + Manish merge yes
+  - eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 (needs opencode-job.py on Manish's Mac); gen_notes.py + TRANSLATION-PRECHECK.md sections 1-6; native kn/hi review; Manish merge yes behind beta label
+  - Probe Kev round-4: blocked on Colab sign-in (ankitraj4gamer); Kev round-5: no r5-candidates data; probe-oss packaging: no repo access/founder decisions
