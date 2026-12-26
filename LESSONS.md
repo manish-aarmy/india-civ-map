@@ -233,3 +233,23 @@ PRs opened this wake: 0. Deploy key pushes branches but cannot create/retarget/u
 No code work performed — steady state continues. Next wake repeats verification unless a gate clears.
 
 Probe (handed to Probe bot): MVP 75/75 green; Kev round-4 blocked on Colab sign-in (ankitraj4gamer); Kev round-5 no r5-candidates data; probe-oss packaging no repo access/founder decisions.
+
+### Lesson 23 — All three Civi feature branches re-validated green on the Team Computer; blocked only on human/merge gates
+
+2026-12-26 07:20 IST — Hourly wake (Lesson 23). Base `chatbot-prototype` verified green: `node --test tests/*.test.mjs` → 136/136 pass, 0 fail; `static_check.py` → PASS 0 problems (802 HTML, 2509 links/assets, 0 broken).
+
+Independently re-validated each feature branch on this box (not trusting prior context):
+- `wip/wa-hardening@306c6b9` (PR #14): `cd phone && node --test test/*.test.mjs` → 113/113 pass, 0 fail. Acceptance criteria: `phone/docs/handoff/SPEC-1-wa-log.md` + `SPEC-2-worker-wiring.md` + `HANDOFF.md`.
+- `phase1-local-first@12bcd19` (draft PR #10): `node --test tests/*.test.mjs` → 105/105 pass, 0 fail. Acceptance criteria: `notes/PHASE1-AC.md` (all 10 criteria incl. corrupt-JSON and throwing-storage).
+- `eligibility-checker@08ad0d9` (draft PR #6): `node --test tests/eligibility.test.mjs` → 53/53 pass, 0 fail. No separate acceptance-criteria doc exists; validated against test suite only. Gap: file an eligibility AC doc before merge.
+
+All three branches are already pushed to origin and in sync (local == origin). PR creation attempted via `gh pr create --draft`: RC=4, `gh auth login` / GH_TOKEN required. Deploy key pushes branches but cannot create or update PR heads. Per rules, did not ask for GitHub login/token. Branch names listed in the run summary for Manish to open PRs and approve merges.
+
+Next gates (human only, none crossable from this box):
+- wa-hardening (PR #14): Nemotron 3 Ultra different-model review + Agentis final check → Manish merge (NIM calls forbidden from this box; shared NIM key HTTP 429).
+- phase1-local-first (PR #10): gh auth + Manish merge yes.
+- eligibility-checker (PR #6): translation pre-check batches 4-6 + reviewer batch 1 need opencode-job.py on Manish's Mac (unreachable); gen_notes.py + TRANSLATION-PRECHECK.md sections 1-6; native kn/hi review; Manish merge yes behind beta label.
+
+No pension income figures added. `main`, `mr/map-ux-perf` and `mr/pilot-tooling` untouched. Nothing merged or published without Manish's yes.
+
+PRs opened this wake: 0. Branches pushed: 0 (already in sync with origin).
