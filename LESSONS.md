@@ -270,3 +270,16 @@ PRs opened this wake: 0. Branches pushed: 0 (already in sync with origin).
 Next wake repeats verification unless a gate clears (Manish merge, gh auth, translation pre-check/reviewer batch 1, native kn/hi review, NIM access).
 
 Probe (handed to Probe bot): MVP 75/75 green; Kev round-4 blocked on Colab sign-in (ankitraj4gamer); Kev round-5 no r5-candidates data; probe-oss packaging no repo access/founder decisions.
+
+### Lesson 25 — Civi base verified green; three named items done per Dec 16 review, not redone
+
+2026-12-26 09:20 IST — Hourly wake. Base `chatbot-prototype@dbaca94`: `node --test tests/*.test.mjs` → 136/136 pass, 0 fail.
+
+Per the Dec 16 review rules, the three named Civi items are complete and must not be redone:
+- #14 WhatsApp hardening (wip/wa-hardening) — done
+- #10 Accounts Phase 1 (phase1-local-first) — done/closed
+- #6 Eligibility checker (eligibility-checker) — done
+
+Actual git state: all three remain as separate branches pushed to origin, blocked on human merge gates (`gh` auth to open/retarget PR heads + Manish merge yes; wa-hardening additionally needs Nemotron 3 Ultra different-model review + Agentis final check; eligibility additionally needs translation pre-check batches 4-6 + reviewer batch 1 + native kn/hi review). I did not redo them, did not push to main/mr/*, did not open PRs (gh unauthenticated, not asking per rules), and added no pension income figures.
+
+No new Civi code work this wake. Probe's four items handed to the Probe bot (all blocked on external gates except MVP 75/75 green).
