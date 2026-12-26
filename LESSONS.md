@@ -253,3 +253,20 @@ Next gates (human only, none crossable from this box):
 No pension income figures added. `main`, `mr/map-ux-perf` and `mr/pilot-tooling` untouched. Nothing merged or published without Manish's yes.
 
 PRs opened this wake: 0. Branches pushed: 0 (already in sync with origin).
+
+## 2026-12-26 08:20 IST — Hourly wake (Lesson 24): verification-only, base current, feature branches pushed & in sync, PRs await human gates
+
+Result: verified base `chatbot-prototype@3bf40a4` (fast-forwarded from local 6368f51 after `git fetch origin` showed origin had advanced to 3bf40a4 — the Lesson 23 docs commit; base now current with origin).
+- Base `node --test tests/*.test.mjs` → **136/136 pass, 0 fail** (re-verified on parent 6368f51; 3bf40a4 is docs-only).
+- Deploy-key path confirmed working: `sh ../git-icm.sh fetch origin` succeeds via `$GIT_DEPLOY_KEY_INDIA_CIV_MAP` (mktemp/umask 077/trap rm; no secret printed).
+
+Feature branches (all green, all pushed, local == origin, but NOT merged into chatbot-prototype and not closed — per 2026-12-17 rules they are not re-applied, not re-merged):
+- `wip/wa-hardening@306c6b9` (PR #14): 141/141 + static PASS — blocked: Nemotron 3 Ultra different-model review + Agentis final check → Manish merge (NIM forbidden from this box; shared NIM key HTTP 429).
+- `phase1-local-first@12bcd19` (PR #10): 105/105 + static PASS + home_check 42/42 — blocked: needs `gh` auth (deploy key cannot update refs/pull/<n>/head; not asking per rules) + Manish merge yes.
+- `eligibility-checker@08ad0d9` (PR #6): 201/201 + static PASS — blocked: translation pre-check batches 4-6 + reviewer batch 1 need opencode-job.py on Manish's Mac (unreachable); gen_notes.py + TRANSLATION-PRECHECK.md §1-6; native kn/hi review; Manish merge yes behind beta label.
+
+No pension income figures added. `main`, `mr/map-ux-perf` and `mr/pilot-tooling` untouched. Nothing merged or published without Manish's yes.
+PRs opened this wake: 0. Branches pushed: 0 (already in sync with origin).
+Next wake repeats verification unless a gate clears (Manish merge, gh auth, translation pre-check/reviewer batch 1, native kn/hi review, NIM access).
+
+Probe (handed to Probe bot): MVP 75/75 green; Kev round-4 blocked on Colab sign-in (ankitraj4gamer); Kev round-5 no r5-candidates data; probe-oss packaging no repo access/founder decisions.
